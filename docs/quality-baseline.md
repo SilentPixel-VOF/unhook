@@ -49,5 +49,4 @@ decision log does that job here). Revisit if a backend ever appears.
 7. A licence note beside each bundled data file (Exodus signatures, the Google package list).
 8. Reproducible-build settings for F-Droid.
 
-**Tier 3: decisions for the user, not tasks.** Where the repository lives, open source from day
-one, the publisher's name, and whether to submit to Play at all.
+**Tier 3: decisions for the user, not tasks.** Open source from day one, and whether to submit to Play at all.

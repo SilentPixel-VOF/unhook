@@ -6,6 +6,16 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · Published under SilentPixel, as the private repository `SilentPixel-B-V/unhook`.** The user
+  decided where the repository lives and, with it, who publishes the app. Private, default branch
+  `main`, with `dev` as the working branch: the same shape as battery-passport, pawmeds
+  (TailMeds) and silentpixel-site, all private in the same organization. Publishing under
+  SilentPixel makes the siblings' rule binding rather than conditional: the company is not
+  registered, so no "B.V.", "VOF", KVK number or address anywhere the app, its listing or its
+  installer shows, and what changes on registration day belongs on
+  `../battery-passport/docs/registration-checklist.md`. The user also decided that the toolchains
+  are installed in a later session in this folder, not in this one.
+
 - **2026-09-29 · The repository starts from the siblings' practices, before any code.** The three
   existing SilentPixel repositories each reached their quality bar by retrofitting: battery-passport
   swept 3,065 em dashes and wrote its board check after the board had re-bloated, TailMeds wrote its

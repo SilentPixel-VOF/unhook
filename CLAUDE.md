@@ -45,8 +45,8 @@ the hook and CI in the commit that scaffolds the app.
 
 Work on `dev`; `main` moves to what is released (a tagged F-Droid or Play build), as in TailMeds.
 Commit verified work in small logical commits and never end a session with uncommitted work: usage
-can run out mid-task, so every stopping point stays green and resumable. No remote exists yet;
-creating one (and where: the `SilentPixel-B-V` organization or elsewhere) is the user's call.
+can run out mid-task, so every stopping point stays green and resumable. The remote is
+`SilentPixel-B-V/unhook` (private, created 2026-09-30), like its siblings.
 
 ## Hard constraints
 
@@ -62,7 +62,7 @@ creating one (and where: the `SilentPixel-B-V` organization or elsewhere) is the
 - **Nothing published that is not true.** The store listing, the F-Droid metadata, any privacy
   policy and the app's own copy must each match what the app does. A new data flow updates all of
   them before it ships.
-- **Publisher not decided.** If this ships under SilentPixel, the sibling rule holds: the company
+- **It ships under SilentPixel** (decided 2026-09-30), so the sibling rule holds: the company
   is not registered (as of 2026-09-10), so never write "B.V.", "VOF", a KVK number or an address,
   and the GitHub organization's name is not evidence of one
   (`../battery-passport/docs/registration-checklist.md`).

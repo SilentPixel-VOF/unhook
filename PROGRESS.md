@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-29. Spec, rules and checks are in place; no app code yet. Next: the scaffold with its Gradle gates (`docs/quality-baseline.md`, tier 1)._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-B-V/unhook`, private. Spec, rules and checks are in place; no app code yet. Next: the scaffold with its Gradle gates (`docs/quality-baseline.md`, tier 1)._
 
 ---
 
@@ -17,8 +17,7 @@ _Last updated: 2026-09-29. Spec, rules and checks are in place; no app code yet.
 
 ### Decisions for the user
 
-- [ ] **Where the repository lives**, and whether it is open source from day one (`Planning.md` recommends it for trust). Nothing is pushed until this is decided.
-- [ ] **Who publishes it.** Under SilentPixel the unregistered-company rule applies (`CLAUDE.md`, "Hard constraints").
+- [ ] **Open source from day one, or not.** `Planning.md` recommends it for trust; the repository stays private until this is decided.
 - [ ] **Partner with Plexus or Exodus**, or build overlapping data. Also decides the licence of the bundled signatures.
 
 ### Foundation
@@ -49,6 +48,8 @@ _Nothing yet._
 - **Quality foundation from the siblings**: `CLAUDE.md`, the board, em dash and board checks, pre-commit hook, CI (2026-09-29).
 
 ## 📝 Notes & Decisions
+
+- **2026-09-30 · Published under SilentPixel, as the private repository `SilentPixel-B-V/unhook`** like its siblings, so the unregistered-company rule applies. Toolchains get installed in a later session in this folder.
 
 - **2026-09-29 · The repository starts from the siblings' practices, before any code**: spec in `Planning.md`, a checked board, the em dash rule, a hook and a one-job CI on `main` and pull requests. Stack gates land with the scaffold.
 
