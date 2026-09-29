@@ -3,6 +3,10 @@
 # fails to run, and the pre-commit hook is one.
 * text=auto eol=lf
 
+# The one exception: cmd.exe misreads a batch file with LF endings (labels and jumps break).
+*.bat text eol=crlf
+
+*.jar binary
 *.png binary
 *.jpg binary
 *.jpeg binary

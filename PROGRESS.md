@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Spec, rules and checks are in place; no app code yet. Next: the scaffold with its Gradle gates (`docs/quality-baseline.md`, tier 1)._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The app is scaffolded and runs on the test phone; no scan yet. Next: Lint, a formatter and unit tests in the hook and CI (`docs/quality-baseline.md`, tier 1)._
 
 ---
 
@@ -22,8 +22,8 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Spec,
 
 ### Foundation
 
-- [ ] **Scaffold the app**: Kotlin, Compose, a pinned Gradle wrapper, and Lint, a formatter and unit tests in the hook and CI (baseline rows 1 and 2).
-- [ ] **Manifest check**: the merged release manifest holds only `QUERY_ALL_PACKAGES`, never `INTERNET` (baseline row 3).
+- [ ] **Gradle gates**: Lint (warnings as errors), a formatter and unit tests in the hook and CI (baseline row 2).
+- [ ] **Manifest check**: the merged release manifest holds only `QUERY_ALL_PACKAGES` (plus androidx.core's own signature permission), never `INTERNET` (baseline row 3).
 
 ### MVP (`Planning.md`, "MVP scope")
 
@@ -44,10 +44,13 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **App scaffolded**: Kotlin and Compose, pinned wrapper, one screen, run on the test phone in both themes (2026-09-30).
 - **Spec moved in as `Planning.md`, with coverage markers** (2026-09-29).
 - **Quality foundation from the siblings**: `CLAUDE.md`, the board, em dash and board checks, pre-commit hook, CI (2026-09-29).
 
 ## 📝 Notes & Decisions
+
+- **2026-09-30 · Toolchain: AGP 9.4.1 (built-in Kotlin), Kotlin 2.4.20, Compose BOM 2026.09.00, Gradle 9.8.0, compileSdk and targetSdk 37, minSdk 26**, the newest stable releases; emoji2's initializer is removed because it loads fonts from Play Services.
 
 - **2026-09-30 · Published under SilentPixel, as the private repository `SilentPixel-B-V/unhook`** like its siblings, so the unregistered-company rule applies. Toolchains get installed in a later session in this folder.
 

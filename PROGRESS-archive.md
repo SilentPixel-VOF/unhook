@@ -6,6 +6,25 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · Toolchain for the scaffold.** The newest stable release of each, checked against
+  Google Maven, Maven Central and services.gradle.org on the day: Android Gradle plugin 9.4.1,
+  which compiles Kotlin itself, so there is no `org.jetbrains.kotlin.android` plugin; the Compose
+  compiler plugin at Kotlin 2.4.20, whose version also pins the Kotlin compiler; Compose BOM
+  2026.09.00 with Material 3 and activity-compose 1.13.0; the Gradle wrapper at 9.8.0 with its
+  distribution checksum, so a tampered download fails. compileSdk and targetSdk 37 (Android 17, the
+  newest stable platform). minSdk 26 (Android 8.0): adaptive icons and `java.time` without
+  workarounds, and below Android 11 every installed app is visible without `QUERY_ALL_PACKAGES`, so
+  older phones need no separate scan path. Java 17 bytecode, built on JDK 21. All versions live in
+  `gradle/libs.versions.toml`. Two manifest findings on reading the merged release manifest:
+  androidx.core declares `net.silentpixel.unhook.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, a
+  signature permission only this app can hold, which the manifest check will allow by name; and
+  emoji2 (pulled in by Compose) registers an initializer that loads its emoji font through the
+  Google Play Services font provider, which the app's manifest now removes, so the app never calls
+  into Google at start-up. `allowBackup` is off: a scan history is nobody's cloud backup. The theme
+  uses Material's baseline colour schemes, not dynamic colour, so the coming contrast test has fixed
+  colours to hold to WCAG 2.2 AA. Checked on the test phone (Oppo CPH1951, Android 11): installs,
+  starts, no errors in logcat, text readable in light and dark.
+
 - **2026-09-30 · Published under SilentPixel, as the private repository `SilentPixel-B-V/unhook`.** The user
   decided where the repository lives and, with it, who publishes the app. Private, default branch
   `main`, with `dev` as the working branch: the same shape as battery-passport, pawmeds

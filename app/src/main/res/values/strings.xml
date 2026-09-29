@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Unhook</string>
+    <string name="home_not_built">The scan is not built yet. This version only shows that the app installs and starts.</string>
+</resources>

@@ -4,7 +4,7 @@ An Android app that shows every Google hook on your phone (Google apps, apps tha
 Play Services, Google trackers inside other apps) and walks you through swapping them out one at a
 time. Offline, no account, no network permission. Working name.
 
-**Status (2026-09-29):** specified, not built. No app code yet.
+**Status (2026-09-30):** scaffolded. The app installs and starts; the scan is not built yet.
 
 - [`Planning.md`](Planning.md): what it does and how, the source of truth.
 - [`PROGRESS.md`](PROGRESS.md): what is being worked on, and the decisions.

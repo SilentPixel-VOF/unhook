@@ -30,9 +30,6 @@ decision log does that job here). Revisit if a backend ever appears.
 
 **Tier 1: with the scaffold.** Each lands in the commit that makes it possible, not later.
 
-1. Gradle wrapper committed and pinned; Kotlin, Compose and AGP versions chosen deliberately and
-   recorded as a decision. The toolchain on the machine: JDK, Gradle 9.7 and the Android SDK are
-   installed (checked 2026-09-29).
 2. The hook and CI run `./gradlew lint` (Android Lint, warnings as errors), a formatter check
    (ktfmt or ktlint through Spotless) and the unit tests.
 3. **A manifest check** in the house shape: the merged release manifest holds exactly the reviewed
