@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The app is scaffolded and runs on the test phone; no scan yet. Next: Lint, a formatter and unit tests in the hook and CI (`docs/quality-baseline.md`, tier 1)._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The app is scaffolded and runs on the test phone; no scan yet. Format, Lint and unit-test gates run in the hook and CI. Next: the manifest check (`docs/quality-baseline.md`, tier 1)._
 
 ---
 
@@ -22,7 +22,6 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The a
 
 ### Foundation
 
-- [ ] **Gradle gates**: Lint (warnings as errors), a formatter and unit tests in the hook and CI (baseline row 2).
 - [ ] **Manifest check**: the merged release manifest holds only `QUERY_ALL_PACKAGES` (plus androidx.core's own signature permission), never `INTERNET` (baseline row 3).
 
 ### MVP (`Planning.md`, "MVP scope")
@@ -44,6 +43,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Gradle gates**: ktfmt through Spotless, Lint with warnings as errors, unit tests; hook and CI, each seen failing (2026-09-30).
 - **App scaffolded**: Kotlin and Compose, pinned wrapper, one screen, run on the test phone in both themes (2026-09-30).
 - **Spec moved in as `Planning.md`, with coverage markers** (2026-09-29).
 - **Quality foundation from the siblings**: `CLAUDE.md`, the board, em dash and board checks, pre-commit hook, CI (2026-09-29).

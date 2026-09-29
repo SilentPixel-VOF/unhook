@@ -6,9 +6,8 @@
 #   git config core.hooksPath scripts/hooks
 # Skip in an emergency with `git commit --no-verify`, and say so in the commit message.
 #
-# The build, lint, format and test gates of the stack join this file in the same commit that
-# scaffolds the app (docs/quality-baseline.md, "Order of work"). Until then these two are all
-# there is to check.
+# The Gradle gates run only when the commit touches the app or its build, so a docs commit stays
+# fast. They are the same three CI runs (.github/workflows/ci.yml).
 
 set -e
 
@@ -26,3 +25,14 @@ node scripts/check-board.mjs || {
   echo "pre-commit: PROGRESS.md out of shape, commit refused." >&2
   exit 1
 }
+
+# Formatting, Android Lint (warnings are errors) and the unit tests, in one Gradle run. Lint reads
+# the whole module rather than the staged files, so a half-finished file in the working tree can
+# block a commit: finish it, or stash it.
+if git diff --cached --name-only | grep -qE '^(app/|gradle/|[^/]*\.gradle\.kts$|gradle\.properties$)'; then
+  echo "pre-commit: format, lint, unit tests"
+  ./gradlew --quiet spotlessCheck lint testDebugUnitTest || {
+    echo "pre-commit: Gradle gates failed (./gradlew spotlessApply fixes formatting), commit refused." >&2
+    exit 1
+  }
+fi

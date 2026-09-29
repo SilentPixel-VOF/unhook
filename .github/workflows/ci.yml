@@ -1,14 +1,14 @@
 name: CI
 
-# The same gates as the pre-commit hook: no em dash in a tracked file, and the board within its
-# limits. The stack's build, lint, format and test gates join this job in the commit that scaffolds
-# the app (docs/quality-baseline.md).
+# The same gates as the pre-commit hook: no em dash in a tracked file, the board within its limits,
+# and the Gradle gates (formatting, Android Lint with warnings as errors, unit tests).
 #
 # Minutes are billed, and from the same pool as battery-passport's: the SilentPixel-VOF
 # organization's 2,000 free minutes a month, which the product ran out of once (2026-08-18). So,
 # as in silentpixel-site, it runs on `main` and on pull requests, not on every push to `dev`, where
 # the pre-commit hook runs the same checks. It is one short job, and a newer push cancels an older
-# run. Docs are not skipped here, because until there is code the docs are what these checks read.
+# run. Docs are not skipped here: the em dash and board checks read them. The Gradle cache is
+# restored between runs to keep the job short.
 on:
   push:
     branches: [main]
@@ -24,9 +24,9 @@ concurrency:
 
 jobs:
   checks:
-    name: Em dashes, board
+    name: Em dashes, board, format, lint, unit tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -34,3 +34,9 @@ jobs:
           node-version: 24
       - run: node scripts/check-no-em-dash.mjs
       - run: node scripts/check-board.mjs
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5
+      - run: ./gradlew spotlessCheck lint testDebugUnitTest

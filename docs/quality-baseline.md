@@ -30,8 +30,6 @@ decision log does that job here). Revisit if a backend ever appears.
 
 **Tier 1: with the scaffold.** Each lands in the commit that makes it possible, not later.
 
-2. The hook and CI run `./gradlew lint` (Android Lint, warnings as errors), a formatter check
-   (ktfmt or ktlint through Spotless) and the unit tests.
 3. **A manifest check** in the house shape: the merged release manifest holds exactly the reviewed
    permissions (`QUERY_ALL_PACKAGES`, nothing else), and above all no `INTERNET`. This is the one the
    pitch depends on.

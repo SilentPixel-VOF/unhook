@@ -21,13 +21,26 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // Lint is a gate (hook and CI): a warning fails the build, so none pile up unread.
+    lint {
+        warningsAsErrors = true
+        abortOnError = true
+        // These report that a newer library exists. That is not a defect in this code, and as
+        // errors they would turn every upstream release into a red build; versions are bumped on
+        // purpose (gradle/libs.versions.toml).
+        disable += setOf("GradleDependency", "AndroidGradlePluginVersion", "NewerVersionAvailable")
     }
 
     buildFeatures {
@@ -37,6 +50,7 @@ android {
 
 dependencies {
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.startup.runtime)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)

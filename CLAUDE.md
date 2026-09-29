@@ -36,11 +36,14 @@ first, Play optional. The app is scaffolded (2026-09-30: AGP 9.4.1 with its buil
 ```bash
 node scripts/check-no-em-dash.mjs   # no em dash in a tracked file (--staged: the hook's form)
 node scripts/check-board.mjs        # PROGRESS.md within its limits, every decision archived
-git config core.hooksPath scripts/hooks   # once per clone: the pre-commit hook runs both
+./gradlew spotlessCheck lint testDebugUnitTest   # format, Lint (warnings are errors), unit tests
+./gradlew spotlessApply             # fixes formatting
+./gradlew installDebug              # onto the connected phone
+git config core.hooksPath scripts/hooks   # once per clone: the pre-commit hook runs all of these
 ```
 
-The Gradle gates (`./gradlew lint`, formatting, unit tests, the manifest check below) join this list,
-the hook and CI in the commit that scaffolds the app.
+The hook runs the Gradle gates only when a commit touches `app/` or the build files. The manifest
+check below joins them before the first release.
 
 ## Branches
 
