@@ -46,7 +46,7 @@ the hook and CI in the commit that scaffolds the app.
 Work on `dev`; `main` moves to what is released (a tagged F-Droid or Play build), as in TailMeds.
 Commit verified work in small logical commits and never end a session with uncommitted work: usage
 can run out mid-task, so every stopping point stays green and resumable. The remote is
-`SilentPixel-B-V/unhook` (private, created 2026-09-30), like its siblings.
+`SilentPixel-VOF/unhook` (private, created 2026-09-30), like its siblings.
 
 ## Hard constraints
 

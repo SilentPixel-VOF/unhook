@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-B-V/unhook`, private. Spec, rules and checks are in place; no app code yet. Next: the scaffold with its Gradle gates (`docs/quality-baseline.md`, tier 1)._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Spec, rules and checks are in place; no app code yet. Next: the scaffold with its Gradle gates (`docs/quality-baseline.md`, tier 1)._
 
 ---
 

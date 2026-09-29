@@ -4,7 +4,7 @@ name: CI
 # limits. The stack's build, lint, format and test gates join this job in the commit that scaffolds
 # the app (docs/quality-baseline.md).
 #
-# Minutes are billed, and from the same pool as battery-passport's: the SilentPixel-B-V
+# Minutes are billed, and from the same pool as battery-passport's: the SilentPixel-VOF
 # organization's 2,000 free minutes a month, which the product ran out of once (2026-08-18). So,
 # as in silentpixel-site, it runs on `main` and on pull requests, not on every push to `dev`, where
 # the pre-commit hook runs the same checks. It is one short job, and a newer push cancels an older
