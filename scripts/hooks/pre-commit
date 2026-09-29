@@ -6,8 +6,8 @@
 #   git config core.hooksPath scripts/hooks
 # Skip in an emergency with `git commit --no-verify`, and say so in the commit message.
 #
-# The Gradle gates run only when the commit touches the app or its build, so a docs commit stays
-# fast. They are the same three CI runs (.github/workflows/ci.yml).
+# The Gradle gates and the manifest check run only when the commit touches the app, its build or
+# the manifest check itself, so a docs commit stays fast. CI runs the same (.github/workflows/ci.yml).
 
 set -e
 
@@ -26,13 +26,21 @@ node scripts/check-board.mjs || {
   exit 1
 }
 
-# Formatting, Android Lint (warnings are errors) and the unit tests, in one Gradle run. Lint reads
-# the whole module rather than the staged files, so a half-finished file in the working tree can
-# block a commit: finish it, or stash it.
-if git diff --cached --name-only | grep -qE '^(app/|gradle/|[^/]*\.gradle\.kts$|gradle\.properties$)'; then
+# Formatting, Android Lint (warnings are errors) and the unit tests, in one Gradle run that also
+# merges the release manifest for the permission check. Both read the whole module rather than the
+# staged files, so a half-finished file in the working tree can block a commit: finish it, or stash
+# it.
+if git diff --cached --name-only | grep -qE '^(app/|gradle/|[^/]*\.gradle\.kts$|gradle\.properties$|scripts/check-manifest\.mjs$)'; then
   echo "pre-commit: format, lint, unit tests"
-  ./gradlew --quiet spotlessCheck lint testDebugUnitTest || {
+  ./gradlew --quiet spotlessCheck lint testDebugUnitTest :app:processReleaseMainManifest || {
     echo "pre-commit: Gradle gates failed (./gradlew spotlessApply fixes formatting), commit refused." >&2
+    exit 1
+  }
+
+  # The privacy claim: no permission outside the reviewed list, and never INTERNET (CLAUDE.md).
+  echo "pre-commit: release manifest permissions"
+  node scripts/check-manifest.mjs --staged || {
+    echo "pre-commit: unreviewed permission in the release manifest, commit refused." >&2
     exit 1
   }
 fi

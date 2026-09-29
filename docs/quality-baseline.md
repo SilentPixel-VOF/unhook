@@ -15,9 +15,10 @@ here rather than adding a "done" paragraph.
 | A recurring defect becomes an enforced check | product (twenty-odd checks), TailMeds | the house shape is in `CLAUDE.md` |
 | No em dashes, enforced | all three | `scripts/check-no-em-dash.mjs`, hook and CI (2026-09-29) |
 | A pre-commit hook moves failures before the commit | all three | `scripts/hooks/pre-commit` (2026-09-29) |
+| Lint, a formatter and unit tests gate every commit | all three (their stacks' equivalents) | Spotless with ktfmt, Lint with warnings as errors, unit tests; hook and CI (2026-09-30) |
 | CI is one short job, because minutes are shared | site and TailMeds `ci.yml` | `.github/workflows/ci.yml`, `main` and pull requests only |
 | LF in the repository, whatever the Windows machine says | all three `.gitattributes` | `.gitattributes` (2026-09-29) |
-| Native config is read back, because templates and libraries add permissions nobody asked for | product `perms:check`, TailMeds `native:check` | not yet: row 3 below |
+| Native config is read back, because templates and libraries add permissions nobody asked for | product `perms:check`, TailMeds `native:check` | `scripts/check-manifest.mjs`, hook and CI (2026-09-30) |
 | Green checks are not evidence a screen works on a phone | product `run-mobile`, TailMeds `run-android` | not yet: row 5 below |
 | WCAG 2.2 AA with a contrast test over the palette | TailMeds `tests/contrast.test.ts`, product tokens | not yet: row 4 below |
 
@@ -27,12 +28,6 @@ OWASP walk (they answer risks of a platform holding other companies' data); the 
 decision log does that job here). Revisit if a backend ever appears.
 
 ## Order of work
-
-**Tier 1: with the scaffold.** Each lands in the commit that makes it possible, not later.
-
-3. **A manifest check** in the house shape: the merged release manifest holds exactly the reviewed
-   permissions (`QUERY_ALL_PACKAGES`, nothing else), and above all no `INTERNET`. This is the one the
-   pitch depends on.
 
 **Tier 2: before the first release.**
 

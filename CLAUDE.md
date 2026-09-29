@@ -38,12 +38,13 @@ node scripts/check-no-em-dash.mjs   # no em dash in a tracked file (--staged: th
 node scripts/check-board.mjs        # PROGRESS.md within its limits, every decision archived
 ./gradlew spotlessCheck lint testDebugUnitTest   # format, Lint (warnings are errors), unit tests
 ./gradlew spotlessApply             # fixes formatting
+./gradlew :app:processReleaseMainManifest && node scripts/check-manifest.mjs   # reviewed permissions only, no INTERNET
 ./gradlew installDebug              # onto the connected phone
 git config core.hooksPath scripts/hooks   # once per clone: the pre-commit hook runs all of these
 ```
 
-The hook runs the Gradle gates only when a commit touches `app/` or the build files. The manifest
-check below joins them before the first release.
+The hook runs the Gradle gates and the manifest check only when a commit touches `app/` or the
+build files.
 
 ## Branches
 
@@ -56,9 +57,10 @@ can run out mid-task, so every stopping point stays green and resumable. The rem
 
 - **The privacy claim must stay checkable.** The app holds no `INTERNET` permission, so anyone can
   verify nothing leaves the phone. A library that merges `INTERNET` (or any other permission) into
-  the release manifest breaks the product's promise even if no code uses it. Read the merged release
-  manifest after adding a dependency (`app/build/intermediates/merged_manifest/release/`), and turn
-  that into a check before the first release (baseline, "Order of work").
+  the release manifest breaks the product's promise even if no code uses it.
+  `node scripts/check-manifest.mjs` (hook and CI) fails on any permission outside its reviewed
+  list; a new entry there changes the listing, the metadata and any privacy policy in the same
+  commit.
 - **The MVP never removes, disables or installs anything.** It shows how; the user acts. Removal
   helpers (ADB, Shizuku) are roadmap phase 4, behind a decision.
 - **Show the evidence for every finding** (the class name, the manifest entry, the signing

@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The app is scaffolded and runs on the test phone; no scan yet. Format, Lint and unit-test gates run in the hook and CI. Next: the manifest check (`docs/quality-baseline.md`, tier 1)._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The app is scaffolded and runs on the test phone; no scan yet. Format, Lint, unit-test and permission gates run in the hook and CI. Next: the scan (MVP)._
 
 ---
 
@@ -19,10 +19,6 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The a
 
 - [ ] **Open source from day one, or not.** `Planning.md` recommends it for trust; the repository stays private until this is decided.
 - [ ] **Partner with Plexus or Exodus**, or build overlapping data. Also decides the licence of the bundled signatures.
-
-### Foundation
-
-- [ ] **Manifest check**: the merged release manifest holds only `QUERY_ALL_PACKAGES` (plus androidx.core's own signature permission), never `INTERNET` (baseline row 3).
 
 ### MVP (`Planning.md`, "MVP scope")
 
@@ -43,6 +39,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Manifest check**: any permission outside the reviewed list fails hook and CI; seen catching an ads SDK's 8 permissions (2026-09-30).
 - **Gradle gates**: ktfmt through Spotless, Lint with warnings as errors, unit tests; hook and CI, each seen failing (2026-09-30).
 - **App scaffolded**: Kotlin and Compose, pinned wrapper, one screen, run on the test phone in both themes (2026-09-30).
 - **Spec moved in as `Planning.md`, with coverage markers** (2026-09-29).

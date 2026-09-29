@@ -1,7 +1,8 @@
 name: CI
 
 # The same gates as the pre-commit hook: no em dash in a tracked file, the board within its limits,
-# and the Gradle gates (formatting, Android Lint with warnings as errors, unit tests).
+# the Gradle gates (formatting, Android Lint with warnings as errors, unit tests), and the check that
+# the merged release manifest holds only reviewed permissions and never INTERNET.
 #
 # Minutes are billed, and from the same pool as battery-passport's: the SilentPixel-VOF
 # organization's 2,000 free minutes a month, which the product ran out of once (2026-08-18). So,
@@ -24,7 +25,7 @@ concurrency:
 
 jobs:
   checks:
-    name: Em dashes, board, format, lint, unit tests
+    name: Em dashes, board, format, lint, unit tests, permissions
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -39,4 +40,5 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v5
-      - run: ./gradlew spotlessCheck lint testDebugUnitTest
+      - run: ./gradlew spotlessCheck lint testDebugUnitTest :app:processReleaseMainManifest
+      - run: node scripts/check-manifest.mjs
