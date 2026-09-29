@@ -1,0 +1,28 @@
+#!/bin/sh
+# Pre-commit gate for Unhook.
+#
+# Why: CI only sees a commit once it is pushed, and a gate that runs only when someone remembers
+# catches nothing (TailMeds learned this with its typecheck). Enable once per clone with:
+#   git config core.hooksPath scripts/hooks
+# Skip in an emergency with `git commit --no-verify`, and say so in the commit message.
+#
+# The build, lint, format and test gates of the stack join this file in the same commit that
+# scaffolds the app (docs/quality-baseline.md, "Order of work"). Until then these two are all
+# there is to check.
+
+set -e
+
+# House style bans the em dash; only the staged files are judged, so an unrelated file in progress
+# never blocks a commit.
+echo "pre-commit: em dashes"
+node scripts/check-no-em-dash.mjs --staged || {
+  echo "pre-commit: em dash found, commit refused." >&2
+  exit 1
+}
+
+# The board stays a summary; the archive is the record (PROGRESS.md, "How to update this board").
+echo "pre-commit: board"
+node scripts/check-board.mjs || {
+  echo "pre-commit: PROGRESS.md out of shape, commit refused." >&2
+  exit 1
+}

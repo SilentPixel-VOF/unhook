@@ -1,0 +1,67 @@
+# Unhook: Project Board
+
+> Kanban-style progress board, in the shape of `../battery-passport/PROGRESS.md`. Claude reads
+> this at the start of each session and updates it as work is completed. The spec lives in
+> `Planning.md` (source of truth for scope and rules); where the Notes & Decisions below amend
+> it, the decision log wins.
+>
+> **This board is a summary, not the record.** Full decision write-ups and finished history live
+> in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
+> shape (hook and CI). See "How to update this board" at the bottom.
+
+_Last updated: 2026-09-29. Spec, rules and checks are in place; no app code yet. Next: the scaffold with its Gradle gates (`docs/quality-baseline.md`, tier 1)._
+
+---
+
+## 📋 Backlog
+
+### Decisions for the user
+
+- [ ] **Where the repository lives**, and whether it is open source from day one (`Planning.md` recommends it for trust). Nothing is pushed until this is decided.
+- [ ] **Who publishes it.** Under SilentPixel the unregistered-company rule applies (`CLAUDE.md`, "Hard constraints").
+- [ ] **Partner with Plexus or Exodus**, or build overlapping data. Also decides the licence of the bundled signatures.
+
+### Foundation
+
+- [ ] **Scaffold the app**: Kotlin, Compose, a pinned Gradle wrapper, and Lint, a formatter and unit tests in the hook and CI (baseline rows 1 and 2).
+- [ ] **Manifest check**: the merged release manifest holds only `QUERY_ALL_PACKAGES`, never `INTERNET` (baseline row 3).
+
+### MVP (`Planning.md`, "MVP scope")
+
+- [ ] **Scan**: installed apps including system apps, off the main thread, three buckets.
+- [ ] **Detection**: Google packages by name and certificate, Play Services dependency, Google trackers from the Exodus signatures, each finding with its evidence.
+- [ ] **Score and checklist**: weights, sorted by impact over effort, rescans tick items off.
+- [ ] **Replacement cards**: 2 to 3 alternatives, why, migration steps, how to disable what cannot be uninstalled; the bundled database with review dates.
+- [ ] **Account step, progress over time, export as text.**
+- [ ] **F-Droid release** (reproducible build, metadata that matches the app).
+
+## 🔨 In Progress
+
+_Nothing yet._
+
+## 📌 Standing facts
+
+- **No `INTERNET` permission, ever, without a recorded decision.** It is the product's privacy claim, and a dependency can add it silently at manifest merge.
+
+## ✅ Done
+
+- **Spec moved in as `Planning.md`, with coverage markers** (2026-09-29).
+- **Quality foundation from the siblings**: `CLAUDE.md`, the board, em dash and board checks, pre-commit hook, CI (2026-09-29).
+
+## 📝 Notes & Decisions
+
+- **2026-09-29 · The repository starts from the siblings' practices, before any code**: spec in `Planning.md`, a checked board, the em dash rule, a hook and a one-job CI on `main` and pull requests. Stack gates land with the scaffold.
+
+## 🧹 How to update this board
+
+Carried over from battery-passport, where the board re-bloated to 42 KB in a week because prose
+rules alone did not hold. `node scripts/check-board.mjs` is the gate; it states every limit in one
+place.
+
+- **Done** = one line: title + a short clause + date. Never a paragraph.
+- **Notes & Decisions** = the decision, why, and the key identifiers, in one or two sentences. The
+  **full write-up goes into `PROGRESS-archive.md` first**: the check fails if a date summarized
+  here has no `- **<date> · …**` entry there.
+- **Status lives in one place**: the "Last updated" line.
+- When a phase finishes, roll its older Done lines and decision summaries into the archive.
+- When a ⬜ in `Planning.md` is built, make it ✅ in the same commit.

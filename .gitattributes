@@ -1,0 +1,10 @@
+# LF line endings in the repository and in the working folder, whatever core.autocrlf says (it is
+# true in Git for Windows' system config on the development machine). A shell script with CRLF
+# fails to run, and the pre-commit hook is one.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ttf binary
+*.otf binary

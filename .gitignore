@@ -1,0 +1,28 @@
+# Gradle and Android Studio
+.gradle/
+build/
+/local.properties
+/.idea/
+*.iml
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing: keystores and their passwords never enter the repository
+*.jks
+*.keystore
+keystore.properties
+
+# Local env files
+.env
+.env*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tooling: only the local Claude Code files; project skills and shared settings in .claude/ are tracked
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+.mcp.json

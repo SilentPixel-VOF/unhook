@@ -1,0 +1,139 @@
+# Unhook: De-Google Scanner App: spec and tech stack
+
+The product spec and the **source of truth** for scope and rules. Written 2026-09-29 as a Claude Docs
+page ([the original](https://claude.ai/artifact/Qoj9C8aRt44CHxg3hwoJWB)) and moved here the same day, so the repository holds its own spec as
+`../battery-passport/Planning.md` does. Where a decision in `PROGRESS.md` amends this document, the
+decision log wins, and this file is corrected to match.
+
+## Coverage markers
+
+Every MVP feature below carries one of three markers. The markers say what exists; they do not
+change what this document asks for.
+
+* ⬜ Not built. Each one is on the board in `PROGRESS.md`.
+* ✅ Built, and checked in this repository.
+* ➖ Out of scope by a recorded decision (the MVP's non-goals, and anything later decided against).
+
+The core flow, the roadmap and the risks carry no marker: they describe, they are not deliverables.
+
+## Summary
+
+Unhook (working name) is an Android app that scans your phone for Google apps, Google services and Google trackers, then walks you through replacing each one. It turns de-Googling from a list you read into a checklist you finish.
+
+Pitch: *See every Google hook on your phone, and swap them out one at a time.*
+
+## Problem and users
+
+De-Googling today means reading long alternative lists, then guessing which Google pieces your own phone actually depends on. Google shows up in three places at once: preinstalled apps, Google Play Services that other apps rely on, and trackers like Firebase and Google Analytics built into third-party apps.
+
+**Target users:**
+
+- Privacy-curious people on a stock Android phone who want to cut down Google without flashing a new OS
+- People planning a move to GrapheneOS, CalyxOS or LineageOS who want to know what will break first
+- People who have already switched and want to check what's left
+
+## Competitive landscape
+
+Each existing tool answers one question; none turns the answers into a personal replacement plan.
+
+| Tool | Type | What it does | Gap vs Unhook |
+| --- | --- | --- | --- |
+| [Plexus](https://apt.izzysoft.de/fdroid/index/apk/tech.techlore.plexus) | Android app (Techlore, GPL-3.0) | Shows whether your apps work without Google Play Services or with microG | Compatibility only; no replacements or tracker scan |
+| [ClassyShark3xodus](https://f-droid.org/en/packages/com.oF2pks.classyshark3xodus/) | Android app (F-Droid) | Scans installed apps for known tracker code signatures, offline | Power-user tool; no guidance |
+| [Exodus Privacy](https://exodus-privacy.eu.org/en/post/tracking-trackers) | App + website | Reports trackers per app from a community-maintained database | Per-app reports, not a phone-wide plan |
+| Universal Android Debloater (from memory) | Desktop tool over ADB | Removes or disables system packages, with risk ratings | Needs a computer; removal only |
+| [De-Google lists](https://www.alternativeto.net/lists/39627/de-google-your-life-top-alternatives/) | Static web lists | Alternatives per Google service | Not tied to your phone; no progress tracking |
+
+Unhook's angle: one scan across apps, services and trackers, then a ranked checklist with the replacement and how to migrate your data.
+
+## MVP scope
+
+The MVP is an Android app that scans offline, scores your "Google footprint" and gives you a checklist of swaps; it never removes anything itself.
+
+**Core flow**
+
+1. User opens the app and taps Scan; everything runs on the phone.
+2. Results group into three buckets: Google apps, apps that depend on Play Services, apps with Google trackers.
+3. A footprint score and a checklist ordered by impact vs. effort (e.g. "Chrome → Firefox: 5 min" first, "Gmail → Proton: 1 hour" later).
+4. Each item opens a card: 2–3 alternatives, why, and step-by-step data migration.
+5. User swaps an app; the next scan marks it done and updates the score.
+6. For Google apps that can't be uninstalled, the card shows how to disable them in Settings.
+
+**Features**
+
+- ⬜ Offline scan of all installed apps, including system apps
+- ⬜ Tracker detection using the Exodus signature list, bundled and updated with the app
+- ⬜ Play Services dependency check per app ("will break", "partly", "fine" without Google)
+- ⬜ Account step: a to-do to review Google accounts on the phone, with a shortcut to the right Settings screen
+- ⬜ Curated replacement database with migration guides
+- ⬜ Progress over time; export results as text
+
+**Non-goals for the MVP**
+
+- ➖ Uninstalling or disabling packages automatically (needs ADB or root)
+- ➖ iOS (no way to list installed apps)
+- ➖ Web services outside the phone (Google Search in the browser, YouTube on TV)
+- ➖ Installing the replacement apps for the user
+
+## What it detects and how
+
+All four checks read data Android already exposes to an app that can see the installed-app list; nothing needs root or a computer.
+
+| Check | How it's detected | Example result |
+| --- | --- | --- |
+| Google apps | Package name and signing certificate match a list of Google packages | Chrome, Gmail, Maps, Photos, YouTube |
+| Play Services dependency | App manifest declares the Google Play Services version or libraries; code contains `com.google.android.gms` classes | "Banking app: may break without Google" |
+| Google trackers | App code matched against Exodus tracker signatures ([Exodus trackers API](https://reports.exodus-privacy.eu.org/api/trackers)), filtered to Google-owned ones | Firebase Analytics, Google AdMob, Crashlytics |
+| Google system services | Presence and enabled state of Play Services, Play Store, Google app, keyboard, default browser | "Gboard is your keyboard" |
+
+**Scoring:** each finding gets a weight (a default Google keyboard or browser weighs more than a rarely used app with one tracker). The checklist sorts by impact divided by effort.
+
+**Replacement database:** a bundled JSON file mapping each Google app or service to 2–3 alternatives, with effort estimate, Play Store / F-Droid links and a migration guide. Maintained in a public Git repo so the community can send corrections, like Exodus does for trackers.
+
+## Tech stack and architecture
+
+Recommended stack: native Android in Kotlin with Jetpack Compose. The scan needs deep PackageManager and APK access that cross-platform frameworks would only reach through native bridges anyway, and there is no iOS version to share code with.
+
+| Layer | Choice | Why |
+| --- | --- | --- |
+| Language and UI | Kotlin + Jetpack Compose | Native access to PackageManager and APK files; modern UI |
+| App list | PackageManager with QUERY\_ALL\_PACKAGES | Sees every installed app, including system apps |
+| Manifest check | PackageManager metadata and shared-library info | Finds Play Services declarations without unpacking APKs |
+| Code scan | Read class names from each APK's DEX files (e.g. dexlib2 library) | Same method Exodus-style scanners use to match tracker signatures |
+| Background work | WorkManager + Kotlin coroutines | Scans hundreds of apps without freezing the UI |
+| Data | Bundled JSON: packages, Exodus tracker signatures and replacement database, each entry tagged with an owner company (Google at launch; Microsoft, Meta, Amazon later) | Works offline; updated with each release |
+| Local storage | Room (SQLite) | Scan history and checklist progress |
+| Network | None; no INTERNET permission | The privacy claim can be checked; data updates ship as app updates |
+| Distribution | F-Droid and IzzyOnDroid first, Play Store optional | Avoids depending on Play's permission review |
+
+Scan pipeline (diagram in the [spec doc](https://claude.ai/artifact/Qoj9C8aRt44CHxg3hwoJWB)): three checks run over every installed app, feed one score, and produce the checklist; swapping an app and rescanning ticks items off.
+
+## Roadmap
+
+Each phase ships only when the one before it has real users.
+
+1. **MVP:** offline scan, footprint score, replacement checklist, migration guides, F-Droid release.
+2. **"Ready to switch OS?" report:** predicts which of your apps will work on GrapheneOS, CalyxOS (microG) or LineageOS, using Plexus's community data if its licence and API allow.
+3. **Beyond Google:** add Microsoft (Outlook, Teams, OneDrive, Edge, SwiftKey), Meta (Facebook, Instagram, WhatsApp, preinstalled Meta system services) and Amazon, with a score per company. App and tracker checks carry over through the owner field; the Play Services dependency check stays Google-only. Likely needs a broader name than "de-Google".
+4. **Optional removal helper:** guided ADB commands (or Shizuku) to disable Google system apps safely, with undo.
+5. **Beyond the phone:** checklist for Google web services (Search, Drive, Calendar sharing) and Google account data export via Takeout.
+6. **Desktop companion:** scan browsers for Google defaults, extensions and fonts.
+
+## Risks and open questions
+
+The biggest risk is distribution: the app needs to see every installed app, which Google Play restricts. Play treats the installed-app list as personal and sensitive data and allows the QUERY\_ALL\_PACKAGES permission only when it is the app's core purpose, with named examples like device search, antivirus, file managers and browsers ([Play policy](https://support.google.com/googleplay/android-developer/answer/10158779?hl=en)). An app built to move people off Google is also an awkward fit for Google's own store.
+
+| Risk | Impact | Mitigation |
+| --- | --- | --- |
+| Play rejects or removes the app | High | Launch on F-Droid and IzzyOnDroid first; treat Play as optional, submitting the permission declaration as a privacy scanner |
+| False positives on trackers or dependencies | Medium: lost trust | Show the evidence (class name, manifest entry); let users report mistakes |
+| Replacement database goes stale | Medium | Public repo, community edits, review dates on each entry |
+| User breaks their phone disabling core services | High for them | MVP never removes anything; warnings on Play Services and banking apps |
+| Small audience | Medium | Target privacy communities (r/degoogle, Techlore, GrapheneOS forums); free and open source |
+
+**Open questions**
+
+- [ ] Open source from day one? (Recommended for trust in this audience.)
+- [ ] Partner with Plexus or Exodus instead of building overlapping data?
+- [ ] Free with donations, or a paid tier for the removal helper?
+- [ ] Final product name

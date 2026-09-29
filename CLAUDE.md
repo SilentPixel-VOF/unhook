@@ -1,0 +1,105 @@
+# CLAUDE.md
+
+Guidance for Claude Code in this repository. Written 2026-09-29, before any app code existed, by
+carrying over what `../battery-passport`, `../tailmeds` and `../silentpixel-site` learned the hard
+way, filtered for a small native Android app. `docs/quality-baseline.md` is the audit behind it and
+the order in which the rest gets built.
+
+## What this is
+
+Unhook (working name) is an Android app that scans the phone for Google apps, apps that depend on
+Google Play Services, and Google trackers inside third-party apps, then turns the result into a
+checklist of swaps with migration guides. It never removes anything itself. Offline, no account, no
+network.
+
+Planned stack (`Planning.md`, "Tech stack and architecture"): Kotlin + Jetpack Compose, the
+installed-app list through `PackageManager` with `QUERY_ALL_PACKAGES`, DEX class names read with
+dexlib2, WorkManager and coroutines for the scan, Room for history, bundled JSON for the Google
+package list, the Exodus tracker signatures and the replacement database. F-Droid and IzzyOnDroid
+first, Play optional. **Not scaffolded yet**: the first code commit is on the board.
+
+## Where things are recorded
+
+- `Planning.md`: the spec and **source of truth** for scope and rules. Every MVP feature carries a
+  marker (⬜ not built, ✅ built, ➖ decided against); mark a line only when it is true in this
+  repository.
+- `PROGRESS.md`: the board plus a **decision log**. Where a decision amends the spec, the decision
+  wins and `Planning.md` is corrected to match. Full write-ups go in `PROGRESS-archive.md` first,
+  then a one-line summary on the board; `node scripts/check-board.mjs` enforces the shape (hook and
+  CI). The rules are at the bottom of `PROGRESS.md`.
+- `docs/quality-baseline.md`: which sibling practices apply here, which are built, and in what
+  order the rest comes. Delete a row when it is done rather than adding a "done" paragraph.
+
+## Commands
+
+```bash
+node scripts/check-no-em-dash.mjs   # no em dash in a tracked file (--staged: the hook's form)
+node scripts/check-board.mjs        # PROGRESS.md within its limits, every decision archived
+git config core.hooksPath scripts/hooks   # once per clone: the pre-commit hook runs both
+```
+
+The Gradle gates (`./gradlew lint`, formatting, unit tests, the manifest check below) join this list,
+the hook and CI in the commit that scaffolds the app.
+
+## Branches
+
+Work on `dev`; `main` moves to what is released (a tagged F-Droid or Play build), as in TailMeds.
+Commit verified work in small logical commits and never end a session with uncommitted work: usage
+can run out mid-task, so every stopping point stays green and resumable. No remote exists yet;
+creating one (and where: the `SilentPixel-B-V` organization or elsewhere) is the user's call.
+
+## Hard constraints
+
+- **The privacy claim must stay checkable.** The app holds no `INTERNET` permission, so anyone can
+  verify nothing leaves the phone. A library that merges `INTERNET` (or any other permission) into
+  the release manifest breaks the product's promise even if no code uses it. Read the merged release
+  manifest after adding a dependency (`app/build/intermediates/merged_manifest/release/`), and turn
+  that into a check before the first release (baseline, "Order of work").
+- **The MVP never removes, disables or installs anything.** It shows how; the user acts. Removal
+  helpers (ADB, Shizuku) are roadmap phase 4, behind a decision.
+- **Show the evidence for every finding** (the class name, the manifest entry, the signing
+  certificate). A false positive with no evidence is the fastest way to lose this audience.
+- **Nothing published that is not true.** The store listing, the F-Droid metadata, any privacy
+  policy and the app's own copy must each match what the app does. A new data flow updates all of
+  them before it ships.
+- **Publisher not decided.** If this ships under SilentPixel, the sibling rule holds: the company
+  is not registered (as of 2026-09-10), so never write "B.V.", "VOF", a KVK number or an address,
+  and the GitHub organization's name is not evidence of one
+  (`../battery-passport/docs/registration-checklist.md`).
+- **No real personal email** in tests, fixtures, screenshots or demo data. Use `@example.com`.
+- **Third-party data keeps its licence.** The Exodus signatures and anything taken from Plexus are
+  bundled only under terms that allow it; record the licence beside the data file.
+
+## House style
+
+Carried over from the siblings.
+
+- **No em dashes anywhere**: copy, comments, docs, commit messages. A colon when what follows
+  explains, a full stop when it stands alone, parentheses for an aside, a comma before a
+  conjunction. En dashes stay for ranges. `node scripts/check-no-em-dash.mjs` enforces it (hook and
+  CI); a file that genuinely needs one goes in `ALLOW` with its reason.
+- Never cite a spec section in visible copy. Say the rule instead.
+- **WCAG 2.2 AA**, and status is never carried by colour or icon alone: "Will break without
+  Google" is text, not a red dot. Both themes (light and dark) are looked at before a screen is
+  called done.
+- Copy is English first; Dutch users exist, so numbers and dates follow the device locale.
+- LF line endings (`.gitattributes` enforces them).
+
+## Checking a change
+
+1. The hook's checks are clean (and, once the app exists, the Gradle gates).
+2. **Run it on a device.** A scan result depends on what is installed, so an emulator with a clean
+   image proves little: check on a stock phone with Google apps, and on a de-Googled one if at hand.
+3. **Find the problems yourself.** Walk every state of the screen you changed (no findings, one,
+   hundreds, scan running, scan failed) in light and dark before saying it works. The user should
+   confirm fixes, not discover defects.
+4. **A test never seen failing proves nothing.** Sabotage the thing it guards, watch it go red,
+   restore it.
+
+## A recurring defect becomes a check
+
+When a defect that could recur is pointed out, fix the instances and offer the check in the same
+session. The house shape is a dependency-free `scripts/check-*.mjs` with a header saying why it
+exists, an `ALLOW` list where every entry carries its reason, `--staged` support, a line in
+`scripts/hooks/pre-commit` and a step in CI. Sabotage-verify a check before trusting it. **Keep the
+tooling proportionate**: take the cheap high-value checks first, in the order in the baseline.
