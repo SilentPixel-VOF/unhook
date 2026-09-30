@@ -204,6 +204,101 @@ class ClassifierTest {
     }
 
     @Test
+    fun `an app that uses Play services gets a verdict from its manifest and its code together`() {
+        val push =
+            UseEvidence(
+                GoogleUse.PUSH,
+                EvidenceKind.PERMISSION,
+                "com.google.android.c2dm.permission.RECEIVE",
+            )
+        val licence =
+            UseEvidence(
+                GoogleUse.LICENCE_CHECK,
+                EvidenceKind.CLASS,
+                "com.pairip.licensecheck.LicenseClient",
+            )
+        val app =
+            app("com.example.paid", someDeveloper, playServices = "12451000")
+                .copy(
+                    manifestUses = listOf(push),
+                    code =
+                        CodeEvidence(
+                            CodeStatus.READ,
+                            emptyList(),
+                            "com.google.android.gms.common.Api",
+                            uses = listOf(licence),
+                            unknownParts = listOf("com.google.android.gms.fitness.Fitness"),
+                        ),
+                )
+
+        val finding = classifier.classify(listOf(app)).playServicesApps.single()
+
+        assertEquals(WithoutGoogle.MAY_NOT_WORK, finding.withoutGoogle)
+        // The most serious use first, whichever of the two it was seen in.
+        assertEquals(listOf(licence, push), finding.uses)
+        // The verdict does not rest on the part that is not on the list, so it is not listed.
+        assertTrue(finding.unknownParts.isEmpty())
+    }
+
+    @Test
+    fun `the parts that are not on the list are the evidence where that is why it cannot be told`() {
+        val app =
+            withCode(
+                    app("com.example.fit", someDeveloper),
+                    playServicesClass = "com.google.android.gms.common.Api",
+                )
+                .let {
+                    it.copy(
+                        code =
+                            it.code?.copy(
+                                unknownParts = listOf("com.google.android.gms.fitness.Fitness")
+                            )
+                    )
+                }
+
+        val finding = classifier.classify(listOf(app)).playServicesApps.single()
+
+        assertEquals(WithoutGoogle.CANNOT_TELL, finding.withoutGoogle)
+        assertEquals(listOf("com.google.android.gms.fitness.Fitness"), finding.unknownParts)
+    }
+
+    @Test
+    fun `an app that only declares Play services cannot be told`() {
+        val finding =
+            classifier
+                .classify(listOf(app("com.example.bank", someDeveloper, playServices = "1")))
+                .playServicesApps
+                .single()
+
+        assertEquals(WithoutGoogle.CANNOT_TELL, finding.withoutGoogle)
+    }
+
+    @Test
+    fun `the apps that may not work are listed first, then by name`() {
+        fun using(name: String, vararg classes: String) =
+            withCode(app(name, someDeveloper), playServicesClass = classes.first()).let {
+                it.copy(
+                    code = it.code?.copy(uses = GoogleUses.fromClasses(classes.asSequence()).uses)
+                )
+            }
+
+        val result =
+            classifier.classify(
+                listOf(
+                    using("com.example.alpha", "com.google.android.gms.ads.AdView"),
+                    using("com.example.beta", "com.google.android.gms.maps.GoogleMap"),
+                    using("com.example.gamma", "com.google.android.vending.licensing.Policy"),
+                    using("com.example.delta", "com.google.android.gms.maps.GoogleMap"),
+                )
+            )
+
+        assertEquals(
+            listOf("gamma", "beta", "delta", "alpha"),
+            result.playServicesApps.map { it.app.label },
+        )
+    }
+
+    @Test
     fun `Google's own apps are not read for trackers, nor are packages without code`() {
         assertEquals(false, classifier.shouldReadCode(app("com.google.android.gm", googleOriginal)))
         assertEquals(

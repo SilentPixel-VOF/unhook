@@ -85,7 +85,7 @@ Carried over from the siblings.
   conjunction. En dashes stay for ranges. `node scripts/check-no-em-dash.mjs` enforces it (hook and
   CI); a file that genuinely needs one goes in `ALLOW` with its reason.
 - Never cite a spec section in visible copy. Say the rule instead.
-- **WCAG 2.2 AA**, and status is never carried by colour or icon alone: "Will break without
+- **WCAG 2.2 AA**, and status is never carried by colour or icon alone: "May not work without
   Google" is text, not a red dot. Both themes (light and dark) are looked at before a screen is
   called done.
 - Copy is English first; Dutch users exist, so numbers and dates follow the device locale.

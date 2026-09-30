@@ -42,7 +42,6 @@ import net.silentpixel.unhook.checklist.cardFor
 import net.silentpixel.unhook.scan.GoogleAppFinding
 import net.silentpixel.unhook.scan.GoogleCertificate
 import net.silentpixel.unhook.scan.InstalledApp
-import net.silentpixel.unhook.scan.PlayServicesFinding
 import net.silentpixel.unhook.scan.ScanResult
 import net.silentpixel.unhook.scan.ScanState
 import net.silentpixel.unhook.scan.Signer
@@ -190,6 +189,7 @@ private fun Results(
             count = result.playServicesApps.size,
             findings = result.playServicesApps,
             key = { "p:" + it.app.packageName },
+            intro = { PlayServicesIntro(result.playServicesApps) },
         ) {
             PlayServicesRow(it)
         }
@@ -277,6 +277,8 @@ private fun <T> LazyListScope.section(
     count: Int,
     findings: List<T>,
     key: (T) -> String,
+    /** Shown above the rows, when there are any. */
+    intro: (@Composable () -> Unit)? = null,
     row: @Composable (T) -> Unit,
 ) {
     item {
@@ -287,6 +289,7 @@ private fun <T> LazyListScope.section(
             Text(stringResource(R.string.none_found), style = MaterialTheme.typography.bodyMedium)
         }
     } else {
+        if (intro != null) item { intro() }
         items(findings, key = key) { row(it) }
     }
 }
@@ -334,19 +337,6 @@ private fun GoogleAppRow(finding: GoogleAppFinding) {
         )
         for (role in finding.app.defaultRoles.sorted()) {
             Evidence(stringResource(R.string.evidence_default_role, stringResource(roleText(role))))
-        }
-    }
-}
-
-@Composable
-private fun PlayServicesRow(finding: PlayServicesFinding) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        AppHeader(finding.app)
-        finding.declaredVersion?.let {
-            Evidence(stringResource(R.string.evidence_play_services_meta, it))
-        }
-        finding.className?.let {
-            Evidence(stringResource(R.string.evidence_play_services_code, it))
         }
     }
 }

@@ -72,7 +72,7 @@
     <string name="account_reviewed">Reviewed on %1$s. You ticked this yourself; Unhook did not check it.</string>
     <string name="account_unmark">Mark as not reviewed</string>
     <string name="section_other_apps">Other apps to reconsider</string>
-    <string name="other_apps_intro">Apps from other companies that contain Google trackers or use Google Play services. The evidence for each is further down.</string>
+    <string name="other_apps_intro">Apps from other companies that contain Google trackers or use Google Play services. For an app that uses Play services, the line under its points says what may happen to it without Google. The evidence for each is further down.</string>
     <string name="section_done">Done</string>
     <plurals name="done_item">
         <item quantity="one">Not found, or disabled, since the scan of %1$s. It was %2$d point.</item>
@@ -141,6 +141,12 @@
     <string name="section_with_count">%1$s (%2$d)</string>
     <string name="section_google_apps">Google apps</string>
     <string name="section_play_services">Apps that use Google Play services</string>
+    <string name="play_services_intro">What may happen to each app when Google Play services and the Play Store are gone or disabled. Unhook reads this from what an app contains and has not run any of them, so an app can do better or worse than it says here.</string>
+    <string name="without_google_may_not_work">May not work without Google</string>
+    <string name="without_google_parts">Parts may not work without Google</string>
+    <string name="without_google_no_sign">No sign that it needs Google to work</string>
+    <string name="without_google_cannot_tell">Unhook cannot tell what it needs Google for</string>
+    <string name="without_google_count">%1$s: %2$d</string>
     <string name="section_trackers">Google trackers in other apps</string>
     <string name="section_replacements">Replacements for Google\'s core apps</string>
     <string name="none_found">None found.</string>
@@ -156,6 +162,23 @@
     <string name="evidence_internet_not_requested">Its manifest does not ask for internet access</string>
     <string name="evidence_play_services_meta">Its manifest declares Google Play services version %1$s</string>
     <string name="evidence_play_services_code">Its code contains Google Play services (class %1$s)</string>
+    <string name="use_licence_check">Can check with the Play Store that it was installed or bought there, and may refuse to start without an answer</string>
+    <string name="use_integrity">Can ask Google whether the phone and the app are unmodified (Play Integrity); what it guards that way may not work</string>
+    <string name="use_push">Can get push messages through Google; notifications may come late or not at all</string>
+    <string name="use_maps">Can show Google\'s maps inside the app; they may not load</string>
+    <string name="use_sign_in">Contains signing in with a Google account; that may not work</string>
+    <string name="use_location">Can ask Google Play services for the phone\'s location; finding your location may not work</string>
+    <string name="use_purchases">Can sell through the Play Store; buying or restoring a purchase may not work</string>
+    <string name="use_pay">Contains Google Pay or Google Wallet; paying or adding a card that way may not work</string>
+    <string name="use_cast">Can send video or sound to a Chromecast; that may not work</string>
+    <string name="use_games">Contains Google Play Games; signing in there and its achievements may not work</string>
+    <string name="use_ads">Contains Google\'s ads, or can read the advertising ID; not something the app needs to work</string>
+    <string name="use_measurement">Contains Google\'s measurement of how the app is used; not something the app needs to work</string>
+    <string name="evidence_use">%1$s (%2$s)</string>
+    <string name="mark_permission">permission %1$s</string>
+    <string name="mark_meta_data">manifest entry %1$s</string>
+    <string name="mark_class">class %1$s</string>
+    <string name="evidence_unknown_part">Contains a part of Google Play services that Unhook does not know (class %1$s)</string>
     <string name="evidence_tracker">Contains %1$s (class %2$s)</string>
     <string name="evidence_replacement">Uses the package name of a Google app but is signed by someone else: %1$s (SHA-256 %2$s)</string>
 

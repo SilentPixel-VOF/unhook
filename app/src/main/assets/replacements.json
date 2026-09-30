@@ -433,7 +433,7 @@
     {
       "packageName": "com.google.android.gms",
       "verdict": "LAST",
-      "why": "Many apps from other companies lean on Google Play services, for example for notifications, location, signing in with Google and maps inside the app. The list \"Apps that use Google Play services\" further down the results shows which of yours do. Unhook cannot yet say which of them stop working without it, so swap and disable everything else first. Many phones do not allow it to be disabled at all.",
+      "why": "Many apps from other companies lean on Google Play services, for example for notifications, location, signing in with Google and maps inside the app. The list \"Apps that use Google Play services\" further down the results shows which of yours do, and for each what may stop working without it. Swap and disable everything else first. Many phones do not allow it to be disabled at all.",
       "reviewed": "2026-09-30"
     },
     {

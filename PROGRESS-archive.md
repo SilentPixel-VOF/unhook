@@ -6,6 +6,55 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · The Play services verdict per app: what an app contains decides, and every
+  answer is a "may".** The last MVP feature. The rule and its wording were drafted by Claude in
+  the session that built it; the user has not reviewed the wording yet (board, backlog). The spec
+  asked for "will break", "partly" and "fine". A scan reads what an app contains and never runs
+  it, so "will break" and "fine" are claims it cannot show; the four answers are "May not work
+  without Google", "Parts may not work without Google", "No sign that it needs Google to work"
+  and "Unhook cannot tell what it needs Google for", and `Planning.md` is corrected to match.
+  "Without Google" means Play services and the Play Store gone or disabled. What an app uses
+  Google for is read from three places (`scan/GoogleUses.kt`): the permissions its manifest asks
+  for (already read for the internet line, so no new flag), the names of its manifest entries, and
+  the start of the class names its code defines, in the DEX pass the tracker scan already makes.
+  Twelve uses, each a sentence on the screen with the mark that shows it: a Play Store licence
+  check (`com.android.vending.CHECK_LICENSE`, Play's `com.pairip.licensecheck` classes, the
+  licensing library), Play Integrity, push messages, maps, Google sign-in, location, Play Store
+  purchases, Google Pay and Wallet, Cast, Play Games, ads and the advertising ID, and measurement.
+  Only the licence check makes "may not work": such an app asks the Play Store at start whether
+  it was installed there. The rest are "parts", except ads and measurement, which nobody misses.
+  "No sign" is said only when all of the app's code was read, Play services was seen in it, and
+  every part of Play services in it is on the list; a part that is not on the list, code that
+  could not be read, or a declared version with no Play services class in the code (renamed code)
+  gives "cannot tell", with the unknown classes as its evidence. The list was tuned on the
+  Motorola, from a temporary log of every part of Play services in 304 apps' code (removed before
+  the commit). Three findings there changed the first draft. Play Integrity was "may not work" at
+  first and is a part now: its library is in 32 of the 132 apps, WhatsApp, Brave and Spotify
+  among them, which are known to run without Google, so its presence does not show that an app
+  insists on the answer. The classes `com.google.android.gms.auth.api.signin.*` are in 123 of
+  132 apps because the base library carries them, so only the sign-in screen itself
+  (`SignInHubActivity`, in 54) counts as Google sign-in. And listing every unknown part under
+  every app made items of up to 69 lines and an export of 254 KB, so they are listed only where
+  they are why the answer is "cannot tell" (163 KB). Parts left unknown on purpose, because no
+  true sentence about them was at hand: ML Kit and vision, FIDO, the app set ID, Cronet, Wear,
+  Fitness, Nearby, Drive, SafetyNet. The verdict moves no points: an app that only uses Play
+  services still weighs 1. It is shown three times: a line under the app's points in "Other apps
+  to reconsider", the row in "Apps that use Google Play services" (sorted by verdict, then name,
+  under an intro with the count per verdict), and the export. The Play services card said "Unhook
+  cannot yet say which of them stop working without it"; that sentence now points to the list.
+  On the Motorola: 132 apps, 13 may not work, 100 parts, 12 no sign, 7 cannot tell; the score
+  stayed 406 and the points in the export add up to it; the permission evidence of the 114 listed
+  apps matched `dumpsys package` in 451 of 456 comparisons, and the other 5 are two apps that
+  share a user id, whose permissions the all-packages dump leaves out (a per-package dump shows
+  them). Seen in both themes: the intro with its four counts, a "may not work" row, the line in
+  the other apps, the card. 27 new test cases; 21 sabotaged rules each turned a test red. Not
+  seen on a phone: the section with no app in it, and the Oppo, which was not connected. Known
+  gaps, on the board: an app that checks its licence or sells through the Play Store but carries
+  no Play services is not listed at all (one on the Motorola), because listing it would add a
+  point and change what the section is; ReVanced's GmsCore, a microG build under its own package
+  name, is listed as an app that uses Play services because it contains its classes; and a row
+  with its evidence fills a screen, so the section is about 130 screens long on this phone.
+
 - **2026-09-30 · Progress over time and the export as text.** The user decided three things.
   The history is a text list, changes only: under the score, a "Progress" list of each scan at
   which the score changed, newest first, with the difference in words ("6 fewer", "18 more"), and

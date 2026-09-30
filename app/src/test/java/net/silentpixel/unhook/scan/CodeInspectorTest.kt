@@ -74,6 +74,26 @@ class CodeInspectorTest {
     }
 
     @Test
+    fun `what the app uses Google for is read from the same classes, with the class as evidence`() {
+        val ads = inspector.inspect(listOf(apk("u", "classes.dex" to fixtureDex("trackers"))))
+        val base = inspector.inspect(listOf(apk("b", "classes.dex" to fixtureDex("playservices"))))
+
+        assertEquals(
+            listOf(
+                UseEvidence(
+                    GoogleUse.ADS,
+                    EvidenceKind.CLASS,
+                    "com.google.android.gms.ads.AdView",
+                )
+            ),
+            ads.uses,
+        )
+        // GoogleApiAvailability is in every app with Play services: no use, and nothing unknown.
+        assertTrue(base.uses.isEmpty())
+        assertTrue(base.unknownParts.isEmpty())
+    }
+
+    @Test
     fun `every DEX file of a multidex app is read, and split APKs too`() {
         val base =
             apk(

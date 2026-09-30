@@ -1,8 +1,13 @@
 package net.silentpixel.unhook.checklist
 
 import net.silentpixel.unhook.scan.DefaultRole
+import net.silentpixel.unhook.scan.EvidenceKind
+import net.silentpixel.unhook.scan.GoogleUse
+import net.silentpixel.unhook.scan.GoogleUses
 import net.silentpixel.unhook.scan.InstalledApp
 import net.silentpixel.unhook.scan.ScanResult
+import net.silentpixel.unhook.scan.UseEvidence
+import net.silentpixel.unhook.scan.WithoutGoogle
 
 /**
  * The scan as plain text, for the user to keep or to show someone: the score, how it changed, and
@@ -73,6 +78,7 @@ fun exportText(
         lines += ""
         lines += appLine(item.app)
         lines += "  ${points(item.points)}: ${reason(item)}"
+        item.withoutGoogle?.let { lines += "  Without Google: ${withoutGoogleText(it)}" }
         for (match in item.app.code?.trackers.orEmpty()) {
             lines += "  Evidence: contains ${match.tracker.name} (class ${match.className})"
         }
@@ -82,6 +88,14 @@ fun exportText(
             }
             finding.className?.let {
                 lines += "  Evidence: its code contains Google Play services (class $it)"
+            }
+            for ((use, marks) in GoogleUses.byUse(finding.uses)) {
+                lines += "  Evidence: ${useText(use)} (${marks.joinToString { markText(it) }})"
+            }
+            for (className in finding.unknownParts) {
+                lines +=
+                    "  Evidence: contains a part of Google Play services that Unhook does not " +
+                        "know (class $className)"
             }
         }
     }
@@ -129,6 +143,13 @@ fun exportText(
                 "shows that the tracker is included, not that it is running."
     } else {
         lines += "Trackers were not checked: this version of the app has no tracker data."
+    }
+    if (footprint.otherApps.any { it.withoutGoogle != null }) {
+        lines +=
+            "\"Without Google\" says what may happen to an app when Google Play services and " +
+                "the Play Store are gone or disabled. Unhook reads this from what an app " +
+                "contains and has not run any of them, so an app can do better or worse than " +
+                "it says here."
     }
     if (result.codeNotInApk > 0) {
         lines +=
@@ -194,6 +215,51 @@ private fun reason(item: ChecklistItem): String =
             "only crash reporting from Google in its code " +
                 "(${item.trackers.joinToString { it.tracker.name }})"
         Reason.PLAY_SERVICES_ONLY -> "uses Google Play services"
+    }
+
+private fun withoutGoogleText(verdict: WithoutGoogle): String =
+    when (verdict) {
+        WithoutGoogle.MAY_NOT_WORK -> "may not work"
+        WithoutGoogle.PARTS_MAY_NOT_WORK -> "parts may not work"
+        WithoutGoogle.NO_SIGN -> "no sign that it needs Google to work"
+        WithoutGoogle.CANNOT_TELL -> "Unhook cannot tell what it needs Google for"
+    }
+
+private fun useText(use: GoogleUse): String =
+    when (use) {
+        GoogleUse.LICENCE_CHECK ->
+            "can check with the Play Store that it was installed or bought there, and may " +
+                "refuse to start without an answer"
+        GoogleUse.INTEGRITY ->
+            "can ask Google whether the phone and the app are unmodified (Play Integrity); " +
+                "what it guards that way may not work"
+        GoogleUse.PUSH ->
+            "can get push messages through Google; notifications may come late or not at all"
+        GoogleUse.MAPS -> "can show Google's maps inside the app; they may not load"
+        GoogleUse.SIGN_IN -> "contains signing in with a Google account; that may not work"
+        GoogleUse.LOCATION ->
+            "can ask Google Play services for the phone's location; finding your location may " +
+                "not work"
+        GoogleUse.PURCHASES ->
+            "can sell through the Play Store; buying or restoring a purchase may not work"
+        GoogleUse.PAY ->
+            "contains Google Pay or Google Wallet; paying or adding a card that way may not work"
+        GoogleUse.CAST -> "can send video or sound to a Chromecast; that may not work"
+        GoogleUse.GAMES ->
+            "contains Google Play Games; signing in there and its achievements may not work"
+        GoogleUse.ADS ->
+            "contains Google's ads, or can read the advertising ID; not something the app " +
+                "needs to work"
+        GoogleUse.MEASUREMENT ->
+            "contains Google's measurement of how the app is used; not something the app " +
+                "needs to work"
+    }
+
+private fun markText(evidence: UseEvidence): String =
+    when (evidence.kind) {
+        EvidenceKind.PERMISSION -> "permission ${evidence.name}"
+        EvidenceKind.META_DATA -> "manifest entry ${evidence.name}"
+        EvidenceKind.CLASS -> "class ${evidence.name}"
     }
 
 private fun roleText(role: DefaultRole): String =

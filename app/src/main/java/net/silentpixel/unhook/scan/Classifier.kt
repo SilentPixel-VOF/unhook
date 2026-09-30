@@ -37,6 +37,16 @@ data class PlayServicesFinding(
     val app: InstalledApp,
     val declaredVersion: String?,
     val className: String?,
+    /** What may happen to the app without Google: the rule is [GoogleUses.withoutGoogle]. */
+    val withoutGoogle: WithoutGoogle,
+    /** What the app uses Google for, each with the mark that shows it; most serious first. */
+    val uses: List<UseEvidence> = emptyList(),
+    /**
+     * The first class of each part of Play services in the app that is not on the list. Set only
+     * where they are why [withoutGoogle] is "cannot tell": under any other verdict they are not
+     * evidence for it, and a large app has dozens.
+     */
+    val unknownParts: List<String> = emptyList(),
 )
 
 data class TrackerFinding(val app: InstalledApp, val trackers: List<TrackerMatch>)
@@ -67,8 +77,24 @@ class Classifier(
                     // Someone else's app: it can both use Play services and carry trackers.
                     val playServicesClass = app.code?.playServicesClass
                     if (app.playServicesVersion != null || playServicesClass != null) {
+                        val uses =
+                            (app.manifestUses + app.code?.uses.orEmpty()).sortedWith(
+                                GoogleUses.ORDER
+                            )
+                        val withoutGoogle = GoogleUses.withoutGoogle(uses, app.code)
                         playServicesApps +=
-                            PlayServicesFinding(app, app.playServicesVersion, playServicesClass)
+                            PlayServicesFinding(
+                                app,
+                                app.playServicesVersion,
+                                playServicesClass,
+                                withoutGoogle,
+                                uses,
+                                if (withoutGoogle == WithoutGoogle.CANNOT_TELL) {
+                                    app.code?.unknownParts.orEmpty()
+                                } else {
+                                    emptyList()
+                                },
+                            )
                     }
                     val trackers = app.code?.trackers.orEmpty()
                     if (trackers.isNotEmpty()) trackerApps += TrackerFinding(app, trackers)
@@ -79,7 +105,12 @@ class Classifier(
         return ScanResult(
             appCount = apps.size,
             googleApps = googleApps.sortedBy { it.app.label.lowercase() },
-            playServicesApps = playServicesApps.sortedBy { it.app.label.lowercase() },
+            // The apps that may not work first: the ones to know about before Play services go.
+            playServicesApps =
+                playServicesApps.sortedWith(
+                    compareBy<PlayServicesFinding> { it.withoutGoogle }
+                        .thenBy { it.app.label.lowercase() }
+                ),
             androidModules = androidModules.sortedBy { it.packageName },
             googleReplacements = replacements.sortedBy { it.packageName },
             trackerApps = trackerApps.sortedBy { it.app.label.lowercase() },

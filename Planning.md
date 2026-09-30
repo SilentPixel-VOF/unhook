@@ -63,7 +63,7 @@ The MVP is an Android app that scans offline, scores your "Google footprint" and
 
 - ✅ Offline scan of all installed apps, including system apps
 - ✅ Tracker detection using the Exodus signature list, bundled and updated with the app
-- ⬜ Play Services dependency check per app ("will break", "partly", "fine" without Google)
+- ✅ Play Services dependency check per app: "may not work", "parts may not work", "no sign that it needs Google" or "cannot tell" without Google, each with the permission, manifest entry or class it rests on (read from what the app contains, never from running it, so the app never says "will break")
 - ✅ Account step: a to-do to review Google accounts on the phone, with a shortcut to the right Settings screen (ticked by hand, no points: the app cannot see accounts)
 - ✅ Curated replacement database with migration guides
 - ✅ Progress over time; export results as text (a list of the scans at which the score changed; the export goes through the share sheet or into a file the user places)
@@ -82,7 +82,7 @@ All four checks read data Android already exposes to an app that can see the ins
 | Check | How it's detected | Example result |
 | --- | --- | --- |
 | Google apps | Signing certificate (any in the app's signing history) matches a bundled list of Google's certificates; package names alone never decide, since OEM overlays and microG reuse Google's | Chrome, Gmail, Maps, Photos, YouTube |
-| Play Services dependency | App manifest declares the Google Play Services version or libraries; code contains `com.google.android.gms` classes | "Banking app: may break without Google" |
+| Play Services dependency | App manifest declares the Google Play Services version; code contains `com.google.android.gms` classes. What the app uses it for is read from the permissions it asks for, its manifest entries and the parts of Play services in its code | "Parts may not work without Google: can get push messages through Google" |
 | Google trackers | App code matched against Exodus tracker signatures ([Exodus trackers API](https://reports.exodus-privacy.eu.org/api/trackers)), filtered to Google-owned ones | Firebase Analytics, Google AdMob, Crashlytics |
 | Google system services | Presence and enabled state of Play Services, Play Store, Google app; the default keyboard, browser, launcher, SMS and phone app as Android reports them | "Gboard is your keyboard" |
 

@@ -4,12 +4,15 @@ import net.silentpixel.unhook.scan.Classifier
 import net.silentpixel.unhook.scan.CodeEvidence
 import net.silentpixel.unhook.scan.CodeStatus
 import net.silentpixel.unhook.scan.DefaultRole
+import net.silentpixel.unhook.scan.EvidenceKind
 import net.silentpixel.unhook.scan.GoogleCertificate
 import net.silentpixel.unhook.scan.GoogleCertificates
+import net.silentpixel.unhook.scan.GoogleUse
 import net.silentpixel.unhook.scan.InstalledApp
 import net.silentpixel.unhook.scan.Signer
 import net.silentpixel.unhook.scan.Tracker
 import net.silentpixel.unhook.scan.TrackerMatch
+import net.silentpixel.unhook.scan.UseEvidence
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -60,16 +63,35 @@ class ExportTest {
     private val maps = app("com.google.android.apps.maps", "Maps", google = true, enabled = false)
     private val game =
         app(
-            "com.example.game",
-            "Game",
-            playServicesVersion = "12451000",
-            code =
-                CodeEvidence(
-                    CodeStatus.READ,
-                    listOf(TrackerMatch(analytics, "com.google.firebase.analytics.Foo")),
-                    "com.google.android.gms.common.Bar",
-                ),
-        )
+                "com.example.game",
+                "Game",
+                playServicesVersion = "12451000",
+                code =
+                    CodeEvidence(
+                        CodeStatus.READ,
+                        listOf(TrackerMatch(analytics, "com.google.firebase.analytics.Foo")),
+                        "com.google.android.gms.common.Bar",
+                        uses =
+                            listOf(
+                                UseEvidence(
+                                    GoogleUse.PUSH,
+                                    EvidenceKind.CLASS,
+                                    "com.google.firebase.messaging.Baz",
+                                )
+                            ),
+                        unknownParts = listOf("com.google.android.gms.fitness.Qux"),
+                    ),
+            )
+            .copy(
+                manifestUses =
+                    listOf(
+                        UseEvidence(
+                            GoogleUse.PUSH,
+                            EvidenceKind.PERMISSION,
+                            "com.google.android.c2dm.permission.RECEIVE",
+                        )
+                    )
+            )
 
     private fun export(
         apps: List<InstalledApp> = listOf(chrome, wellbeing, maps, game),
@@ -135,6 +157,54 @@ class ExportTest {
             "  Evidence: its code contains Google Play services " +
                 "(class com.google.android.gms.common.Bar)\n" in text,
         )
+    }
+
+    @Test
+    fun `an app that uses Play services says what may happen without Google, and on what evidence`() {
+        val text = export()
+
+        assertTrue(text, "  Without Google: parts may not work\n" in text)
+        assertTrue(
+            text,
+            "  Evidence: can get push messages through Google; notifications may come late or " +
+                "not at all (permission com.google.android.c2dm.permission.RECEIVE, " +
+                "class com.google.firebase.messaging.Baz)\n" in text,
+        )
+        // Push decides the verdict, so the part that is not on the list is not evidence for it.
+        assertFalse(text, "does not know" in text)
+        assertTrue(text, "has not run any of them" in text.substringAfter("NOTES\n"))
+    }
+
+    @Test
+    fun `an app that cannot be told lists the parts of Play services that are not on the list`() {
+        val unknown =
+            app(
+                "com.example.fit",
+                "Fit",
+                code =
+                    CodeEvidence(
+                        CodeStatus.READ,
+                        emptyList(),
+                        "com.google.android.gms.common.Bar",
+                        unknownParts = listOf("com.google.android.gms.fitness.Qux"),
+                    ),
+            )
+
+        val text = export(apps = listOf(unknown))
+
+        assertTrue(text, "  Without Google: Unhook cannot tell what it needs Google for\n" in text)
+        assertTrue(
+            text,
+            "  Evidence: contains a part of Google Play services that Unhook does not know " +
+                "(class com.google.android.gms.fitness.Qux)\n" in text,
+        )
+    }
+
+    @Test
+    fun `an export without a Play services app says nothing about doing without Google`() {
+        val text = export(apps = listOf(chrome))
+
+        assertFalse(text, "Without Google" in text)
     }
 
     @Test

@@ -328,7 +328,13 @@ private fun SwapRow(item: ChecklistItem, onOpen: () -> Unit) {
 
 @Composable
 private fun ItemRow(item: ChecklistItem) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) { ItemHeader(item) }
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        ItemHeader(item)
+        // In words, and with its evidence in the Play services section further down.
+        item.withoutGoogle?.let {
+            Text(stringResource(withoutGoogleText(it)), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
 }
 
 @Composable

@@ -11,6 +11,7 @@ import net.silentpixel.unhook.scan.ScanResult
 import net.silentpixel.unhook.scan.Tracker
 import net.silentpixel.unhook.scan.TrackerFinding
 import net.silentpixel.unhook.scan.TrackerMatch
+import net.silentpixel.unhook.scan.WithoutGoogle
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -82,8 +83,16 @@ class FootprintTest {
     private fun tracked(packageName: String, vararg trackers: Tracker, enabled: Boolean = true) =
         TrackerFinding(app(packageName, enabled), trackers.map { TrackerMatch(it, "${it.name}X") })
 
-    private fun playServices(packageName: String) =
-        PlayServicesFinding(app(packageName), declaredVersion = "12451000", className = null)
+    private fun playServices(
+        packageName: String,
+        withoutGoogle: WithoutGoogle = WithoutGoogle.CANNOT_TELL,
+    ) =
+        PlayServicesFinding(
+            app(packageName),
+            declaredVersion = "12451000",
+            className = null,
+            withoutGoogle = withoutGoogle,
+        )
 
     private fun result(
         googleApps: List<GoogleAppFinding> = emptyList(),
@@ -282,6 +291,23 @@ class FootprintTest {
 
         assertEquals(1, item.points)
         assertEquals(Reason.PLAY_SERVICES_ONLY, item.reason)
+    }
+
+    @Test
+    fun `what may happen without Google is carried on the item, and moves no points`() {
+        val breaking =
+            singleOther(
+                result(
+                    playServicesApps =
+                        listOf(playServices("com.example.bank", WithoutGoogle.MAY_NOT_WORK))
+                )
+            )
+        val tracked = singleOther(result(trackerApps = listOf(tracked("com.example.game", adMob))))
+
+        assertEquals(WithoutGoogle.MAY_NOT_WORK, breaking.withoutGoogle)
+        assertEquals(1, breaking.points)
+        // Not a Play services app, so nothing is said about it.
+        assertEquals(null, tracked.withoutGoogle)
     }
 
     @Test

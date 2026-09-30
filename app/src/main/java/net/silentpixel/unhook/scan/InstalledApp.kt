@@ -28,6 +28,8 @@ data class InstalledApp(
     val defaultRoles: Set<DefaultRole> = emptySet(),
     /** Whether the app asks for internet access; null when its manifest alone cannot say. */
     val requestsInternet: Boolean? = null,
+    /** What the manifest shows the app uses Google for: permissions and declared entries. */
+    val manifestUses: List<UseEvidence> = emptyList(),
 )
 
 const val INTERNET_PERMISSION = "android.permission.INTERNET"

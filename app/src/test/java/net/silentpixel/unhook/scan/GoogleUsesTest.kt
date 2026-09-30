@@ -1,0 +1,276 @@
+package net.silentpixel.unhook.scan
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** The marks of each use, and the rule that turns them into a verdict. */
+class GoogleUsesTest {
+
+    private fun classes(vararg names: String) = GoogleUses.fromClasses(names.asSequence())
+
+    private fun code(
+        vararg names: String,
+        status: CodeStatus = CodeStatus.READ,
+        playServicesClass: String? = "com.google.android.gms.common.GoogleApiAvailability",
+    ): CodeEvidence {
+        val found = classes(*names)
+        return CodeEvidence(status, emptyList(), playServicesClass, found.uses, found.unknownParts)
+    }
+
+    private fun verdict(code: CodeEvidence?, manifest: List<UseEvidence> = emptyList()) =
+        GoogleUses.withoutGoogle(manifest + code?.uses.orEmpty(), code)
+
+    // The marks.
+
+    @Test
+    fun `a permission or a manifest entry on the list is a use, with its name as evidence`() {
+        val uses =
+            GoogleUses.fromManifest(
+                permissions =
+                    listOf(
+                        "android.permission.INTERNET",
+                        "com.google.android.c2dm.permission.RECEIVE",
+                        "com.android.vending.CHECK_LICENSE",
+                    ),
+                metaDataKeys = listOf("com.google.android.geo.API_KEY", "com.example.other"),
+            )
+
+        // Most serious first.
+        assertEquals(
+            listOf(
+                UseEvidence(
+                    GoogleUse.LICENCE_CHECK,
+                    EvidenceKind.PERMISSION,
+                    "com.android.vending.CHECK_LICENSE",
+                ),
+                UseEvidence(
+                    GoogleUse.PUSH,
+                    EvidenceKind.PERMISSION,
+                    "com.google.android.c2dm.permission.RECEIVE",
+                ),
+                UseEvidence(
+                    GoogleUse.MAPS,
+                    EvidenceKind.META_DATA,
+                    "com.google.android.geo.API_KEY",
+                ),
+            ),
+            uses,
+        )
+    }
+
+    @Test
+    fun `a manifest without a mark shows no use`() {
+        assertTrue(
+            GoogleUses.fromManifest(listOf("android.permission.CAMERA"), emptyList()).isEmpty()
+        )
+    }
+
+    @Test
+    fun `code shows each use once, with the first class that matched`() {
+        val found =
+            classes(
+                "com.example.app.Main",
+                "com.google.android.gms.maps.GoogleMap",
+                "com.google.android.gms.maps.MapView",
+                "com.google.firebase.messaging.FirebaseMessagingService",
+            )
+
+        assertEquals(
+            listOf(
+                UseEvidence(
+                    GoogleUse.PUSH,
+                    EvidenceKind.CLASS,
+                    "com.google.firebase.messaging.FirebaseMessagingService",
+                ),
+                UseEvidence(
+                    GoogleUse.MAPS,
+                    EvidenceKind.CLASS,
+                    "com.google.android.gms.maps.GoogleMap",
+                ),
+            ),
+            found.uses,
+        )
+        assertTrue(found.unknownParts.isEmpty())
+    }
+
+    @Test
+    fun `only the sign-in screen shows Google sign-in, not the classes every app carries`() {
+        val base = classes("com.google.android.gms.auth.api.signin.GoogleSignInAccount")
+        val screen = classes("com.google.android.gms.auth.api.signin.internal.SignInHubActivity")
+
+        assertTrue(base.uses.isEmpty())
+        assertTrue(base.unknownParts.isEmpty())
+        assertEquals(listOf(GoogleUse.SIGN_IN), screen.uses.map { it.use })
+    }
+
+    @Test
+    fun `the base of Play services is neither a use nor unknown`() {
+        val found =
+            classes(
+                "com.google.android.gms.common.GoogleApiAvailability",
+                "com.google.android.gms.internal.common.zzi",
+                "com.google.android.gms.tasks.Task",
+                "com.google.android.gms.dynamite.DynamiteModule",
+                "com.google.android.gms.security.ProviderInstaller",
+            )
+
+        assertTrue(found.uses.isEmpty())
+        assertTrue(found.unknownParts.isEmpty())
+    }
+
+    @Test
+    fun `a part that is not on the list is kept as unknown, once, with its first class`() {
+        val found =
+            classes(
+                "com.google.android.gms.fitness.Fitness",
+                "com.google.android.gms.fitness.data.DataSet",
+                "com.google.android.gms.internal.fitness.zza",
+                "com.google.android.gms.internal.wearable.zzb",
+            )
+
+        // Under "internal" every part has its own package, so that is where the part is read.
+        assertEquals(
+            listOf(
+                "com.google.android.gms.fitness.Fitness",
+                "com.google.android.gms.internal.fitness.zza",
+                "com.google.android.gms.internal.wearable.zzb",
+            ),
+            found.unknownParts,
+        )
+    }
+
+    @Test
+    fun `a class directly in a package belongs to no part`() {
+        val found = classes("com.google.android.gms.R", "com.google.android.gms.internal.zzabc")
+
+        assertTrue(found.unknownParts.isEmpty())
+    }
+
+    @Test
+    fun `a mark counts only at the start of a class name`() {
+        val found =
+            classes(
+                "shaded.com.google.android.gms.maps.GoogleMap",
+                "com.example.com.android.billingclient.Fake",
+            )
+
+        assertTrue(found.uses.isEmpty())
+        assertTrue(found.unknownParts.isEmpty())
+    }
+
+    @Test
+    fun `every use has a mark, or it could never be found`() {
+        val marked =
+            (GoogleUses.PERMISSIONS.values +
+                    GoogleUses.META_DATA.values +
+                    GoogleUses.CLASSES.mapNotNull { it.second })
+                .toSet()
+
+        assertEquals(GoogleUse.entries.toSet(), marked)
+    }
+
+    @Test
+    fun `every class mark is inside one package, never a bare word`() {
+        // A mark without its closing dot would also match a sibling package ("maps" and
+        // "mapsplatform"). The one whole class name on the list is the exception.
+        val loose =
+            GoogleUses.CLASSES.map { it.first }
+                .filterNot { it.endsWith(".") || it.endsWith(".SignInHubActivity") }
+
+        assertEquals(emptyList<String>(), loose)
+    }
+
+    // The rule.
+
+    @Test
+    fun `a licence check means the app may not work, whatever else is found`() {
+        val manifest =
+            GoogleUses.fromManifest(listOf("com.android.vending.CHECK_LICENSE"), emptyList())
+
+        assertEquals(
+            WithoutGoogle.MAY_NOT_WORK,
+            verdict(code("com.google.android.gms.maps.GoogleMap"), manifest),
+        )
+        assertEquals(
+            WithoutGoogle.MAY_NOT_WORK,
+            verdict(code("com.pairip.licensecheck.LicenseClient")),
+        )
+    }
+
+    @Test
+    fun `a use that carries one function means parts may not work`() {
+        assertEquals(
+            WithoutGoogle.PARTS_MAY_NOT_WORK,
+            verdict(code("com.google.android.gms.location.LocationRequest")),
+        )
+    }
+
+    @Test
+    fun `Play Integrity in the code is a part, not the whole app`() {
+        assertEquals(
+            WithoutGoogle.PARTS_MAY_NOT_WORK,
+            verdict(code("com.google.android.play.core.integrity.IntegrityManager")),
+        )
+    }
+
+    @Test
+    fun `a use seen in the manifest counts when the code could not be read`() {
+        val manifest =
+            GoogleUses.fromManifest(listOf("com.google.android.c2dm.permission.RECEIVE"), listOf())
+
+        assertEquals(WithoutGoogle.PARTS_MAY_NOT_WORK, verdict(null, manifest))
+        assertEquals(
+            WithoutGoogle.PARTS_MAY_NOT_WORK,
+            verdict(code(status = CodeStatus.NO_DEX, playServicesClass = null), manifest),
+        )
+    }
+
+    @Test
+    fun `only ads and measurement, all of it read and known, is no sign`() {
+        val manifest =
+            GoogleUses.fromManifest(listOf("com.google.android.gms.permission.AD_ID"), emptyList())
+
+        assertEquals(
+            WithoutGoogle.NO_SIGN,
+            verdict(
+                code(
+                    "com.google.android.gms.ads.AdView",
+                    "com.google.android.gms.measurement.AppMeasurement",
+                    "com.google.android.gms.common.api.Api",
+                ),
+                manifest,
+            ),
+        )
+        assertEquals(WithoutGoogle.NO_SIGN, verdict(code("com.google.android.gms.common.api.Api")))
+    }
+
+    @Test
+    fun `a part that is not on the list means it cannot be told`() {
+        assertEquals(
+            WithoutGoogle.CANNOT_TELL,
+            verdict(
+                code("com.google.android.gms.ads.AdView", "com.google.android.gms.fitness.Fitness")
+            ),
+        )
+    }
+
+    @Test
+    fun `code that was not read, or not all of it, means it cannot be told`() {
+        assertEquals(WithoutGoogle.CANNOT_TELL, verdict(null))
+        assertEquals(
+            WithoutGoogle.CANNOT_TELL,
+            verdict(code(status = CodeStatus.NO_DEX, playServicesClass = null)),
+        )
+        assertEquals(
+            WithoutGoogle.CANNOT_TELL,
+            verdict(code("com.google.android.gms.ads.AdView", status = CodeStatus.UNREADABLE)),
+        )
+    }
+
+    @Test
+    fun `an app that declares Play services but shows none of it in its code cannot be told`() {
+        // Its code is renamed, so nothing in it can be recognised: that is not "no sign".
+        assertEquals(WithoutGoogle.CANNOT_TELL, verdict(code(playServicesClass = null)))
+    }
+}

@@ -12,6 +12,10 @@ data class CodeEvidence(
     val trackers: List<TrackerMatch>,
     /** The first class of Google Play services inside the app, if any. */
     val playServicesClass: String?,
+    /** What the code shows the app uses Google for, one entry per use. */
+    val uses: List<UseEvidence> = emptyList(),
+    /** The first class of each part of Play services the list of uses does not know. */
+    val unknownParts: List<String> = emptyList(),
 )
 
 enum class CodeStatus {
@@ -45,7 +49,7 @@ class SignatureMatcher(trackers: List<Tracker>) {
         val found = LinkedHashMap<Int, TrackerMatch>()
         var playServicesClass: String? = null
         for (name in classNames) {
-            if (playServicesClass == null && name.startsWith(PLAY_SERVICES_PACKAGE)) {
+            if (playServicesClass == null && name.startsWith(GoogleUses.PLAY_SERVICES_PACKAGE)) {
                 playServicesClass = name
             }
             for ((tracker, pattern) in compiled) {
@@ -155,10 +159,6 @@ class SignatureMatcher(trackers: List<Tracker>) {
             }
         }
     }
-
-    private companion object {
-        const val PLAY_SERVICES_PACKAGE = "com.google.android.gms."
-    }
 }
 
 /** Reads the DEX files inside an app's APKs (the base and any splits) and matches their classes. */
@@ -191,10 +191,13 @@ class CodeInspector(private val matcher: SignatureMatcher) {
         if (dexCount == 0 && !unreadable) return CodeEvidence(CodeStatus.NO_DEX, emptyList(), null)
 
         val (trackers, playServicesClass) = matcher.match(classNames.asSequence())
+        val codeUses = GoogleUses.fromClasses(classNames.asSequence())
         return CodeEvidence(
             status = if (unreadable) CodeStatus.UNREADABLE else CodeStatus.READ,
             trackers = trackers,
             playServicesClass = playServicesClass,
+            uses = codeUses.uses,
+            unknownParts = codeUses.unknownParts,
         )
     }
 

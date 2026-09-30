@@ -6,6 +6,7 @@ import net.silentpixel.unhook.scan.GoogleAppFinding
 import net.silentpixel.unhook.scan.InstalledApp
 import net.silentpixel.unhook.scan.ScanResult
 import net.silentpixel.unhook.scan.TrackerMatch
+import net.silentpixel.unhook.scan.WithoutGoogle
 
 /**
  * The points a finding adds to the footprint score (PROGRESS.md, 2026-09-30). An app takes the
@@ -75,6 +76,11 @@ data class ChecklistItem(
      * The trackers counted, when [reason] is [Reason.TRACKERS] or [Reason.CRASH_REPORTING_ONLY].
      */
     val trackers: List<TrackerMatch> = emptyList(),
+    /**
+     * For another company's app that uses Play services: what may happen to it without Google. It
+     * moves no points.
+     */
+    val withoutGoogle: WithoutGoogle? = null,
 )
 
 data class Footprint(
@@ -111,11 +117,16 @@ class FootprintScorer(private val replacements: Replacements) {
                 )
 
         val trackersByPackage = result.trackerApps.associateBy { it.app.packageName }
+        val withoutGoogle =
+            result.playServicesApps.associate { it.app.packageName to it.withoutGoogle }
         val otherApps =
             (result.trackerApps.map { it.app } + result.playServicesApps.map { it.app })
                 .distinctBy { it.packageName }
                 .filter { it.isEnabled }
-                .map { otherApp(it, trackersByPackage[it.packageName]?.trackers.orEmpty()) }
+                .map {
+                    otherApp(it, trackersByPackage[it.packageName]?.trackers.orEmpty())
+                        .copy(withoutGoogle = withoutGoogle[it.packageName])
+                }
                 .sortedWith(
                     compareByDescending<ChecklistItem> { it.points }
                         .thenBy { it.app.label.lowercase() }
