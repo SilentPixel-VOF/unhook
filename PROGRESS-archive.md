@@ -6,6 +6,32 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · How the scan decides what is Google's.** Read on the test phone first: Chrome's
+  package is `com.android.chrome` (no "google" in it), fourteen Oppo overlays carry
+  `com.google.android.*` names with Oppo's certificate, and microG builds use Google's package names
+  with their own. So the signing certificate decides, and a package name never does on its own.
+  A certificate's subject can say "Google" whoever made it, so the bundled list
+  (`app/src/main/assets/google-certificates.json`, 39 entries) holds only certificates read from
+  apps whose origin Android confirms: preinstalled on the stock system image, or installed by Google
+  Play (`pm list packages -i` checked for every source app). Key rotation matters: Gmail, YouTube,
+  Photos, Docs and others carry an original certificate for Android 12 and older and a newer one for
+  13 and later, and Play services' own lineage runs from `f0fd6c5b…` to `7ce83c1b…`; the scan
+  matches any certificate in the app's signing history, and apksigner supplied the 13+ ones this
+  Android 11 phone never reports. Google-signed Android modules (network stack, permission
+  controller and 14 more) are set apart as part of the operating system, not swaps. Android's own
+  module list is the first source, but Android 11 refuses it with a SecurityException to an app
+  running as a secondary user (this phone runs the session as user 11), so a name list from the
+  phone is the fallback, applied only to packages that are also Google-signed. Apps under the
+  package names of Play services, the Services Framework or the Play Store without a Google
+  certificate are listed as replacements (microG). The Play services bucket is, for now, apps whose
+  manifest declares `com.google.android.gms.version`; class-level evidence comes with the tracker
+  scan's DEX pass. The known gap: a Google app signed with a certificate not yet on the list is
+  missed without a word, so the list is read again on an Android 13+ phone and a Pixel (board).
+  The scan runs as a coroutine in a ViewModel rather than WorkManager, which `Planning.md` named:
+  it reads PackageManager for a few seconds while the user watches, and nothing has to survive the
+  app closing; `Planning.md` is corrected to match. Seen on the phone: 304 apps, 29 Google apps,
+  8 apps declaring Play services (TailMeds Dev and Battery Passport among them), 16 modules.
+
 - **2026-09-30 · Toolchain for the scaffold.** The newest stable release of each, checked against
   Google Maven, Maven Central and services.gradle.org on the day: Android Gradle plugin 9.4.1,
   which compiles Kotlin itself, so there is no `org.jetbrains.kotlin.android` plugin; the Compose

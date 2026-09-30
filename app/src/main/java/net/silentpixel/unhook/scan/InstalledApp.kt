@@ -1,0 +1,32 @@
+package net.silentpixel.unhook.scan
+
+/**
+ * What the scan records about one installed package: only facts Android itself reports, so every
+ * finding can show where it came from (CLAUDE.md, "Show the evidence for every finding").
+ */
+data class InstalledApp(
+    val packageName: String,
+    val label: String,
+    /** Preinstalled on the system image (it may since have been updated). */
+    val isSystem: Boolean,
+    val isEnabled: Boolean,
+    /** False for resource-only packages such as overlays, which run no code of their own. */
+    val hasCode: Boolean,
+    /** Listed by Android as one of its own updatable modules ("Mainline"). */
+    val isAndroidModule: Boolean,
+    /**
+     * The signing certificates Android holds for the app: the current one and, where the key was
+     * rotated, the ones before it. Which one Android reports as current differs between Android
+     * versions, so a match against any of them counts.
+     */
+    val signers: List<Signer>,
+    /** The `com.google.android.gms.version` value the app's manifest declares, if any. */
+    val playServicesVersion: String?,
+)
+
+data class Signer(
+    /** SHA-256 of the certificate, lowercase hex, as `apksigner verify --print-certs` shows it. */
+    val sha256: String,
+    /** The certificate's subject, as written by whoever made it. Shown, never trusted. */
+    val subject: String,
+)

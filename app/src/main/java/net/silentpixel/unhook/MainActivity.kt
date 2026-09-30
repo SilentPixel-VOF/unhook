@@ -4,49 +4,41 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import net.silentpixel.unhook.scan.AndroidPackageSource
+import net.silentpixel.unhook.scan.GoogleCertificates
+import net.silentpixel.unhook.scan.ScanViewModel
+import net.silentpixel.unhook.ui.ScanScreen
 import net.silentpixel.unhook.ui.theme.UnhookTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { UnhookTheme { HomeScreen() } }
-    }
-}
-
-@Composable
-fun HomeScreen() {
-    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-        Column(
-            modifier = Modifier.padding(innerPadding).padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.headlineMedium,
-            )
-            Text(
-                text = stringResource(R.string.home_not_built),
-                style = MaterialTheme.typography.bodyLarge,
-            )
+        val factory = viewModelFactory {
+            initializer {
+                ScanViewModel(
+                    source = AndroidPackageSource(applicationContext.packageManager),
+                    loadCertificates = {
+                        GoogleCertificates.parse(
+                            assets.open(GoogleCertificates.ASSET).bufferedReader().use {
+                                it.readText()
+                            }
+                        )
+                    },
+                )
+            }
+        }
+        setContent {
+            UnhookTheme {
+                val scanViewModel: ScanViewModel = viewModel(factory = factory)
+                val state by scanViewModel.state.collectAsStateWithLifecycle()
+                ScanScreen(state, onScan = scanViewModel::scan)
+            }
         }
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun HomeScreenPreview() {
-    UnhookTheme { HomeScreen() }
 }

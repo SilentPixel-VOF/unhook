@@ -1,5 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Unhook</string>
-    <string name="home_not_built">The scan is not built yet. This version only shows that the app installs and starts.</string>
+
+    <string name="scan_intro">Find the Google apps on this phone and the apps that need Google Play services. The scan runs on the phone; nothing is sent anywhere, and this app cannot use the internet.</string>
+    <string name="scan_start">Scan this phone</string>
+    <string name="scan_listing">Listing installed apps…</string>
+    <plurals name="scan_progress">
+        <item quantity="one">Checked %1$d of %2$d app</item>
+        <item quantity="other">Checked %1$d of %2$d apps</item>
+    </plurals>
+    <string name="scan_failed">The scan stopped: %1$s</string>
+    <string name="scan_retry">Try again</string>
+    <string name="scan_again">Scan again</string>
+    <plurals name="scan_checked">
+        <item quantity="one">%1$d app checked</item>
+        <item quantity="other">%1$d apps checked</item>
+    </plurals>
+
+    <string name="section_with_count">%1$s (%2$d)</string>
+    <string name="section_google_apps">Google apps</string>
+    <string name="section_play_services">Apps that use Google Play services</string>
+    <string name="section_trackers">Google trackers in other apps</string>
+    <string name="section_replacements">Replacements for Google\'s core apps</string>
+    <string name="none_found">None found.</string>
+    <string name="trackers_not_checked">Not checked yet. This version does not look inside apps for tracker code.</string>
+
+    <string name="fact_preinstalled">Preinstalled</string>
+    <string name="fact_disabled">Disabled</string>
+
+    <string name="evidence_google_certificate">Signed with a Google certificate (SHA-256 %1$s)</string>
+    <string name="evidence_play_services_meta">Its manifest declares Google Play services version %1$s</string>
+    <string name="evidence_replacement">Uses the package name of a Google app but is signed by someone else: %1$s (SHA-256 %2$s)</string>
+
+    <plurals name="android_modules_note">
+        <item quantity="one">Also found: %1$d part of Android that Google builds and updates. It belongs to the operating system itself, so it is not listed as something to replace.</item>
+        <item quantity="other">Also found: %1$d parts of Android that Google builds and updates, such as the network stack. They belong to the operating system itself, so they are not listed as something to replace.</item>
+    </plurals>
 </resources>

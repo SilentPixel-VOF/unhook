@@ -61,7 +61,7 @@ The MVP is an Android app that scans offline, scores your "Google footprint" and
 
 **Features**
 
-- ⬜ Offline scan of all installed apps, including system apps
+- ✅ Offline scan of all installed apps, including system apps
 - ⬜ Tracker detection using the Exodus signature list, bundled and updated with the app
 - ⬜ Play Services dependency check per app ("will break", "partly", "fine" without Google)
 - ⬜ Account step: a to-do to review Google accounts on the phone, with a shortcut to the right Settings screen
@@ -81,7 +81,7 @@ All four checks read data Android already exposes to an app that can see the ins
 
 | Check | How it's detected | Example result |
 | --- | --- | --- |
-| Google apps | Package name and signing certificate match a list of Google packages | Chrome, Gmail, Maps, Photos, YouTube |
+| Google apps | Signing certificate (any in the app's signing history) matches a bundled list of Google's certificates; package names alone never decide, since OEM overlays and microG reuse Google's | Chrome, Gmail, Maps, Photos, YouTube |
 | Play Services dependency | App manifest declares the Google Play Services version or libraries; code contains `com.google.android.gms` classes | "Banking app: may break without Google" |
 | Google trackers | App code matched against Exodus tracker signatures ([Exodus trackers API](https://reports.exodus-privacy.eu.org/api/trackers)), filtered to Google-owned ones | Firebase Analytics, Google AdMob, Crashlytics |
 | Google system services | Presence and enabled state of Play Services, Play Store, Google app, keyboard, default browser | "Gboard is your keyboard" |
@@ -100,7 +100,7 @@ Recommended stack: native Android in Kotlin with Jetpack Compose. The scan needs
 | App list | PackageManager with QUERY\_ALL\_PACKAGES | Sees every installed app, including system apps |
 | Manifest check | PackageManager metadata and shared-library info | Finds Play Services declarations without unpacking APKs |
 | Code scan | Read class names from each APK's DEX files (e.g. dexlib2 library) | Same method Exodus-style scanners use to match tracker signatures |
-| Background work | WorkManager + Kotlin coroutines | Scans hundreds of apps without freezing the UI |
+| Background work | Kotlin coroutines in a ViewModel (WorkManager only if a scan must outlive the screen) | Scans hundreds of apps without freezing the UI |
 | Data | Bundled JSON: packages, Exodus tracker signatures and replacement database, each entry tagged with an owner company (Google at launch; Microsoft, Meta, Amazon later) | Works offline; updated with each release |
 | Local storage | Room (SQLite) | Scan history and checklist progress |
 | Network | None; no INTERNET permission | The privacy claim can be checked; data updates ship as app updates |

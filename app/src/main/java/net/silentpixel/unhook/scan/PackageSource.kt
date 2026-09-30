@@ -1,0 +1,93 @@
+package net.silentpixel.unhook.scan
+
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.content.pm.PackageInfoCompat
+import java.io.ByteArrayInputStream
+import java.security.MessageDigest
+import java.security.cert.CertificateFactory
+import java.security.cert.X509Certificate
+
+/** Where the scan gets its list of installed apps. An interface so the rules can be tested. */
+fun interface PackageSource {
+    /** Reads every installed app, calling [onProgress] with (done, total) as it goes. */
+    fun load(onProgress: (done: Int, total: Int) -> Unit): List<InstalledApp>
+}
+
+/**
+ * Reads the installed apps from Android's PackageManager. Blocking: call it off the main thread.
+ */
+class AndroidPackageSource(private val packageManager: PackageManager) : PackageSource {
+
+    override fun load(onProgress: (done: Int, total: Int) -> Unit): List<InstalledApp> {
+        // Every package installed for this user, system apps included. Apps a user removed with
+        // `pm uninstall --user` are left out: to this user they are gone.
+        val packages = packageManager.getInstalledPackages(0)
+        val modules = androidModules()
+        val total = packages.size
+        return packages.mapIndexedNotNull { index, info ->
+            val app = runCatching { describe(info.packageName, modules) }.getOrNull()
+            onProgress(index + 1, total)
+            app
+        }
+    }
+
+    private fun describe(packageName: String, modules: Set<String>): InstalledApp? {
+        val info = packageManager.getPackageInfo(packageName, PackageManager.GET_META_DATA)
+        val appInfo = info.applicationInfo ?: return null
+        return InstalledApp(
+            packageName = packageName,
+            label = appInfo.loadLabel(packageManager).toString(),
+            isSystem = appInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0,
+            isEnabled = appInfo.enabled,
+            hasCode = appInfo.flags and ApplicationInfo.FLAG_HAS_CODE != 0,
+            isAndroidModule = packageName in modules,
+            signers = signers(packageName),
+            playServicesVersion = playServicesVersion(appInfo),
+        )
+    }
+
+    // Usually an integer, but some apps write a string: read it untyped. Bundle.get is deprecated
+    // only in favour of typed getters, which would miss one of the two forms.
+    @Suppress("DEPRECATION")
+    private fun playServicesVersion(appInfo: ApplicationInfo): String? =
+        appInfo.metaData?.get(PLAY_SERVICES_VERSION_KEY)?.toString()
+
+    private fun signers(packageName: String): List<Signer> {
+        // On Android 9 and later this includes the certificates a rotated key replaced.
+        val signatures = PackageInfoCompat.getSignatures(packageManager, packageName)
+        val factory = CertificateFactory.getInstance("X.509")
+        return signatures
+            .map { signature ->
+                val der = signature.toByteArray()
+                val subject = runCatching {
+                    (factory.generateCertificate(ByteArrayInputStream(der)) as X509Certificate)
+                        .subjectX500Principal
+                        .name
+                }
+                    .getOrDefault("")
+                Signer(sha256 = sha256Hex(der), subject = subject)
+            }
+            .distinctBy { it.sha256 }
+    }
+
+    // Android 11 refuses this list to an app running as a secondary user or in a work profile
+    // (SecurityException, seen on the test phone), so it is best effort.
+    private fun androidModules(): Set<String> =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            runCatching { packageManager.getInstalledModules(0).mapNotNull { it.packageName } }
+                .getOrDefault(emptyList())
+                .toSet()
+        } else {
+            emptySet()
+        }
+
+    // Lowercase hex, whatever the device locale.
+    private fun sha256Hex(bytes: ByteArray): String =
+        MessageDigest.getInstance("SHA-256").digest(bytes).toHexString()
+
+    private companion object {
+        const val PLAY_SERVICES_VERSION_KEY = "com.google.android.gms.version"
+    }
+}

@@ -14,7 +14,7 @@ network.
 
 Planned stack (`Planning.md`, "Tech stack and architecture"): Kotlin + Jetpack Compose, the
 installed-app list through `PackageManager` with `QUERY_ALL_PACKAGES`, DEX class names read with
-dexlib2, WorkManager and coroutines for the scan, Room for history, bundled JSON for the Google
+dexlib2, coroutines for the scan (in `scan/`), Room for history, bundled JSON for the Google
 package list, the Exodus tracker signatures and the replacement database. F-Droid and IzzyOnDroid
 first, Play optional. The app is scaffolded (2026-09-30: AGP 9.4.1 with its built-in Kotlin 2.4.20, Compose BOM
 2026.09.00, Gradle 9.8.0, SDK 26 to 37); the versions live in `gradle/libs.versions.toml`.

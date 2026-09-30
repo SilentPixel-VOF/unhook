@@ -7,6 +7,10 @@ kotlin = "2.4.20"
 composeBom = "2026.09.00"
 activityCompose = "1.13.0"
 startup = "1.2.0"
+coreKtx = "1.19.1"
+lifecycle = "2.11.0"
+serialization = "1.11.0"
+junit = "4.13.2"
 spotless = "8.9.0"
 ktfmt = "0.64"
 
@@ -14,6 +18,10 @@ ktfmt = "0.64"
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 # Named in AndroidManifest.xml (to remove emoji2's initializer), so declared rather than inherited.
 androidx-startup-runtime = { module = "androidx.startup:startup-runtime", version.ref = "startup" }
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
+androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+junit = { module = "junit:junit", version.ref = "junit" }
 androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
 androidx-compose-ui = { module = "androidx.compose.ui:ui" }
@@ -25,4 +33,5 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 # AGP 9 compiles Kotlin itself; this plugin adds the Compose compiler and, through its version,
 # pins the Kotlin compiler the build uses.
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

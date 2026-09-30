@@ -1,0 +1,324 @@
+{
+  "_about": "SHA-256 digests of certificates Google signs Android apps with. A certificate's subject can be written by anyone, so an entry is added only from an app whose origin is known: preinstalled on a stock phone, or installed from Google Play. Our own data (SilentPixel), no third-party licence.",
+  "_source": "Read on 2026-09-30 from a stock Oppo CPH1951 (Android 11): PackageManager's signing history for apps preinstalled or installed from Google Play, and apksigner --print-certs on the same APKs for the certificates key rotation adds on Android 13 and later.",
+  "certificates": [
+    {
+      "sha256": "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.android.chrome",
+        "com.android.vending",
+        "com.google.android.apps.authenticator2",
+        "com.google.android.apps.docs",
+        "com.google.android.apps.magazines",
+        "com.google.android.apps.maps",
+        "com.google.android.apps.work.oobconfig",
+        "com.google.android.calendar",
+        "com.google.android.configupdater",
+        "com.google.android.feedback",
+        "com.google.android.gm",
+        "com.google.android.gms",
+        "com.google.android.googlequicksearchbox",
+        "com.google.android.gsf",
+        "com.google.android.inputmethod.latin",
+        "com.google.android.keep",
+        "com.google.android.onetimeinitializer",
+        "com.google.android.partnersetup",
+        "com.google.android.setupwizard",
+        "com.google.android.syncadapters.contacts",
+        "com.google.android.tag",
+        "com.google.android.tts",
+        "com.google.chromeremotedesktop"
+      ]
+    },
+    {
+      "sha256": "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+      "subject": "CN=Unknown,OU=Google\\, Inc,O=Google\\, Inc,L=Mountain View,ST=CA,C=US",
+      "seenIn": [
+        "com.google.android.apps.chromecast.app",
+        "com.google.android.apps.docs.editors.docs",
+        "com.google.android.apps.docs.editors.sheets",
+        "com.google.android.apps.docs.editors.slides",
+        "com.google.android.apps.photos",
+        "com.google.android.apps.translate",
+        "com.google.android.apps.youtube.creator",
+        "com.google.android.youtube",
+        "com.google.earth"
+      ]
+    },
+    {
+      "sha256": "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.apps.chromecast.app",
+        "com.google.android.apps.docs.editors.docs",
+        "com.google.android.apps.docs.editors.sheets",
+        "com.google.android.apps.docs.editors.slides",
+        "com.google.android.apps.photos",
+        "com.google.earth"
+      ]
+    },
+    {
+      "sha256": "5fa42212ad403e22dd6efe75f3f31184051fef744c0b05be5c73edf60bf62c1e",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.captiveportallogin",
+        "com.google.android.cellbroadcastreceiver",
+        "com.google.android.cellbroadcastservice",
+        "com.google.android.networkstack",
+        "com.google.android.networkstack.permissionconfig",
+        "com.google.android.networkstack.tethering"
+      ]
+    },
+    {
+      "sha256": "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.apps.magazines",
+        "com.google.android.gms",
+        "com.google.android.gsf",
+        "com.google.android.play.games",
+        "com.google.chromeremotedesktop"
+      ]
+    },
+    {
+      "sha256": "d3b3210bf9da7993e19d9c2ba6ce2ce7ae8a5b0a4cf7441d9370572ae7257f46",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.photopicker",
+        "com.google.android.providers.media.module"
+      ]
+    },
+    {
+      "sha256": "0131326fe2e78de96fc84cd0b5866343b90fc2094df3b7c38dc431bdd6a31b0b",
+      "subject": "CN=vrcore,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.vr.vrcore"
+      ]
+    },
+    {
+      "sha256": "0439c9a2ebf7bb3a3a20ffd844e2cf958bcee612194a4490fc008eec1bf594d9",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.accessibility.soundamplifier"
+      ]
+    },
+    {
+      "sha256": "050f402bfa8bc473f281041a0373ce4b56556535c2cc405e2ede17975ec046e7",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.verifier"
+      ]
+    },
+    {
+      "sha256": "07184f6ee5cd6ae54bbe55745e79368ba91104b3cf49012298c77f07c1f4b2ef",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.apps.wellbeing"
+      ]
+    },
+    {
+      "sha256": "133e1925a9b992d327fa1f6c4ba8d57c3b2ebd1f1da4de6b0bfa0bd0411a7ca4",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.safetycore"
+      ]
+    },
+    {
+      "sha256": "184605095be6ca22d055f34efaf01344fd3ab3b5638c30627610eeae8a260b29",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.ext.services"
+      ]
+    },
+    {
+      "sha256": "1ca8dcc0bed3cbd872d2cb791200c0292ca9975768a82d676b8b424fb65b5295",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.projection.gearhead"
+      ]
+    },
+    {
+      "sha256": "1d47e51f53eb11c38b699400f518bdb6d6d27a1d61cc51e2a69ea828c3a2dbe8",
+      "subject": "CN=Google NFC,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.apps.walletnfcrel"
+      ]
+    },
+    {
+      "sha256": "1d4f2ef662f8d086abe035e9f5c3ad34700baa831f3e7e32edab303effb8f156",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.apps.docs"
+      ]
+    },
+    {
+      "sha256": "56be132b780656fe2444cd34326eb5d7aac91d2096abf0fe673a99270622ec87",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.apps.restore"
+      ]
+    },
+    {
+      "sha256": "57076dec15dcf10a5b559de3d647af43ccabf135ce3c922b4ef62c453559ed7a",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.apps.tasks"
+      ]
+    },
+    {
+      "sha256": "6a2f65ec694a6a632acdcb5080912a565f903d4b8d83f0eb8e44fbdf2660d8e1",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.apps.youtube.music"
+      ]
+    },
+    {
+      "sha256": "6e913f65ea53321ead6932ff777e1b7f94bbba7e2b0dafdd8494b100101e3797",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.ar.core"
+      ]
+    },
+    {
+      "sha256": "6faf3c4140407473400934d117815a21af1cfefc5c0bee61c858bc3d72ba6fe5",
+      "subject": "CN=webview,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.webview"
+      ]
+    },
+    {
+      "sha256": "77bd897c29730203a548d591a0783e08626c2a54bc22c80ea47ed8863697380c",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.apps.walletnfcrel"
+      ]
+    },
+    {
+      "sha256": "7b5ad55180a48a1f30f35377c0f9e5f911bf942fb4cf83eba255a0ebf580beef",
+      "subject": "CN=Google Eyes-Free Project,OU=Google,O=Google,L=Mountain View,ST=CA,C=US",
+      "seenIn": [
+        "com.google.android.marvin.talkback"
+      ]
+    },
+    {
+      "sha256": "7e162e6a48bcc60a106c8c2703bedd90e3c5e7bcad0850919d95048d0f7d9477",
+      "subject": "CN=com_google_android_safetycenter_resources,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.safetycenter.resources"
+      ]
+    },
+    {
+      "sha256": "7ef3eedb4f48ecf11e3170ce2ff42dfc0de47cdc024576133275adef34afade2",
+      "subject": "CN=print_recommendation_service,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.printservice.recommendation"
+      ]
+    },
+    {
+      "sha256": "7f7ae292e87d103dde32745209bde47ba8f9b2f632d4e8c95b63e3243b31203e",
+      "subject": "CN=nowontalk,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.apps.googleassistant"
+      ]
+    },
+    {
+      "sha256": "89dfb5047ee01929c2184d68ef4964f2a90af124c3233828b8f640d9e6c00f83",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.permissioncontroller"
+      ]
+    },
+    {
+      "sha256": "8a2978953e4442cd719fc953e40ef899c965d71599a27ba973e884f014d74a2d",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.gms.location.history"
+      ]
+    },
+    {
+      "sha256": "99f6cc5308e6f3318a3bf168bf106d5b5defe2b4b9c561e5ddd7924a7a2ba1e2",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.apps.tasks"
+      ]
+    },
+    {
+      "sha256": "9a4b85344486ecf51ff805eb9d23179779beb7ec8191935aca67f0f409025297",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.documentsui"
+      ]
+    },
+    {
+      "sha256": "9dacccae4f495ae6dbc58a0ec233c6e52d311433ac573c4da1c739df6403515d",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.mainline.telemetry"
+      ]
+    },
+    {
+      "sha256": "a2a1ad7ba7f41dfca4514e2afeb90691719af6d0fdbed4b09bbf0ed897701ceb",
+      "subject": "CN=ytmusic,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.apps.youtube.music"
+      ]
+    },
+    {
+      "sha256": "bf62231e28f08542755cf33c9dd83c5d1d0fa3206450efbc4c3ff3d5fda0330f",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.modulemetadata"
+      ]
+    },
+    {
+      "sha256": "cd5e68fde6b74b0b9749b22dd74a623334d0de9339bade5fa0fa239bbab7be56",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.connectivity.resources"
+      ]
+    },
+    {
+      "sha256": "d14a5a7cea1e26b88a1ef0731c9bea61d0cf6cf30748af31edd22ec8762702c6",
+      "subject": "CN=extshared,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.ext.shared"
+      ]
+    },
+    {
+      "sha256": "d9e1735b2a3951273a8735b7669ef19ef53af1c1275cba31393c18408b0379d0",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.contactkeys"
+      ]
+    },
+    {
+      "sha256": "debacca80bc71aa7df5f0ffb769f36207ea0ae36180197b61d2667e9b98b4b8e",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.ar.lens"
+      ]
+    },
+    {
+      "sha256": "e357f022ab8edb771e374e586808e268c914eb34dc6c7a068c0e0a05c8128953",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.apps.subscriptions.red"
+      ]
+    },
+    {
+      "sha256": "f5b0b83828ddeb9170512648940ce12fb4a092fa554301ffb5541d95a1375bd6",
+      "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.accessibility.soundamplifier"
+      ]
+    },
+    {
+      "sha256": "fdb00c43dbde8b51cb312aa81d3b5fa17713adb94b28f598d77f8eb89daceedf",
+      "subject": "CN=gearhead,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+      "seenIn": [
+        "com.google.android.projection.gearhead"
+      ]
+    }
+  ]
+}

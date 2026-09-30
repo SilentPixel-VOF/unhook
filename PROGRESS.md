@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The app is scaffolded and runs on the test phone; no scan yet. Format, Lint, unit-test and permission gates run in the hook and CI. Next: the scan (MVP)._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The scan runs on the test phone: Google apps by certificate and apps declaring Play services, with evidence; trackers not yet. Gates run in the hook and CI. Next: the licence decision, then the tracker scan._
 
 ---
 
@@ -22,8 +22,8 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The a
 
 ### MVP (`Planning.md`, "MVP scope")
 
-- [ ] **Scan**: installed apps including system apps, off the main thread, three buckets.
-- [ ] **Detection**: Google packages by name and certificate, Play Services dependency, Google trackers from the Exodus signatures, each finding with its evidence.
+- [ ] **Detection, the rest**: Play Services classes in app code (with the tracker scan, one DEX pass), Google trackers from the Exodus signatures (waits on the licence decision), each with its evidence.
+- [ ] **Certificate list coverage**: read the list again on an Android 13+ phone and a Pixel; Google apps signed with a certificate not yet listed are missed silently.
 - [ ] **Score and checklist**: weights, sorted by impact over effort, rescans tick items off.
 - [ ] **Replacement cards**: 2 to 3 alternatives, why, migration steps, how to disable what cannot be uninstalled; the bundled database with review dates.
 - [ ] **Account step, progress over time, export as text.**
@@ -39,6 +39,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Scan**: every installed app including system apps, off the main thread, Google apps and Play services buckets with evidence, 15 unit tests; run on the test phone in both themes (2026-09-30).
 - **Manifest check**: any permission outside the reviewed list fails hook and CI; seen catching an ads SDK's 8 permissions (2026-09-30).
 - **Gradle gates**: ktfmt through Spotless, Lint with warnings as errors, unit tests; hook and CI, each seen failing (2026-09-30).
 - **App scaffolded**: Kotlin and Compose, pinned wrapper, one screen, run on the test phone in both themes (2026-09-30).
@@ -46,6 +47,8 @@ _Nothing yet._
 - **Quality foundation from the siblings**: `CLAUDE.md`, the board, em dash and board checks, pre-commit hook, CI (2026-09-29).
 
 ## 📝 Notes & Decisions
+
+- **2026-09-30 · Google apps are found by signing certificate, never by name alone**, against 39 certificates read from the test phone; Google-signed Android modules are set apart, and microG under Google's package names is a replacement. The scan is a ViewModel coroutine, not WorkManager.
 
 - **2026-09-30 · Toolchain: AGP 9.4.1 (built-in Kotlin), Kotlin 2.4.20, Compose BOM 2026.09.00, Gradle 9.8.0, compileSdk and targetSdk 37, minSdk 26**, the newest stable releases; emoji2's initializer is removed because it loads fonts from Play Services.
 
