@@ -62,6 +62,8 @@ class ScanViewModelTest {
         }
     }
 
+    private val finished = mutableListOf<ScanState.Done>()
+
     private fun viewModel(source: PackageSource) =
         ScanViewModel(
             source,
@@ -71,6 +73,7 @@ class ScanViewModelTest {
             progress = ProgressTracker(store) { 100 },
             accountReviews = reviews,
             now = { 250 },
+            onDone = { finished += it },
             dispatcher = dispatcher,
         )
 
@@ -89,6 +92,8 @@ class ScanViewModelTest {
             val done = vm.state.value as ScanState.Done
             assertEquals(1, done.result.appCount)
             assertEquals("com.google.android.gm", done.result.googleApps.single().app.packageName)
+            // What the debug build writes to its file is the result the screen shows.
+            assertEquals(listOf(done), finished)
         }
 
     @Test

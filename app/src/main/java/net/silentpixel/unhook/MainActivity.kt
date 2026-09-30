@@ -58,6 +58,7 @@ class MainActivity : ComponentActivity() {
                             RoomProgressStore(UnhookDatabase.get(applicationContext).progress())
                         ),
                     accountReviews = PreferencesAccountReviewStore(applicationContext),
+                    onDone = { ScanDump.write(applicationContext, it) },
                 )
             }
         }

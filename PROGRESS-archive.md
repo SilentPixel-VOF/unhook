@@ -417,6 +417,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Score and checklist**: points per app, Google apps ordered by points over effort, Room keeps scans, a rescan ticks items off; run on the test phone in both themes (2026-09-30).
 - **Exodus tracker list bundled**: 7 Google trackers from the live endpoint (2026-09-30 01:10 GMT); data tests on, and now re-run when a data file changes (2026-09-30).
 - **Tracker scan**: own DEX reader, Exodus signatures with class evidence, Play services in code, 12 s for 304 apps; "not checked" until the data lands (2026-09-30).
 - **Scan**: every installed app including system apps, off the main thread, Google apps and Play services buckets with evidence, 19 unit tests; run on the test phone in both themes (2026-09-30).

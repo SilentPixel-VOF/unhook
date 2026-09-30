@@ -49,6 +49,8 @@ class ScanViewModel(
     private val progress: ProgressTracker,
     private val accountReviews: AccountReviewStore,
     private val now: () -> Long = System::currentTimeMillis,
+    /** Called off the main thread with each finished scan; the debug build writes it to a file. */
+    private val onDone: (ScanState.Done) -> Unit = {},
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
@@ -113,7 +115,7 @@ class ScanViewModel(
                             } catch (e: Exception) {
                                 null
                             }
-                        ScanState.Done(result, footprint, history)
+                        ScanState.Done(result, footprint, history).also(onDone)
                     }
                 } catch (e: CancellationException) {
                     throw e

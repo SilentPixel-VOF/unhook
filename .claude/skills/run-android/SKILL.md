@@ -68,9 +68,8 @@ matter:
   (adb adds a CR to every line on Windows; the file itself has LF). Add up its points like the
   screen's. "Share as text" opens Android's share sheet, which shows the user's recent contacts:
   check that it opened with `dumpsys window`, press Back, and do not pick an app or dump it.
-- **The results list is about 105 screens long.** To add up the points, save each screen's texts
-  while scrolling (`adb shell input swipe 610 2200 610 1000 500`) and join them on their overlap
-  before counting; removing duplicate lines instead throws the points away.
+- **The results list is about 105 screens long**, and walking it takes ten minutes: read the
+  numbers from the scan report instead (below), and scroll only to the screens a change touches.
 
 ## Start
 
@@ -110,7 +109,24 @@ Walk the screen you changed in both before calling it done: idle, running, resul
 
 ## Check the numbers, not only the look
 
-A scan that looks right can still be wrong. Compare its counts with what PackageManager reports:
+A scan that looks right can still be wrong. Compare its counts with what PackageManager reports.
+
+**Read the whole result in one command.** A debug build writes every finished scan to
+`files/last-scan.txt` in its private storage (`ScanDump`, debug source set only; a release build
+has none): every count, checklist item, verdict and evidence mark, with enum names, one fact to a
+line. Delete the old one, scan, wait for the new one, read it:
+
+```bash
+adb shell run-as net.silentpixel.unhook --user 11 rm -f files/last-scan.txt   # --user 0 on the Motorola
+adb shell input tap 297 804                                                  # Scan (the Motorola: 293 727)
+until adb shell run-as net.silentpixel.unhook --user 11 ls files/last-scan.txt 2>/dev/null | grep -q last; do sleep 1; done
+adb shell run-as net.silentpixel.unhook --user 11 cat files/last-scan.txt | tr -d '\r' > "$SCRATCH/report.txt"
+awk '/^CHECKLIST|^OTHER APPS/{on=1;next} /^[A-Z]/{on=0} on{s+=$1;n++} END{print s" points over "n" items"}' "$SCRATCH/report.txt"
+```
+
+The points must equal the `score` line, and each `PLAY SERVICES` count its rows. It lists the
+phone's apps: keep copies in the scratchpad only. It says nothing about how the screen looks, so
+the screens a change touches are still looked at in both themes.
 
 - Total packages for the user: `adb shell pm list packages --user 11 | wc -l`. It must equal the
   scan's count. ColorOS leaves `com.coloros.phonemanager` and `com.coloros.safecenter` out of the
