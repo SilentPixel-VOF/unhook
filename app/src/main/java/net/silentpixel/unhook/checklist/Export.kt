@@ -264,6 +264,9 @@ private fun useText(use: GoogleUse): String =
         GoogleUse.MEASUREMENT ->
             "contains Google's measurement of how the app is used; not something the app " +
                 "needs to work"
+        GoogleUse.APP_SET_ID ->
+            "can read the app set ID, which Google gives all the apps of one company on a " +
+                "phone; not something the app needs to work"
     }
 
 private fun markText(evidence: UseEvidence): String =

@@ -6,6 +6,21 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · The app set ID is a use of its own that the app does not need to work.** The
+  user asked for it to be taught to the verdict, the one unknown part the Oppo showed that could
+  be settled on that phone. The app set ID is a number Play services gives all the apps of one
+  company on a phone, for their analytics and fraud checks; Google's ads and measurement
+  libraries bring it along. It gets its own `GoogleUse.APP_SET_ID` with reach "nothing", marked
+  by classes under `com.google.android.gms.appset.` and `.internal.appset.`, and a sentence of its
+  own rather than being counted as ads: the ads sentence speaks of ads and the advertising ID, and
+  an app can hold the app set ID without either. The sentence was written by Claude and is not
+  yet read by the user: "Can read the app set ID, which Google gives all the apps of one company
+  on a phone; not something the app needs to work". On the Oppo Lock Screen Magazine went from
+  "cannot tell" to "no sign" (its ads, measurement and app set ID all need nothing), and Phone
+  Manager and My Files show the line beside their other uses; 10 apps: 1 may not work, 6 parts,
+  1 no sign, 2 cannot tell. Points unchanged at 148, both themes looked at. Not run on the
+  Motorola, where apps with ads were at "cannot tell" for the same reason and may move.
+
 - **2026-09-30 · In the Play services verdict, renamed code is said once, and a part and its
   `internal` package are one part.** Two things the run on the Oppo showed. OplusExSystemService
   got three "a part of Google Play services that Unhook does not know" lines, for
@@ -363,6 +378,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Manifest check**: any permission outside the reviewed list fails hook and CI; seen catching an ads SDK's 8 permissions (2026-09-30).
 - **Gradle gates**: ktfmt through Spotless, Lint with warnings as errors, unit tests; hook and CI, each seen failing (2026-09-30).
 - **App scaffolded**: Kotlin and Compose, pinned wrapper, one screen, run on the test phone in both themes (2026-09-30).
 - **Spec moved in as `Planning.md`, with coverage markers** (2026-09-29).

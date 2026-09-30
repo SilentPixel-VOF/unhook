@@ -37,6 +37,11 @@ enum class GoogleUse(val reach: Reach) {
     GAMES(Reach.PART),
     ADS(Reach.NOTHING),
     MEASUREMENT(Reach.NOTHING),
+    /**
+     * The app set ID: a number Play services gives all the apps of one company on a phone, for
+     * their analytics and fraud checks. Google's ads and measurement libraries bring it along.
+     */
+    APP_SET_ID(Reach.NOTHING),
 }
 
 /** Where a use was seen. Declared in the order a finding lists them: the manifest first. */
@@ -151,6 +156,8 @@ object GoogleUses {
                 "com.google.android.gms.analytics." to GoogleUse.MEASUREMENT,
                 "com.google.android.gms.tagmanager." to GoogleUse.MEASUREMENT,
                 "com.google.android.gms.internal.gtm." to GoogleUse.MEASUREMENT,
+                "com.google.android.gms.appset." to GoogleUse.APP_SET_ID,
+                "com.google.android.gms.internal.appset." to GoogleUse.APP_SET_ID,
                 // What the base libraries bring into every app that has any of Play services.
                 "com.google.android.gms.auth.api.signin." to null,
                 "com.google.android.gms.common." to null,

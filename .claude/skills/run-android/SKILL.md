@@ -116,8 +116,8 @@ A scan that looks right can still be wrong. Compare its counts with what Package
   with trackers and 16 Android modules. Installs and updates change these; a big jump without a
   reason is a defect to explain.
 - Play services verdicts on 2026-09-30: 10 apps in the section, 1 may not work (Phone Manager,
-  the one with `com.android.vending.CHECK_LICENSE`), 6 parts may not work and 3 cannot tell (no
-  "no sign", and that line is then not shown). The permissions
+  the one with `com.android.vending.CHECK_LICENSE`), 6 parts may not work, 1 no sign (Lock
+  Screen Magazine: ads, measurement and the app set ID) and 2 cannot tell. The permissions
   in the evidence matched each app's `requested permissions` in `dumpsys package <package>`; read
   only that block, because `install permissions` lists the whole shared user's.
 - The score was 148 points on the same day (152 before the four "leave it" apps went from 3 points

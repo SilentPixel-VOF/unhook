@@ -121,6 +121,27 @@ class GoogleUsesTest {
     }
 
     @Test
+    fun `the app set ID is a use that the app does not need, so it leaves no sign`() {
+        // What the first test phone's Lock Screen Magazine contains besides its ads.
+        val names =
+            arrayOf(
+                "com.google.android.gms.ads.mediation.MediationExtrasReceiver",
+                "com.google.android.gms.internal.measurement.zza",
+                "com.google.android.gms.appset.AppSet",
+                "com.google.android.gms.internal.appset.zza",
+            )
+        val found = classes(*names)
+
+        assertEquals(
+            listOf(GoogleUse.ADS, GoogleUse.MEASUREMENT, GoogleUse.APP_SET_ID),
+            found.uses.map { it.use },
+        )
+        assertEquals("com.google.android.gms.appset.AppSet", found.uses.last().name)
+        assertTrue(found.unknownParts.isEmpty())
+        assertEquals(WithoutGoogle.NO_SIGN, verdict(code(*names)))
+    }
+
+    @Test
     fun `a part that is not on the list is kept as unknown, once, with its first class`() {
         val found =
             classes(
