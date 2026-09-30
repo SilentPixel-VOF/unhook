@@ -300,7 +300,7 @@ on the board has no write-up here.
   colours to hold to WCAG 2.2 AA. Checked on the test phone (Oppo CPH1951, Android 11): installs,
   starts, no errors in logcat, text readable in light and dark.
 
-- **2026-09-30 · Published under SilentPixel, as the private repository `SilentPixel-B-V/unhook`.** The user
+- **2026-09-30 · Published under SilentPixel, as the private repository `SilentPixel-VOF/unhook`.** The user
   decided where the repository lives and, with it, who publishes the app. Private, default branch
   `main`, with `dev` as the working branch: the same shape as battery-passport, pawmeds
   (TailMeds) and silentpixel-site, all private in the same organization. Publishing under

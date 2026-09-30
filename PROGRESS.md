@@ -72,7 +72,7 @@ _Nothing yet._
 
 - **2026-09-30 · Toolchain: AGP 9.4.1 (built-in Kotlin), Kotlin 2.4.20, Compose BOM 2026.09.00, Gradle 9.8.0, compileSdk and targetSdk 37, minSdk 26**, the newest stable releases; emoji2's initializer is removed because it loads fonts from Play Services.
 
-- **2026-09-30 · Published under SilentPixel, as the private repository `SilentPixel-B-V/unhook`** like its siblings, so the unregistered-company rule applies. Toolchains get installed in a later session in this folder.
+- **2026-09-30 · Published under SilentPixel, as the private repository `SilentPixel-VOF/unhook`** like its siblings, so the unregistered-company rule applies. Toolchains get installed in a later session in this folder.
 
 - **2026-09-29 · The repository starts from the siblings' practices, before any code**: spec in `Planning.md`, a checked board, the em dash rule, a hook and a one-job CI on `main` and pull requests. Stack gates land with the scaffold.
 
