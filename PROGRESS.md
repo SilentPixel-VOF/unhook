@@ -24,7 +24,7 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 
 - [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs`, check on the phone.
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
-- [ ] **Play services verdict, open ends**: three sentences accepted "for now" that could be plainer (Play Integrity, Google sign-in, "cannot tell"); parts not yet marked because no phone showed them (FIDO, other ML Kit parts). On the two phones nothing is unknown now, apart from the Oppo's renamed code and Photos backup.
+- [ ] **Play services verdict, open ends**: parts not yet marked because no phone showed them (FIDO, other ML Kit parts). On the two phones nothing is unknown now, apart from the Oppo's renamed code and Photos backup.
 - [ ] **New wording to read**, all written by Claude and shipped unread: the note on apps left out of a phone's list; the evidence lines for renamed code, the app set ID, ML Kit (two), Mobile Vision and Cronet (two), and for a replacement's push service; the Play Store section heading, the other apps' intro and the reason "relies on the Play Store".
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
 - [ ] **Cards still open** (`docs/cards-draft.md`): a few sentences on the Messages, Phone and Contacts cards shipped on acceptance but were not seen on a phone; six apps at "No advice yet" (33 on the Motorola).
@@ -55,6 +55,8 @@ _Nothing yet._
 
 ## 📝 Notes & Decisions
 
+- **2026-09-30 · The user chose plainer wording for three verdict sentences**: Play Integrity, Google sign-in, and "Uses Google Play services for something Unhook does not recognise" in place of "Unhook cannot tell what it needs Google for".
+
 - **2026-09-30 · An app that declares a push service of its own (a permission ending `.c2dm.permission.SEND`) is a replacement for Play services, whatever its name**, as ReVanced's GmsCore; Cronet from Play services is a part unless the app has its own, account tokens are sign-in, clearcut is measurement.
 
 - **2026-09-30 · ML Kit barcode scanning with the model inside the app needs nothing; with the model from Play services, or through Mobile Vision, a part may not work.** Checked against the libraries on Google's Maven: the bundled library always brings the downloading one, so only the bundled package decides.
@@ -76,8 +78,6 @@ _Nothing yet._
 - **2026-09-30 · A second phone added 53 certificates (92 now), and an app installed under `/apex/` counts as part of an Android module.** On the Motorola the first scan showed Messages, Phone and some thirty more Google apps as other companies' apps; a certificate is added only from a preinstalled or Play-installed `com.google` package.
 
 - **2026-09-30 · Replacement cards: one extended `replacements.json`, a second screen from saved state and a `BackHandler`, `https` links through the browser with the address shown, a Settings button on every card.** Apps without a swap get a reviewed "can be disabled", "leave it" (1 point, amending the scoring below) or "do this last"; unreviewed ones say "No advice yet". Text ships only after the user's review.
-
-- **2026-09-30 · The score is a plain sum of points per app, and the checklist sorts by points over effort.** Defaults 10 or 8, core services 8, listed Google apps 6, others 3, trackers up to 4, disabled 0; effort from a small bundled replacement set, reviewed by the user; no usage data, no new permission.
 
 ## 🧹 How to update this board
 

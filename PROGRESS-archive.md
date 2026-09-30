@@ -6,6 +6,16 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · Plainer wording for three verdict sentences, chosen by the user.** The three
+  that were accepted "for now" when the verdict was built. Claude drafted a plainer version of
+  each beside the current one, and the user chose all three drafts: Play Integrity is "Checks
+  with Google that the phone and the app have not been changed (Play Integrity); features that
+  rely on this check may not work"; Google sign-in is "Lets you sign in with your Google account;
+  that sign-in may not work"; the verdict once called "Unhook cannot tell what it needs Google
+  for" is "Uses Google Play services for something Unhook does not recognise". The rule behind
+  each is unchanged. The screen's strings and the export's own wording changed together; seen on
+  the Oppo in both themes (the verdict line; the other two show on the Motorola only).
+
 - **2026-09-30 · Replacements under a name of their own, and the last unknown parts on the
   Motorola.** Three open ends of the verdict, taken together. ReVanced's GmsCore
   (`app.revanced.android.gms`) was listed as an app that uses Play services, with 4 points for

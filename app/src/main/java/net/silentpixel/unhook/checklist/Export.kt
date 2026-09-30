@@ -242,7 +242,8 @@ private fun withoutGoogleText(verdict: WithoutGoogle): String =
         WithoutGoogle.MAY_NOT_WORK -> "may not work"
         WithoutGoogle.PARTS_MAY_NOT_WORK -> "parts may not work"
         WithoutGoogle.NO_SIGN -> "no sign that it needs Google to work"
-        WithoutGoogle.CANNOT_TELL -> "Unhook cannot tell what it needs Google for"
+        WithoutGoogle.CANNOT_TELL ->
+            "uses Google Play services for something Unhook does not recognise"
     }
 
 private fun useText(use: GoogleUse): String =
@@ -251,12 +252,12 @@ private fun useText(use: GoogleUse): String =
             "can check with the Play Store that it was installed or bought there, and may " +
                 "refuse to start without an answer"
         GoogleUse.INTEGRITY ->
-            "can ask Google whether the phone and the app are unmodified (Play Integrity); " +
-                "what it guards that way may not work"
+            "checks with Google that the phone and the app have not been changed (Play " +
+                "Integrity); features that rely on this check may not work"
         GoogleUse.PUSH ->
             "can get push messages through Google; notifications may come late or not at all"
         GoogleUse.MAPS -> "can show Google's maps inside the app; they may not load"
-        GoogleUse.SIGN_IN -> "contains signing in with a Google account; that may not work"
+        GoogleUse.SIGN_IN -> "lets you sign in with your Google account; that sign-in may not work"
         GoogleUse.LOCATION ->
             "can ask Google Play services for the phone's location; finding your location may " +
                 "not work"

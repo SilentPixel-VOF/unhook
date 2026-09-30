@@ -192,7 +192,11 @@ class ExportTest {
 
         val text = export(apps = listOf(unknown))
 
-        assertTrue(text, "  Without Google: Unhook cannot tell what it needs Google for\n" in text)
+        assertTrue(
+            text,
+            "  Without Google: uses Google Play services for something Unhook does not recognise\n" in
+                text,
+        )
         assertTrue(
             text,
             "  Evidence: contains a part of Google Play services that Unhook does not know " +
