@@ -53,6 +53,8 @@ matter:
   Brave and the keyboard FUTO, so nothing scores 10. Then 407 over 166 items, once an app that
   relies on the Play Store alone was listed (the Pydroid repository plugin, 1 point), and 403 over
   165 once ReVanced's GmsCore (4 points for "trackers") became a replacement.
+  Then 410 over 165 with the 33 cards of 2026-09-30: seven apps with a new swap went from 3
+  points to 6, seven "leave it" apps from 3 to 1; only Android Developer Verifier has no advice.
 - Android 16 gives the app all 542 packages, so there is no note on left-out apps.
 - **Play services verdicts on 2026-09-30:** 132 apps in the section: 14 may not work, 101 parts
   may not work, 17 no sign, none cannot tell (the lines under the section's intro must add up to
