@@ -34,6 +34,7 @@ import net.silentpixel.unhook.scan.PlayServicesFinding
 import net.silentpixel.unhook.scan.ScanResult
 import net.silentpixel.unhook.scan.ScanState
 import net.silentpixel.unhook.scan.Signer
+import net.silentpixel.unhook.scan.TrackerFinding
 import net.silentpixel.unhook.ui.theme.UnhookTheme
 
 @Composable
@@ -131,12 +132,31 @@ private fun Results(result: ScanResult, onScan: () -> Unit, modifier: Modifier =
             PlayServicesRow(it)
         }
 
-        item { SectionHeading(stringResource(R.string.section_trackers)) }
-        item {
-            Text(
-                stringResource(R.string.trackers_not_checked),
-                style = MaterialTheme.typography.bodyMedium,
-            )
+        if (result.trackersChecked) {
+            section(
+                title = R.string.section_trackers,
+                count = result.trackerApps.size,
+                findings = result.trackerApps,
+                key = { "t:" + it.app.packageName },
+            ) {
+                TrackerRow(it)
+            }
+            // The Exodus data is under the Open Database License, which asks for this notice
+            // wherever results made with it are shown.
+            item {
+                Text(
+                    stringResource(R.string.trackers_attribution),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+        } else {
+            item { SectionHeading(stringResource(R.string.section_trackers)) }
+            item {
+                Text(
+                    stringResource(R.string.trackers_no_data),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
         }
 
         if (result.googleReplacements.isNotEmpty()) {
@@ -150,8 +170,32 @@ private fun Results(result: ScanResult, onScan: () -> Unit, modifier: Modifier =
             }
         }
 
+        item { HorizontalDivider() }
+        if (result.codeNotInApk > 0) {
+            item {
+                Text(
+                    pluralStringResource(
+                        R.plurals.code_not_in_apk_note,
+                        result.codeNotInApk,
+                        result.codeNotInApk,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
+        if (result.codeUnreadable > 0) {
+            item {
+                Text(
+                    pluralStringResource(
+                        R.plurals.code_unreadable_note,
+                        result.codeUnreadable,
+                        result.codeUnreadable,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
         if (result.androidModules.isNotEmpty()) {
-            item { HorizontalDivider() }
             item {
                 Text(
                     pluralStringResource(
@@ -233,7 +277,22 @@ private fun GoogleAppRow(finding: GoogleAppFinding) {
 private fun PlayServicesRow(finding: PlayServicesFinding) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         AppHeader(finding.app)
-        Evidence(stringResource(R.string.evidence_play_services_meta, finding.declaredVersion))
+        finding.declaredVersion?.let {
+            Evidence(stringResource(R.string.evidence_play_services_meta, it))
+        }
+        finding.className?.let {
+            Evidence(stringResource(R.string.evidence_play_services_code, it))
+        }
+    }
+}
+
+@Composable
+private fun TrackerRow(finding: TrackerFinding) {
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        AppHeader(finding.app)
+        for (match in finding.trackers) {
+            Evidence(stringResource(R.string.evidence_tracker, match.tracker.name, match.className))
+        }
     }
 }
 
@@ -286,8 +345,12 @@ private fun ResultsPreview() {
                     )
                 ),
             playServicesApps = emptyList(),
+            trackerApps = emptyList(),
             androidModules = listOf(gmail),
             googleReplacements = emptyList(),
+            codeNotInApk = 3,
+            codeUnreadable = 0,
+            trackersChecked = false,
         )
     UnhookTheme { ScanScreen(ScanState.Done(result), onScan = {}) }
 }

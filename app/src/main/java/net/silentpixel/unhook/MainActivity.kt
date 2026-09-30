@@ -10,8 +10,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import net.silentpixel.unhook.scan.AndroidPackageSource
+import net.silentpixel.unhook.scan.CodeInspector
 import net.silentpixel.unhook.scan.GoogleCertificates
+import net.silentpixel.unhook.scan.GoogleTrackers
 import net.silentpixel.unhook.scan.ScanViewModel
+import net.silentpixel.unhook.scan.SignatureMatcher
 import net.silentpixel.unhook.ui.ScanScreen
 import net.silentpixel.unhook.ui.theme.UnhookTheme
 
@@ -19,17 +22,26 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // The tracker data can be missing from a build (it waits on Exodus' list); the scan then
+        // still reads code for Play services, and says trackers were not checked.
+        val trackersBundled = assets.list("").orEmpty().contains(GoogleTrackers.ASSET)
         val factory = viewModelFactory {
             initializer {
                 ScanViewModel(
-                    source = AndroidPackageSource(applicationContext.packageManager),
+                    source =
+                        AndroidPackageSource(applicationContext.packageManager, packageName) {
+                            val trackers =
+                                if (trackersBundled) {
+                                    GoogleTrackers.parse(asset(GoogleTrackers.ASSET)).trackers
+                                } else {
+                                    emptyList()
+                                }
+                            CodeInspector(SignatureMatcher(trackers))
+                        },
                     loadCertificates = {
-                        GoogleCertificates.parse(
-                            assets.open(GoogleCertificates.ASSET).bufferedReader().use {
-                                it.readText()
-                            }
-                        )
+                        GoogleCertificates.parse(asset(GoogleCertificates.ASSET))
                     },
+                    trackersBundled = trackersBundled,
                 )
             }
         }
@@ -41,4 +53,7 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    private fun asset(name: String): String =
+        assets.open(name).bufferedReader().use { it.readText() }
 }

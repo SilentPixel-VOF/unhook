@@ -28,6 +28,8 @@ sealed interface ScanState {
 class ScanViewModel(
     private val source: PackageSource,
     private val loadCertificates: () -> GoogleCertificates,
+    /** Whether this build carries tracker data (`assets/google-trackers.json`). */
+    private val trackersBundled: Boolean,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
@@ -42,10 +44,11 @@ class ScanViewModel(
                 try {
                     val result =
                         withContext(dispatcher) {
-                            val classifier = Classifier(loadCertificates())
-                            val apps = source.load { done, total ->
-                                _state.value = ScanState.Running(done, total)
-                            }
+                            val classifier = Classifier(loadCertificates(), trackersBundled)
+                            val apps =
+                                source.load(readCode = classifier::shouldReadCode) { done, total ->
+                                    _state.value = ScanState.Running(done, total)
+                                }
                             classifier.classify(apps)
                         }
                     ScanState.Done(result)

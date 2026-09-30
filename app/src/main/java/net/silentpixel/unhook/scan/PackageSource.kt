@@ -8,29 +8,77 @@ import java.io.ByteArrayInputStream
 import java.security.MessageDigest
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicInteger
 
 /** Where the scan gets its list of installed apps. An interface so the rules can be tested. */
 fun interface PackageSource {
-    /** Reads every installed app, calling [onProgress] with (done, total) as it goes. */
-    fun load(onProgress: (done: Int, total: Int) -> Unit): List<InstalledApp>
+    /**
+     * Reads every installed app, calling [onProgress] with (done, total) as it goes. An app's code
+     * is read only where [readCode] says so: reading code is the slow part.
+     */
+    fun load(
+        readCode: (InstalledApp) -> Boolean,
+        onProgress: (done: Int, total: Int) -> Unit,
+    ): List<InstalledApp>
 }
 
 /**
- * Reads the installed apps from Android's PackageManager. Blocking: call it off the main thread.
+ * Reads the installed apps from Android's PackageManager, and their code through the inspector
+ * [codeInspector] makes on first use. Blocking: call it off the main thread.
  */
-class AndroidPackageSource(private val packageManager: PackageManager) : PackageSource {
+class AndroidPackageSource(
+    private val packageManager: PackageManager,
+    /** This app's own package: its code holds no trackers, and reading it would prove nothing. */
+    private val ownPackage: String,
+    codeInspector: () -> CodeInspector,
+) : PackageSource {
 
-    override fun load(onProgress: (done: Int, total: Int) -> Unit): List<InstalledApp> {
+    private val inspector by lazy(codeInspector)
+
+    override fun load(
+        readCode: (InstalledApp) -> Boolean,
+        onProgress: (done: Int, total: Int) -> Unit,
+    ): List<InstalledApp> {
         // Every package installed for this user, system apps included. Apps a user removed with
         // `pm uninstall --user` are left out: to this user they are gone.
         val packages = packageManager.getInstalledPackages(0)
         val modules = androidModules()
         val total = packages.size
-        return packages.mapIndexedNotNull { index, info ->
-            val app = runCatching { describe(info.packageName, modules) }.getOrNull()
-            onProgress(index + 1, total)
-            app
+        val done = AtomicInteger()
+
+        // Reading code is about 100 ms an app, spread over all of them (measured on the test phone:
+        // 193 apps, 19 s one at a time), so a few apps are read at once. Results keep the order
+        // PackageManager gave; progress counts finished apps.
+        val pool = Executors.newFixedThreadPool(PARALLEL_READS)
+        try {
+            val results = packages.map { info ->
+                pool.submit<InstalledApp?> {
+                    try {
+                        runCatching { describe(info.packageName, modules) }
+                            .getOrNull()
+                            ?.let { app ->
+                                if (app.packageName != ownPackage && readCode(app)) {
+                                    app.copy(code = inspector.inspect(apkPaths(app)))
+                                } else {
+                                    app
+                                }
+                            }
+                    } finally {
+                        onProgress(done.incrementAndGet(), total)
+                    }
+                }
+            }
+            return results.mapNotNull { it.get() }
+        } finally {
+            pool.shutdownNow()
         }
+    }
+
+    // The base APK and any split APKs: an app's code can be spread over them.
+    private fun apkPaths(app: InstalledApp): List<String> {
+        val info = packageManager.getApplicationInfo(app.packageName, 0)
+        return listOfNotNull(info.sourceDir) + info.splitSourceDirs.orEmpty()
     }
 
     private fun describe(packageName: String, modules: Set<String>): InstalledApp? {
@@ -89,5 +137,9 @@ class AndroidPackageSource(private val packageManager: PackageManager) : Package
 
     private companion object {
         const val PLAY_SERVICES_VERSION_KEY = "com.google.android.gms.version"
+
+        // Four at a time: most of the gain, while a phone with fewer cores or little memory (each
+        // read holds one DEX file, up to tens of MB) is not swamped.
+        val PARALLEL_READS = Runtime.getRuntime().availableProcessors().coerceIn(2, 4)
     }
 }

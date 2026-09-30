@@ -36,12 +36,12 @@ class ScanViewModelTest {
         )
 
     private fun viewModel(source: PackageSource) =
-        ScanViewModel(source, ::loadCertificates, dispatcher = dispatcher)
+        ScanViewModel(source, ::loadCertificates, trackersBundled = true, dispatcher = dispatcher)
 
     @Test
     fun `starts idle and ends with the classified result`() =
         runTest(dispatcher) {
-            val vm = viewModel { onProgress ->
+            val vm = viewModel { _, onProgress ->
                 onProgress(1, 1)
                 listOf(gmail)
             }
@@ -60,7 +60,7 @@ class ScanViewModelTest {
         runTest(dispatcher) {
             val seen = mutableListOf<ScanState>()
             lateinit var vm: ScanViewModel
-            vm = viewModel { onProgress ->
+            vm = viewModel { _, onProgress ->
                 onProgress(1, 2)
                 seen += vm.state.value
                 onProgress(2, 2)
@@ -78,7 +78,7 @@ class ScanViewModelTest {
     fun `a failing scan ends in Failed with the reason, and can be retried`() =
         runTest(dispatcher) {
             var fail = true
-            val vm = viewModel {
+            val vm = viewModel { _, _ ->
                 if (fail) throw SecurityException("refused by PackageManager")
                 listOf(gmail)
             }
@@ -97,7 +97,7 @@ class ScanViewModelTest {
     fun `a second tap while running does not start a second scan`() =
         runTest(dispatcher) {
             var loads = 0
-            val vm = viewModel {
+            val vm = viewModel { _, _ ->
                 loads++
                 listOf(gmail)
             }

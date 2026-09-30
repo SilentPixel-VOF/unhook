@@ -22,6 +22,8 @@ data class InstalledApp(
     val signers: List<Signer>,
     /** The `com.google.android.gms.version` value the app's manifest declares, if any. */
     val playServicesVersion: String?,
+    /** What reading the app's code found; null when the scan did not read it. */
+    val code: CodeEvidence? = null,
 )
 
 data class Signer(

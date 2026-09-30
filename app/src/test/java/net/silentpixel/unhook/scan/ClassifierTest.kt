@@ -14,7 +14,7 @@ class ClassifierTest {
     private val oem = "51a5f57d548922c625d498ca33ff5ba1457325ea29e64f2be3414c31382847a4"
     private val someDeveloper = "00".repeat(32)
 
-    private val classifier = Classifier(loadCertificates())
+    private val classifier = Classifier(loadCertificates(), trackersChecked = true)
 
     private fun app(
         packageName: String,
@@ -143,5 +143,99 @@ class ClassifierTest {
         assertTrue(result.playServicesApps.isEmpty())
         assertTrue(result.androidModules.isEmpty())
         assertTrue(result.googleReplacements.isEmpty())
+        assertTrue(result.trackerApps.isEmpty())
+    }
+
+    // Tracker and code rules.
+
+    private val analytics =
+        Tracker(49, "Google Firebase Analytics", "com.google.firebase.analytics.", "", "test")
+
+    private fun withCode(
+        app: InstalledApp,
+        status: CodeStatus = CodeStatus.READ,
+        trackers: List<TrackerMatch> = emptyList(),
+        playServicesClass: String? = null,
+    ) = app.copy(code = CodeEvidence(status, trackers, playServicesClass))
+
+    @Test
+    fun `someone else's app with a tracker's code is listed with the class as evidence`() {
+        val match = TrackerMatch(analytics, "com.google.firebase.analytics.FirebaseAnalytics")
+        val result =
+            classifier.classify(
+                listOf(withCode(app("com.example.game", someDeveloper), trackers = listOf(match)))
+            )
+
+        assertEquals(listOf(match), result.trackerApps.single().trackers)
+    }
+
+    @Test
+    fun `Play services code alone puts an app in the Play services section, with the class`() {
+        val result =
+            classifier.classify(
+                listOf(
+                    withCode(
+                        app("com.example.maps", someDeveloper),
+                        playServicesClass = "com.google.android.gms.maps.MapView",
+                    )
+                )
+            )
+
+        val finding = result.playServicesApps.single()
+        assertEquals("com.google.android.gms.maps.MapView", finding.className)
+        assertEquals(null, finding.declaredVersion)
+    }
+
+    @Test
+    fun `an app can both use Play services and carry trackers`() {
+        val match = TrackerMatch(analytics, "com.google.firebase.analytics.FirebaseAnalytics")
+        val result =
+            classifier.classify(
+                listOf(
+                    withCode(
+                        app("com.example.shop", someDeveloper, playServices = "12451000"),
+                        trackers = listOf(match),
+                    )
+                )
+            )
+
+        assertEquals(1, result.playServicesApps.size)
+        assertEquals(1, result.trackerApps.size)
+    }
+
+    @Test
+    fun `Google's own apps are not read for trackers, nor are packages without code`() {
+        assertEquals(false, classifier.shouldReadCode(app("com.google.android.gm", googleOriginal)))
+        assertEquals(
+            false,
+            classifier.shouldReadCode(app("com.example.overlay", oem).copy(hasCode = false)),
+        )
+        assertEquals(true, classifier.shouldReadCode(app("com.example.game", someDeveloper)))
+    }
+
+    @Test
+    fun `apps whose code could not be read are counted, not passed off as clean`() {
+        val result =
+            classifier.classify(
+                listOf(
+                    withCode(app("com.example.a", someDeveloper), status = CodeStatus.NO_DEX),
+                    withCode(app("com.example.b", someDeveloper), status = CodeStatus.NO_DEX),
+                    withCode(app("com.example.c", someDeveloper), status = CodeStatus.UNREADABLE),
+                    withCode(app("com.example.d", someDeveloper)),
+                )
+            )
+
+        assertEquals(2, result.codeNotInApk)
+        assertEquals(1, result.codeUnreadable)
+    }
+
+    @Test
+    fun `without tracker data the result says trackers were not checked, not that none were found`() {
+        val result =
+            Classifier(loadCertificates(), trackersChecked = false)
+                .classify(listOf(app("com.example.game", someDeveloper)))
+
+        assertEquals(false, result.trackersChecked)
+        assertTrue(result.trackerApps.isEmpty())
     }
 }

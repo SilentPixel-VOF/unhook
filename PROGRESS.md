@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The scan runs on the test phone: Google apps by certificate and apps declaring Play services, with evidence; trackers not yet. Gates run in the hook and CI. Next: the licence decision, then the tracker scan._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The scan runs on the test phone: Google apps by certificate, Play services by manifest and by code, with evidence. Gates run in the hook and CI. Tracker scan built, waiting only for the Exodus data. Next: bundle it, then the checklist._
 
 ---
 
@@ -22,7 +22,9 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The s
 
 ### MVP (`Planning.md`, "MVP scope")
 
-- [ ] **Detection, the rest**: Play Services classes in app code (with the tracker scan, one DEX pass), Google trackers from the Exodus signatures (waits on the licence decision), each with its evidence.
+- [ ] **Bundle the Exodus tracker list**: Exodus and the archived copy (web.archive.org, 2026-03-06 snapshot) were unreachable on 2026-09-30. Save `/api/trackers`, run `scripts/build-google-trackers.mjs`, un-ignore `GoogleTrackersTest`, check on the phone.
+- [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
+- [ ] **Play services verdict per app** ("will break", "partly", "fine"): the evidence is in; the rule is not.
 - [ ] **Certificate list coverage**: read the list again on an Android 13+ phone and a Pixel; Google apps signed with a certificate not yet listed are missed silently.
 - [ ] **Score and checklist**: weights, sorted by impact over effort, rescans tick items off.
 - [ ] **Replacement cards**: 2 to 3 alternatives, why, migration steps, how to disable what cannot be uninstalled; the bundled database with review dates.
@@ -39,6 +41,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Tracker scan**: own DEX reader, Exodus signatures with class evidence, Play services in code, 12 s for 304 apps; "not checked" until the data lands (2026-09-30).
 - **Scan**: every installed app including system apps, off the main thread, Google apps and Play services buckets with evidence, 19 unit tests; run on the test phone in both themes (2026-09-30).
 - **Manifest check**: any permission outside the reviewed list fails hook and CI; seen catching an ads SDK's 8 permissions (2026-09-30).
 - **Gradle gates**: ktfmt through Spotless, Lint with warnings as errors, unit tests; hook and CI, each seen failing (2026-09-30).
@@ -47,6 +50,8 @@ _Nothing yet._
 - **Quality foundation from the siblings**: `CLAUDE.md`, the board, em dash and board checks, pre-commit hook, CI (2026-09-29).
 
 ## 📝 Notes & Decisions
+
+- **2026-09-30 · Trackers: Exodus' list under the ODbL, read by our own DEX reader, Google's by website domain.** Data only from Exodus' endpoint (directly or archived), never a third party's copy; signature-less entries left out.
 
 - **2026-09-30 · Google apps are found by signing certificate, never by name alone**, against 39 certificates read from the test phone; Google-signed Android modules are set apart, and microG under Google's package names is a replacement. The scan is a ViewModel coroutine, not WorkManager.
 

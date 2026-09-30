@@ -5,8 +5,10 @@ data class ScanResult(
     val appCount: Int,
     /** Signed with a certificate Google signs its apps with. */
     val googleApps: List<GoogleAppFinding>,
-    /** Not Google's own, but the manifest declares a Google Play services version. */
+    /** Not Google's own, but its manifest declares Play services or its code contains them. */
     val playServicesApps: List<PlayServicesFinding>,
+    /** Not Google's own, but its code contains one or more of Google's trackers. */
+    val trackerApps: List<TrackerFinding>,
     /**
      * Google-signed parts of Android itself (network stack, permission controller and the like).
      * Not something to swap: they go only with a different operating system.
@@ -17,32 +19,60 @@ data class ScanResult(
      * signed by Google: a replacement such as microG.
      */
     val googleReplacements: List<InstalledApp>,
+    /** Apps whose code was looked for but not there: compiled into the system image. */
+    val codeNotInApk: Int,
+    /** Apps whose code could only partly be read, or not at all. */
+    val codeUnreadable: Int,
+    /**
+     * False when this build carries no tracker data: then an empty [trackerApps] means "not
+     * checked", never "none found".
+     */
+    val trackersChecked: Boolean,
 )
 
 data class GoogleAppFinding(val app: InstalledApp, val certificate: GoogleCertificate)
 
-data class PlayServicesFinding(val app: InstalledApp, val declaredVersion: String)
+/** At least one of [declaredVersion] (from the manifest) and [className] (from the code) is set. */
+data class PlayServicesFinding(
+    val app: InstalledApp,
+    val declaredVersion: String?,
+    val className: String?,
+)
+
+data class TrackerFinding(val app: InstalledApp, val trackers: List<TrackerMatch>)
 
 /**
  * Sorts installed apps into findings. Pure: everything it knows arrives as arguments, so every rule
  * has a test (ClassifierTest).
  */
-class Classifier(private val certificates: GoogleCertificates) {
+class Classifier(
+    private val certificates: GoogleCertificates,
+    private val trackersChecked: Boolean,
+) {
 
     fun classify(apps: List<InstalledApp>): ScanResult {
         val googleApps = mutableListOf<GoogleAppFinding>()
         val playServicesApps = mutableListOf<PlayServicesFinding>()
         val androidModules = mutableListOf<InstalledApp>()
         val replacements = mutableListOf<InstalledApp>()
+        val trackerApps = mutableListOf<TrackerFinding>()
 
         for (app in apps) {
-            val certificate = app.signers.firstNotNullOfOrNull { certificates.find(it.sha256) }
+            val certificate = googleCertificate(app)
             when {
                 certificate != null && isAndroidModule(app) -> androidModules += app
                 certificate != null -> googleApps += GoogleAppFinding(app, certificate)
                 app.packageName in GOOGLE_CORE_PACKAGES -> replacements += app
-                app.playServicesVersion != null ->
-                    playServicesApps += PlayServicesFinding(app, app.playServicesVersion)
+                else -> {
+                    // Someone else's app: it can both use Play services and carry trackers.
+                    val playServicesClass = app.code?.playServicesClass
+                    if (app.playServicesVersion != null || playServicesClass != null) {
+                        playServicesApps +=
+                            PlayServicesFinding(app, app.playServicesVersion, playServicesClass)
+                    }
+                    val trackers = app.code?.trackers.orEmpty()
+                    if (trackers.isNotEmpty()) trackerApps += TrackerFinding(app, trackers)
+                }
             }
         }
 
@@ -52,8 +82,22 @@ class Classifier(private val certificates: GoogleCertificates) {
             playServicesApps = playServicesApps.sortedBy { it.app.label.lowercase() },
             androidModules = androidModules.sortedBy { it.packageName },
             googleReplacements = replacements.sortedBy { it.packageName },
+            trackerApps = trackerApps.sortedBy { it.app.label.lowercase() },
+            codeNotInApk = apps.count { it.code?.status == CodeStatus.NO_DEX },
+            codeUnreadable = apps.count { it.code?.status == CodeStatus.UNREADABLE },
+            trackersChecked = trackersChecked,
         )
     }
+
+    /**
+     * Whether the scan should read this app's code for trackers. Not for Google's own apps, which
+     * are listed as Google apps already (and whose code is the largest on the phone), nor for
+     * packages without code.
+     */
+    fun shouldReadCode(app: InstalledApp): Boolean = app.hasCode && googleCertificate(app) == null
+
+    private fun googleCertificate(app: InstalledApp): GoogleCertificate? =
+        app.signers.firstNotNullOfOrNull { certificates.find(it.sha256) }
 
     // Android names its modules when asked, but refuses a secondary user or a work profile on
     // Android 11 (seen on the test phone). The name list is the fallback, and it only ever applies

@@ -17,6 +17,7 @@ here rather than adding a "done" paragraph.
 | A pre-commit hook moves failures before the commit | all three | `scripts/hooks/pre-commit` (2026-09-29) |
 | Lint, a formatter and unit tests gate every commit | all three (their stacks' equivalents) | Spotless with ktfmt, Lint with warnings as errors, unit tests; hook and CI (2026-09-30) |
 | CI is one short job, because minutes are shared | site and TailMeds `ci.yml` | `.github/workflows/ci.yml`, `main` and pull requests only |
+| Detection is tested against real files, both ways | product and TailMeds fixtures | DEX fixtures built by `scripts/build-dex-fixtures.mjs`, packed into APKs in the tests; clean fixtures must find nothing (2026-09-30) |
 | LF in the repository, whatever the Windows machine says | all three `.gitattributes` | `.gitattributes` (2026-09-29) |
 | Native config is read back, because templates and libraries add permissions nobody asked for | product `perms:check`, TailMeds `native:check` | `scripts/check-manifest.mjs`, hook and CI (2026-09-30) |
 | Green checks are not evidence a screen works on a phone | product `run-mobile`, TailMeds `run-android` | `.claude/skills/run-android` (2026-09-30) |
@@ -31,8 +32,6 @@ decision log does that job here). Revisit if a backend ever appears.
 
 **Tier 2: before the first release.**
 
-6. Detection tests against real APK fixtures: one app per bucket with a known answer, and a clean
-   app that must produce no finding (assert symmetrically).
 7. A licence note beside each bundled data file (Exodus signatures, the Google package list).
 8. Reproducible-build settings for F-Droid.
 

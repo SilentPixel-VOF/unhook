@@ -23,15 +23,26 @@
     <string name="section_trackers">Google trackers in other apps</string>
     <string name="section_replacements">Replacements for Google\'s core apps</string>
     <string name="none_found">None found.</string>
-    <string name="trackers_not_checked">Not checked yet. This version does not look inside apps for tracker code.</string>
+    <string name="trackers_no_data">Not checked: this version of the app has no tracker data yet.</string>
+    <string name="trackers_attribution">Tracker signatures from the Exodus Privacy tracker list (exodus-privacy.eu.org), used under the Open Database License. Finding the code of a tracker in an app shows that the tracker is included, not that it is running.</string>
 
     <string name="fact_preinstalled">Preinstalled</string>
     <string name="fact_disabled">Disabled</string>
 
     <string name="evidence_google_certificate">Signed with a Google certificate (SHA-256 %1$s)</string>
     <string name="evidence_play_services_meta">Its manifest declares Google Play services version %1$s</string>
+    <string name="evidence_play_services_code">Its code contains Google Play services (class %1$s)</string>
+    <string name="evidence_tracker">Contains %1$s (class %2$s)</string>
     <string name="evidence_replacement">Uses the package name of a Google app but is signed by someone else: %1$s (SHA-256 %2$s)</string>
 
+    <plurals name="code_not_in_apk_note">
+        <item quantity="one">The code of %1$d preinstalled app is compiled into the system image rather than kept in the app, so it could not be checked for trackers.</item>
+        <item quantity="other">The code of %1$d preinstalled apps is compiled into the system image rather than kept in the apps, so they could not be checked for trackers.</item>
+    </plurals>
+    <plurals name="code_unreadable_note">
+        <item quantity="one">%1$d app could not be read completely, so its tracker results may be incomplete.</item>
+        <item quantity="other">%1$d apps could not be read completely, so their tracker results may be incomplete.</item>
+    </plurals>
     <plurals name="android_modules_note">
         <item quantity="one">Also found: %1$d part of Android that Google builds and updates. It belongs to the operating system itself, so it is not listed as something to replace.</item>
         <item quantity="other">Also found: %1$d parts of Android that Google builds and updates, such as the network stack. They belong to the operating system itself, so they are not listed as something to replace.</item>

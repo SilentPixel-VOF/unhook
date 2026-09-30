@@ -6,6 +6,35 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · How the tracker scan works, and where its data may come from.** The user chose
+  to use Exodus Privacy's tracker list under its licence (database ODbL 1.0, entries DbCL 1.0,
+  code AGPL-3.0: read from their README and API docs). Nothing of Exodus' code is copied.
+  Class names come from our own DEX reader (`DexReader`, written from the format's documentation)
+  rather than dexlib2: the scan needs only the classes a file defines, three fixed tables, and a
+  bytecode library with Guava would be more to vet in an app whose point is being checkable. It
+  reads DEX 035 to 039, all d8 writes (039 even for API 36, tried); the newer container format
+  (041) is refused as unreadable rather than guessed at, and the screen counts such apps. Classes
+  referred to but not defined, and class names inside strings, never count (fixture-tested).
+  Signatures are matched with Exodus' meaning, a regular expression searched anywhere in a dotted
+  class name; plain ones take a fast path that finds a distinctive word first, held equal to the
+  regular expression by a test over 5,000 generated names. Which trackers are Google's is decided
+  by the website Exodus records, on a listed Google domain with its reason
+  (`scripts/build-google-trackers.mjs`): a name or signature mentioning Google decides nothing
+  (WeChat Location's signature does). Entries without a code signature (DoubleClick, Google Ads)
+  are left out: an empty pattern matches every class, and a guard in the matcher keeps it so.
+  Google-signed apps are not read (they are Google apps already, and the largest code on the
+  phone); the same pass records the first Play services class, so an app's Play services use is
+  evidenced by its code as well as its manifest. Measured on the phone: reading code costs about
+  100 ms an app across 193 apps (19 s one at a time), so four apps are read at once: 12 s for the
+  whole scan, results identical. The data could not be fetched: Exodus refused connections all
+  day, and the Internet Archive answered 429 to this machine after a few requests. A recent-looking
+  copy in a third-party GitHub project was used locally to measure speed and design the filter,
+  and deliberately not committed: the file's `_source` must name Exodus' endpoint and must not say
+  INTERIM, which `GoogleTrackersTest` checks. Until the real file lands, those tests are ignored
+  (visibly) and the app says trackers were not checked, never "none found". Seen on the phone with
+  the local copy: trackers in three of Oppo's own preinstalled apps (AdMob, Firebase Analytics,
+  Crashlytics), each with the class that matched.
+
 - **2026-09-30 · How the scan decides what is Google's.** Read on the test phone first: Chrome's
   package is `com.android.chrome` (no "google" in it), fourteen Oppo overlays carry
   `com.google.android.*` names with Oppo's certificate, and microG builds use Google's package names
