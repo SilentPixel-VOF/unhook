@@ -61,7 +61,7 @@ _Nothing yet._
 
 - **2026-09-30 · ML Kit barcode scanning with the model inside the app needs nothing; with the model from Play services, or through Mobile Vision, a part may not work.** Checked against the libraries on Google's Maven: the bundled library always brings the downloading one, so only the bundled package decides.
 
-- **2026-09-30 · An app that uses the Play Store without Play services (a licence check, Play Integrity, purchases) is listed with its verdict and weighs 1 point, "relies on the Play Store"**, the same as an app with Play services alone; amends the scoring below. Other uses without Play services list nothing.
+- **2026-09-30 · An app that uses the Play Store without Play services (a licence check, Play Integrity, purchases) is listed with its verdict and weighs 1 point, "relies on the Play Store"**, the same as an app with Play services alone; amends the scoring decision (archive, 2026-09-30). Other uses without Play services list nothing.
 
 - **2026-09-30 · The app set ID is a use of its own that the app does not need to work**, like ads and measurement, so it moves no verdict towards "may not work"; it has its own sentence rather than being called ads.
 
@@ -77,7 +77,7 @@ _Nothing yet._
 
 - **2026-09-30 · A second phone added 53 certificates (92 now), and an app installed under `/apex/` counts as part of an Android module.** On the Motorola the first scan showed Messages, Phone and some thirty more Google apps as other companies' apps; a certificate is added only from a preinstalled or Play-installed `com.google` package.
 
-- **2026-09-30 · Replacement cards: one extended `replacements.json`, a second screen from saved state and a `BackHandler`, `https` links through the browser with the address shown, a Settings button on every card.** Apps without a swap get a reviewed "can be disabled", "leave it" (1 point, amending the scoring below) or "do this last"; unreviewed ones say "No advice yet". Text ships only after the user's review.
+- **2026-09-30 · Replacement cards: one extended `replacements.json`, a second screen from saved state and a `BackHandler`, `https` links through the browser with the address shown, a Settings button on every card.** Apps without a swap get a reviewed "can be disabled", "leave it" (1 point, amending the scoring decision in the archive) or "do this last"; unreviewed ones say "No advice yet". Text ships only after the user's review.
 
 ## 🧹 How to update this board
 
