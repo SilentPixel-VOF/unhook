@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The scan runs on the test phone: Google apps by certificate, Play services by manifest and by code, with evidence. Gates run in the hook and CI. Trackers from the Exodus list (7 Google trackers) found with evidence. Next: the score and the checklist._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The scan finds Google apps, Play services use and Google trackers, each with evidence. The score (152 points on the test phone) and the checklist are in, with progress kept between scans. Gates run in the hook and CI. Next: the replacement cards._
 
 ---
 
@@ -18,6 +18,7 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The s
 ### Decisions for the user
 
 - [ ] **Open source from day one, or not.** `Planning.md` recommends it for trust; the repository stays private until this is decided.
+- [ ] **Review the replacement set**: 13 drafted entries in `assets/replacements.json` (swap names, effort bands) are published claims and carry a review date nobody but Claude stands behind yet.
 - [ ] **Partner with Plexus or Exodus**, or build overlapping data. Checked 2026-09-30: Exodus' tracker data is ODbL 1.0 (entries DbCL 1.0), code AGPL-3.0. Bundling a filtered copy needs attribution and that file under ODbL, not an open-source app; their code is not copied.
 
 ### MVP (`Planning.md`, "MVP scope")
@@ -26,7 +27,6 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The s
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
 - [ ] **Play services verdict per app** ("will break", "partly", "fine"): the evidence is in; the rule is not.
 - [ ] **Certificate list coverage**: read the list again on an Android 13+ phone and a Pixel; Google apps signed with a certificate not yet listed are missed silently.
-- [ ] **Score and checklist**: weights, sorted by impact over effort, rescans tick items off.
 - [ ] **Replacement cards**: 2 to 3 alternatives, why, migration steps, how to disable what cannot be uninstalled; the bundled database with review dates.
 - [ ] **Account step, progress over time, export as text.**
 - [ ] **F-Droid release** (reproducible build, metadata that matches the app).
@@ -41,6 +41,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Score and checklist**: points per app, Google apps ordered by points over effort, Room keeps scans, a rescan ticks items off; run on the test phone in both themes (2026-09-30).
 - **Exodus tracker list bundled**: 7 Google trackers from the live endpoint (2026-09-30 01:10 GMT); data tests on, and now re-run when a data file changes (2026-09-30).
 - **Tracker scan**: own DEX reader, Exodus signatures with class evidence, Play services in code, 12 s for 304 apps; "not checked" until the data lands (2026-09-30).
 - **Scan**: every installed app including system apps, off the main thread, Google apps and Play services buckets with evidence, 19 unit tests; run on the test phone in both themes (2026-09-30).
@@ -51,6 +52,8 @@ _Nothing yet._
 - **Quality foundation from the siblings**: `CLAUDE.md`, the board, em dash and board checks, pre-commit hook, CI (2026-09-29).
 
 ## 📝 Notes & Decisions
+
+- **2026-09-30 · The score is a plain sum of points per app, and the checklist sorts by points over effort.** Defaults 10 or 8, core services 8, listed Google apps 6, others 3, trackers up to 4, disabled 0; effort from a small bundled replacement set; no usage data, no new permission.
 
 - **2026-09-30 · Trackers: Exodus' list under the ODbL, read by our own DEX reader, Google's by website domain.** Data only from Exodus' endpoint (directly or archived), never a third party's copy; signature-less entries left out.
 

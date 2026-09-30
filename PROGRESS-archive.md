@@ -6,6 +6,31 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · How the footprint score and the checklist are weighted.** The user decided four
+  things. Impact is points per app, from a fact the scan can show: a Google app that is the default
+  keyboard or browser 10; the default launcher, SMS or phone app 8; Play services, the Services
+  Framework, the Play Store and the Google app 8; a Google app in the replacement set 6; any other
+  enabled Google app 3; another company's app 2 per Google tracker up to 4, 1 when its only tracker
+  is Crashlytics, 1 when it only uses Play services; anything disabled, Android's modules and
+  microG 0. An app takes its highest row, never a sum. No usage data: "rarely used" would need
+  `PACKAGE_USAGE_STATS`, a new permission on the reviewed list, so the tiers and the disabled state
+  stand in for it. Effort comes from a first small bundled set, `assets/replacements.json` (13
+  Google apps, swaps by name, a review date each), in four bands with divisors 1, 2, 4 and 8:
+  5 minutes, 15 minutes, an hour, half a day. The checklist orders Google apps by points over that
+  divisor; Google apps without an entry follow by points alone and say no swap is suggested yet;
+  other companies' apps are a separate group, because there is no honest effort figure for
+  replacing someone's bank app. The score is the plain sum, lower is better, 0 at the bottom: a
+  0 to 100 scale would need an invented maximum, and then the number could not be added up from
+  the list. The default roles are read without a permission (the selected input method, who would
+  open a web link or the home screen, the default SMS and dialer packages); when no default is
+  chosen Android answers with its chooser, which counts as nobody. Progress is kept with Room
+  (2.8.5, compiled through KSP 2.3.12): a row per scan and a row per item. Nothing is ticked by
+  hand; an item is done when a later scan no longer finds it, and open again if it comes back. Room
+  merges one non-exported service and no permission into the release manifest. On the test phone:
+  152 points (Chrome and Gboard 10 each as defaults, 5 listed apps, 4 core services, 18 other Google
+  apps, 9 other apps at 16 together); disabling Keep in the test profile gave 146 and a Done entry,
+  enabling it gave 152 again. The replacement entries are drafts until the user has reviewed them.
+
 - **2026-09-30 · How the tracker scan works, and where its data may come from.** The user chose
   to use Exodus Privacy's tracker list under its licence (database ODbL 1.0, entries DbCL 1.0,
   code AGPL-3.0: read from their README and API docs). Nothing of Exodus' code is copied.

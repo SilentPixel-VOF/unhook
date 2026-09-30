@@ -69,6 +69,12 @@ A scan that looks right can still be wrong. Compare its counts with what Package
 - On 2026-09-30 the scan showed 304 apps, 29 Google apps, 8 apps declaring Play services and 16
   Android modules, and each matched the raw data. Installs and updates change these; a big jump
   without a reason is a defect to explain.
+- The score was 152 points on the same day, with Chrome and Gboard at 10 as the default browser and
+  keyboard. Add up the points on the checklist: they must equal the number at the top. Check the
+  defaults with `adb shell settings get --user 11 secure default_input_method` and
+  `adb shell cmd package resolve-activity --user 11 --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d http://example.com`.
+- To see an item tick off without swapping anything: `adb shell pm disable-user --user 11 <package>`,
+  scan, then `adb shell pm enable --user 11 <package>` and scan again. Always enable it again.
 - To see every package's raw facts, add a temporary `Log.i("UNHOOKDUMP", ...)` loop over
   `AndroidPackageSource.load` in `MainActivity`, read it with
   `adb logcat -d -s UNHOOKDUMP:I -v raw`, and **remove it before committing** (it writes the app
