@@ -94,7 +94,7 @@ Carried over from the siblings.
 ## Checking a change
 
 1. The hook's checks are clean (and, once the app exists, the Gradle gates).
-2. **Run it on a device.** A scan result depends on what is installed, so an emulator with a clean
+2. **Run it on a device** (the `run-android` skill has the steps and the traps). A scan result depends on what is installed, so an emulator with a clean
    image proves little: check on a stock phone with Google apps, and on a de-Googled one if at hand.
 3. **Find the problems yourself.** Walk every state of the screen you changed (no findings, one,
    hundreds, scan running, scan failed) in light and dark before saying it works. The user should

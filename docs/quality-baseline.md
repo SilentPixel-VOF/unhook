@@ -19,7 +19,7 @@ here rather than adding a "done" paragraph.
 | CI is one short job, because minutes are shared | site and TailMeds `ci.yml` | `.github/workflows/ci.yml`, `main` and pull requests only |
 | LF in the repository, whatever the Windows machine says | all three `.gitattributes` | `.gitattributes` (2026-09-29) |
 | Native config is read back, because templates and libraries add permissions nobody asked for | product `perms:check`, TailMeds `native:check` | `scripts/check-manifest.mjs`, hook and CI (2026-09-30) |
-| Green checks are not evidence a screen works on a phone | product `run-mobile`, TailMeds `run-android` | not yet: row 5 below |
+| Green checks are not evidence a screen works on a phone | product `run-mobile`, TailMeds `run-android` | `.claude/skills/run-android` (2026-09-30) |
 | WCAG 2.2 AA with a contrast test over the palette | TailMeds `tests/contrast.test.ts`, product tokens | not yet: row 4 below |
 
 **Not carried over, on purpose:** Supabase, row-level security and every database check (there is
@@ -33,7 +33,6 @@ decision log does that job here). Revisit if a backend ever appears.
 
 4. Palette tokens and a contrast test (4.5:1 text, 3:1 for icons and borders people act on), as in
    TailMeds.
-5. A `run-android` skill: install on the test phone, scan, screenshot both themes, read the logs.
 6. Detection tests against real APK fixtures: one app per bucket with a known answer, and a clean
    app that must produce no finding (assert symmetrically).
 7. A licence note beside each bundled data file (Exodus signatures, the Google package list).
