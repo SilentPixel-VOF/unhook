@@ -18,7 +18,7 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The s
 ### Decisions for the user
 
 - [ ] **Open source from day one, or not.** `Planning.md` recommends it for trust; the repository stays private until this is decided.
-- [ ] **Partner with Plexus or Exodus**, or build overlapping data. Also decides the licence of the bundled signatures.
+- [ ] **Partner with Plexus or Exodus**, or build overlapping data. Checked 2026-09-30: Exodus' tracker data is ODbL 1.0 (entries DbCL 1.0), code AGPL-3.0. Bundling a filtered copy needs attribution and that file under ODbL, not an open-source app; their code is not copied.
 
 ### MVP (`Planning.md`, "MVP scope")
 
