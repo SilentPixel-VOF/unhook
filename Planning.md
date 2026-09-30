@@ -65,7 +65,7 @@ The MVP is an Android app that scans offline, scores your "Google footprint" and
 - ✅ Tracker detection using the Exodus signature list, bundled and updated with the app
 - ⬜ Play Services dependency check per app ("will break", "partly", "fine" without Google)
 - ⬜ Account step: a to-do to review Google accounts on the phone, with a shortcut to the right Settings screen
-- ⬜ Curated replacement database with migration guides
+- ✅ Curated replacement database with migration guides
 - ⬜ Progress over time; export results as text
 
 **Non-goals for the MVP**
@@ -86,9 +86,9 @@ All four checks read data Android already exposes to an app that can see the ins
 | Google trackers | App code matched against Exodus tracker signatures ([Exodus trackers API](https://reports.exodus-privacy.eu.org/api/trackers)), filtered to Google-owned ones | Firebase Analytics, Google AdMob, Crashlytics |
 | Google system services | Presence and enabled state of Play Services, Play Store, Google app; the default keyboard, browser, launcher, SMS and phone app as Android reports them | "Gboard is your keyboard" |
 
-**Scoring:** each app gets points from a fact the scan can show, and takes its highest row: a Google app that is the default keyboard or browser 10; the default launcher, SMS or phone app 8; Play services, the Services Framework, the Play Store and the Google app 8; a Google app in the replacement database 6; any other Google app 3; another company's app 2 per Google tracker up to 4, or 1 for Crashlytics alone or Play services alone; anything disabled 0. The footprint score is the plain sum, lower is better. No usage data is read: it would need another permission. The checklist sorts Google apps by points divided by the effort band of their swap (5 minutes, 15 minutes, an hour, half a day); apps without an entry follow by points, and other companies' apps form their own group.
+**Scoring:** each app gets points from a fact the scan can show, and takes its highest row: a Google app that is the default keyboard or browser 10; the default launcher, SMS or phone app 8; Play services, the Services Framework, the Play Store and the Google app 8; a Google app with a swap in the replacement database 6; any other Google app 3, or 1 where the database says to leave it in place (Android System WebView, for one); another company's app 2 per Google tracker up to 4, or 1 for Crashlytics alone or Play services alone; anything disabled 0. The footprint score is the plain sum, lower is better. No usage data is read: it would need another permission. The checklist sorts Google apps by points divided by the effort band of their swap (5 minutes, 15 minutes, an hour, half a day); apps to disable sort with the swaps, then come the apps without an entry, Play services ("do this last") and the apps to leave in place; other companies' apps form their own group.
 
-**Replacement database:** a bundled JSON file mapping each Google app or service to 2–3 alternatives, with effort estimate, Play Store / F-Droid links and a migration guide. A first small set (`assets/replacements.json`: swap names, an effort band and a review date) exists for the checklist; links and guides come with the cards. Maintained in a public Git repo so the community can send corrections, like Exodus does for trackers.
+**Replacement database:** a bundled JSON file mapping each Google app or service to 2–3 alternatives, with effort estimate, Play Store / F-Droid links and a migration guide. It is `assets/replacements.json`: each entry has a verdict (swap, can be disabled, leave it, do this last), and a swap has its alternatives with `https` links to F-Droid or the project's site, an effort band, the why and the migration steps. Every entry carries the day a person reviewed it; an app without an entry gets no advice. No Play Store links: they would open the store the card is about leaving. Maintained in a public Git repo so the community can send corrections, like Exodus does for trackers.
 
 ## Tech stack and architecture
 

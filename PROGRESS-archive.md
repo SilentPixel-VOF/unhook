@@ -34,6 +34,29 @@ on the board has no write-up here.
   (which has Disable), Back to the card and Back to the same row, and the card of an app without
   an entry. Not done here: cards for other companies' apps, which keep their evidence further down
   the results.
+  **Later the same day, after the user's review of the draft texts:** the 13 swaps, the Play Store
+  and 14 verdicts went into the file (29 entries), each claim checked against the project's or
+  Google's own documentation or on the test phone, and reworded or dropped where it could not be.
+  Decided in that review: Keep lists Standard Notes before Joplin, because Joplin has no Keep
+  import of its own; Chrome stays at 5 minutes with bookmarks as an optional step that needs a
+  computer; the Play Store gets 15 minutes and keeps its 8 points as a core service; Messages,
+  Phone and Contacts ship their alternative and links but no steps, until someone has walked them
+  through on a phone that has those apps; Google Authenticator's steps are to add each account
+  again, with Aegis' import as a hint. **This amends the scoring decision below:** a Google app
+  with a "leave it" verdict weighs 1 point instead of 3 (`Weights.LEFT_IN_PLACE`), so the test
+  phone went from 152 to 144; a default role or core-service row still wins when higher. The
+  checklist order is swaps and apps to disable (points over effort), then apps without an entry,
+  then "do this last", then "leave it". Six apps on the test phone stay at "No advice yet" because
+  no source says what breaks without them: Google Partner Setup, Device setup, ConfigUpdater,
+  Google One Time Init, Google Location History and Market Feedback Agent. Link kinds are `FDROID`
+  and `SITE` only (nothing needed IzzyOnDroid). New evidence on the card: whether the app's
+  manifest asks for internet access, read with `GET_PERMISSIONS` (no new permission of our own);
+  for an app that shares a user id the card says nothing, since such apps share their permissions.
+  Seen on the test phone in both themes: the Chrome card top to bottom, a link opening Chrome at
+  the F-Droid address, the card surviving the theme change, and the cards of the Google app (can
+  be disabled), Play services (do this last), Android System WebView and Tags (leave it; Tags
+  shows "does not ask for internet access"). Not seen on a phone: a card without steps (none of
+  the three apps is installed) and the "no app can open this link" line.
 
 - **2026-09-30 · How the footprint score and the checklist are weighted.** The user decided four
   things. Impact is points per app, from a fact the scan can show: a Google app that is the default

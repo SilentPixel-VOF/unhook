@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The scan finds Google apps, Play services use and Google trackers, each with evidence. The score (152 points on the test phone) and the checklist are in, with progress kept between scans. Each checklist item opens a card. Gates run in the hook and CI. Next: the card texts, after review._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The scan finds Google apps, Play services use and Google trackers, each with evidence. The score (144 points on the test phone) and the checklist are in, with progress kept between scans. Each item opens a card with reviewed advice. Gates run in the hook and CI. Next: the account step._
 
 ---
 
@@ -26,12 +26,13 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The s
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
 - [ ] **Play services verdict per app** ("will break", "partly", "fine"): the evidence is in; the rule is not.
 - [ ] **Certificate list coverage**: read the list again on an Android 13+ phone and a Pixel; Google apps signed with a certificate not yet listed are missed silently.
+- [ ] **Cards still open** (`docs/cards-draft.md`): steps for Messages, Phone and Contacts on a phone that has them (and their package names); the user's review of the LibreTube and Thunderbird lines; six apps at "No advice yet".
 - [ ] **Account step, progress over time, export as text.**
 - [ ] **F-Droid release** (reproducible build, metadata that matches the app).
 
 ## 🔨 In Progress
 
-- [ ] **Replacement cards**: the card screen is in (swap names, how to disable or uninstall, Settings button, evidence). Next: the user reviews `docs/cards-draft.md`, then the text, links and steps go into `replacements.json`.
+_Nothing yet._
 
 ## 📌 Standing facts
 
@@ -39,6 +40,7 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The s
 
 ## ✅ Done
 
+- **Replacement cards**: 29 reviewed entries (14 swaps with links and steps, 15 verdicts), a card per checklist item, internet-access evidence; run on the test phone in both themes (2026-09-30).
 - **Score and checklist**: points per app, Google apps ordered by points over effort, Room keeps scans, a rescan ticks items off; run on the test phone in both themes (2026-09-30).
 - **Exodus tracker list bundled**: 7 Google trackers from the live endpoint (2026-09-30 01:10 GMT); data tests on, and now re-run when a data file changes (2026-09-30).
 - **Tracker scan**: own DEX reader, Exodus signatures with class evidence, Play services in code, 12 s for 304 apps; "not checked" until the data lands (2026-09-30).
@@ -51,7 +53,7 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The s
 
 ## 📝 Notes & Decisions
 
-- **2026-09-30 · Replacement cards: one extended `replacements.json`, a second screen from saved state and a `BackHandler`, `https` links through the browser with the address shown, a Settings button on every card.** Apps without a swap get a reviewed "can be disabled" or "leave it"; unreviewed ones say "No advice yet". Text ships only after the user's review.
+- **2026-09-30 · Replacement cards: one extended `replacements.json`, a second screen from saved state and a `BackHandler`, `https` links through the browser with the address shown, a Settings button on every card.** Apps without a swap get a reviewed "can be disabled", "leave it" (1 point, amending the scoring below) or "do this last"; unreviewed ones say "No advice yet". Text ships only after the user's review.
 
 - **2026-09-30 · The score is a plain sum of points per app, and the checklist sorts by points over effort.** Defaults 10 or 8, core services 8, listed Google apps 6, others 3, trackers up to 4, disabled 0; effort from a small bundled replacement set, reviewed by the user; no usage data, no new permission.
 
