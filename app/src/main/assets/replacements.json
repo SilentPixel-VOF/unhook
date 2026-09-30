@@ -1,0 +1,85 @@
+{
+  "_about": "Suggested swaps for Google apps, with a rough effort for each. Our own data (SilentPixel), no third-party licence. A first small set: it supplies the effort the checklist sorts by, and marks which Google apps weigh 6 points in the score. Alternatives are named only; links and migration steps come with the replacement cards.",
+  "_effort": "One of FIVE_MINUTES, FIFTEEN_MINUTES, ONE_HOUR, HALF_A_DAY: bands, not measurements. The effort is for moving what the Google app holds (bookmarks, mail, photos), not only for installing another app.",
+  "_reviewed": "Each entry carries the date a person last checked it. Entries older than a year are due for another look.",
+  "replacements": [
+    {
+      "packageName": "com.android.chrome",
+      "swaps": ["Firefox", "Brave"],
+      "effort": "FIVE_MINUTES",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.inputmethod.latin",
+      "swaps": ["HeliBoard", "FlorisBoard"],
+      "effort": "FIVE_MINUTES",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.youtube",
+      "swaps": ["NewPipe"],
+      "effort": "FIVE_MINUTES",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.messaging",
+      "swaps": ["Fossify Messages"],
+      "effort": "FIVE_MINUTES",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.dialer",
+      "swaps": ["Fossify Phone"],
+      "effort": "FIVE_MINUTES",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.maps",
+      "swaps": ["Organic Maps", "OsmAnd"],
+      "effort": "FIFTEEN_MINUTES",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.contacts",
+      "swaps": ["Fossify Contacts"],
+      "effort": "FIFTEEN_MINUTES",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.authenticator2",
+      "swaps": ["Aegis Authenticator"],
+      "effort": "FIFTEEN_MINUTES",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "swaps": ["Proton Mail", "Tuta"],
+      "effort": "ONE_HOUR",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.calendar",
+      "swaps": ["Fossify Calendar", "Etar"],
+      "effort": "ONE_HOUR",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.keep",
+      "swaps": ["Joplin", "Standard Notes"],
+      "effort": "ONE_HOUR",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.photos",
+      "swaps": ["Ente Photos", "Immich"],
+      "effort": "HALF_A_DAY",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.docs",
+      "swaps": ["Nextcloud", "Proton Drive"],
+      "effort": "HALF_A_DAY",
+      "reviewed": "2026-09-30"
+    }
+  ]
+}
