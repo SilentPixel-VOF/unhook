@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The scan finds Google apps, Play services use and Google trackers, each with evidence. The score (152 points on the test phone) and the checklist are in, with progress kept between scans. Gates run in the hook and CI. Next: the replacement cards._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The scan finds Google apps, Play services use and Google trackers, each with evidence. The score (152 points on the test phone) and the checklist are in, with progress kept between scans. Each checklist item opens a card. Gates run in the hook and CI. Next: the card texts, after review._
 
 ---
 
@@ -26,13 +26,12 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The s
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
 - [ ] **Play services verdict per app** ("will break", "partly", "fine"): the evidence is in; the rule is not.
 - [ ] **Certificate list coverage**: read the list again on an Android 13+ phone and a Pixel; Google apps signed with a certificate not yet listed are missed silently.
-- [ ] **Replacement cards**: 2 to 3 alternatives, why, migration steps, how to disable what cannot be uninstalled; the bundled database with review dates.
 - [ ] **Account step, progress over time, export as text.**
 - [ ] **F-Droid release** (reproducible build, metadata that matches the app).
 
 ## 🔨 In Progress
 
-_Nothing yet._
+- [ ] **Replacement cards**: the card screen is in (swap names, how to disable or uninstall, Settings button, evidence). Next: the user reviews `docs/cards-draft.md`, then the text, links and steps go into `replacements.json`.
 
 ## 📌 Standing facts
 
@@ -51,6 +50,8 @@ _Nothing yet._
 - **Quality foundation from the siblings**: `CLAUDE.md`, the board, em dash and board checks, pre-commit hook, CI (2026-09-29).
 
 ## 📝 Notes & Decisions
+
+- **2026-09-30 · Replacement cards: one extended `replacements.json`, a second screen from saved state and a `BackHandler`, `https` links through the browser with the address shown, a Settings button on every card.** Apps without a swap get a reviewed "can be disabled" or "leave it"; unreviewed ones say "No advice yet". Text ships only after the user's review.
 
 - **2026-09-30 · The score is a plain sum of points per app, and the checklist sorts by points over effort.** Defaults 10 or 8, core services 8, listed Google apps 6, others 3, trackers up to 4, disabled 0; effort from a small bundled replacement set, reviewed by the user; no usage data, no new permission.
 

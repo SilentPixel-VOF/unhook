@@ -6,6 +6,35 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · How the replacement cards are shaped.** The user decided six things before any
+  card code. One file: each entry in `assets/replacements.json` gains a `why`, 1 to 3
+  `alternatives` (a name, a one-line note, and links of kind `FDROID`, `IZZY` or `SITE`), the
+  migration `steps` and an optional `whenDisabled`; `swaps` goes, because the names come from the
+  alternatives; one `reviewed` date covers the whole entry, and card text enters the file only
+  after the user has accepted it (drafts wait in `docs/cards-draft.md`, which is not shipped). The
+  second screen has no navigation library: the package whose card is open is saved state in
+  `ScanScreen`, a `BackHandler` closes it, and the list's position is held above both screens.
+  Links are `https` only and open through an `ACTION_VIEW` intent, with the address printed under
+  each: this needs no permission, because `INTERNET` gates the app's own sockets and the intent
+  hands the address to another app (on the test phone Chrome answers a web link and
+  `com.android.settings` the app page), so the manifest and `check-manifest.mjs` are unchanged;
+  the card says the link opens in the browser, since that app does go online. No `market://`
+  links: on a stock phone they open the Play Store. Every card has a button to the app's page in
+  Settings (`ACTION_APPLICATION_DETAILS_SETTINGS`, no permission); the user disables or
+  uninstalls there, so the app still changes nothing itself. A Google app without a swap gets a
+  reviewed verdict of its own, "can be disabled" with what is lost or "leave it" with why, because
+  a blanket "disable it" would point people at Android System WebView, TalkBack and the setup
+  wizard; an app nobody has reviewed says "No advice yet" and its card shows the evidence and the
+  Settings button only. The four core services are drafted with the rest: alternatives for the
+  Play Store, "can be disabled" for the Google app, and a "do this last" card for Play services and
+  the Services Framework that names no per-app verdict (that rule is still on the backlog); their
+  8 points stay. Built first, on the data already reviewed: `checklist/Card.kt` (`cardFor`, with
+  the way out: disable for a preinstalled app, uninstall otherwise, none without an entry) and
+  `ui/CardScreen.kt`. Seen on the test phone in both themes: the Gboard card, its Settings page
+  (which has Disable), Back to the card and Back to the same row, and the card of an app without
+  an entry. Not done here: cards for other companies' apps, which keep their evidence further down
+  the results.
+
 - **2026-09-30 · How the footprint score and the checklist are weighted.** The user decided four
   things. Impact is points per app, from a fact the scan can show: a Google app that is the default
   keyboard or browser 10; the default launcher, SMS or phone app 8; Play services, the Services
