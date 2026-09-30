@@ -1,0 +1,67 @@
+package net.silentpixel.unhook.ui.theme
+
+import androidx.compose.material3.ColorScheme
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * WCAG 2.2 AA for every colour pair the app draws, in both themes (CLAUDE.md, "House style"): 4.5:1
+ * for text (1.4.3), 3:1 for the parts of a control people need to see to use it (1.4.11). As in
+ * TailMeds' contrast test, the pairs are the real ones: when a screen starts drawing a new pair, it
+ * joins the list.
+ */
+class ContrastTest {
+
+    private data class ColorPair(
+        val what: String,
+        val foreground: Color,
+        val background: Color,
+        val min: Double,
+    )
+
+    private fun pairs(s: ColorScheme) =
+        listOf(
+            // Scaffold draws the background; Text defaults to onBackground/onSurface on it.
+            ColorPair("text on background", s.onBackground, s.background, 4.5),
+            ColorPair("text on surface", s.onSurface, s.surface, 4.5),
+            // Button: its label on its fill, and the fill against the page.
+            ColorPair("button label", s.onPrimary, s.primary, 4.5),
+            ColorPair("button against the page", s.primary, s.background, 3.0),
+            // OutlinedButton: primary label on the page, outline as its edge.
+            ColorPair("outlined button label", s.primary, s.background, 4.5),
+            ColorPair("outlined button edge", s.outline, s.background, 3.0),
+            // LinearProgressIndicator: the bar against its track and the page.
+            ColorPair("progress bar on its track", s.primary, s.surfaceContainerHighest, 3.0),
+        )
+
+    private fun ratio(a: Color, b: Color): Double {
+        val l1 = a.luminance().toDouble()
+        val l2 = b.luminance().toDouble()
+        return (maxOf(l1, l2) + 0.05) / (minOf(l1, l2) + 0.05)
+    }
+
+    private fun check(name: String, scheme: ColorScheme) {
+        val failures =
+            pairs(scheme).mapNotNull { p ->
+                val r = ratio(p.foreground, p.background)
+                if (r + 1e-9 < p.min)
+                    "%s %s: %.2f:1, needs %.1f:1"
+                        .format(java.util.Locale.ROOT, name, p.what, r, p.min)
+                else null
+            }
+        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+    }
+
+    @Test fun `light theme meets WCAG AA`() = check("light", LightColors)
+
+    @Test fun `dark theme meets WCAG AA`() = check("dark", DarkColors)
+
+    @Test
+    fun `the ratio is computed the WCAG way`() {
+        // Black on white is 21:1 by definition; a test of the tool before trusting it.
+        val r = ratio(Color.Black, Color.White)
+        assertTrue("black on white was $r", r in 20.99..21.01)
+    }
+}
