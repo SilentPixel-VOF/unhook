@@ -23,6 +23,10 @@ fun interface PackageSource {
     ): List<InstalledApp>
 }
 
+/** Turns "who holds each role" around: the roles each package holds. */
+fun rolesByPackage(holders: Map<DefaultRole, String>): Map<String, Set<DefaultRole>> =
+    holders.entries.groupBy({ it.value }, { it.key }).mapValues { it.value.toSet() }
+
 /**
  * Reads the installed apps from Android's PackageManager, and their code through the inspector
  * [codeInspector] makes on first use. Blocking: call it off the main thread.
@@ -31,6 +35,7 @@ class AndroidPackageSource(
     private val packageManager: PackageManager,
     /** This app's own package: its code holds no trackers, and reading it would prove nothing. */
     private val ownPackage: String,
+    private val defaultApps: DefaultApps,
     codeInspector: () -> CodeInspector,
 ) : PackageSource {
 
@@ -44,6 +49,7 @@ class AndroidPackageSource(
         // `pm uninstall --user` are left out: to this user they are gone.
         val packages = packageManager.getInstalledPackages(0)
         val modules = androidModules()
+        val roles = rolesByPackage(defaultApps.holders())
         val total = packages.size
         val done = AtomicInteger()
 
@@ -55,7 +61,7 @@ class AndroidPackageSource(
             val results = packages.map { info ->
                 pool.submit<InstalledApp?> {
                     try {
-                        runCatching { describe(info.packageName, modules) }
+                        runCatching { describe(info.packageName, modules, roles) }
                             .getOrNull()
                             ?.let { app ->
                                 if (app.packageName != ownPackage && readCode(app)) {
@@ -81,7 +87,11 @@ class AndroidPackageSource(
         return listOfNotNull(info.sourceDir) + info.splitSourceDirs.orEmpty()
     }
 
-    private fun describe(packageName: String, modules: Set<String>): InstalledApp? {
+    private fun describe(
+        packageName: String,
+        modules: Set<String>,
+        roles: Map<String, Set<DefaultRole>>,
+    ): InstalledApp? {
         val info = packageManager.getPackageInfo(packageName, PackageManager.GET_META_DATA)
         val appInfo = info.applicationInfo ?: return null
         return InstalledApp(
@@ -93,6 +103,7 @@ class AndroidPackageSource(
             isAndroidModule = packageName in modules,
             signers = signers(packageName),
             playServicesVersion = playServicesVersion(appInfo),
+            defaultRoles = roles[packageName].orEmpty(),
         )
     }
 

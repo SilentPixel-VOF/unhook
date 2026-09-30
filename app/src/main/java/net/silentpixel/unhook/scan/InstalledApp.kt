@@ -24,6 +24,8 @@ data class InstalledApp(
     val playServicesVersion: String?,
     /** What reading the app's code found; null when the scan did not read it. */
     val code: CodeEvidence? = null,
+    /** The default roles Android reports this app as holding (keyboard, browser and so on). */
+    val defaultRoles: Set<DefaultRole> = emptySet(),
 )
 
 data class Signer(

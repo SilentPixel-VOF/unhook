@@ -9,6 +9,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import net.silentpixel.unhook.scan.AndroidDefaultApps
 import net.silentpixel.unhook.scan.AndroidPackageSource
 import net.silentpixel.unhook.scan.CodeInspector
 import net.silentpixel.unhook.scan.GoogleCertificates
@@ -29,7 +30,11 @@ class MainActivity : ComponentActivity() {
             initializer {
                 ScanViewModel(
                     source =
-                        AndroidPackageSource(applicationContext.packageManager, packageName) {
+                        AndroidPackageSource(
+                            applicationContext.packageManager,
+                            packageName,
+                            AndroidDefaultApps(applicationContext),
+                        ) {
                             val trackers =
                                 if (trackersBundled) {
                                     GoogleTrackers.parse(asset(GoogleTrackers.ASSET)).trackers
