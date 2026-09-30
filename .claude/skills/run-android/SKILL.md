@@ -46,9 +46,13 @@ matter:
 - **A scan takes about 32 seconds**, and `uiautomator dump` fails with "could not get idle state"
   while the progress bar moves: poll until the dump contains "apps checked".
 - **Numbers on 2026-09-30:** 539 apps, 428 points over 168 items, 64 Google apps (10 disabled, so
-  54 on the checklist), 114 other apps, 29 parts of Android. Messages and Phone are the default
-  SMS and phone apps at 8 points each; the browser is Brave and the keyboard FUTO, so nothing
-  scores 10.
+  54 on the checklist), 114 other apps, 29 parts of Android, with Google's Messages and Phone as
+  the default SMS and phone apps at 8 points each. Later that day the user had Fossify Messages,
+  Phone and Contacts installed and the first two made default: 542 apps, 424 points, Google's
+  Messages and Phone at 6. The browser is Brave and the keyboard FUTO, so nothing scores 10.
+- **Other apps' screens hold the user's messages, calls and contacts.** Open a settings screen
+  directly (`am start -n <package>/<activity>`) where one exists, and read a list by counting its
+  row ids, not by printing its texts.
 - **The results list is about 105 screens long.** To add up the points, save each screen's texts
   while scrolling (`adb shell input swipe 610 2200 610 1000 500`) and join them on their overlap
   before counting; removing duplicate lines instead throws the points away.
