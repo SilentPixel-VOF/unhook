@@ -6,6 +6,36 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · A second phone: 53 more certificates, and an app kept inside an Android module is
+  part of Android.** The app ran for the first time on a stock Motorola edge 60 fusion (Android 16,
+  bootloader locked, the owner's profile, 539 packages). The first scan showed what the backlog
+  line "Certificate list coverage" had predicted: 383 points and 37 Google apps on the checklist,
+  while Messages, Phone, Contacts, Files by Google, Calculator, Gemini, Meet and about twenty-five
+  more of Google's apps sat under "Other apps to reconsider" as apps "from other companies" at 1
+  point each, because the certificates they are signed with were not on a list read from one Oppo.
+  Messages and Phone are the default SMS and phone apps there, 8 points each, and were counted as
+  1. The list grew from 39 to 92 certificates: every signer PackageManager reports (on Android 16
+  the signing history includes rotated keys) for a `com.google` package that is preinstalled or was
+  installed by `com.android.vending`, and whose every signer names Google; a certificate that also
+  signs any package outside that set would have been refused, and none did. The same phone showed
+  again why a subject proves nothing: eighteen third-party apps from Play (Decathlon, Mullvad,
+  Organic Maps, our own TailMeds) carry "CN=Android, O=Google Inc." certificates, which Play's app
+  signing issues per app, and `com.google.android.packageinstaller` is signed with a key whose
+  subject names Android, not Google, so it stays unlisted. Second finding: Android's module list
+  (`getInstalledModules`) answered on this phone but named 8 packages, while 22 of Google's
+  packages are installed from inside a module, under `/apex/` (ad privacy, Health Connect, the
+  Wi-Fi dialogs, `com.google.android.signature`), and one of them was on the first checklist as a
+  Google app with "No advice yet". An app whose APK path starts with `/apex/` now counts as part of
+  a module (`isInsideAndroidModule`, tested and seen failing); as before, that only sets a package
+  apart when it is also Google-signed, and the name list stays as the fallback for Android 11.
+  After both changes: 428 points, 54 Google apps on the checklist of 64 found (10 disabled), 114
+  other apps, 29 parts of Android. Added up from the screen: 168 items, 428 points. The counts
+  match the raw package data. The three cards' package names are confirmed by this phone, so
+  `ReplacementsTest` no longer excepts them; their steps are still not walked through. The scan
+  took 32 seconds. Play Protect asks at every install whether to send the app to Google; "Don't
+  send" was chosen each time. What this does not settle: a Pixel and a Samsung will carry
+  certificates neither phone has, and the app still misses those silently.
+
 - **2026-09-30 · How the replacement cards are shaped.** The user decided six things before any
   card code. One file: each entry in `assets/replacements.json` gains a `why`, 1 to 3
   `alternatives` (a name, a one-line note, and links of kind `FDROID`, `IZZY` or `SITE`), the

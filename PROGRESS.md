@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The scan finds Google apps, Play services use and Google trackers, each with evidence. The score (144 points on the test phone) and the checklist are in, with progress kept between scans. Each item opens a card with reviewed advice. Gates run in the hook and CI. Next: the account step._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. It finds Google apps, Play services use and Google trackers, each with evidence. The score (144 points on the Oppo, 428 on the Motorola) and checklist are in, with progress kept between scans. Each item opens a card with reviewed advice. Gates run in the hook and CI. Next: the account step._
 
 ---
 
@@ -25,8 +25,8 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The s
 - [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs`, check on the phone.
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
 - [ ] **Play services verdict per app** ("will break", "partly", "fine"): the evidence is in; the rule is not.
-- [ ] **Certificate list coverage**: read the list again on an Android 13+ phone and a Pixel; Google apps signed with a certificate not yet listed are missed silently.
-- [ ] **Cards still open** (`docs/cards-draft.md`): steps for Messages, Phone and Contacts on a phone that has them (and their package names); six apps at "No advice yet".
+- [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
+- [ ] **Cards still open** (`docs/cards-draft.md`): the steps for Messages, Phone and Contacts, to walk through on the Motorola (package names confirmed there); six apps at "No advice yet".
 - [ ] **Account step, progress over time, export as text.**
 - [ ] **F-Droid release** (reproducible build, metadata that matches the app).
 
@@ -40,6 +40,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Second phone**: run on a stock Motorola (Android 16) in both themes; 53 certificates added, apps inside Android modules set apart, 428 points matching the raw data (2026-09-30).
 - **Replacement cards**: 29 reviewed entries (14 swaps with links and steps, 15 verdicts), a card per checklist item, internet-access evidence; run on the test phone in both themes (2026-09-30).
 - **Score and checklist**: points per app, Google apps ordered by points over effort, Room keeps scans, a rescan ticks items off; run on the test phone in both themes (2026-09-30).
 - **Exodus tracker list bundled**: 7 Google trackers from the live endpoint (2026-09-30 01:10 GMT); data tests on, and now re-run when a data file changes (2026-09-30).
@@ -52,6 +53,8 @@ _Nothing yet._
 - **Quality foundation from the siblings**: `CLAUDE.md`, the board, em dash and board checks, pre-commit hook, CI (2026-09-29).
 
 ## 📝 Notes & Decisions
+
+- **2026-09-30 · A second phone added 53 certificates (92 now), and an app installed under `/apex/` counts as part of an Android module.** On the Motorola the first scan showed Messages, Phone and some thirty more Google apps as other companies' apps; a certificate is added only from a preinstalled or Play-installed `com.google` package.
 
 - **2026-09-30 · Replacement cards: one extended `replacements.json`, a second screen from saved state and a `BackHandler`, `https` links through the browser with the address shown, a Settings button on every card.** Apps without a swap get a reviewed "can be disabled", "leave it" (1 point, amending the scoring below) or "do this last"; unreviewed ones say "No advice yet". Text ships only after the user's review.
 

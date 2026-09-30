@@ -6,7 +6,7 @@ description: Run Unhook on the connected Android phone to see a change working -
 # Run Unhook on the Android phone
 
 Learned on the OPPO CPH1951 (Android 11), 2026-09-30, the same phone as `../tailmeds`'
-run-android skill. Run the commands in the Bash tool (Git Bash). Put screenshots and copies in the
+run-android skill; a second phone has its own section below. Run the commands in the Bash tool (Git Bash). Put screenshots and copies in the
 scratchpad directory, never in the repository: a screenshot of a scan shows which apps are on the
 phone.
 
@@ -24,6 +24,34 @@ phone.
   a locked screen is black.
 - **Every scan result depends on what is installed.** An emulator with a clean image proves little
   (CLAUDE.md, "Checking a change").
+
+## The second phone: Motorola edge 60 fusion (Android 16)
+
+The user's own phone, stock and locked, added 2026-09-30. It differs from the Oppo in ways that
+matter:
+
+- **The app runs as the owner, user 0,** among the user's real apps and data (539 packages). Leave
+  everything but Unhook alone: no disabling a package to watch an item tick off, no opening
+  Messages or Contacts, no install or default-app change without asking first.
+- **It is normally in dark mode.** Look at light with `adb shell cmd uimode night no`, then put it
+  back with `night yes` (the opposite of the Oppo).
+- **Play Protect stops every install** with "Send app for a security check?". `./gradlew
+  installDebug` hangs on it for four minutes and then fails, although the app does get installed
+  once the dialog is answered. Build with `./gradlew -q assembleDebug`, run
+  `adb install -r app/build/outputs/apk/debug/app-debug.apk` in the background, and tap "Don't
+  send" (read its bounds with the dump below): it keeps the build on the phone and changes no
+  setting.
+- **The screen is 1220x2712**, shown at 900x2000: multiply by 1.36. "Scan this phone" is
+  `[136,699][450,756]`.
+- **A scan takes about 32 seconds**, and `uiautomator dump` fails with "could not get idle state"
+  while the progress bar moves: poll until the dump contains "apps checked".
+- **Numbers on 2026-09-30:** 539 apps, 428 points over 168 items, 64 Google apps (10 disabled, so
+  54 on the checklist), 114 other apps, 29 parts of Android. Messages and Phone are the default
+  SMS and phone apps at 8 points each; the browser is Brave and the keyboard FUTO, so nothing
+  scores 10.
+- **The results list is about 105 screens long.** To add up the points, save each screen's texts
+  while scrolling (`adb shell input swipe 610 2200 610 1000 500`) and join them on their overlap
+  before counting; removing duplicate lines instead throws the points away.
 
 ## Start
 
@@ -92,12 +120,18 @@ adb logcat -d | grep -E "AndroidRuntime|FATAL"
 `app/src/main/assets/google-certificates.json` only knows certificates read from apps whose origin
 is confirmed. To add some from another phone:
 
+0. On Android 13 and later PackageManager's signing history already includes the rotated keys,
+   so the `UNHOOKDUMP` loop above (log each app's `signers`) gives every digest without pulling
+   an APK; go straight to step 3. The steps below are for an older phone.
 1. Pull an app: `adb shell pm path --user 0 <package>` then `adb pull <path> "$SCRATCH/x.apk"`.
 2. Print every signer, including the ones key rotation adds for Android 13 and later:
    `cmd //c "$(cygpath -w $ANDROID_HOME/build-tools/36.0.0/apksigner.bat)" verify --print-certs --verbose "$(cygpath -w "$SCRATCH/x.apk")"`.
    Ignore the "Source Stamp Signer": it marks the store, it does not sign the app.
-3. Confirm the origin: the package is a system app, or `adb shell pm list packages -i --user 0`
-   shows `installer=com.android.vending`. A subject that says "Google" is not evidence.
+3. Confirm the origin: the package is Google's by name (`com.google.`, Chrome, the Play Store),
+   and it is a system app or `adb shell pm list packages -i --user 0` shows
+   `installer=com.android.vending`. A subject that says "Google" is not evidence: Play's app
+   signing gives other companies' apps "O=Google Inc." certificates (18 of them on the Motorola,
+   one of those preinstalled).
 4. Add the digest with `seenIn`, update `_source`, and run `./gradlew testDebugUnitTest`.
 
 ## Clean up

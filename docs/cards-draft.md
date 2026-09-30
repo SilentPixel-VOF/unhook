@@ -7,11 +7,13 @@ moves then. Delete this file when the last item below is gone.
 
 ## 1. Steps for Messages, Phone and Contacts
 
-None of the three is on the test phone, so these steps are from memory and the package names
+All three are on the second test phone (a stock Motorola edge 60 fusion, Android 16), where
+Messages and Phone are the default SMS and phone apps. Their package names
 (`com.google.android.apps.messaging`, `com.google.android.dialer`, `com.google.android.contacts`)
-are unconfirmed. The cards ship the alternative and its links and say no checked steps exist yet.
-Walk each through on a phone that has the app, correct it, then move it over and take the entry
-off the list in `ReplacementsTest`.
+are confirmed there, and each has its card. The steps below are still from memory: nobody has
+walked through them. The cards ship the alternative and its links and say no checked steps exist
+yet. Walk each through on that phone, correct it, then move it over and take the entry off the
+list of swaps without steps in `ReplacementsTest`.
 
 **Messages to Fossify Messages**
 
@@ -42,8 +44,11 @@ When disabled: Google's caller ID and spam screening stop.
 
 ## 2. Six apps at "No advice yet"
 
-On the test phone these are Google's, enabled, and no source I could find says what breaks
+On the first test phone these are Google's, enabled, and no source I could find says what breaks
 without them. They keep 3 points and their card shows the evidence and the Settings button only.
+The Motorola has five of the six (not Device setup) and 28 more Google apps without advice, among
+them Docs, Sheets, Translate, Clock, Calculator, Files by Google, Lens and Google One: 33 of its
+54 checklist items.
 
 | App | Package | What I would have guessed, unsourced |
 | --- | --- | --- |
