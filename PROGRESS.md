@@ -25,7 +25,6 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 - [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs`, check on the phone.
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
 - [ ] **Play services verdict, open ends**: parts not yet marked because no phone showed them (FIDO, other ML Kit parts). On the two phones nothing is unknown now, apart from the Oppo's renamed code and Photos backup.
-- [ ] **New wording to read**, all written by Claude and shipped unread: the note on apps left out of a phone's list; the evidence lines for renamed code, the app set ID, ML Kit (two), Mobile Vision and Cronet (two), and for a replacement's push service; the Play Store section heading, the other apps' intro and the reason "relies on the Play Store".
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
 - [ ] **Cards still open** (`docs/cards-draft.md`): a few sentences on the Messages, Phone and Contacts cards shipped on acceptance but were not seen on a phone; six apps at "No advice yet" (33 on the Motorola).
 - [ ] **F-Droid release** (reproducible build, metadata that matches the app).

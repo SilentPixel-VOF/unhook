@@ -223,8 +223,8 @@ class ExportTest {
 
         assertTrue(
             text,
-            "  Evidence: some of its Google Play services code has been renamed, so Unhook " +
-                "cannot tell what it is for (class com.google.android.gms.a.a)\n" in text,
+            "  Evidence: contains Google Play services code under changed names, so what it " +
+                "does cannot be read (class com.google.android.gms.a.a)\n" in text,
         )
         assertFalse(text, "does not know" in text)
     }
@@ -317,10 +317,10 @@ class ExportTest {
         assertTrue(text, "2 apps checked." in text)
         assertTrue(
             text,
-            "found by their app ID and checked like the rest: " +
-                "Phone Manager (org.example.manager).\n" in text,
+            "found anyway and checked like the rest: Phone Manager (org.example.manager).\n" in
+                text,
         )
-        assertFalse("left out of the list" in export(apps = listOf(chrome)))
+        assertFalse("hides from other apps" in export(apps = listOf(chrome)))
     }
 
     @Test

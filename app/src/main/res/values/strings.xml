@@ -72,7 +72,7 @@
     <string name="account_reviewed">Reviewed on %1$s. You ticked this yourself; Unhook did not check it.</string>
     <string name="account_unmark">Mark as not reviewed</string>
     <string name="section_other_apps">Other apps to reconsider</string>
-    <string name="other_apps_intro">Apps from other companies that contain Google trackers, use Google Play services or rely on the Play Store. For an app that uses Play services or the Play Store, the line under its points says what may happen to it without Google. The evidence for each is further down.</string>
+    <string name="other_apps_intro">Other companies\' apps with Google trackers, or that use Google Play services or the Play Store. The line under an app\'s points says what may happen to it without Google; the evidence is further down.</string>
     <string name="section_done">Done</string>
     <plurals name="done_item">
         <item quantity="one">Not found, or disabled, since the scan of %1$s. It was %2$d point.</item>
@@ -141,7 +141,7 @@
 
     <string name="section_with_count">%1$s (%2$d)</string>
     <string name="section_google_apps">Google apps</string>
-    <string name="section_play_services">Apps that use Google Play services or the Play Store</string>
+    <string name="section_play_services">Apps that need Google Play</string>
     <string name="play_services_intro">What may happen to each app when Google Play services and the Play Store are gone or disabled. Unhook reads this from what an app contains and has not run any of them, so an app can do better or worse than it says here.</string>
     <string name="without_google_may_not_work">May not work without Google</string>
     <string name="without_google_parts">Parts may not work without Google</string>
@@ -173,27 +173,27 @@
     <string name="use_pay">Contains Google Pay or Google Wallet; paying or adding a card that way may not work</string>
     <string name="use_cast">Can send video or sound to a Chromecast; that may not work</string>
     <string name="use_games">Contains Google Play Games; signing in there and its achievements may not work</string>
-    <string name="use_barcodes">Scans barcodes with Google\'s ML Kit, whose model Google Play services downloads; scanning may not work</string>
-    <string name="use_vision">Can scan barcodes, read text or find faces through Google Play services (Mobile Vision); that may not work</string>
-    <string name="use_network">Loads its network code (Cronet) from Google Play services; connecting to the internet may not work</string>
+    <string name="use_barcodes">Scans barcodes with Google\'s ML Kit, which it gets through Google Play services; scanning may not work</string>
+    <string name="use_vision">Scans barcodes, text or faces through Google Play services (Mobile Vision); that may not work</string>
+    <string name="use_network">Gets its internet connection code (Cronet) from Google Play services; going online may not work</string>
     <string name="use_ads">Contains Google\'s ads, or can read the advertising ID; not something the app needs to work</string>
     <string name="use_measurement">Contains Google\'s measurement of how the app is used; not something the app needs to work</string>
-    <string name="use_barcodes_bundled">Scans barcodes with Google\'s ML Kit, with the model inside the app; not something that needs Google</string>
-    <string name="use_network_own">Uses the network code (Cronet) from Google Play services when it is there, and its own otherwise; not something that needs Google</string>
-    <string name="use_app_set_id">Can read the app set ID, which Google gives all the apps of one company on a phone; not something the app needs to work</string>
+    <string name="use_barcodes_bundled">Scans barcodes with Google\'s ML Kit, which it carries itself; works without Google</string>
+    <string name="use_network_own">Uses Google Play services\' internet connection code (Cronet) when it can, and its own otherwise; works without Google</string>
+    <string name="use_app_set_id">Can read the app set ID, a number Google uses to link one company\'s apps on a phone; not something the app needs to work</string>
     <string name="evidence_use">%1$s (%2$s)</string>
     <string name="mark_permission">permission %1$s</string>
     <string name="mark_meta_data">manifest entry %1$s</string>
     <string name="mark_class">class %1$s</string>
     <string name="evidence_unknown_part">Contains a part of Google Play services that Unhook does not know (class %1$s)</string>
-    <string name="evidence_renamed_code">Some of its Google Play services code has been renamed, so Unhook cannot tell what it is for (class %1$s)</string>
+    <string name="evidence_renamed_code">Contains Google Play services code under changed names, so what it does cannot be read (class %1$s)</string>
     <string name="evidence_tracker">Contains %1$s (class %2$s)</string>
-    <string name="evidence_replacement_own_name">Offers other apps a push service of its own, as only Google Play services and its replacements do (declares the permission %1$s)</string>
+    <string name="evidence_replacement_own_name">Delivers push messages to other apps, as only Google Play services and replacements such as microG do (declares the permission %1$s)</string>
     <string name="evidence_replacement">Uses the package name of a Google app but is signed by someone else: %1$s (SHA-256 %2$s)</string>
 
     <plurals name="left_out_note">
-        <item quantity="one">This phone left %1$d app out of the list of installed apps it gives to other apps: %2$s. Unhook found it by its app ID and checked it like the rest.</item>
-        <item quantity="other">This phone left %1$d apps out of the list of installed apps it gives to other apps: %2$s. Unhook found them by their app IDs and checked them like the rest.</item>
+        <item quantity="one">This phone hides %1$d app from other apps: %2$s. Unhook found it anyway and checked it like the rest.</item>
+        <item quantity="other">This phone hides %1$d apps from other apps: %2$s. Unhook found them anyway and checked them like the rest.</item>
     </plurals>
     <plurals name="code_not_in_apk_note">
         <item quantity="one">The code of %1$d preinstalled app is compiled into the system image rather than kept in the app, so it could not be checked for trackers.</item>

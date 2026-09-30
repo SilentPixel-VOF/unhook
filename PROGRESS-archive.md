@@ -6,6 +6,21 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · The user read and chose the wording Claude had shipped unread that day.** For
+  each, Claude offered the current text and one or two drafts. Chosen: the note on hidden apps
+  ("This phone hides 2 apps from other apps: …. Unhook found them anyway and checked them like
+  the rest."); renamed code ("Contains Google Play services code under changed names, so what it
+  does cannot be read"); the app set ID ("a number Google uses to link one company's apps on a
+  phone"); a replacement under its own name ("Delivers push messages to other apps, as only
+  Google Play services and replacements such as microG do"); ML Kit ("which it carries itself;
+  works without Google" and "which it gets through Google Play services; scanning may not
+  work"); Mobile Vision ("Scans barcodes, text or faces through Google Play services"); Cronet
+  ("Gets its internet connection code (Cronet) from Google Play services; going online may not
+  work" and "Uses Google Play services' internet connection code (Cronet) when it can, and its own
+  otherwise; works without Google"); the section heading "Apps that need Google Play"; the other
+  apps' intro, shorter. Kept: the reason "relies on the Play Store", and its weight of 1 point.
+  The screen and the export changed together; seen on the Oppo in both themes.
+
 - **2026-09-30 · Plainer wording for three verdict sentences, chosen by the user.** The three
   that were accepted "for now" when the verdict was built. Claude drafted a plainer version of
   each beside the current one, and the user chose all three drafts: Play Integrity is "Checks

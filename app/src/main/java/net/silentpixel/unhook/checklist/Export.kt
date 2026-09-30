@@ -96,8 +96,8 @@ fun exportText(
             for (className in finding.unknownParts) {
                 lines +=
                     if (GoogleUses.isRenamed(className)) {
-                        "  Evidence: some of its Google Play services code has been renamed, " +
-                            "so Unhook cannot tell what it is for (class $className)"
+                        "  Evidence: contains Google Play services code under changed names, " +
+                            "so what it does cannot be read (class $className)"
                     } else {
                         "  Evidence: contains a part of Google Play services that Unhook does " +
                             "not know (class $className)"
@@ -136,8 +136,8 @@ fun exportText(
             val pushService = app.declaredPushService
             lines +=
                 if (pushService != null && app.packageName !in Classifier.GOOGLE_CORE_PACKAGES) {
-                    "  Evidence: offers other apps a push service of its own, as only Google " +
-                        "Play services and its replacements do (declares the permission " +
+                    "  Evidence: delivers push messages to other apps, as only Google Play " +
+                        "services and replacements such as microG do (declares the permission " +
                         "$pushService)"
                 } else {
                     "  Evidence: uses the package name of a Google app but is signed by someone " +
@@ -166,8 +166,8 @@ fun exportText(
     }
     if (result.leftOutOfAppList.isNotEmpty()) {
         lines +=
-            "Apps this phone left out of the list of installed apps it gives to other apps, " +
-                "found by their app ID and checked like the rest: " +
+            "Apps this phone hides from other apps, which Unhook found anyway and checked " +
+                "like the rest: " +
                 "${result.leftOutOfAppList.joinToString { appLine(it) }}."
     }
     if (result.codeNotInApk > 0) {
@@ -269,14 +269,14 @@ private fun useText(use: GoogleUse): String =
         GoogleUse.GAMES ->
             "contains Google Play Games; signing in there and its achievements may not work"
         GoogleUse.BARCODES ->
-            "scans barcodes with Google's ML Kit, whose model Google Play services downloads; " +
+            "scans barcodes with Google's ML Kit, which it gets through Google Play services; " +
                 "scanning may not work"
         GoogleUse.VISION ->
-            "can scan barcodes, read text or find faces through Google Play services (Mobile " +
-                "Vision); that may not work"
+            "scans barcodes, text or faces through Google Play services (Mobile Vision); that " +
+                "may not work"
         GoogleUse.NETWORK ->
-            "loads its network code (Cronet) from Google Play services; connecting to the " +
-                "internet may not work"
+            "gets its internet connection code (Cronet) from Google Play services; going " +
+                "online may not work"
         GoogleUse.ADS ->
             "contains Google's ads, or can read the advertising ID; not something the app " +
                 "needs to work"
@@ -284,13 +284,12 @@ private fun useText(use: GoogleUse): String =
             "contains Google's measurement of how the app is used; not something the app " +
                 "needs to work"
         GoogleUse.BARCODES_BUNDLED ->
-            "scans barcodes with Google's ML Kit, with the model inside the app; not " +
-                "something that needs Google"
+            "scans barcodes with Google's ML Kit, which it carries itself; works without Google"
         GoogleUse.NETWORK_OWN ->
-            "uses the network code (Cronet) from Google Play services when it is there, and " +
-                "its own otherwise; not something that needs Google"
+            "uses Google Play services' internet connection code (Cronet) when it can, and its " +
+                "own otherwise; works without Google"
         GoogleUse.APP_SET_ID ->
-            "can read the app set ID, which Google gives all the apps of one company on a " +
+            "can read the app set ID, a number Google uses to link one company's apps on a " +
                 "phone; not something the app needs to work"
     }
 
