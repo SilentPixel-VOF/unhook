@@ -270,7 +270,7 @@ private fun LazyListScope.evidence(result: ScanResult, unfolded: Int, toggle: (F
         fold = Fold.GOOGLE_APPS,
         title = R.string.section_google_apps,
         findings = result.googleApps,
-        key = { "g:" + it.app.packageName },
+        packageName = { it.app.packageName },
         unfolded = unfolded,
         toggle = toggle,
     ) {
@@ -281,7 +281,7 @@ private fun LazyListScope.evidence(result: ScanResult, unfolded: Int, toggle: (F
         fold = Fold.PLAY_SERVICES,
         title = R.string.section_play_services,
         findings = result.playServicesApps,
-        key = { "p:" + it.app.packageName },
+        packageName = { it.app.packageName },
         unfolded = unfolded,
         toggle = toggle,
         intro = { PlayServicesIntro(result.playServicesApps) },
@@ -294,7 +294,7 @@ private fun LazyListScope.evidence(result: ScanResult, unfolded: Int, toggle: (F
             fold = Fold.TRACKERS,
             title = R.string.section_trackers,
             findings = result.trackerApps,
-            key = { "t:" + it.app.packageName },
+            packageName = { it.app.packageName },
             unfolded = unfolded,
             toggle = toggle,
         ) {
@@ -323,7 +323,7 @@ private fun LazyListScope.evidence(result: ScanResult, unfolded: Int, toggle: (F
             fold = Fold.REPLACEMENTS,
             title = R.string.section_replacements,
             findings = result.googleReplacements,
-            key = { "r:" + it.packageName },
+            packageName = { it.packageName },
             unfolded = unfolded,
             toggle = toggle,
         ) {
@@ -396,7 +396,7 @@ private fun <T> LazyListScope.section(
     fold: Fold,
     title: Int,
     findings: List<T>,
-    key: (T) -> String,
+    packageName: (T) -> String,
     unfolded: Int,
     toggle: (Fold) -> Unit,
     /** Shown above the rows, when the section is open. */
@@ -420,7 +420,9 @@ private fun <T> LazyListScope.section(
     }
     if (open) {
         if (intro != null) item { intro() }
-        items(findings, key = key) { FindingCard { row(it) } }
+        items(findings, key = { fold.name + ":" + packageName(it) }) {
+            FindingCard { row(it) }
+        }
     }
 }
 
@@ -469,6 +471,23 @@ internal fun FindingCard(content: @Composable () -> Unit) {
     }
 }
 
+/**
+ * The first lines of a row, beside the app's icon: its name and what identifies it. What follows
+ * (the evidence) goes under both, at the full width of the card.
+ */
+@Composable
+internal fun IconHeader(packageName: String, lines: @Composable () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        AppIcon(packageName)
+        Column(
+            modifier = Modifier.weight(1f).padding(start = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            lines()
+        }
+    }
+}
+
 @Composable
 internal fun SectionHeading(text: String) {
     Text(
@@ -480,13 +499,19 @@ internal fun SectionHeading(text: String) {
 
 @Composable
 internal fun AppHeader(app: InstalledApp) {
-    Text(app.label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-    Text(
-        app.packageName,
-        style = MaterialTheme.typography.bodySmall,
-        fontFamily = FontFamily.Monospace,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
+    IconHeader(app.packageName) {
+        Text(
+            app.label,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+        )
+        Text(
+            app.packageName,
+            style = MaterialTheme.typography.bodySmall,
+            fontFamily = FontFamily.Monospace,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
     val facts = buildList {
         if (app.isSystem) add(stringResource(R.string.fact_preinstalled))
         if (!app.isEnabled) add(stringResource(R.string.fact_disabled))

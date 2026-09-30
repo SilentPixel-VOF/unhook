@@ -84,12 +84,15 @@ internal fun CardScreen(card: Card, onBack: () -> Unit, modifier: Modifier = Mod
                     }
                 },
                 title = {
-                    Text(
-                        card.item.app.label,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.semantics { heading() },
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        AppIcon(card.item.app.packageName, size = 32.dp)
+                        Text(
+                            card.item.app.label,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(start = 12.dp).semantics { heading() },
+                        )
+                    }
                 },
             )
         },

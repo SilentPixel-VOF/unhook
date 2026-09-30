@@ -445,31 +445,39 @@ private fun ItemRow(item: ChecklistItem) {
 
 @Composable
 private fun ItemHeader(item: ChecklistItem) {
-    Text(
-        item.app.label,
-        style = MaterialTheme.typography.titleMedium,
-        fontWeight = FontWeight.SemiBold,
-    )
-    Text(
-        stringResource(
-            R.string.points_because,
-            pluralStringResource(R.plurals.points, item.points, item.points),
-            reasonText(item),
-        ),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
+    IconHeader(item.app.packageName) {
+        Text(
+            item.app.label,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+        )
+        Text(
+            stringResource(
+                R.string.points_because,
+                pluralStringResource(R.plurals.points, item.points, item.points),
+                reasonText(item),
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
 }
 
 @Composable
 private fun DoneRow(item: StoredItem) {
-    Text(item.label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-    Text(
-        item.packageName,
-        style = MaterialTheme.typography.bodySmall,
-        fontFamily = FontFamily.Monospace,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
+    IconHeader(item.packageName) {
+        Text(
+            item.label,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+        )
+        Text(
+            item.packageName,
+            style = MaterialTheme.typography.bodySmall,
+            fontFamily = FontFamily.Monospace,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
     Text(
         pluralStringResource(
             R.plurals.done_item,
