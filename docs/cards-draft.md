@@ -44,8 +44,8 @@ claim comes from:
   enabled again afterwards (148). A few minutes of use, not a day.
 - **Unverified**: not checked anywhere.
 
-Only the apps marked "Tried on the Oppo" were disabled. Nothing was disabled on the Motorola, the
-user's own phone. Every link below answered on 2026-09-30. A SWAP
+Only the apps marked "Tried on the Oppo" were disabled there. On the Motorola, the user's own
+phone, only Google's Clock was disabled, for the alarm test on its card, and enabled again. Every link below answered on 2026-09-30. A SWAP
 card has its steps drafted, but it ships with empty `steps` (the data file's rule for steps not
 walked on a phone) until someone has walked them.
 
@@ -59,11 +59,7 @@ walked on a phone) until someone has walked them.
    the check in the Netherlands yet, so a test here cannot show what disabling does once it does.
    The draft gives it a LEAVE card that only says what it is. The other choice is to leave it at
    "No advice yet".
-2. **Clock: a warning from UAD.** On some phones, without Google's Clock, alarms from every app
-   only vibrate. That is unverified, but losing an alarm is costly. The draft's steps say to test
-   an alarm in the new app before disabling Clock. Keep that step, or leave Clock alone? Testing it
-   means installing Fossify Clock on the Motorola, which I have not done without asking.
-3. **Five phone-network parts get LEAVE on thin footing** (Carrier Settings, SIM Manager, Operator
+2. **Five phone-network parts get LEAVE on thin footing** (Carrier Settings, SIM Manager, Operator
    setup, Wi-Fi Provisioner, ConfigUpdater). Each carries 1 point that way. It is the cautious
    choice: a phone that loses mobile data or an eSIM is worse off than one keeping a Google part.
 
@@ -90,11 +86,16 @@ Google.
 F-Droid: https://f-droid.org/packages/org.fossify.clock/
 
 **Steps (not walked):** 1. Install it. 2. Set your alarms again in it: they do not move over.
-3. Set a test alarm a few minutes ahead and check that it rings, not only vibrates. 4. Disable
-Clock from this card's Settings button.
+3. Disable Clock from this card's Settings button.
 
-- Footing: alarms not moving over is unverified (no import is listed on the F-Droid page). The
-  test alarm step comes from UAD's warning (question 3).
+- Footing: alarms not moving over is unverified (no import is listed on the F-Droid page).
+- Tried on the Motorola, 2026-09-30: UAD warns that on some phones, without Google's Clock,
+  alarms only vibrate. With Fossify Clock 1.6.0 from F-Droid and Google's Clock disabled, an alarm
+  set for 22:31 went off on time over the lock screen and played as an alarm sound. Fossify fades
+  the sound in: Android reported it muted for the first seconds, then the alarm volume rose to the
+  phone's own 6 of 7. So the warning does not hold on this phone, and the step to test an alarm
+  was dropped. Other phones were not tried. Whether Settings loses its alarm sound section (UAD's
+  second symptom) was not looked at: the phone stayed locked.
 
 #### Files by Google (`com.google.android.apps.nbu.files`) · SWAP · about 5 minutes · Motorola
 
