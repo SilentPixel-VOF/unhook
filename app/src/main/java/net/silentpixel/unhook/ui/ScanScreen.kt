@@ -27,6 +27,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.silentpixel.unhook.R
+import net.silentpixel.unhook.checklist.ChecklistItem
+import net.silentpixel.unhook.checklist.Footprint
+import net.silentpixel.unhook.checklist.Reason
 import net.silentpixel.unhook.scan.GoogleAppFinding
 import net.silentpixel.unhook.scan.GoogleCertificate
 import net.silentpixel.unhook.scan.InstalledApp
@@ -42,7 +45,7 @@ fun ScanScreen(state: ScanState, onScan: () -> Unit) {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         when (state) {
             is ScanState.Done ->
-                Results(state.result, onScan, Modifier.padding(innerPadding).fillMaxSize())
+                Results(state, onScan, Modifier.padding(innerPadding).fillMaxSize())
             else ->
                 Column(
                     modifier = Modifier.padding(innerPadding).padding(24.dp),
@@ -99,7 +102,8 @@ private fun Progress(state: ScanState.Running) {
 }
 
 @Composable
-private fun Results(result: ScanResult, onScan: () -> Unit, modifier: Modifier = Modifier) {
+private fun Results(state: ScanState.Done, onScan: () -> Unit, modifier: Modifier = Modifier) {
+    val result = state.result
     LazyColumn(
         modifier = modifier,
         contentPadding = PaddingValues(24.dp),
@@ -113,6 +117,8 @@ private fun Results(result: ScanResult, onScan: () -> Unit, modifier: Modifier =
             )
         }
         item { OutlinedButton(onClick = onScan) { Text(stringResource(R.string.scan_again)) } }
+
+        footprint(state.footprint, state.history)
 
         section(
             title = R.string.section_google_apps,
@@ -230,7 +236,7 @@ private fun <T> LazyListScope.section(
 }
 
 @Composable
-private fun SectionHeading(text: String) {
+internal fun SectionHeading(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.titleLarge,
@@ -270,6 +276,9 @@ private fun GoogleAppRow(finding: GoogleAppFinding) {
                 shortDigest(finding.certificate.sha256),
             )
         )
+        for (role in finding.app.defaultRoles.sorted()) {
+            Evidence(stringResource(R.string.evidence_default_role, stringResource(roleText(role))))
+        }
     }
 }
 
@@ -334,16 +343,12 @@ private fun ResultsPreview() {
             signers = listOf(Signer("f0fd6c5b410f25cb".padEnd(64, '0'), "CN=Android")),
             playServicesVersion = null,
         )
+    val finding =
+        GoogleAppFinding(gmail, GoogleCertificate(gmail.signers[0].sha256, "", emptyList()))
     val result =
         ScanResult(
             appCount = 304,
-            googleApps =
-                listOf(
-                    GoogleAppFinding(
-                        gmail,
-                        GoogleCertificate(gmail.signers[0].sha256, "", emptyList()),
-                    )
-                ),
+            googleApps = listOf(finding),
             playServicesApps = emptyList(),
             trackerApps = emptyList(),
             androidModules = listOf(gmail),
@@ -352,5 +357,11 @@ private fun ResultsPreview() {
             codeUnreadable = 0,
             trackersChecked = false,
         )
-    UnhookTheme { ScanScreen(ScanState.Done(result), onScan = {}) }
+    val footprint =
+        Footprint(
+            score = 3,
+            swaps = listOf(ChecklistItem(gmail, 3, Reason.OTHER_GOOGLE_APP)),
+            otherApps = emptyList(),
+        )
+    UnhookTheme { ScanScreen(ScanState.Done(result, footprint, history = null), onScan = {}) }
 }

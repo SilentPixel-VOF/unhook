@@ -2,6 +2,7 @@ package net.silentpixel.unhook.scan
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -9,13 +10,26 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import net.silentpixel.unhook.checklist.Footprint
+import net.silentpixel.unhook.checklist.FootprintScorer
+import net.silentpixel.unhook.checklist.History
+import net.silentpixel.unhook.checklist.ProgressTracker
+import net.silentpixel.unhook.checklist.Replacements
 
 sealed interface ScanState {
     data object Idle : ScanState
 
     data class Running(val done: Int, val total: Int) : ScanState
 
-    data class Done(val result: ScanResult) : ScanState
+    data class Done(
+        val result: ScanResult,
+        val footprint: Footprint,
+        /**
+         * What earlier scans add; null when progress could not be read or saved, which the screen
+         * says rather than showing a first scan that is not one.
+         */
+        val history: History?,
+    ) : ScanState
 
     data class Failed(val reason: String) : ScanState
 }
@@ -30,6 +44,8 @@ class ScanViewModel(
     private val loadCertificates: () -> GoogleCertificates,
     /** Whether this build carries tracker data (`assets/google-trackers.json`). */
     private val trackersBundled: Boolean,
+    private val loadReplacements: () -> Replacements,
+    private val progress: ProgressTracker,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
@@ -42,16 +58,28 @@ class ScanViewModel(
         viewModelScope.launch {
             _state.value =
                 try {
-                    val result =
-                        withContext(dispatcher) {
-                            val classifier = Classifier(loadCertificates(), trackersBundled)
-                            val apps =
-                                source.load(readCode = classifier::shouldReadCode) { done, total ->
-                                    _state.value = ScanState.Running(done, total)
-                                }
-                            classifier.classify(apps)
-                        }
-                    ScanState.Done(result)
+                    withContext(dispatcher) {
+                        val classifier = Classifier(loadCertificates(), trackersBundled)
+                        val apps =
+                            source.load(readCode = classifier::shouldReadCode) { done, total ->
+                                _state.value = ScanState.Running(done, total)
+                            }
+                        val result = classifier.classify(apps)
+                        val footprint = FootprintScorer(loadReplacements()).score(result)
+                        // The findings stand whether or not they could be saved: a full disk
+                        // must not cost the user the scan.
+                        val history =
+                            try {
+                                progress.record(result.appCount, footprint)
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (e: Exception) {
+                                null
+                            }
+                        ScanState.Done(result, footprint, history)
+                    }
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     ScanState.Failed(e.message ?: e.javaClass.simpleName)
                 }

@@ -1,0 +1,263 @@
+package net.silentpixel.unhook.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import net.silentpixel.unhook.R
+import net.silentpixel.unhook.checklist.ChecklistItem
+import net.silentpixel.unhook.checklist.Effort
+import net.silentpixel.unhook.checklist.Footprint
+import net.silentpixel.unhook.checklist.History
+import net.silentpixel.unhook.checklist.Reason
+import net.silentpixel.unhook.checklist.Replacement
+import net.silentpixel.unhook.checklist.StoredItem
+import net.silentpixel.unhook.scan.DefaultRole
+
+/**
+ * The score and the checklist, above the evidence sections. Every item says its points and what
+ * they come from in words, so the number at the top can be added up from the list.
+ */
+internal fun LazyListScope.footprint(footprint: Footprint, history: History?) {
+    item { Score(footprint, history) }
+
+    item {
+        SectionHeading(
+            stringResource(
+                R.string.section_with_count,
+                stringResource(R.string.section_checklist),
+                footprint.swaps.size,
+            )
+        )
+    }
+    if (footprint.swaps.isEmpty()) {
+        item {
+            Text(stringResource(R.string.none_found), style = MaterialTheme.typography.bodyMedium)
+        }
+    } else {
+        item {
+            Text(
+                stringResource(R.string.checklist_intro),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+        items(footprint.swaps, key = { "c:" + it.app.packageName }) { SwapRow(it) }
+    }
+
+    if (footprint.otherApps.isNotEmpty()) {
+        item {
+            SectionHeading(
+                stringResource(
+                    R.string.section_with_count,
+                    stringResource(R.string.section_other_apps),
+                    footprint.otherApps.size,
+                )
+            )
+        }
+        item {
+            Text(
+                stringResource(R.string.other_apps_intro),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+        items(footprint.otherApps, key = { "o:" + it.app.packageName }) { ItemRow(it) }
+    }
+
+    val done = history?.done.orEmpty()
+    if (done.isNotEmpty()) {
+        item {
+            SectionHeading(
+                stringResource(
+                    R.string.section_with_count,
+                    stringResource(R.string.section_done),
+                    done.size,
+                )
+            )
+        }
+        items(done, key = { "d:" + it.packageName }) { DoneRow(it) }
+    }
+}
+
+@Composable
+private fun Score(footprint: Footprint, history: History?) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            pluralStringResource(R.plurals.footprint_score, footprint.score, footprint.score),
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(
+            stringResource(R.string.footprint_explained),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        if (history == null) {
+            Text(
+                stringResource(R.string.history_unavailable),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        } else {
+            history.previous?.let {
+                Text(
+                    pluralStringResource(
+                        R.plurals.history_previous,
+                        it.score,
+                        dateAndTime(it.takenAt),
+                        it.score,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            // On the second scan the first one is the previous one: said once.
+            history.first
+                ?.takeIf { it != history.previous }
+                ?.let {
+                    Text(
+                        pluralStringResource(
+                            R.plurals.history_first,
+                            it.score,
+                            dateAndTime(it.takenAt),
+                            it.score,
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+        }
+    }
+}
+
+@Composable
+private fun SwapRow(item: ChecklistItem) {
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        ItemHeader(item)
+        val replacement = item.replacement
+        Text(
+            if (replacement == null) {
+                stringResource(R.string.swap_none)
+            } else {
+                stringResource(
+                    R.string.swap_suggested,
+                    swapNames(replacement),
+                    stringResource(effortText(replacement.effort)),
+                )
+            },
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+}
+
+@Composable
+private fun ItemRow(item: ChecklistItem) {
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) { ItemHeader(item) }
+}
+
+@Composable
+private fun ItemHeader(item: ChecklistItem) {
+    Text(
+        item.app.label,
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.SemiBold,
+    )
+    Text(
+        stringResource(
+            R.string.points_because,
+            pluralStringResource(R.plurals.points, item.points, item.points),
+            reasonText(item),
+        ),
+        style = MaterialTheme.typography.bodyMedium,
+    )
+}
+
+@Composable
+private fun DoneRow(item: StoredItem) {
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(
+            item.label,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+        )
+        Text(
+            item.packageName,
+            style = MaterialTheme.typography.bodySmall,
+            fontFamily = FontFamily.Monospace,
+        )
+        Text(
+            pluralStringResource(
+                R.plurals.done_item,
+                item.points,
+                dateAndTime(item.doneAt ?: item.firstSeenAt),
+                item.points,
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+}
+
+@Composable
+private fun reasonText(item: ChecklistItem): String =
+    when (item.reason) {
+        Reason.DEFAULT_ROLE -> stringResource(roleText(item.role ?: DefaultRole.KEYBOARD))
+        Reason.CORE_SERVICE -> stringResource(R.string.reason_core)
+        Reason.LISTED_GOOGLE_APP -> stringResource(R.string.reason_listed)
+        Reason.OTHER_GOOGLE_APP -> stringResource(R.string.reason_other_google)
+        Reason.TRACKERS ->
+            pluralStringResource(
+                R.plurals.reason_trackers,
+                item.trackers.size,
+                item.trackers.size,
+                item.trackers.joinToString { it.tracker.name },
+            )
+        Reason.CRASH_REPORTING_ONLY ->
+            stringResource(
+                R.string.reason_crash_only,
+                item.trackers.joinToString { it.tracker.name },
+            )
+        Reason.PLAY_SERVICES_ONLY -> stringResource(R.string.reason_play_services)
+    }
+
+internal fun roleText(role: DefaultRole): Int =
+    when (role) {
+        DefaultRole.KEYBOARD -> R.string.role_keyboard
+        DefaultRole.BROWSER -> R.string.role_browser
+        DefaultRole.LAUNCHER -> R.string.role_launcher
+        DefaultRole.SMS -> R.string.role_sms
+        DefaultRole.PHONE -> R.string.role_phone
+    }
+
+private fun effortText(effort: Effort): Int =
+    when (effort) {
+        Effort.FIVE_MINUTES -> R.string.effort_five_minutes
+        Effort.FIFTEEN_MINUTES -> R.string.effort_fifteen_minutes
+        Effort.ONE_HOUR -> R.string.effort_one_hour
+        Effort.HALF_A_DAY -> R.string.effort_half_a_day
+    }
+
+// The data test holds every entry to one, two or three names.
+@Composable
+private fun swapNames(replacement: Replacement): String {
+    val names = replacement.swaps
+    return when (names.size) {
+        1 -> names[0]
+        2 -> stringResource(R.string.swap_two, names[0], names[1])
+        else -> stringResource(R.string.swap_three, names[0], names[1], names[2])
+    }
+}
+
+/** A moment in the device's own date and time format (Dutch users exist). */
+private fun dateAndTime(millis: Long): String =
+    DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
+        .format(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()))

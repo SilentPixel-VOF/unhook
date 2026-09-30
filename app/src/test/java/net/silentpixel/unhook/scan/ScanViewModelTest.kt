@@ -6,6 +6,11 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import net.silentpixel.unhook.checklist.FakeProgressStore
+import net.silentpixel.unhook.checklist.History
+import net.silentpixel.unhook.checklist.ProgressTracker
+import net.silentpixel.unhook.checklist.ScanSummary
+import net.silentpixel.unhook.checklist.loadReplacements
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -35,8 +40,17 @@ class ScanViewModelTest {
             playServicesVersion = null,
         )
 
+    private val store = FakeProgressStore()
+
     private fun viewModel(source: PackageSource) =
-        ScanViewModel(source, ::loadCertificates, trackersBundled = true, dispatcher = dispatcher)
+        ScanViewModel(
+            source,
+            ::loadCertificates,
+            trackersBundled = true,
+            loadReplacements = ::loadReplacements,
+            progress = ProgressTracker(store) { 100 },
+            dispatcher = dispatcher,
+        )
 
     @Test
     fun `starts idle and ends with the classified result`() =
@@ -53,6 +67,56 @@ class ScanViewModelTest {
             val done = vm.state.value as ScanState.Done
             assertEquals(1, done.result.appCount)
             assertEquals("com.google.android.gm", done.result.googleApps.single().app.packageName)
+        }
+
+    @Test
+    fun `the result carries the score, and the scan is remembered`() =
+        runTest(dispatcher) {
+            val vm = viewModel { _, _ -> listOf(gmail) }
+
+            vm.scan()
+            advanceUntilIdle()
+
+            val done = vm.state.value as ScanState.Done
+            // Gmail is in the bundled replacement set.
+            assertEquals(6, done.footprint.score)
+            assertEquals(History(previous = null, first = null, done = emptyList()), done.history)
+            assertEquals(listOf(ScanSummary(takenAt = 100, score = 6, appCount = 1)), store.scans)
+        }
+
+    @Test
+    fun `a second scan without the app marks it done and shows the scan before`() =
+        runTest(dispatcher) {
+            var installed = listOf(gmail)
+            val vm = viewModel { _, _ -> installed }
+            vm.scan()
+            advanceUntilIdle()
+
+            installed = emptyList()
+            vm.scan()
+            advanceUntilIdle()
+
+            val done = vm.state.value as ScanState.Done
+            assertEquals(0, done.footprint.score)
+            assertEquals(6, done.history?.previous?.score)
+            assertEquals(
+                listOf("com.google.android.gm"),
+                done.history?.done?.map { it.packageName },
+            )
+        }
+
+    @Test
+    fun `when progress cannot be saved the findings are still shown, without a history`() =
+        runTest(dispatcher) {
+            store.failing = true
+            val vm = viewModel { _, _ -> listOf(gmail) }
+
+            vm.scan()
+            advanceUntilIdle()
+
+            val done = vm.state.value as ScanState.Done
+            assertEquals(6, done.footprint.score)
+            assertEquals(null, done.history)
         }
 
     @Test

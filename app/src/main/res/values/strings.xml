@@ -17,6 +17,60 @@
         <item quantity="other">%1$d apps checked</item>
     </plurals>
 
+    <plurals name="points">
+        <item quantity="one">%1$d point</item>
+        <item quantity="other">%1$d points</item>
+    </plurals>
+    <plurals name="footprint_score">
+        <item quantity="one">Google footprint: %1$d point</item>
+        <item quantity="other">Google footprint: %1$d points</item>
+    </plurals>
+    <string name="footprint_explained">Lower is better. Each app on the checklist shows its points, and together they add up to this number. A disabled app counts for nothing.</string>
+    <plurals name="history_previous">
+        <item quantity="one">Previous scan (%1$s): %2$d point.</item>
+        <item quantity="other">Previous scan (%1$s): %2$d points.</item>
+    </plurals>
+    <plurals name="history_first">
+        <item quantity="one">First scan (%1$s): %2$d point.</item>
+        <item quantity="other">First scan (%1$s): %2$d points.</item>
+    </plurals>
+    <string name="history_unavailable">Progress could not be saved on this phone, so this scan is not compared with earlier ones.</string>
+
+    <string name="section_checklist">Checklist: Google apps</string>
+    <string name="checklist_intro">Most points for the least effort first. Swap or disable an app and scan again: the scan takes it off the list.</string>
+    <string name="section_other_apps">Other apps to reconsider</string>
+    <string name="other_apps_intro">Apps from other companies that contain Google trackers or use Google Play services. The evidence for each is further down.</string>
+    <string name="section_done">Done</string>
+    <plurals name="done_item">
+        <item quantity="one">Not found, or disabled, since the scan of %1$s. It was %2$d point.</item>
+        <item quantity="other">Not found, or disabled, since the scan of %1$s. It was %2$d points.</item>
+    </plurals>
+
+    <string name="points_because">%1$s: %2$s</string>
+    <string name="role_keyboard">your default keyboard</string>
+    <string name="role_browser">your default browser</string>
+    <string name="role_launcher">your home screen app</string>
+    <string name="role_sms">your default SMS app</string>
+    <string name="role_phone">your default phone app</string>
+    <string name="reason_core">a core Google service</string>
+    <string name="reason_listed">a Google app with a suggested swap</string>
+    <string name="reason_other_google">a Google app</string>
+    <plurals name="reason_trackers">
+        <item quantity="one">%1$d Google tracker in its code (%2$s)</item>
+        <item quantity="other">%1$d Google trackers in its code (%2$s)</item>
+    </plurals>
+    <string name="reason_crash_only">only crash reporting from Google in its code (%1$s)</string>
+    <string name="reason_play_services">uses Google Play services</string>
+
+    <string name="swap_suggested">Suggested swap: %1$s · %2$s</string>
+    <string name="swap_none">No swap suggested yet.</string>
+    <string name="swap_two">%1$s or %2$s</string>
+    <string name="swap_three">%1$s, %2$s or %3$s</string>
+    <string name="effort_five_minutes">about 5 minutes</string>
+    <string name="effort_fifteen_minutes">about 15 minutes</string>
+    <string name="effort_one_hour">about an hour</string>
+    <string name="effort_half_a_day">about half a day</string>
+
     <string name="section_with_count">%1$s (%2$d)</string>
     <string name="section_google_apps">Google apps</string>
     <string name="section_play_services">Apps that use Google Play services</string>
@@ -30,6 +84,7 @@
     <string name="fact_disabled">Disabled</string>
 
     <string name="evidence_google_certificate">Signed with a Google certificate (SHA-256 %1$s)</string>
+    <string name="evidence_default_role">Android reports it as %1$s</string>
     <string name="evidence_play_services_meta">Its manifest declares Google Play services version %1$s</string>
     <string name="evidence_play_services_code">Its code contains Google Play services (class %1$s)</string>
     <string name="evidence_tracker">Contains %1$s (class %2$s)</string>

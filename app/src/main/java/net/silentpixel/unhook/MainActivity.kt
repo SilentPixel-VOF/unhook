@@ -9,6 +9,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import net.silentpixel.unhook.checklist.ProgressTracker
+import net.silentpixel.unhook.checklist.Replacements
+import net.silentpixel.unhook.data.RoomProgressStore
+import net.silentpixel.unhook.data.UnhookDatabase
 import net.silentpixel.unhook.scan.AndroidDefaultApps
 import net.silentpixel.unhook.scan.AndroidPackageSource
 import net.silentpixel.unhook.scan.CodeInspector
@@ -47,6 +51,11 @@ class MainActivity : ComponentActivity() {
                         GoogleCertificates.parse(asset(GoogleCertificates.ASSET))
                     },
                     trackersBundled = trackersBundled,
+                    loadReplacements = { Replacements.parse(asset(Replacements.ASSET)) },
+                    progress =
+                        ProgressTracker(
+                            RoomProgressStore(UnhookDatabase.get(applicationContext).progress())
+                        ),
                 )
             }
         }
