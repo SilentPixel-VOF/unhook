@@ -107,20 +107,21 @@ Walk the screen you changed in both before calling it done: idle, running, resul
 
 A scan that looks right can still be wrong. Compare its counts with what PackageManager reports:
 
-- Total packages for the user: `adb shell pm list packages --user 11 | wc -l`. **On the Oppo this
-  is 306 and the scan's count is 304**: ColorOS leaves `com.coloros.phonemanager` and
-  `com.coloros.safecenter` out of the list it hands an app, though it answers for them by name.
-  To see what the app itself is given:
+- Total packages for the user: `adb shell pm list packages --user 11 | wc -l`. It must equal the
+  scan's count. ColorOS leaves `com.coloros.phonemanager` and `com.coloros.safecenter` out of the
+  list it hands an app (304 of 306); the scan finds them by app ID and names them in a note at the
+  end of the results. To see what the app itself is given:
   `adb shell run-as net.silentpixel.unhook --user 11 pm list packages --user 11 | wc -l`.
-- On 2026-09-30 the scan showed 304 apps, 29 Google apps, 8 apps declaring Play services and 16
-  Android modules. Installs and updates change these; a big jump without a reason is a defect to
-  explain.
-- Play services verdicts on 2026-09-30: 9 apps in the section, 6 parts may not work and 3 cannot
-  tell (no "may not work", no "no sign", and those two lines are then not shown). The permissions
+- On 2026-09-30 the scan showed 306 apps, 29 Google apps, 9 apps declaring Play services, 4 apps
+  with trackers and 16 Android modules. Installs and updates change these; a big jump without a
+  reason is a defect to explain.
+- Play services verdicts on 2026-09-30: 10 apps in the section, 1 may not work (Phone Manager,
+  the one with `com.android.vending.CHECK_LICENSE`), 6 parts may not work and 3 cannot tell (no
+  "no sign", and that line is then not shown). The permissions
   in the evidence matched each app's `requested permissions` in `dumpsys package <package>`; read
   only that block, because `install permissions` lists the whole shared user's.
-- The score was 144 points on the same day (152 before the four "leave it" apps went from 3 points
-  to 1), with Chrome and Gboard at 10 as the default browser and keyboard. Add up the points on the checklist: they must equal the number at the top. Check the
+- The score was 148 points on the same day (152 before the four "leave it" apps went from 3 points
+  to 1, then 144 until Phone Manager was found, at 4), with Chrome and Gboard at 10 as the default browser and keyboard. Add up the points on the checklist: they must equal the number at the top. Check the
   defaults with `adb shell settings get --user 11 secure default_input_method` and
   `adb shell cmd package resolve-activity --user 11 --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d http://example.com`.
 - To see an item tick off without swapping anything: `adb shell pm disable-user --user 11 <package>`,

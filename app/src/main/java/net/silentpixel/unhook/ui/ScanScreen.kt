@@ -233,6 +233,19 @@ private fun Results(
         }
 
         item { HorizontalDivider() }
+        if (result.leftOutOfAppList.isNotEmpty()) {
+            item {
+                Text(
+                    pluralStringResource(
+                        R.plurals.left_out_note,
+                        result.leftOutOfAppList.size,
+                        result.leftOutOfAppList.size,
+                        result.leftOutOfAppList.joinToString { it.label },
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
         if (result.codeNotInApk > 0) {
             item {
                 Text(

@@ -30,7 +30,40 @@ data class InstalledApp(
     val requestsInternet: Boolean? = null,
     /** What the manifest shows the app uses Google for: permissions and declared entries. */
     val manifestUses: List<UseEvidence> = emptyList(),
+    /**
+     * The phone left this package out of the list of installed apps it gave Unhook, and it was
+     * found by its app ID instead ([packagesLeftOut]).
+     */
+    val leftOutOfAppList: Boolean = false,
 )
+
+/** The user ids Android gives to packages, within one user of the phone: system ones, then apps. */
+val PACKAGE_APP_IDS = 1000..19999
+
+/** Android numbers a user's ids from the user's number times this. */
+const val PER_USER_RANGE = 100_000
+
+/**
+ * The packages installed for this user that are missing from [listed], the list of installed apps
+ * Android gave. Some phones leave apps of their own out of that list (ColorOS 11 on the test phone:
+ * its Phone Manager and one more), yet answer when asked which packages run under a user id. So
+ * every id a package of this user can have is asked for, through [packagesForUid]; [ownUid] says
+ * which user that is. In the order found, each once.
+ */
+fun packagesLeftOut(
+    listed: Set<String>,
+    ownUid: Int,
+    appIds: IntRange = PACKAGE_APP_IDS,
+    packagesForUid: (Int) -> Array<String>?,
+): List<String> {
+    val userBase = ownUid / PER_USER_RANGE * PER_USER_RANGE
+    return appIds
+        .asSequence()
+        .flatMap { packagesForUid(userBase + it).orEmpty().asSequence() }
+        .filter { it !in listed }
+        .distinct()
+        .toList()
+}
 
 const val INTERNET_PERMISSION = "android.permission.INTERNET"
 

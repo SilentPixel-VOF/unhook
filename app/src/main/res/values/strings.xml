@@ -182,6 +182,10 @@
     <string name="evidence_tracker">Contains %1$s (class %2$s)</string>
     <string name="evidence_replacement">Uses the package name of a Google app but is signed by someone else: %1$s (SHA-256 %2$s)</string>
 
+    <plurals name="left_out_note">
+        <item quantity="one">This phone left %1$d app out of the list of installed apps it gives to other apps: %2$s. Unhook found it by its app ID and checked it like the rest.</item>
+        <item quantity="other">This phone left %1$d apps out of the list of installed apps it gives to other apps: %2$s. Unhook found them by their app IDs and checked them like the rest.</item>
+    </plurals>
     <plurals name="code_not_in_apk_note">
         <item quantity="one">The code of %1$d preinstalled app is compiled into the system image rather than kept in the app, so it could not be checked for trackers.</item>
         <item quantity="other">The code of %1$d preinstalled apps is compiled into the system image rather than kept in the apps, so they could not be checked for trackers.</item>

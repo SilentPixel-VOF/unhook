@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Every MVP feature is built: the scan with evidence, the score (144 points on the Oppo, 406 on the Motorola) and its history, the checklist with reviewed cards, the account step, a text export, a Play services verdict per app. Next: the release items._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Every MVP feature is built: the scan with evidence, the score (148 points on the Oppo, 406 on the Motorola) and its history, the checklist with reviewed cards, the account step, a text export, a Play services verdict per app. Next: the release items._
 
 ---
 
@@ -25,8 +25,8 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 - [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs`, check on the phone.
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
 - [ ] **Play services verdict, open ends**: three sentences accepted "for now" that could be plainer (Play Integrity, Google sign-in, "cannot tell"); apps that lean on the Play Store alone (licence check, purchases) are not listed; ReVanced's GmsCore is listed as a user of Play services; parts left unknown (ML Kit, FIDO, app set ID and more).
-- [ ] **Play services verdict, from the Oppo** (9 apps: 6 parts, 3 cannot tell, permissions matching the raw data): renamed Play services classes (`gms.a.a`, `gms.b`) each show as an unknown part, and `appset` shows twice.
-- [ ] **ColorOS hides two apps from the scan**: the Oppo has 306 packages and hands Unhook 304. Phone Manager (the phone's one app that asks for the Play Store licence check) and SafeCenter are left out of the list, though Android answers for them by name; "304 apps checked" does not say so.
+- [ ] **Play services verdict, from the Oppo** (10 apps: 1 may not work, 6 parts, 3 cannot tell, permissions matching the raw data): renamed Play services classes (`gms.a.a`, `gms.b`) each show as an unknown part, and `appset` shows twice.
+- [ ] **Apps left out of the list, on the Motorola**: the lookup by app ID is run on the Oppo only; check what Android 16 answers and that the numbers there hold.
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
 - [ ] **Cards still open** (`docs/cards-draft.md`): a few sentences on the Messages, Phone and Contacts cards shipped on acceptance but were not seen on a phone; six apps at "No advice yet" (33 on the Motorola).
 - [ ] **F-Droid release** (reproducible build, metadata that matches the app).
@@ -41,6 +41,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Apps a phone leaves out of its list**: found by app ID and named on the screen and in the export; the Oppo's two, 306 apps, 148 points, both themes (2026-09-30).
 - **Play services verdict per app**: may not work, parts, no sign or cannot tell, each with its permission, manifest entry or class; 132 apps on the Motorola, score unchanged, both themes (2026-09-30).
 - **Progress over time and export**: the scans at which the score changed, listed under it; the scan as text with evidence, shared or saved; run on the Motorola in both themes (2026-09-30).
 - **Account step**: a section after the Google apps checklist with a button to Android's accounts screen and a hand tick kept on the phone; run on the Motorola in both themes (2026-09-30).
@@ -52,9 +53,10 @@ _Nothing yet._
 - **Scan**: every installed app including system apps, off the main thread, Google apps and Play services buckets with evidence, 19 unit tests; run on the test phone in both themes (2026-09-30).
 - **Manifest check**: any permission outside the reviewed list fails hook and CI; seen catching an ads SDK's 8 permissions (2026-09-30).
 - **Gradle gates**: ktfmt through Spotless, Lint with warnings as errors, unit tests; hook and CI, each seen failing (2026-09-30).
-- **App scaffolded**: Kotlin and Compose, pinned wrapper, one screen, run on the test phone in both themes (2026-09-30).
 
 ## 📝 Notes & Decisions
+
+- **2026-09-30 · Apps a phone leaves out of its list of installed apps are found by asking for every app ID of this user** (`packagesLeftOut`). ColorOS kept back Phone Manager and Security Centre; a library with an ID of its own is passed over, so the count equals `pm list packages`.
 
 - **2026-09-30 · The Play services verdict is read from what an app contains, so it says "may", never "will break".** Twelve uses from permissions, manifest entries and class names (`GoogleUses.kt`); only a Play Store licence check makes "may not work", Play Integrity is a part, an unknown part means "cannot tell". It moves no points. The user read the wording the same day and accepted it for now.
 

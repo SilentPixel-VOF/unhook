@@ -28,6 +28,11 @@ data class ScanResult(
      * checked", never "none found".
      */
     val trackersChecked: Boolean,
+    /**
+     * Apps the phone left out of the list of installed apps it gave, found by their app ID. They
+     * are counted in [appCount] and sorted into the findings like any other.
+     */
+    val leftOutOfAppList: List<InstalledApp> = emptyList(),
 )
 
 data class GoogleAppFinding(val app: InstalledApp, val certificate: GoogleCertificate)
@@ -117,6 +122,8 @@ class Classifier(
             codeNotInApk = apps.count { it.code?.status == CodeStatus.NO_DEX },
             codeUnreadable = apps.count { it.code?.status == CodeStatus.UNREADABLE },
             trackersChecked = trackersChecked,
+            leftOutOfAppList =
+                apps.filter { it.leftOutOfAppList }.sortedBy { it.label.lowercase() },
         )
     }
 

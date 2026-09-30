@@ -151,6 +151,12 @@ fun exportText(
                 "contains and has not run any of them, so an app can do better or worse than " +
                 "it says here."
     }
+    if (result.leftOutOfAppList.isNotEmpty()) {
+        lines +=
+            "Apps this phone left out of the list of installed apps it gives to other apps, " +
+                "found by their app ID and checked like the rest: " +
+                "${result.leftOutOfAppList.joinToString { appLine(it) }}."
+    }
     if (result.codeNotInApk > 0) {
         lines +=
             "Preinstalled apps whose code is compiled into the system image, so it could not " +

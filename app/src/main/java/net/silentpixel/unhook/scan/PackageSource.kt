@@ -3,11 +3,13 @@ package net.silentpixel.unhook.scan
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Process
 import androidx.core.content.pm.PackageInfoCompat
 import java.io.ByteArrayInputStream
 import java.security.MessageDigest
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
+import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -47,10 +49,9 @@ class AndroidPackageSource(
     ): List<InstalledApp> {
         // Every package installed for this user, system apps included. Apps a user removed with
         // `pm uninstall --user` are left out: to this user they are gone.
-        val packages = packageManager.getInstalledPackages(0)
+        val listed = packageManager.getInstalledPackages(0).map { it.packageName }
         val modules = androidModules()
         val roles = rolesByPackage(defaultApps.holders())
-        val total = packages.size
         val done = AtomicInteger()
 
         // Reading code is about 100 ms an app, spread over all of them (measured on the test phone:
@@ -58,10 +59,15 @@ class AndroidPackageSource(
         // PackageManager gave; progress counts finished apps.
         val pool = Executors.newFixedThreadPool(PARALLEL_READS)
         try {
-            val results = packages.map { info ->
+            // Then the apps the phone kept out of that list.
+            val leftOut = leftOut(listed.toSet(), pool)
+            val packages = listed + leftOut
+            val total = packages.size
+            val results = packages.map { packageName ->
                 pool.submit<InstalledApp?> {
                     try {
-                        runCatching { describe(info.packageName, modules, roles) }
+                        runCatching { describe(packageName, modules, roles) }
+                            .map { it?.copy(leftOutOfAppList = packageName in leftOut) }
                             .getOrNull()
                             ?.let { app ->
                                 if (app.packageName != ownPackage && readCode(app)) {
@@ -79,6 +85,28 @@ class AndroidPackageSource(
         } finally {
             pool.shutdownNow()
         }
+    }
+
+    // A library another app installs beside itself (Chrome's, on the test phones) has a user id
+    // too, and is no app: Android gives no application for its name, and it is passed over.
+    // Asking for some nineteen thousand ids takes two seconds one at a time on the older test
+    // phone, so the ids are shared out over the pool.
+    private fun leftOut(listed: Set<String>, pool: ExecutorService): Set<String> {
+        val ownUid = Process.myUid()
+        val share = (PACKAGE_APP_IDS.count() + PARALLEL_READS - 1) / PARALLEL_READS
+        return PACKAGE_APP_IDS.chunked(share)
+            .map { ids ->
+                pool.submit<List<String>> {
+                    packagesLeftOut(listed, ownUid, ids.first()..ids.last()) { uid ->
+                        runCatching { packageManager.getPackagesForUid(uid) }.getOrNull()
+                    }
+                }
+            }
+            .flatMap { it.get() }
+            .filter { name ->
+                runCatching { packageManager.getApplicationInfo(name, 0) }.isSuccess
+            }
+            .toSet()
     }
 
     // The base APK and any split APKs: an app's code can be spread over them.

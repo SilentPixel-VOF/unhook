@@ -6,6 +6,28 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · Apps a phone leaves out of its list of installed apps are found by their app
+  ID.** Found while running the Play services verdict on the Oppo (ColorOS 11): `pm list packages`
+  gave 306 packages for the user, the scan said 304. `getInstalledPackages` and
+  `getInstalledApplications` both leave out `com.coloros.phonemanager` (Phone Manager) and
+  `com.coloros.safecenter` (Security Centre), while `getPackageInfo` by name answers for both in
+  full. Phone Manager is the one app on that phone that asks for
+  `com.android.vending.CHECK_LICENSE`, so the one "may not work" verdict was missing, along with
+  its two trackers. Three ways of finding them were tried on the phone: a launcher or `MAIN`
+  intent query (finds both here, but only apps with such an activity), a list of known package
+  names (needs upkeep per maker), and `getPackagesForUid` for every id a package of this user can
+  have (1000 to 19999 above the user's base), which finds every package whatever it declares. The
+  last one is built (`packagesLeftOut` in `InstalledApp.kt`, called from `PackageSource.kt`). It
+  took 2.2 s one id at a time on the Oppo, so the ids are shared over the scan's thread pool. Only
+  this user's ids are asked for: the first user's ids also answer on that phone, and those are
+  someone else's apps. It also returns Chrome's Trichrome library, a static shared library with
+  an id of its own; Android gives no application for that name, so it is passed over, and the
+  count then equals `pm list packages`. The screen and the export name the apps that were left
+  out, in a note at the end. On the Oppo after the change: 306 apps, 148 points (Phone Manager 4,
+  for two trackers), 10 apps that use Play services (1 may not work, 6 parts, 3 cannot tell), 4
+  apps with trackers, both themes looked at. Not yet run on the Motorola, where Android 16 may
+  answer differently.
+
 - **2026-09-30 · The Play services verdict per app: what an app contains decides, and every
   answer is a "may".** The last MVP feature. The rule and its wording were drafted by Claude in
   the session that built it; the user then read all of it (the four verdicts, the section intro,
@@ -325,5 +347,6 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **App scaffolded**: Kotlin and Compose, pinned wrapper, one screen, run on the test phone in both themes (2026-09-30).
 - **Spec moved in as `Planning.md`, with coverage markers** (2026-09-29).
 - **Quality foundation from the siblings**: `CLAUDE.md`, the board, em dash and board checks, pre-commit hook, CI (2026-09-29).

@@ -280,6 +280,21 @@ class ExportTest {
     }
 
     @Test
+    fun `apps the phone left out of its list are named, and counted with the rest`() {
+        val hidden = app("org.example.manager", "Phone Manager").copy(leftOutOfAppList = true)
+
+        val text = export(apps = listOf(chrome, hidden))
+
+        assertTrue(text, "2 apps checked." in text)
+        assertTrue(
+            text,
+            "found by their app ID and checked like the rest: " +
+                "Phone Manager (org.example.manager).\n" in text,
+        )
+        assertFalse("left out of the list" in export(apps = listOf(chrome)))
+    }
+
+    @Test
     fun `a phone with nothing found still gives a complete text`() {
         val text = export(apps = emptyList())
 

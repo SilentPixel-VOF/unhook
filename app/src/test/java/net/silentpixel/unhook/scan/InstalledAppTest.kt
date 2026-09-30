@@ -43,4 +43,51 @@ class InstalledAppTest {
     fun `the permission name is Android's own`() {
         assertEquals(android.Manifest.permission.INTERNET, INTERNET_PERMISSION)
     }
+
+    // The test phone's two: one app under an id of its own, one sharing the system's id.
+    private val uids =
+        mapOf(
+            1_101_000 to arrayOf("android", "org.example.hiddensystem"),
+            1_110_350 to arrayOf("org.example.hidden"),
+            1_110_351 to arrayOf("org.example.listed"),
+            // The same app id under the phone's first user: someone else's apps.
+            10_350 to arrayOf("org.example.owners"),
+        )
+
+    @Test
+    fun `a package that has a user id but is not on Android's list was left out`() {
+        val listed = setOf("android", "org.example.listed")
+
+        val leftOut = packagesLeftOut(listed, ownUid = 1_110_915) { uids[it] }
+
+        assertEquals(listOf("org.example.hiddensystem", "org.example.hidden"), leftOut)
+    }
+
+    @Test
+    fun `only this user's ids are asked for`() {
+        val asked = mutableListOf<Int>()
+
+        packagesLeftOut(emptySet(), ownUid = 1_110_915) {
+            asked += it
+            null
+        }
+
+        assertEquals(1_101_000, asked.first())
+        assertEquals(1_119_999, asked.last())
+        assertEquals(19_000, asked.size)
+    }
+
+    @Test
+    fun `a phone that lists everything has nothing left out`() {
+        val listed = setOf("android", "org.example.hiddensystem", "org.example.hidden")
+
+        assertEquals(
+            listOf("org.example.listed"),
+            packagesLeftOut(listed, ownUid = 1_110_915) { uids[it] },
+        )
+        assertEquals(
+            emptyList<String>(),
+            packagesLeftOut(listed + "org.example.listed", ownUid = 1_110_915) { uids[it] },
+        )
+    }
 }
