@@ -101,10 +101,12 @@ private fun useText(use: GoogleUse): Int =
         GoogleUse.GAMES -> R.string.use_games
         GoogleUse.BARCODES -> R.string.use_barcodes
         GoogleUse.VISION -> R.string.use_vision
+        GoogleUse.NETWORK -> R.string.use_network
         GoogleUse.ADS -> R.string.use_ads
         GoogleUse.MEASUREMENT -> R.string.use_measurement
         GoogleUse.APP_SET_ID -> R.string.use_app_set_id
         GoogleUse.BARCODES_BUNDLED -> R.string.use_barcodes_bundled
+        GoogleUse.NETWORK_OWN -> R.string.use_network_own
     }
 
 private fun markText(kind: EvidenceKind): Int =

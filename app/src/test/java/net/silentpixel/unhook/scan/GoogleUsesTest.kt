@@ -184,6 +184,37 @@ class GoogleUsesTest {
     }
 
     @Test
+    fun `Cronet from Play services is a part, unless the app has its own to fall back on`() {
+        // What the second test phone's Live lock screen showed as unknown.
+        val fromPlayServices = arrayOf("com.google.android.gms.net.PlayServicesCronetProvider")
+        val withOwn = fromPlayServices + "org.chromium.net.impl.JavaCronetProvider"
+
+        assertEquals(listOf(GoogleUse.NETWORK), classes(*fromPlayServices).uses.map { it.use })
+        assertEquals(WithoutGoogle.PARTS_MAY_NOT_WORK, verdict(code(*fromPlayServices)))
+        assertEquals(listOf(GoogleUse.NETWORK_OWN), classes(*withOwn).uses.map { it.use })
+        assertEquals(WithoutGoogle.NO_SIGN, verdict(code(*withOwn)))
+        // Cronet of its own, without Play services' one, has nothing to do with Google.
+        assertTrue(classes("org.chromium.net.impl.NativeCronetProvider").uses.isEmpty())
+    }
+
+    @Test
+    fun `Google account tokens from Play services are signing in with a Google account`() {
+        // What the second test phone's Setup showed as unknown.
+        val found = classes("com.google.android.gms.auth.AccountChangeEvent")
+
+        assertEquals(listOf(GoogleUse.SIGN_IN), found.uses.map { it.use })
+        assertTrue(found.unknownParts.isEmpty())
+    }
+
+    @Test
+    fun `Google's own logging is measurement`() {
+        assertEquals(
+            listOf(GoogleUse.MEASUREMENT),
+            classes("com.google.android.gms.internal.clearcut.c0").uses.map { it.use },
+        )
+    }
+
+    @Test
     fun `a part that is not on the list is kept as unknown, once, with its first class`() {
         val found =
             classes(
@@ -268,10 +299,10 @@ class GoogleUsesTest {
     @Test
     fun `every class mark is inside one package, never a bare word`() {
         // A mark without its closing dot would also match a sibling package ("maps" and
-        // "mapsplatform"). The one whole class name on the list is the exception.
+        // "mapsplatform"). A whole class name, its last part capitalised, is the exception.
         val loose =
             GoogleUses.CLASSES.map { it.first }
-                .filterNot { it.endsWith(".") || it.endsWith(".SignInHubActivity") }
+                .filterNot { it.endsWith(".") || it.substringAfterLast('.').first().isUpperCase() }
 
         assertEquals(emptyList<String>(), loose)
     }

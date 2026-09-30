@@ -75,6 +75,28 @@ class ClassifierTest {
     }
 
     @Test
+    fun `an app offering a push service of its own is a replacement, whatever its code holds`() {
+        // ReVanced's GmsCore: microG under a name of its own, full of Play services' API.
+        val gmsCore =
+            app("app.revanced.android.gms", someDeveloper, playServices = "12451000")
+                .copy(
+                    declaredPushService = "app.revanced.android.c2dm.permission.SEND",
+                    code =
+                        CodeEvidence(
+                            CodeStatus.READ,
+                            listOf(TrackerMatch(Tracker(312, "Google AdMob", "x", "", ""), "x")),
+                            "com.google.android.gms.BR",
+                        ),
+                )
+
+        val result = classifier.classify(listOf(gmsCore))
+
+        assertEquals(listOf(gmsCore), result.googleReplacements)
+        assertTrue(result.playServicesApps.isEmpty())
+        assertTrue(result.trackerApps.isEmpty())
+    }
+
+    @Test
     fun `an OEM overlay with a Google package name is no finding`() {
         val result = classifier.classify(listOf(app("com.google.android.overlay.gms", oem)))
 

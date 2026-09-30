@@ -140,6 +140,12 @@ class AndroidPackageSource(
             playServicesVersion = playServicesVersion(appInfo),
             defaultRoles = roles[packageName].orEmpty(),
             requestsInternet = requestsInternet(requestedPermissions, sharedUserId),
+            declaredPushService =
+                info.permissions
+                    ?.map { it.name }
+                    ?.firstOrNull {
+                        it.endsWith(PUSH_SERVICE_PERMISSION_SUFFIX)
+                    },
             manifestUses =
                 GoogleUses.fromManifest(
                     requestedPermissions,

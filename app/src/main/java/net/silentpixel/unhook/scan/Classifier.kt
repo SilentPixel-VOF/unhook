@@ -86,6 +86,9 @@ class Classifier(
                 certificate != null && isAndroidModule(app) -> androidModules += app
                 certificate != null -> googleApps += GoogleAppFinding(app, certificate)
                 app.packageName in GOOGLE_CORE_PACKAGES -> replacements += app
+                // Under a name of its own, such as ReVanced's GmsCore. Its code is Play services'
+                // API from the inside, so its classes say nothing about trackers or uses.
+                app.declaredPushService != null -> replacements += app
                 else -> {
                     // Someone else's app: it can both use Play services and carry trackers.
                     val playServicesClass = app.code?.playServicesClass

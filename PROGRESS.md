@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Every MVP feature is built: the scan with evidence, the score (148 points on the Oppo, 407 on the Motorola) and its history, the checklist with reviewed cards, the account step, a text export, a Play services verdict per app. Next: the release items._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Every MVP feature is built: the scan with evidence, the score (148 points on the Oppo, 403 on the Motorola) and its history, the checklist with reviewed cards, the account step, a text export, a Play services verdict per app. Next: the release items._
 
 ---
 
@@ -24,8 +24,8 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 
 - [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs`, check on the phone.
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
-- [ ] **Play services verdict, open ends**: three sentences accepted "for now" that could be plainer (Play Integrity, Google sign-in, "cannot tell"); ReVanced's GmsCore is listed as a user of Play services; parts left unknown (on the Motorola: `auth`, `net`, `clearcut`; FIDO and more elsewhere).
-- [ ] **New wording to read**, all written by Claude and shipped unread: the note on apps left out of a phone's list; the evidence lines for renamed code, the app set ID, ML Kit (two) and Mobile Vision; the Play Store section heading, the other apps' intro and the reason "relies on the Play Store".
+- [ ] **Play services verdict, open ends**: three sentences accepted "for now" that could be plainer (Play Integrity, Google sign-in, "cannot tell"); parts not yet marked because no phone showed them (FIDO, other ML Kit parts). On the two phones nothing is unknown now, apart from the Oppo's renamed code and Photos backup.
+- [ ] **New wording to read**, all written by Claude and shipped unread: the note on apps left out of a phone's list; the evidence lines for renamed code, the app set ID, ML Kit (two), Mobile Vision and Cronet (two), and for a replacement's push service; the Play Store section heading, the other apps' intro and the reason "relies on the Play Store".
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
 - [ ] **Cards still open** (`docs/cards-draft.md`): a few sentences on the Messages, Phone and Contacts cards shipped on acceptance but were not seen on a phone; six apps at "No advice yet" (33 on the Motorola).
 - [ ] **F-Droid release** (reproducible build, metadata that matches the app).
@@ -40,6 +40,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Play services open ends**: GmsCore a replacement by its push permission; Cronet, account tokens and clearcut known; the Motorola at 403 points, nothing "cannot tell", both themes (2026-09-30).
 - **Scan report for checks on a phone**: debug builds write the whole result to private files, read with `run-as` in seconds, not ten minutes; none in release (2026-09-30).
 - **ML Kit and Mobile Vision known to the verdict**: on the Motorola 3 apps left "cannot tell" (now 2), no unknown ML Kit parts left, both themes (2026-09-30).
 - **Apps that rely on the Play Store alone**: listed with their verdict and on the checklist at 1 point; the Motorola's one, 133 apps in the section, 407 points, both themes (2026-09-30).
@@ -51,9 +52,10 @@ _Nothing yet._
 - **Progress over time and export**: the scans at which the score changed, listed under it; the scan as text with evidence, shared or saved; run on the Motorola in both themes (2026-09-30).
 - **Account step**: a section after the Google apps checklist with a button to Android's accounts screen and a hand tick kept on the phone; run on the Motorola in both themes (2026-09-30).
 - **Second phone**: run on a stock Motorola (Android 16) in both themes; 53 certificates added, apps inside Android modules set apart, 428 points matching the raw data (2026-09-30).
-- **Replacement cards**: 29 reviewed entries (14 swaps with links and steps, 15 verdicts), a card per checklist item, internet-access evidence; Messages, Phone and Contacts walked through on the Motorola (2026-09-30).
 
 ## 📝 Notes & Decisions
+
+- **2026-09-30 · An app that declares a push service of its own (a permission ending `.c2dm.permission.SEND`) is a replacement for Play services, whatever its name**, as ReVanced's GmsCore; Cronet from Play services is a part unless the app has its own, account tokens are sign-in, clearcut is measurement.
 
 - **2026-09-30 · ML Kit barcode scanning with the model inside the app needs nothing; with the model from Play services, or through Mobile Vision, a part may not work.** Checked against the libraries on Google's Maven: the bundled library always brings the downloading one, so only the bundled package decides.
 
@@ -76,8 +78,6 @@ _Nothing yet._
 - **2026-09-30 · Replacement cards: one extended `replacements.json`, a second screen from saved state and a `BackHandler`, `https` links through the browser with the address shown, a Settings button on every card.** Apps without a swap get a reviewed "can be disabled", "leave it" (1 point, amending the scoring below) or "do this last"; unreviewed ones say "No advice yet". Text ships only after the user's review.
 
 - **2026-09-30 · The score is a plain sum of points per app, and the checklist sorts by points over effort.** Defaults 10 or 8, core services 8, listed Google apps 6, others 3, trackers up to 4, disabled 0; effort from a small bundled replacement set, reviewed by the user; no usage data, no new permission.
-
-- **2026-09-30 · Trackers: Exodus' list under the ODbL, read by our own DEX reader, Google's by website domain.** Data only from Exodus' endpoint (directly or archived), never a third party's copy; signature-less entries left out.
 
 ## 🧹 How to update this board
 

@@ -1,5 +1,6 @@
 package net.silentpixel.unhook.checklist
 
+import net.silentpixel.unhook.scan.Classifier
 import net.silentpixel.unhook.scan.DefaultRole
 import net.silentpixel.unhook.scan.EvidenceKind
 import net.silentpixel.unhook.scan.GoogleUse
@@ -132,9 +133,16 @@ fun exportText(
             val signer = app.signers.firstOrNull()
             lines += ""
             lines += appLine(app)
+            val pushService = app.declaredPushService
             lines +=
-                "  Evidence: uses the package name of a Google app but is signed by someone " +
-                    "else: ${signer?.subject.orEmpty()} (SHA-256 ${signer?.sha256.orEmpty()})"
+                if (pushService != null && app.packageName !in Classifier.GOOGLE_CORE_PACKAGES) {
+                    "  Evidence: offers other apps a push service of its own, as only Google " +
+                        "Play services and its replacements do (declares the permission " +
+                        "$pushService)"
+                } else {
+                    "  Evidence: uses the package name of a Google app but is signed by someone " +
+                        "else: ${signer?.subject.orEmpty()} (SHA-256 ${signer?.sha256.orEmpty()})"
+                }
         }
     }
 
@@ -265,6 +273,9 @@ private fun useText(use: GoogleUse): String =
         GoogleUse.VISION ->
             "can scan barcodes, read text or find faces through Google Play services (Mobile " +
                 "Vision); that may not work"
+        GoogleUse.NETWORK ->
+            "loads its network code (Cronet) from Google Play services; connecting to the " +
+                "internet may not work"
         GoogleUse.ADS ->
             "contains Google's ads, or can read the advertising ID; not something the app " +
                 "needs to work"
@@ -274,6 +285,9 @@ private fun useText(use: GoogleUse): String =
         GoogleUse.BARCODES_BUNDLED ->
             "scans barcodes with Google's ML Kit, with the model inside the app; not " +
                 "something that needs Google"
+        GoogleUse.NETWORK_OWN ->
+            "uses the network code (Cronet) from Google Play services when it is there, and " +
+                "its own otherwise; not something that needs Google"
         GoogleUse.APP_SET_ID ->
             "can read the app set ID, which Google gives all the apps of one company on a " +
                 "phone; not something the app needs to work"

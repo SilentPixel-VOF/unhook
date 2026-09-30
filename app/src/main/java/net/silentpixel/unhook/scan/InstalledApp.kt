@@ -35,7 +35,20 @@ data class InstalledApp(
      * found by its app ID instead ([packagesLeftOut]).
      */
     val leftOutOfAppList: Boolean = false,
+    /**
+     * The permission ending in `.c2dm.permission.SEND` that the app declares, if any: the one push
+     * messages to other apps are sent with. Only Google Play services and its replacements declare
+     * one (microG, ReVanced's GmsCore, Vanced microG, on the two test phones); an app that gets
+     * push messages asks for Google's, and declares none.
+     */
+    val declaredPushService: String? = null,
 )
+
+/**
+ * The end of the name of the permission a push service declares
+ * ([InstalledApp.declaredPushService]).
+ */
+const val PUSH_SERVICE_PERMISSION_SUFFIX = ".c2dm.permission.SEND"
 
 /** The user ids Android gives to packages, within one user of the phone: system ones, then apps. */
 val PACKAGE_APP_IDS = 1000..19999

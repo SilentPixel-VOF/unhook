@@ -52,6 +52,11 @@ enum class GoogleUse(
      * Play services, and the library carries no model of its own.
      */
     VISION(Reach.PART),
+    /**
+     * Cronet, Chrome's network code, loaded from Play services (`play-services-cronet`). Not said
+     * when [NETWORK_OWN] is there too.
+     */
+    NETWORK(Reach.PART),
     ADS(Reach.NOTHING),
     MEASUREMENT(Reach.NOTHING),
     /**
@@ -65,6 +70,11 @@ enum class GoogleUse(
      * classes are there too and say nothing on their own.
      */
     BARCODES_BUNDLED(Reach.NOTHING),
+    /**
+     * Cronet's own providers inside the app, which Cronet falls back on when Play services has none
+     * to give. Said only beside [NETWORK]: on its own it has nothing to do with Google.
+     */
+    NETWORK_OWN(Reach.NOTHING),
 }
 
 /** Where a use was seen. Declared in the order a finding lists them: the manifest first. */
@@ -108,6 +118,8 @@ data class CodeUses(
 object GoogleUses {
 
     const val PLAY_SERVICES_PACKAGE = "com.google.android.gms."
+
+    private const val CRONET_PACKAGE = "org.chromium.net.impl."
 
     /** Permissions an app's manifest asks for. A manifest is never renamed, so these are exact. */
     val PERMISSIONS =
@@ -186,6 +198,22 @@ object GoogleUses {
                 "com.google.android.gms.internal.mlkit_vision_barcode_bundled." to
                     GoogleUse.BARCODES_BUNDLED,
                 "com.google.android.gms.vision." to GoogleUse.VISION,
+                "com.google.android.gms.net." to GoogleUse.NETWORK,
+                "com.google.android.gms.internal.cronet." to GoogleUse.NETWORK,
+                "org.chromium.net.impl.JavaCronetProvider" to GoogleUse.NETWORK_OWN,
+                "org.chromium.net.impl.NativeCronetProvider" to GoogleUse.NETWORK_OWN,
+                // `play-services-auth-base`: tokens for the phone's Google accounts. Of Google's
+                // common libraries only the sign-in one brings it along.
+                "com.google.android.gms.auth.GoogleAuthUtil" to GoogleUse.SIGN_IN,
+                "com.google.android.gms.auth.GoogleAuthException" to GoogleUse.SIGN_IN,
+                "com.google.android.gms.auth.AccountChangeEvent" to GoogleUse.SIGN_IN,
+                "com.google.android.gms.auth.TokenData" to GoogleUse.SIGN_IN,
+                "com.google.android.gms.auth.UserRecoverableAuthException" to GoogleUse.SIGN_IN,
+                "com.google.android.gms.auth.account." to GoogleUse.SIGN_IN,
+                "com.google.android.gms.internal.auth." to GoogleUse.SIGN_IN,
+                // Clearcut: Google's own logging of how its libraries are used.
+                "com.google.android.gms.clearcut." to GoogleUse.MEASUREMENT,
+                "com.google.android.gms.internal.clearcut." to GoogleUse.MEASUREMENT,
                 "com.google.android.gms.internal.vision." to GoogleUse.VISION,
                 // What the base libraries bring into every app that has any of Play services.
                 "com.google.android.gms.auth.api.signin." to null,
@@ -225,8 +253,8 @@ object GoogleUses {
         val uses = LinkedHashMap<GoogleUse, String>()
         val unknown = LinkedHashMap<String, String>()
         for (name in classNames) {
-            // Every mark starts with "com.": most of an app's classes are passed over at once.
-            if (!name.startsWith("com.")) continue
+            // Every mark but Cronet's starts with "com.": most classes are passed over at once.
+            if (!name.startsWith("com.") && !name.startsWith(CRONET_PACKAGE)) continue
             val rule = CLASSES.firstOrNull { name.startsWith(it.first) }
             when {
                 rule != null -> rule.second?.let { uses.putIfAbsent(it, name) }
@@ -236,6 +264,11 @@ object GoogleUses {
         }
         // With the model inside the app, the classes that download it are only along for the ride.
         if (GoogleUse.BARCODES_BUNDLED in uses) uses.remove(GoogleUse.BARCODES)
+        // Cronet's own code matters only as the fallback for the one from Play services.
+        if (GoogleUse.NETWORK_OWN in uses) {
+            if (GoogleUse.NETWORK in uses) uses.remove(GoogleUse.NETWORK)
+            else uses.remove(GoogleUse.NETWORK_OWN)
+        }
         return CodeUses(
             uses = uses.map { UseEvidence(it.key, EvidenceKind.CLASS, it.value) }.sortedWith(ORDER),
             unknownParts = unknown.values.toList(),

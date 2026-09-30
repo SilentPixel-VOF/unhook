@@ -6,6 +6,33 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · Replacements under a name of their own, and the last unknown parts on the
+  Motorola.** Three open ends of the verdict, taken together. ReVanced's GmsCore
+  (`app.revanced.android.gms`) was listed as an app that uses Play services, with 4 points for
+  "trackers": it is microG under a name of its own, so its code is Play services' API from the
+  inside. What sets it apart, read from `dumpsys package` on both phones: it declares a permission
+  ending in `.c2dm.permission.SEND`, the one push messages are sent to other apps with. The only
+  packages on the two phones that declare one are Google's Play services (or its Services
+  Framework), ReVanced's GmsCore and Vanced microG (`com.mgoogle.android.gms`, in the Oppo's
+  owner profile); apps that get push messages ask for Google's permission and declare none. Such
+  an app is now a replacement, like microG under Google's package names, with that permission as
+  its evidence. The last unknown parts on the Motorola, each checked against Google's Maven
+  repository: `gms.net` is `play-services-cronet`, which loads Cronet from Play services (its
+  dynamite module); Cronet's own providers (`org.chromium.net.impl.JavaCronetProvider` and
+  `NativeCronetProvider`, in `org.chromium.net:cronet`, which newer releases always bring along)
+  are what it falls back on, so NETWORK is a part only without them, and NETWORK_OWN is said only
+  beside it. `gms.auth` classes such as `AccountChangeEvent` and `GoogleAuthUtil` are
+  `play-services-auth-base`, tokens for the phone's Google accounts, which of Google's common
+  libraries only the sign-in one brings along: counted as SIGN_IN, by whole class name so the SMS
+  code retriever under `auth.api.phone` is not caught. Clearcut (`play-services-clearcut`) is
+  Google's own logging: measurement. A whole class name is now allowed as a mark (its last part
+  capitalised); the test that keeps marks inside one package says so. New wording, written by
+  Claude and not yet read by the user: the replacement's evidence line and the two Cronet lines.
+  On the Motorola: 403 points over 165 items (407 over 166 before), 132 apps in the section
+  (14 may not work, 101 parts, 17 no sign, none cannot tell), GmsCore under replacements, no
+  unknown part left; Setup to parts (account tokens), Live lock screen to no sign (its own
+  Cronet). The Oppo unchanged (148). Both themes looked at.
+
 - **2026-09-30 · ML Kit and Mobile Vision in the Play services verdict.** The most common
   unknown parts on the Motorola. What each library brings was read from Google's Maven
   repository (the POM files and the classes in the AARs), not guessed. `com.google.mlkit:
@@ -417,6 +444,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Replacement cards**: 29 reviewed entries (14 swaps with links and steps, 15 verdicts), a card per checklist item, internet-access evidence; Messages, Phone and Contacts walked through on the Motorola (2026-09-30).
 - **Score and checklist**: points per app, Google apps ordered by points over effort, Room keeps scans, a rescan ticks items off; run on the test phone in both themes (2026-09-30).
 - **Exodus tracker list bundled**: 7 Google trackers from the live endpoint (2026-09-30 01:10 GMT); data tests on, and now re-run when a data file changes (2026-09-30).
 - **Tracker scan**: own DEX reader, Exodus signatures with class evidence, Play services in code, 12 s for 304 apps; "not checked" until the data lands (2026-09-30).

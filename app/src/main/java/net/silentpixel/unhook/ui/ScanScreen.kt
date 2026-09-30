@@ -39,6 +39,7 @@ import net.silentpixel.unhook.checklist.ChecklistItem
 import net.silentpixel.unhook.checklist.Footprint
 import net.silentpixel.unhook.checklist.Reason
 import net.silentpixel.unhook.checklist.cardFor
+import net.silentpixel.unhook.scan.Classifier
 import net.silentpixel.unhook.scan.GoogleAppFinding
 import net.silentpixel.unhook.scan.GoogleCertificate
 import net.silentpixel.unhook.scan.InstalledApp
@@ -369,12 +370,17 @@ private fun ReplacementRow(app: InstalledApp) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         AppHeader(app)
         val signer = app.signers.firstOrNull()
+        val pushService = app.declaredPushService
         Evidence(
-            stringResource(
-                R.string.evidence_replacement,
-                signer?.subject.orEmpty(),
-                shortDigest(signer?.sha256.orEmpty()),
-            )
+            if (pushService != null && app.packageName !in Classifier.GOOGLE_CORE_PACKAGES) {
+                stringResource(R.string.evidence_replacement_own_name, pushService)
+            } else {
+                stringResource(
+                    R.string.evidence_replacement,
+                    signer?.subject.orEmpty(),
+                    shortDigest(signer?.sha256.orEmpty()),
+                )
+            }
         )
     }
 }

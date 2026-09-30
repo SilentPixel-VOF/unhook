@@ -51,11 +51,12 @@ matter:
   Phone and Contacts installed and the first two made default (542 apps, 424 points), then
   Google's Messages, Phone and Contacts disabled: 406 points, 51 on the checklist. The browser is
   Brave and the keyboard FUTO, so nothing scores 10. Then 407 over 166 items, once an app that
-  relies on the Play Store alone was listed (the Pydroid repository plugin, 1 point).
+  relies on the Play Store alone was listed (the Pydroid repository plugin, 1 point), and 403 over
+  165 once ReVanced's GmsCore (4 points for "trackers") became a replacement.
 - Android 16 gives the app all 542 packages, so there is no note on left-out apps.
-- **Play services verdicts on 2026-09-30:** 133 apps in the section: 14 may not work, 101 parts
-  may not work, 16 no sign, 2 cannot tell (after ML Kit and Mobile Vision became known) (the four lines under the section's intro; they must
-  add up to the heading's count). The 14 are the apps with `com.android.vending.CHECK_LICENSE`,
+- **Play services verdicts on 2026-09-30:** 132 apps in the section: 14 may not work, 101 parts
+  may not work, 17 no sign, none cannot tell (the lines under the section's intro must add up to
+  the heading's count). GmsCore is under "Replacements", by the push permission it declares. The 14 are the apps with `com.android.vending.CHECK_LICENSE`,
   one of them without any of Play services. The export shows only enabled apps, so its "Without
   Google" lines add up to less. To
   compare with the raw data, `adb shell dumpsys package <package>` lists the requested
