@@ -29,7 +29,8 @@ class ContrastTest {
             // Button: its label on its fill, and the fill against the page.
             ColorPair("button label", s.onPrimary, s.primary, 4.5),
             ColorPair("button against the page", s.primary, s.background, 3.0),
-            // OutlinedButton: primary label on the page, outline as its edge.
+            // OutlinedButton: primary label on the page, outline as its edge. A checklist row's
+            // "How to switch" line is the same pair.
             ColorPair("outlined button label", s.primary, s.background, 4.5),
             ColorPair("outlined button edge", s.outline, s.background, 3.0),
             // LinearProgressIndicator: the bar against its track and the page.

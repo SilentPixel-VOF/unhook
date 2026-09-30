@@ -1,7 +1,10 @@
 package net.silentpixel.unhook.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
@@ -10,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -33,7 +37,11 @@ import net.silentpixel.unhook.scan.DefaultRole
  * The score and the checklist, above the evidence sections. Every item says its points and what
  * they come from in words, so the number at the top can be added up from the list.
  */
-internal fun LazyListScope.footprint(footprint: Footprint, history: History?) {
+internal fun LazyListScope.footprint(
+    footprint: Footprint,
+    history: History?,
+    onOpenCard: (String) -> Unit,
+) {
     item { Score(footprint, history) }
 
     item {
@@ -56,7 +64,9 @@ internal fun LazyListScope.footprint(footprint: Footprint, history: History?) {
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
-        items(footprint.swaps, key = { "c:" + it.app.packageName }) { SwapRow(it) }
+        items(footprint.swaps, key = { "c:" + it.app.packageName }) { item ->
+            SwapRow(item, onOpen = { onOpenCard(item.app.packageName) })
+        }
     }
 
     if (footprint.otherApps.isNotEmpty()) {
@@ -141,8 +151,16 @@ private fun Score(footprint: Footprint, history: History?) {
 }
 
 @Composable
-private fun SwapRow(item: ChecklistItem) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+private fun SwapRow(item: ChecklistItem, onOpen: () -> Unit) {
+    // The whole row is the button; its last line says in words what a tap opens. The padding keeps
+    // that line with its own row rather than reading as a heading for the next one.
+    Column(
+        modifier =
+            Modifier.fillMaxWidth()
+                .clickable(role = Role.Button, onClick = onOpen)
+                .padding(vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
         ItemHeader(item)
         val replacement = item.replacement
         Text(
@@ -156,6 +174,13 @@ private fun SwapRow(item: ChecklistItem) {
                 )
             },
             style = MaterialTheme.typography.bodyMedium,
+        )
+        Text(
+            stringResource(
+                if (replacement == null) R.string.row_open_details else R.string.row_open_swap
+            ),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary,
         )
     }
 }
@@ -208,7 +233,7 @@ private fun DoneRow(item: StoredItem) {
 }
 
 @Composable
-private fun reasonText(item: ChecklistItem): String =
+internal fun reasonText(item: ChecklistItem): String =
     when (item.reason) {
         Reason.DEFAULT_ROLE -> stringResource(roleText(item.role ?: DefaultRole.KEYBOARD))
         Reason.CORE_SERVICE -> stringResource(R.string.reason_core)
@@ -238,7 +263,7 @@ internal fun roleText(role: DefaultRole): Int =
         DefaultRole.PHONE -> R.string.role_phone
     }
 
-private fun effortText(effort: Effort): Int =
+internal fun effortText(effort: Effort): Int =
     when (effort) {
         Effort.FIVE_MINUTES -> R.string.effort_five_minutes
         Effort.FIFTEEN_MINUTES -> R.string.effort_fifteen_minutes
@@ -248,7 +273,7 @@ private fun effortText(effort: Effort): Int =
 
 // The data test holds every entry to one, two or three names.
 @Composable
-private fun swapNames(replacement: Replacement): String {
+internal fun swapNames(replacement: Replacement): String {
     val names = replacement.swaps
     return when (names.size) {
         1 -> names[0]

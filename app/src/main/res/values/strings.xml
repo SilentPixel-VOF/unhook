@@ -71,6 +71,22 @@
     <string name="effort_one_hour">about an hour</string>
     <string name="effort_half_a_day">about half a day</string>
 
+    <string name="row_open_swap">How to switch</string>
+    <string name="row_open_details">What was found</string>
+
+    <string name="card_back">Back to the checklist</string>
+    <string name="card_section_swap">Suggested swap</string>
+    <string name="card_swap">%1$s. Moving over takes %2$s.</string>
+    <string name="card_section_after">When you have switched</string>
+    <string name="card_uninstall">Uninstall %1$s from its page in Settings.</string>
+    <string name="card_disable">%1$s came with the phone, so Settings has no Uninstall for it. Tap Disable on its page in Settings instead. A disabled app does not run, and you can enable it again in the same place. If Disable is greyed out, this phone does not allow it for this app.</string>
+    <string name="card_rescan">Unhook changes nothing on the phone itself. Scan again afterwards, and the app leaves the checklist.</string>
+    <string name="card_section_no_advice">No advice yet</string>
+    <string name="card_no_advice">Unhook has not reviewed this app, so it does not say whether to swap it, disable it or leave it alone. Its page in Settings shows what it is and what it is allowed to do.</string>
+    <string name="card_open_settings">Open %1$s in Settings</string>
+    <string name="card_settings_failed">Settings did not open from here. Look for %1$s under Apps in the Settings app.</string>
+    <string name="card_section_evidence">Evidence</string>
+
     <string name="section_with_count">%1$s (%2$d)</string>
     <string name="section_google_apps">Google apps</string>
     <string name="section_play_services">Apps that use Google Play services</string>

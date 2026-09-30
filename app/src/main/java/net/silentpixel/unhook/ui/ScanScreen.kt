@@ -1,5 +1,6 @@
 package net.silentpixel.unhook.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -8,7 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
@@ -17,6 +20,11 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -30,6 +38,7 @@ import net.silentpixel.unhook.R
 import net.silentpixel.unhook.checklist.ChecklistItem
 import net.silentpixel.unhook.checklist.Footprint
 import net.silentpixel.unhook.checklist.Reason
+import net.silentpixel.unhook.checklist.cardFor
 import net.silentpixel.unhook.scan.GoogleAppFinding
 import net.silentpixel.unhook.scan.GoogleCertificate
 import net.silentpixel.unhook.scan.InstalledApp
@@ -42,10 +51,34 @@ import net.silentpixel.unhook.ui.theme.UnhookTheme
 
 @Composable
 fun ScanScreen(state: ScanState, onScan: () -> Unit) {
+    // The second screen, without a navigation library (PROGRESS.md, 2026-09-30): the package whose
+    // card is open is saved state, and Back closes it. The list's position is held here, above both
+    // screens, so closing a card returns to the row it was opened from.
+    var openCard by rememberSaveable { mutableStateOf<String?>(null) }
+    val listState = rememberLazyListState()
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         when (state) {
-            is ScanState.Done ->
-                Results(state, onScan, Modifier.padding(innerPadding).fillMaxSize())
+            is ScanState.Done -> {
+                val card = openCard?.let {
+                    remember(it, state) { cardFor(it, state.result, state.footprint) }
+                }
+                if (card != null) {
+                    BackHandler { openCard = null }
+                    CardScreen(
+                        card,
+                        onBack = { openCard = null },
+                        Modifier.padding(innerPadding).fillMaxSize(),
+                    )
+                } else {
+                    Results(
+                        state,
+                        onScan,
+                        onOpenCard = { openCard = it },
+                        listState,
+                        Modifier.padding(innerPadding).fillMaxSize(),
+                    )
+                }
+            }
             else ->
                 Column(
                     modifier = Modifier.padding(innerPadding).padding(24.dp),
@@ -102,10 +135,17 @@ private fun Progress(state: ScanState.Running) {
 }
 
 @Composable
-private fun Results(state: ScanState.Done, onScan: () -> Unit, modifier: Modifier = Modifier) {
+private fun Results(
+    state: ScanState.Done,
+    onScan: () -> Unit,
+    onOpenCard: (String) -> Unit,
+    listState: LazyListState,
+    modifier: Modifier = Modifier,
+) {
     val result = state.result
     LazyColumn(
         modifier = modifier,
+        state = listState,
         contentPadding = PaddingValues(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -118,7 +158,7 @@ private fun Results(state: ScanState.Done, onScan: () -> Unit, modifier: Modifie
         }
         item { OutlinedButton(onClick = onScan) { Text(stringResource(R.string.scan_again)) } }
 
-        footprint(state.footprint, state.history)
+        footprint(state.footprint, state.history, onOpenCard)
 
         section(
             title = R.string.section_google_apps,
@@ -245,7 +285,7 @@ internal fun SectionHeading(text: String) {
 }
 
 @Composable
-private fun AppHeader(app: InstalledApp) {
+internal fun AppHeader(app: InstalledApp) {
     Text(app.label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
     Text(
         app.packageName,
@@ -262,7 +302,7 @@ private fun AppHeader(app: InstalledApp) {
 }
 
 @Composable
-private fun Evidence(text: String) {
+internal fun Evidence(text: String) {
     Text(text, style = MaterialTheme.typography.bodyMedium)
 }
 
@@ -321,7 +361,8 @@ private fun ReplacementRow(app: InstalledApp) {
 }
 
 /** The first 16 hex digits, grouped by four: enough to compare with `apksigner` output. */
-private fun shortDigest(sha256: String): String = sha256.take(16).chunked(4).joinToString(" ") + "…"
+internal fun shortDigest(sha256: String): String =
+    sha256.take(16).chunked(4).joinToString(" ") + "…"
 
 @Preview(showBackground = true)
 @Composable
