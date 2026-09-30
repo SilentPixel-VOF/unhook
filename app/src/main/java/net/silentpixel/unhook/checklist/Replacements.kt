@@ -45,6 +45,12 @@ data class Replacement(
     val effort: Effort? = null,
     /** Why to swap it, to leave it, or to do it last. Not set for a [Verdict.DISABLE]. */
     val why: String? = null,
+    /**
+     * The Google app keeps the user's data (mail, photos, places, history) in the Google account,
+     * as [why] says. Only a [Verdict.SWAP] sets it, and only then does it weigh
+     * [Weights.LISTED_GOOGLE_APP]; a swap that holds nothing weighs as any other Google app.
+     */
+    val holdsData: Boolean = false,
     /** One to three for a [Verdict.SWAP], none otherwise. */
     val alternatives: List<Alternative> = emptyList(),
     /** Moving your data over, in order. Empty until the steps have been checked on a phone. */

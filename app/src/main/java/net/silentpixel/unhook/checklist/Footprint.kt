@@ -19,7 +19,11 @@ object Weights {
     const val DEFAULT_LAUNCHER_SMS_OR_PHONE = 8
     /** Play services, the Services Framework, the Play Store and the Google app. */
     const val CORE_SERVICE = 8
-    /** A Google app with a suggested swap: the ones that hold mail, photos, places and so on. */
+    /**
+     * A Google app with a suggested swap that keeps your data in your Google account: mail, photos,
+     * places and so on ([Replacement.holdsData]). A swap that holds nothing, such as a calculator,
+     * weighs [OTHER_GOOGLE_APP].
+     */
     const val LISTED_GOOGLE_APP = 6
     const val OTHER_GOOGLE_APP = 3
     /**
@@ -164,7 +168,7 @@ class FootprintScorer(private val replacements: Replacements) {
             if (app.packageName in Weights.CORE_PACKAGES) {
                 add(Weights.CORE_SERVICE to Reason.CORE_SERVICE)
             }
-            if (replacement?.verdict == Verdict.SWAP) {
+            if (replacement?.verdict == Verdict.SWAP && replacement.holdsData) {
                 add(Weights.LISTED_GOOGLE_APP to Reason.LISTED_GOOGLE_APP)
             }
             // The lowest row: an app to leave in place weighs less than any other Google app.

@@ -86,7 +86,7 @@
     <string name="role_sms">your default SMS app</string>
     <string name="role_phone">your default phone app</string>
     <string name="reason_core">a core Google service</string>
-    <string name="reason_listed">a Google app with a suggested swap</string>
+    <string name="reason_listed">a Google app that keeps your data in your Google account</string>
     <string name="reason_other_google">a Google app</string>
     <string name="reason_left_in_place">a Google app that is best left in place</string>
     <plurals name="reason_trackers">

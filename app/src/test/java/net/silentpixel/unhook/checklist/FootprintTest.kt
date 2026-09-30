@@ -21,10 +21,11 @@ fun loadReplacements(): Replacements =
     Replacements.parse(File("src/main/assets/${Replacements.ASSET}").readText())
 
 /** A swap entry for the rule tests, carrying only what the rules read. */
-fun swap(packageName: String, name: String, effort: Effort) =
+fun swap(packageName: String, name: String, effort: Effort, holdsData: Boolean = false) =
     Replacement(
         packageName = packageName,
         verdict = Verdict.SWAP,
+        holdsData = holdsData,
         effort = effort,
         why = "x",
         alternatives = listOf(Alternative(name, "x", emptyList())),
@@ -41,10 +42,21 @@ class FootprintTest {
     private val replacements =
         Replacements(
             listOf(
-                swap("com.android.chrome", "Firefox", Effort.FIVE_MINUTES),
-                swap("com.google.android.gm", "Proton Mail", Effort.ONE_HOUR),
-                swap("com.google.android.apps.maps", "OsmAnd", Effort.FIFTEEN_MINUTES),
-                swap("com.google.android.apps.photos", "Immich", Effort.HALF_A_DAY),
+                swap("com.android.chrome", "Firefox", Effort.FIVE_MINUTES, holdsData = true),
+                swap("com.google.android.gm", "Proton Mail", Effort.ONE_HOUR, holdsData = true),
+                swap(
+                    "com.google.android.apps.maps",
+                    "OsmAnd",
+                    Effort.FIFTEEN_MINUTES,
+                    holdsData = true,
+                ),
+                swap(
+                    "com.google.android.apps.photos",
+                    "Immich",
+                    Effort.HALF_A_DAY,
+                    holdsData = true,
+                ),
+                swap("com.google.android.calculator", "Fossify Calculator", Effort.FIVE_MINUTES),
                 swap("com.android.vending", "F-Droid", Effort.FIFTEEN_MINUTES),
                 advice("com.google.android.apps.wellbeing", Verdict.DISABLE),
                 advice("com.google.android.webview", Verdict.LEAVE),
@@ -156,12 +168,21 @@ class FootprintTest {
     }
 
     @Test
-    fun `a Google app in the replacement set weighs 6 and carries its swap`() {
+    fun `a Google app whose swap moves data out of the account weighs 6 and carries it`() {
         val item = single(google("com.google.android.gm"))
 
         assertEquals(6, item.points)
         assertEquals(Reason.LISTED_GOOGLE_APP, item.reason)
         assertEquals(listOf("Proton Mail"), item.replacement?.swaps)
+    }
+
+    @Test
+    fun `a Google app with a swap but nothing kept in the account weighs 3`() {
+        val item = single(google("com.google.android.calculator"))
+
+        assertEquals(3, item.points)
+        assertEquals(Reason.OTHER_GOOGLE_APP, item.reason)
+        assertEquals(listOf("Fossify Calculator"), item.replacement?.swaps)
     }
 
     @Test

@@ -6,6 +6,20 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · A Google app weighs 6 points for what it holds, not for having a swap.** The 33
+  cards of the same day gave Calculator, Clock, Files by Google, Translate and Remote Desktop a
+  swap, and with it the 6 points meant for "the ones that hold mail, photos, places and so on":
+  the Motorola went from 403 to 410 while Calculator weighed as much as Gmail. The user chose to
+  tie the weight to what the app holds. A swap entry now carries `holdsData`, set on the 12 whose
+  reviewed why says the data is kept in the Google account (Chrome, YouTube, Maps, Contacts,
+  Authenticator, Gmail, Calendar, Keep, Photos, Drive, Docs, Sheets); only those weigh 6, and any
+  other swap weighs 3 like any other Google app. `ReplacementsTest` holds the flag to a swap whose
+  why names the Google account. Gboard, Messages and Phone also drop to 3 when they are not the
+  default app (as the default they weigh 10 or 8, unchanged); the Play Store stays a core service
+  at 8. The reason reads "a Google app that keeps your data in your Google account" on the
+  screen and in the export. **This amends the scoring decision below.** Planning.md's scoring
+  line says the same.
+
 - **2026-09-30 · The user read and chose the wording Claude had shipped unread that day.** For
   each, Claude offered the current text and one or two drafts. Chosen: the note on hidden apps
   ("This phone hides 2 apps from other apps: …. Unhook found them anyway and checked them like

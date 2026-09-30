@@ -224,7 +224,7 @@ private fun reason(item: ChecklistItem): String =
     when (item.reason) {
         Reason.DEFAULT_ROLE -> roleText(item.role ?: DefaultRole.KEYBOARD)
         Reason.CORE_SERVICE -> "a core Google service"
-        Reason.LISTED_GOOGLE_APP -> "a Google app with a suggested swap"
+        Reason.LISTED_GOOGLE_APP -> "a Google app that keeps your data in your Google account"
         Reason.OTHER_GOOGLE_APP -> "a Google app"
         Reason.LEFT_IN_PLACE -> "a Google app that is best left in place"
         Reason.TRACKERS ->

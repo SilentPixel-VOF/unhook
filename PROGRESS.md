@@ -54,6 +54,8 @@ _Nothing yet._
 
 ## 📝 Notes & Decisions
 
+- **2026-09-30 · A Google app weighs 6 points for what it holds, not for having a swap**: `holdsData` on the 12 swaps whose why says the data is in the Google account; any other swap weighs 3. Amends the scoring decision (archive).
+
 - **2026-09-30 · The user chose plainer wording for three verdict sentences**: Play Integrity, Google sign-in, and "Uses Google Play services for something Unhook does not recognise" in place of "Unhook cannot tell what it needs Google for".
 
 - **2026-09-30 · An app that declares a push service of its own (a permission ending `.c2dm.permission.SEND`) is a replacement for Play services, whatever its name**, as ReVanced's GmsCore; Cronet from Play services is a part unless the app has its own, account tokens are sign-in, clearcut is measurement.
@@ -75,8 +77,6 @@ _Nothing yet._
 - **2026-09-30 · The account step is ticked by hand and carries no points.** Android shows an app no accounts without a contacts permission (0 of the Motorola's Google accounts were visible), so a scan cannot check it and the score stays a sum of what scans found. The tick is one value in the app's preferences.
 
 - **2026-09-30 · A second phone added 53 certificates (92 now), and an app installed under `/apex/` counts as part of an Android module.** On the Motorola the first scan showed Messages, Phone and some thirty more Google apps as other companies' apps; a certificate is added only from a preinstalled or Play-installed `com.google` package.
-
-- **2026-09-30 · Replacement cards: one extended `replacements.json`, a second screen from saved state and a `BackHandler`, `https` links through the browser with the address shown, a Settings button on every card.** Apps without a swap get a reviewed "can be disabled", "leave it" (1 point, amending the scoring decision in the archive) or "do this last"; unreviewed ones say "No advice yet". Text ships only after the user's review.
 
 ## 🧹 How to update this board
 

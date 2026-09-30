@@ -56,6 +56,15 @@ class ReplacementsTest {
     }
 
     @Test
+    fun `only a swap whose why names the Google account holds data`() {
+        // The flag sets 6 points instead of 3, so it has to rest on what the card already says.
+        assertNone("Holds data, but is not a swap or its why does not say so") {
+            it.holdsData &&
+                (it.verdict != Verdict.SWAP || it.why?.contains("Google account") != true)
+        }
+    }
+
+    @Test
     fun `an app to disable says what is lost, and one to leave or do last says why`() {
         assertNone("Disable without what is lost") {
             it.verdict == Verdict.DISABLE && it.whenDisabled.isNullOrBlank()

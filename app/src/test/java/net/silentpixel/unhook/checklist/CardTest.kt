@@ -13,7 +13,7 @@ class CardTest {
     private val replacements =
         Replacements(
             listOf(
-                swap("com.android.chrome", "Firefox", Effort.FIVE_MINUTES),
+                swap("com.android.chrome", "Firefox", Effort.FIVE_MINUTES, holdsData = true),
                 advice("com.google.android.apps.wellbeing", Verdict.DISABLE),
                 advice("com.google.android.gms", Verdict.LAST),
                 advice("com.google.android.webview", Verdict.LEAVE),

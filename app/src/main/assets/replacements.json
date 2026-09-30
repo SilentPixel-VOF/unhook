@@ -1,6 +1,7 @@
 {
   "_about": "What Unhook advises for Google apps: a swap with alternatives and the steps to move over, or a verdict for an app with nothing to swap. Our own data (SilentPixel), no third-party licence. Every entry is a published claim: its text was checked against the projects' and Google's own documentation or on a phone, and accepted by a person on the day in 'reviewed'.",
   "_verdict": "SWAP: another app does the job ('alternatives', 'effort', 'why', 'steps'). DISABLE: nothing to move, and 'whenDisabled' says what is lost. LEAVE: better left in place, and 'why' says why; it weighs 1 point. LAST: Play services and what belongs to it. An app with no entry gets no advice.",
+  "_holdsData": "Set on a SWAP whose Google app keeps your data (mail, photos, places, history) in your Google account, as its why says. Only those weigh 6 points; any other Google app weighs 3.",
   "_effort": "One of FIVE_MINUTES, FIFTEEN_MINUTES, ONE_HOUR, HALF_A_DAY: bands, not measurements. The effort is for moving what the Google app holds (bookmarks, mail, photos), not only for installing another app.",
   "_steps": "An empty 'steps' on a SWAP means the steps have not been walked through on a phone with that app yet. ReplacementsTest names those entries.",
   "_links": "https only, kind FDROID (the app's page on f-droid.org) or SITE (the project's own site). ReplacementsTest holds the list of hosts.",
@@ -9,6 +10,7 @@
     {
       "packageName": "com.android.chrome",
       "verdict": "SWAP",
+      "holdsData": true,
       "effort": "FIVE_MINUTES",
       "why": "When you are signed in to Chrome with sync on, your history, bookmarks and passwords are stored in your Google account. A browser from someone else keeps your browsing out of it.",
       "alternatives": [
@@ -71,6 +73,7 @@
     {
       "packageName": "com.google.android.youtube",
       "verdict": "SWAP",
+      "holdsData": true,
       "effort": "FIVE_MINUTES",
       "why": "The YouTube app works with your Google account, which keeps what you watch and search for unless you switch that off.",
       "alternatives": [
@@ -150,6 +153,7 @@
     {
       "packageName": "com.google.android.apps.maps",
       "verdict": "SWAP",
+      "holdsData": true,
       "effort": "FIFTEEN_MINUTES",
       "why": "Google Maps works with your Google account, which can keep the places you search for and visit.",
       "alternatives": [
@@ -182,6 +186,7 @@
     {
       "packageName": "com.google.android.contacts",
       "verdict": "SWAP",
+      "holdsData": true,
       "effort": "FIFTEEN_MINUTES",
       "why": "Google Contacts is built to keep your address book in your Google account.",
       "alternatives": [
@@ -206,6 +211,7 @@
     {
       "packageName": "com.google.android.apps.authenticator2",
       "verdict": "SWAP",
+      "holdsData": true,
       "effort": "FIFTEEN_MINUTES",
       "why": "Google Authenticator can sync your codes to your Google account. Aegis keeps them in a vault on the phone, with backups you control.",
       "alternatives": [
@@ -231,6 +237,7 @@
     {
       "packageName": "com.google.android.gm",
       "verdict": "SWAP",
+      "holdsData": true,
       "effort": "ONE_HOUR",
       "why": "Gmail is a Google account with your mail in it. Leaving it means a new address with another provider, not only another app.",
       "alternatives": [
@@ -270,6 +277,7 @@
     {
       "packageName": "com.google.android.calendar",
       "verdict": "SWAP",
+      "holdsData": true,
       "effort": "ONE_HOUR",
       "why": "Google Calendar keeps your appointments in your Google account.",
       "alternatives": [
@@ -303,6 +311,7 @@
     {
       "packageName": "com.google.android.keep",
       "verdict": "SWAP",
+      "holdsData": true,
       "effort": "ONE_HOUR",
       "why": "Keep stores your notes in your Google account.",
       "alternatives": [
@@ -336,6 +345,7 @@
     {
       "packageName": "com.google.android.apps.photos",
       "verdict": "SWAP",
+      "holdsData": true,
       "effort": "HALF_A_DAY",
       "why": "Google Photos uploads your pictures to your Google account when backup is on.",
       "alternatives": [
@@ -369,6 +379,7 @@
     {
       "packageName": "com.google.android.apps.docs",
       "verdict": "SWAP",
+      "holdsData": true,
       "effort": "HALF_A_DAY",
       "why": "Drive keeps your files in your Google account.",
       "alternatives": [
@@ -488,6 +499,7 @@
     {
       "packageName": "com.google.android.apps.docs.editors.docs",
       "verdict": "SWAP",
+      "holdsData": true,
       "effort": "FIVE_MINUTES",
       "why": "Documents written in Docs are stored in your Google account. An office app that edits files on the phone keeps them out of it.",
       "alternatives": [
@@ -502,6 +514,7 @@
     {
       "packageName": "com.google.android.apps.docs.editors.sheets",
       "verdict": "SWAP",
+      "holdsData": true,
       "effort": "FIVE_MINUTES",
       "why": "Spreadsheets made in Sheets are stored in your Google account. An office app that edits files on the phone keeps them out of it.",
       "alternatives": [
