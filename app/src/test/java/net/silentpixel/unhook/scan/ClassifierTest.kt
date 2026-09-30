@@ -1,6 +1,7 @@
 package net.silentpixel.unhook.scan
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -238,6 +239,48 @@ class ClassifierTest {
         assertEquals(listOf(licence, push), finding.uses)
         // The verdict does not rest on the part that is not on the list, so it is not listed.
         assertTrue(finding.unknownParts.isEmpty())
+    }
+
+    @Test
+    fun `an app that uses the Play Store without Play services is listed for that alone`() {
+        // The second test phone's Pydroid add-on: a licence check, and nothing of Play services.
+        val licence =
+            UseEvidence(
+                GoogleUse.LICENCE_CHECK,
+                EvidenceKind.PERMISSION,
+                "com.android.vending.CHECK_LICENSE",
+            )
+        val app =
+            app("com.example.addon", someDeveloper)
+                .copy(
+                    manifestUses = listOf(licence),
+                    code = CodeEvidence(CodeStatus.READ, emptyList(), null),
+                )
+
+        val finding = classifier.classify(listOf(app)).playServicesApps.single()
+
+        assertEquals(WithoutGoogle.MAY_NOT_WORK, finding.withoutGoogle)
+        assertEquals(listOf(licence), finding.uses)
+        assertFalse(finding.containsPlayServices)
+    }
+
+    @Test
+    fun `a use that is not the Play Store's does not list an app without Play services`() {
+        // The advertising ID permission alone says nothing about Play services or the Play Store.
+        val adId =
+            UseEvidence(
+                GoogleUse.ADS,
+                EvidenceKind.PERMISSION,
+                "com.google.android.gms.permission.AD_ID",
+            )
+        val app =
+            app("com.example.game", someDeveloper)
+                .copy(
+                    manifestUses = listOf(adId),
+                    code = CodeEvidence(CodeStatus.READ, emptyList(), null),
+                )
+
+        assertTrue(classifier.classify(listOf(app)).playServicesApps.isEmpty())
     }
 
     @Test

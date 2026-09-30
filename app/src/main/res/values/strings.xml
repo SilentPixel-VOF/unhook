@@ -72,7 +72,7 @@
     <string name="account_reviewed">Reviewed on %1$s. You ticked this yourself; Unhook did not check it.</string>
     <string name="account_unmark">Mark as not reviewed</string>
     <string name="section_other_apps">Other apps to reconsider</string>
-    <string name="other_apps_intro">Apps from other companies that contain Google trackers or use Google Play services. For an app that uses Play services, the line under its points says what may happen to it without Google. The evidence for each is further down.</string>
+    <string name="other_apps_intro">Apps from other companies that contain Google trackers, use Google Play services or rely on the Play Store. For an app that uses Play services or the Play Store, the line under its points says what may happen to it without Google. The evidence for each is further down.</string>
     <string name="section_done">Done</string>
     <plurals name="done_item">
         <item quantity="one">Not found, or disabled, since the scan of %1$s. It was %2$d point.</item>
@@ -95,6 +95,7 @@
     </plurals>
     <string name="reason_crash_only">only crash reporting from Google in its code (%1$s)</string>
     <string name="reason_play_services">uses Google Play services</string>
+    <string name="reason_play_store">relies on the Play Store</string>
 
     <string name="swap_suggested">Suggested swap: %1$s · %2$s</string>
     <string name="swap_none">No advice yet.</string>
@@ -140,7 +141,7 @@
 
     <string name="section_with_count">%1$s (%2$d)</string>
     <string name="section_google_apps">Google apps</string>
-    <string name="section_play_services">Apps that use Google Play services</string>
+    <string name="section_play_services">Apps that use Google Play services or the Play Store</string>
     <string name="play_services_intro">What may happen to each app when Google Play services and the Play Store are gone or disabled. Unhook reads this from what an app contains and has not run any of them, so an app can do better or worse than it says here.</string>
     <string name="without_google_may_not_work">May not work without Google</string>
     <string name="without_google_parts">Parts may not work without Google</string>

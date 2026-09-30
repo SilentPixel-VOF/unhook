@@ -226,6 +226,7 @@ private fun reason(item: ChecklistItem): String =
             "only crash reporting from Google in its code " +
                 "(${item.trackers.joinToString { it.tracker.name }})"
         Reason.PLAY_SERVICES_ONLY -> "uses Google Play services"
+        Reason.PLAY_STORE_ONLY -> "relies on the Play Store"
     }
 
 private fun withoutGoogleText(verdict: WithoutGoogle): String =

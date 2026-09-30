@@ -6,6 +6,26 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · Apps that rely on the Play Store alone are listed, and weigh 1 point.** An open
+  end of the verdict: an app entered the section only if it declared or contained Play services,
+  so one that uses only the Play Store was missed, although a Play Store licence check is the one
+  use that makes "may not work". On the Motorola the raw data showed one such app among other
+  companies' apps, the Pydroid repository plugin (`com.android.vending.CHECK_LICENSE` and the
+  licensing library's classes, nothing of Play services); the Oppo had none. Now three uses are
+  marked as the Play Store's (`GoogleUse.playStore`: the licence check, Play Integrity and
+  purchases), and an app with any of them is listed even without Play services. Other uses do
+  not list an app on their own: the advertising ID permission alone says nothing about either.
+  Such an app also goes on the checklist of other apps, like every app in the section, at 1
+  point with the reason "relies on the Play Store" (`Reason.PLAY_STORE_ONLY`), the weight of an
+  app with Play services alone; this amends the scoring decided the same day, and the user may
+  set it otherwise. Claude chose this so the section and the checklist keep listing the same
+  apps and the export (which lists the checklist) shows it too. Visible wording changed with it,
+  written by Claude and not yet read by the user: the section is "Apps that use Google Play
+  services or the Play Store", the other apps' intro names the Play Store, and the reason reads
+  "relies on the Play Store". On the Motorola: 542 apps, 407 points over 166 items (was 406 over
+  165), 133 apps in the section (14 may not work, 100 parts, 14 no sign, 5 cannot tell), the
+  plugin at "may not work" with its permission and class; both themes looked at.
+
 - **2026-09-30 · The app set ID is a use of its own that the app does not need to work.** The
   user asked for it to be taught to the verdict, the one unknown part the Oppo showed that could
   be settled on that phone. The app set ID is a number Play services gives all the apps of one
@@ -378,6 +398,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Tracker scan**: own DEX reader, Exodus signatures with class evidence, Play services in code, 12 s for 304 apps; "not checked" until the data lands (2026-09-30).
 - **Scan**: every installed app including system apps, off the main thread, Google apps and Play services buckets with evidence, 19 unit tests; run on the test phone in both themes (2026-09-30).
 - **Manifest check**: any permission outside the reviewed list fails hook and CI; seen catching an ads SDK's 8 permissions (2026-09-30).
 - **Gradle gates**: ktfmt through Spotless, Lint with warnings as errors, unit tests; hook and CI, each seen failing (2026-09-30).

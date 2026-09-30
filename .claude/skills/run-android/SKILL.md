@@ -49,11 +49,15 @@ matter:
   54 on the checklist), 114 other apps, 29 parts of Android, with Google's Messages and Phone as
   the default SMS and phone apps at 8 points each. Later that day the user had Fossify Messages,
   Phone and Contacts installed and the first two made default (542 apps, 424 points), then
-  Google's Messages, Phone and Contacts disabled: 406 points, 51 on the checklist. The browser is Brave and the keyboard FUTO, so nothing scores 10.
-- **Play services verdicts on 2026-09-30:** 132 apps in the section: 13 may not work, 100 parts
-  may not work, 14 no sign, 5 cannot tell, after the app set ID became a known use (it was 12 and
-  7). Android 16 gives the app all 542 packages, so there is no note on left-out apps (the four lines under the section's intro; they must add
-  up to the heading's count). The 13 are the apps with `com.android.vending.CHECK_LICENSE`. To
+  Google's Messages, Phone and Contacts disabled: 406 points, 51 on the checklist. The browser is
+  Brave and the keyboard FUTO, so nothing scores 10. Then 407 over 166 items, once an app that
+  relies on the Play Store alone was listed (the Pydroid repository plugin, 1 point).
+- Android 16 gives the app all 542 packages, so there is no note on left-out apps.
+- **Play services verdicts on 2026-09-30:** 133 apps in the section: 14 may not work, 100 parts
+  may not work, 14 no sign, 5 cannot tell (the four lines under the section's intro; they must
+  add up to the heading's count). The 14 are the apps with `com.android.vending.CHECK_LICENSE`,
+  one of them without any of Play services. The export shows only enabled apps, so its "Without
+  Google" lines add up to less. To
   compare with the raw data, `adb shell dumpsys package <package>` lists the requested
   permissions; the all-packages dump leaves them out for an app that shares a user id.
 - **Other apps' screens hold the user's messages, calls and contacts.** Open a settings screen

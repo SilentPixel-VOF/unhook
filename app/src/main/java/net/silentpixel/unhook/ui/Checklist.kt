@@ -400,6 +400,7 @@ internal fun reasonText(item: ChecklistItem): String =
                 item.trackers.joinToString { it.tracker.name },
             )
         Reason.PLAY_SERVICES_ONLY -> stringResource(R.string.reason_play_services)
+        Reason.PLAY_STORE_ONLY -> stringResource(R.string.reason_play_store)
     }
 
 internal fun roleText(role: DefaultRole): Int =

@@ -294,6 +294,19 @@ class FootprintTest {
     }
 
     @Test
+    fun `an app that only relies on the Play Store weighs 1, for that reason`() {
+        val storeOnly =
+            playServices("com.example.addon", WithoutGoogle.MAY_NOT_WORK)
+                .copy(declaredVersion = null)
+
+        val item = singleOther(result(playServicesApps = listOf(storeOnly)))
+
+        assertEquals(1, item.points)
+        assertEquals(Reason.PLAY_STORE_ONLY, item.reason)
+        assertEquals(WithoutGoogle.MAY_NOT_WORK, item.withoutGoogle)
+    }
+
+    @Test
     fun `what may happen without Google is carried on the item, and moves no points`() {
         val breaking =
             singleOther(

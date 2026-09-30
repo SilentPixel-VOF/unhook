@@ -37,7 +37,11 @@ data class ScanResult(
 
 data class GoogleAppFinding(val app: InstalledApp, val certificate: GoogleCertificate)
 
-/** At least one of [declaredVersion] (from the manifest) and [className] (from the code) is set. */
+/**
+ * An app that declares or contains Play services (at least one of [declaredVersion], from the
+ * manifest, and [className], from the code, is set), or that uses the Play Store without them: a
+ * licence check, Play Integrity or purchases, found in [uses].
+ */
 data class PlayServicesFinding(
     val app: InstalledApp,
     val declaredVersion: String?,
@@ -52,7 +56,11 @@ data class PlayServicesFinding(
      * evidence for it, and a large app has dozens.
      */
     val unknownParts: List<String> = emptyList(),
-)
+) {
+    /** False for an app listed only for what it uses the Play Store for. */
+    val containsPlayServices: Boolean
+        get() = declaredVersion != null || className != null
+}
 
 data class TrackerFinding(val app: InstalledApp, val trackers: List<TrackerMatch>)
 
@@ -81,11 +89,13 @@ class Classifier(
                 else -> {
                     // Someone else's app: it can both use Play services and carry trackers.
                     val playServicesClass = app.code?.playServicesClass
-                    if (app.playServicesVersion != null || playServicesClass != null) {
-                        val uses =
-                            (app.manifestUses + app.code?.uses.orEmpty()).sortedWith(
-                                GoogleUses.ORDER
-                            )
+                    val uses =
+                        (app.manifestUses + app.code?.uses.orEmpty()).sortedWith(GoogleUses.ORDER)
+                    if (
+                        app.playServicesVersion != null ||
+                            playServicesClass != null ||
+                            uses.any { it.use.playStore }
+                    ) {
                         val withoutGoogle = GoogleUses.withoutGoogle(uses, app.code)
                         playServicesApps +=
                             PlayServicesFinding(

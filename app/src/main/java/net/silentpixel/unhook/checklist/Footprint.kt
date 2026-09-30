@@ -32,6 +32,8 @@ object Weights {
     const val TRACKERS_MAX = 4
     const val CRASH_REPORTING_ONLY = 1
     const val PLAY_SERVICES_ONLY = 1
+    /** An app that relies on the Play Store (a licence check, purchases) without Play services. */
+    const val PLAY_STORE_ONLY = 1
 
     /**
      * Exodus' id for Crashlytics, which reports crashes rather than following what a person does:
@@ -61,6 +63,7 @@ enum class Reason {
     TRACKERS,
     CRASH_REPORTING_ONLY,
     PLAY_SERVICES_ONLY,
+    PLAY_STORE_ONLY,
 }
 
 /** One app on the checklist, with its points and what they come from. */
@@ -77,8 +80,8 @@ data class ChecklistItem(
      */
     val trackers: List<TrackerMatch> = emptyList(),
     /**
-     * For another company's app that uses Play services: what may happen to it without Google. It
-     * moves no points.
+     * For another company's app that uses Play services or the Play Store: what may happen to it
+     * without Google. It moves no points.
      */
     val withoutGoogle: WithoutGoogle? = null,
 )
@@ -88,7 +91,10 @@ data class Footprint(
     val score: Int,
     /** Google's own apps: the ones to act on first, most points for the least effort on top. */
     val swaps: List<ChecklistItem>,
-    /** Other companies' apps with Google's trackers or Play services, most points first. */
+    /**
+     * Other companies' apps with Google's trackers, Play services or a use of the Play Store, most
+     * points first.
+     */
     val otherApps: List<ChecklistItem>,
 )
 
@@ -119,12 +125,21 @@ class FootprintScorer(private val replacements: Replacements) {
         val trackersByPackage = result.trackerApps.associateBy { it.app.packageName }
         val withoutGoogle =
             result.playServicesApps.associate { it.app.packageName to it.withoutGoogle }
+        val playStoreOnly =
+            result.playServicesApps
+                .filterNot { it.containsPlayServices }
+                .map { it.app.packageName }
+                .toSet()
         val otherApps =
             (result.trackerApps.map { it.app } + result.playServicesApps.map { it.app })
                 .distinctBy { it.packageName }
                 .filter { it.isEnabled }
                 .map {
-                    otherApp(it, trackersByPackage[it.packageName]?.trackers.orEmpty())
+                    otherApp(
+                            it,
+                            trackersByPackage[it.packageName]?.trackers.orEmpty(),
+                            playStoreOnly = it.packageName in playStoreOnly,
+                        )
                         .copy(withoutGoogle = withoutGoogle[it.packageName])
                 }
                 .sortedWith(
@@ -180,7 +195,11 @@ class FootprintScorer(private val replacements: Replacements) {
             Verdict.LEAVE -> 3
         }
 
-    private fun otherApp(app: InstalledApp, trackers: List<TrackerMatch>): ChecklistItem {
+    private fun otherApp(
+        app: InstalledApp,
+        trackers: List<TrackerMatch>,
+        playStoreOnly: Boolean,
+    ): ChecklistItem {
         val following = trackers.filter { it.tracker.id !in Weights.CRASH_REPORTING_TRACKERS }
         return when {
             following.isNotEmpty() ->
@@ -197,6 +216,12 @@ class FootprintScorer(private val replacements: Replacements) {
                     points = Weights.CRASH_REPORTING_ONLY,
                     reason = Reason.CRASH_REPORTING_ONLY,
                     trackers = trackers,
+                )
+            playStoreOnly ->
+                ChecklistItem(
+                    app = app,
+                    points = Weights.PLAY_STORE_ONLY,
+                    reason = Reason.PLAY_STORE_ONLY,
                 )
             else ->
                 ChecklistItem(

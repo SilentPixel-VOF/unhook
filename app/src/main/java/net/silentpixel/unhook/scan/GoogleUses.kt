@@ -16,22 +16,29 @@ enum class Reach {
  * that cannot be mistaken (PROGRESS.md, 2026-09-30); anything else is "not known", never guessed.
  * Declared most serious first: a finding lists its evidence in this order.
  */
-enum class GoogleUse(val reach: Reach) {
+enum class GoogleUse(
+    val reach: Reach,
+    /**
+     * Served by the Play Store rather than Play services: an app can use it without containing any
+     * of Play services, and is then listed for it alone.
+     */
+    val playStore: Boolean = false,
+) {
     /** Asks the Play Store whether the app was bought or installed there. */
-    LICENCE_CHECK(Reach.WHOLE_APP),
+    LICENCE_CHECK(Reach.WHOLE_APP, playStore = true),
     /**
      * Play Integrity: asks Google whether the phone and the app are unmodified. A part, not the
      * whole app: the library is in a third of the apps on the second test phone, among them apps
      * known to run without Google, so its presence does not show that an app insists on the answer.
      */
-    INTEGRITY(Reach.PART),
+    INTEGRITY(Reach.PART, playStore = true),
     /** Push messages through Firebase Cloud Messaging. */
     PUSH(Reach.PART),
     MAPS(Reach.PART),
     SIGN_IN(Reach.PART),
     LOCATION(Reach.PART),
     /** Purchases and subscriptions through the Play Store. */
-    PURCHASES(Reach.PART),
+    PURCHASES(Reach.PART, playStore = true),
     PAY(Reach.PART),
     CAST(Reach.PART),
     GAMES(Reach.PART),
