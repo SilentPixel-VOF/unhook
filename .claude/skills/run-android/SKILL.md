@@ -51,7 +51,8 @@ matter:
   Phone and Contacts installed and the first two made default (542 apps, 424 points), then
   Google's Messages, Phone and Contacts disabled: 406 points, 51 on the checklist. The browser is Brave and the keyboard FUTO, so nothing scores 10.
 - **Play services verdicts on 2026-09-30:** 132 apps in the section: 13 may not work, 100 parts
-  may not work, 12 no sign, 7 cannot tell (the four lines under the section's intro; they must add
+  may not work, 14 no sign, 5 cannot tell, after the app set ID became a known use (it was 12 and
+  7). Android 16 gives the app all 542 packages, so there is no note on left-out apps (the four lines under the section's intro; they must add
   up to the heading's count). The 13 are the apps with `com.android.vending.CHECK_LICENSE`. To
   compare with the raw data, `adb shell dumpsys package <package>` lists the requested
   permissions; the all-packages dump leaves them out for an app that shares a user id.
