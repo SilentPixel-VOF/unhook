@@ -1,0 +1,222 @@
+package net.silentpixel.unhook.checklist
+
+import net.silentpixel.unhook.scan.Classifier
+import net.silentpixel.unhook.scan.CodeEvidence
+import net.silentpixel.unhook.scan.CodeStatus
+import net.silentpixel.unhook.scan.DefaultRole
+import net.silentpixel.unhook.scan.GoogleCertificate
+import net.silentpixel.unhook.scan.GoogleCertificates
+import net.silentpixel.unhook.scan.InstalledApp
+import net.silentpixel.unhook.scan.Signer
+import net.silentpixel.unhook.scan.Tracker
+import net.silentpixel.unhook.scan.TrackerMatch
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ExportTest {
+
+    private val digest = "f0".repeat(32)
+    private val classifier =
+        Classifier(GoogleCertificates(listOf(GoogleCertificate(digest, "", emptyList()))), true)
+    private val scorer =
+        FootprintScorer(
+            Replacements(
+                listOf(
+                    swap("com.android.chrome", "Firefox", Effort.FIVE_MINUTES),
+                    advice("com.google.android.apps.wellbeing", Verdict.DISABLE),
+                )
+            )
+        )
+    private val analytics = Tracker(49, "Google Firebase Analytics", "a.", "", "test")
+
+    private fun app(
+        packageName: String,
+        label: String,
+        google: Boolean = false,
+        enabled: Boolean = true,
+        roles: Set<DefaultRole> = emptySet(),
+        playServicesVersion: String? = null,
+        code: CodeEvidence? = null,
+    ) =
+        InstalledApp(
+            packageName = packageName,
+            label = label,
+            isSystem = google,
+            isEnabled = enabled,
+            hasCode = true,
+            isAndroidModule = false,
+            signers = listOf(Signer(if (google) digest else "ab".repeat(32), "")),
+            playServicesVersion = playServicesVersion,
+            code = code,
+            defaultRoles = roles,
+            requestsInternet = true,
+        )
+
+    private val chrome =
+        app("com.android.chrome", "Chrome", google = true, roles = setOf(DefaultRole.BROWSER))
+    private val wellbeing = app("com.google.android.apps.wellbeing", "Wellbeing", google = true)
+    private val maps = app("com.google.android.apps.maps", "Maps", google = true, enabled = false)
+    private val game =
+        app(
+            "com.example.game",
+            "Game",
+            playServicesVersion = "12451000",
+            code =
+                CodeEvidence(
+                    CodeStatus.READ,
+                    listOf(TrackerMatch(analytics, "com.google.firebase.analytics.Foo")),
+                    "com.google.android.gms.common.Bar",
+                ),
+        )
+
+    private fun export(
+        apps: List<InstalledApp> = listOf(chrome, wellbeing, maps, game),
+        history: History? = History(previous = null, first = null, done = emptyList()),
+        accountsReviewedAt: Long? = null,
+        trackersChecked: Boolean = true,
+    ): String {
+        val result = classifier.classify(apps).copy(trackersChecked = trackersChecked)
+        return exportText(
+            result,
+            scorer.score(result),
+            history,
+            accountsReviewedAt,
+            exportedAt = 900,
+            date = { "day $it" },
+        )
+    }
+
+    @Test
+    fun `the points in the export add up to the score it states`() {
+        val text = export()
+
+        val listed =
+            Regex("""^ {2}(\d+) points?: """, RegexOption.MULTILINE).findAll(text).sumOf {
+                it.groupValues[1].toInt()
+            }
+        // Chrome as the default browser 10, Wellbeing 3, the game's one tracker 2.
+        assertEquals(15, listed)
+        assertTrue(text, "Google footprint: 15 points\n" in text)
+    }
+
+    @Test
+    fun `a Google app is listed with its package, reason, advice and the whole certificate`() {
+        val text = export()
+
+        assertTrue(text, "Chrome (com.android.chrome)\n  10 points: your default browser\n" in text)
+        assertTrue(text, "  Advice: swap for Firefox, about 5 minutes\n" in text)
+        assertTrue(text, "  Evidence: signed with a Google certificate (SHA-256 $digest)\n" in text)
+        assertTrue(text, "  Evidence: Android reports it as your default browser\n" in text)
+        assertTrue(text, "  Advice: can be disabled, nothing to move\n" in text)
+    }
+
+    @Test
+    fun `another company's app is listed with the classes that were found`() {
+        val text = export()
+
+        assertTrue(text, "OTHER APPS TO RECONSIDER (1)\n\nGame (com.example.game)\n" in text)
+        assertTrue(
+            text,
+            "  2 points: 1 Google tracker in its code (Google Firebase Analytics)\n" in text,
+        )
+        assertTrue(
+            text,
+            "  Evidence: contains Google Firebase Analytics " +
+                "(class com.google.firebase.analytics.Foo)\n" in text,
+        )
+        assertTrue(
+            text,
+            "  Evidence: its manifest declares Google Play services version 12451000\n" in text,
+        )
+        assertTrue(
+            text,
+            "  Evidence: its code contains Google Play services " +
+                "(class com.google.android.gms.common.Bar)\n" in text,
+        )
+    }
+
+    @Test
+    fun `a disabled Google app is listed apart, without points`() {
+        val text = export()
+
+        val disabled = text.substringAfter("GOOGLE APPS THAT ARE DISABLED (1)\n")
+        assertTrue(text, disabled.contains("Maps (com.google.android.apps.maps)\n"))
+        assertFalse(text, text.substringBefore("GOOGLE APPS THAT ARE DISABLED").contains("Maps"))
+        assertFalse(disabled, disabled.substringBefore("NOTES").contains(" points"))
+    }
+
+    @Test
+    fun `the score over time says fewer, more or first scan in words`() {
+        val history =
+            History(
+                previous = null,
+                first = null,
+                done = emptyList(),
+                changes =
+                    listOf(
+                        ScoreChange(300, 15, difference = 1),
+                        ScoreChange(200, 14, difference = -6),
+                        ScoreChange(100, 20, difference = null),
+                    ),
+            )
+
+        val text = export(history = history)
+
+        assertTrue(
+            text,
+            "PROGRESS\nday 300: 15 points (1 more)\nday 200: 14 points (6 fewer)\n" +
+                "day 100: 20 points (first scan)\n" in text,
+        )
+    }
+
+    @Test
+    fun `when progress could not be saved the export says so`() {
+        assertTrue(
+            "PROGRESS\nProgress could not be saved on this phone.\n" in export(history = null)
+        )
+    }
+
+    @Test
+    fun `items a scan no longer found are listed as done, with the date`() {
+        val done = StoredItem("com.google.android.gm", "Gmail", 6, firstSeenAt = 100, doneAt = 200)
+        val text = export(history = History(null, null, listOf(done)))
+
+        assertTrue(
+            text,
+            "DONE (1)\nGmail (com.google.android.gm): not found, or disabled, since the scan of " +
+                "day 200. It was 6 points.\n" in text,
+        )
+    }
+
+    @Test
+    fun `the account step says whether it was ticked, and that a scan did not check it`() {
+        assertTrue("YOUR GOOGLE ACCOUNT\nNot reviewed yet.\nTicked by hand" in export())
+        assertTrue(
+            "YOUR GOOGLE ACCOUNT\nReviewed on day 500.\nTicked by hand" in
+                export(accountsReviewedAt = 500)
+        )
+    }
+
+    @Test
+    fun `tracker results carry the Exodus notice, and a build without tracker data says so`() {
+        assertTrue("Exodus Privacy tracker list" in export())
+        assertTrue("under the Open Database License" in export())
+
+        val unchecked = export(trackersChecked = false)
+        assertFalse("Exodus" in unchecked)
+        assertTrue("Trackers were not checked" in unchecked)
+    }
+
+    @Test
+    fun `a phone with nothing found still gives a complete text`() {
+        val text = export(apps = emptyList())
+
+        assertTrue(text, "Exported day 900. 0 apps checked.\n" in text)
+        assertTrue(text, "Google footprint: 0 points\n" in text)
+        assertTrue(text, "CHECKLIST: GOOGLE APPS (0)\nNone found.\n" in text)
+        assertTrue(text, "OTHER APPS TO RECONSIDER (0)\nNone found.\n" in text)
+        assertTrue(text.endsWith("\n"))
+    }
+}

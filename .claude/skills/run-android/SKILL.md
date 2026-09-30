@@ -53,6 +53,11 @@ matter:
 - **Other apps' screens hold the user's messages, calls and contacts.** Open a settings screen
   directly (`am start -n <package>/<activity>`) where one exists, and read a list by counting its
   row ids, not by printing its texts.
+- **The export.** "Save as a file" opens the file picker in Downloads with the name filled in:
+  tap SAVE, then read the file with `adb shell cat /sdcard/Download/unhook-scan-<date>.txt`
+  (adb adds a CR to every line on Windows; the file itself has LF). Add up its points like the
+  screen's. "Share as text" opens Android's share sheet, which shows the user's recent contacts:
+  check that it opened with `dumpsys window`, press Back, and do not pick an app or dump it.
 - **The results list is about 105 screens long.** To add up the points, save each screen's texts
   while scrolling (`adb shell input swipe 610 2200 610 1000 500`) and join them on their overlap
   before counting; removing duplicate lines instead throws the points away.

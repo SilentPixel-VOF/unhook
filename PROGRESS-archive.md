@@ -6,6 +6,36 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · Progress over time and the export as text.** The user decided three things.
+  The history is a text list, changes only: under the score, a "Progress" list of each scan at
+  which the score changed, newest first, with the difference in words ("6 fewer", "18 more"), and
+  the first scan last. Repeat scans with the same score are left out, since the session that built
+  this had scanned the Motorola about ten times and only four of those moved the number. No chart:
+  a list reads the same to a screen reader and needs no contrast work. The screen lists the ten
+  newest changes and says how many older ones it leaves to the export. The "Previous scan" line
+  stays; the separate "First scan" line now shows only while the score has never changed. Every
+  scan was already stored, so this needed one query (all scans, in the order they ran) and no
+  change to the database; `scoreChanges` is the rule, with tests. The export leaves the app by two
+  doors: "Share as text" hands it to Android's share sheet (`ACTION_SEND`, `text/plain`), and
+  "Save as a file" opens the system file picker (`ACTION_CREATE_DOCUMENT`) for
+  `unhook-scan-<date>.txt`. Neither needs a permission, and the manifest is unchanged (no file
+  provider either: the text travels in the intent). The section says that the text lists the
+  apps on the phone, that Unhook sends it nowhere, and that an app it is shared with may send it
+  on. Contents, the fullest of the three options: date, app count, score, the score over time, every
+  checklist item with its points, reason and advice, the account step, the other apps, the done
+  items, the disabled Google apps, any replacements for Google's core apps, and under each app the
+  evidence, with certificate digests in full where the screen shortens them; then the notes,
+  including the Exodus notice the Open Database License asks for wherever tracker results are
+  shown. No card texts and no device name. `exportText` is pure Kotlin with its own English
+  wording, not the screen's string resources: that keeps it testable without Android (ten tests,
+  six seen failing under sabotage), at the price that a translation would have to move it. On the
+  Motorola: the list showed 406, 412, 424 and 428 with their differences, matching what was done
+  that afternoon; the share sheet opened with the text and was closed without choosing an app;
+  the saved file was 68 KB and 1,150 lines with LF endings, and the points in it add up to the 406
+  it states. Both themes looked at. Not seen on a phone: the list with more than ten changes, a
+  first scan, a failed share or save, and a text too large for the share sheet (the code catches
+  the refusal and points to the file).
+
 - **2026-09-30 · The account step: ticked by hand, no points, after the Google apps.** The spec
   asks for "a to-do to review Google accounts on the phone, with a shortcut to the right Settings
   screen". The user decided two things. How it behaves: an item with a button to Android's
@@ -242,4 +272,5 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
-_Nothing yet._
+- **Spec moved in as `Planning.md`, with coverage markers** (2026-09-29).
+- **Quality foundation from the siblings**: `CLAUDE.md`, the board, em dash and board checks, pre-commit hook, CI (2026-09-29).

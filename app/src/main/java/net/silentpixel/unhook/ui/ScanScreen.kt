@@ -173,6 +173,7 @@ private fun Results(
             accountsReviewedAt,
             onOpenCard,
             onAccountsReviewed,
+            export = { ExportSection(state, accountsReviewedAt) },
         )
 
         section(

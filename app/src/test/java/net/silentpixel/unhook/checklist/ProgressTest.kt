@@ -14,9 +14,7 @@ class FakeProgressStore : ProgressStore {
 
     override suspend fun items() = stored
 
-    override suspend fun firstScan() = scans.firstOrNull()
-
-    override suspend fun lastScan() = scans.lastOrNull()
+    override suspend fun scans() = scans.toList()
 
     override suspend fun record(scan: ScanSummary, items: List<StoredItem>) {
         check(!failing) { "disk full" }
@@ -118,7 +116,15 @@ class ProgressTest {
         val store = FakeProgressStore()
         val history = ProgressTracker(store) { 100 }.record(304, footprint(listOf(chrome)))
 
-        assertEquals(History(previous = null, first = null, done = emptyList()), history)
+        assertEquals(
+            History(
+                previous = null,
+                first = null,
+                done = emptyList(),
+                changes = listOf(ScoreChange(takenAt = 100, score = 10, difference = null)),
+            ),
+            history,
+        )
         assertEquals(listOf(ScanSummary(takenAt = 100, score = 10, appCount = 304)), store.scans)
     }
 
@@ -136,6 +142,54 @@ class ProgressTest {
 
         assertEquals(ScanSummary(200, 6, 303), history.previous)
         assertEquals(ScanSummary(100, 16, 304), history.first)
+        // The third scan found what the second did, so it is not a step of its own.
+        assertEquals(
+            listOf(ScoreChange(200, 6, difference = -10), ScoreChange(100, 16, difference = null)),
+            history.changes,
+        )
+    }
+
+    // The score over time.
+
+    private fun scan(takenAt: Long, score: Int) = ScanSummary(takenAt, score, appCount = 300)
+
+    @Test
+    fun `no scans give no history`() {
+        assertEquals(emptyList<ScoreChange>(), scoreChanges(emptyList()))
+    }
+
+    @Test
+    fun `the score over time lists the first scan and each change, newest first`() {
+        val changes =
+            scoreChanges(listOf(scan(100, 428), scan(200, 424), scan(300, 412), scan(400, 430)))
+
+        assertEquals(
+            listOf(
+                ScoreChange(400, 430, difference = 18),
+                ScoreChange(300, 412, difference = -12),
+                ScoreChange(200, 424, difference = -4),
+                ScoreChange(100, 428, difference = null),
+            ),
+            changes,
+        )
+    }
+
+    @Test
+    fun `repeat scans with the same score are left out, and the date is when it changed`() {
+        val changes =
+            scoreChanges(listOf(scan(100, 428), scan(200, 428), scan(300, 412), scan(400, 412)))
+
+        assertEquals(
+            listOf(ScoreChange(300, 412, difference = -16), ScoreChange(100, 428, null)),
+            changes,
+        )
+    }
+
+    @Test
+    fun `a score that returns to an earlier value is a change both times`() {
+        val changes = scoreChanges(listOf(scan(100, 10), scan(200, 4), scan(300, 10)))
+
+        assertEquals(listOf(6, -6, null), changes.map { it.difference })
     }
 
     @Test

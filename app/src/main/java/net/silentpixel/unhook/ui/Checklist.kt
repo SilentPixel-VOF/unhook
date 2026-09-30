@@ -41,6 +41,7 @@ import net.silentpixel.unhook.checklist.Footprint
 import net.silentpixel.unhook.checklist.History
 import net.silentpixel.unhook.checklist.Reason
 import net.silentpixel.unhook.checklist.Replacement
+import net.silentpixel.unhook.checklist.ScoreChange
 import net.silentpixel.unhook.checklist.StoredItem
 import net.silentpixel.unhook.checklist.Verdict
 import net.silentpixel.unhook.scan.DefaultRole
@@ -55,8 +56,12 @@ internal fun LazyListScope.footprint(
     accountsReviewedAt: Long?,
     onOpenCard: (String) -> Unit,
     onAccountsReviewed: (Boolean) -> Unit,
+    export: @Composable () -> Unit,
 ) {
     item { Score(footprint, history) }
+
+    item { SectionHeading(stringResource(R.string.section_export)) }
+    item { export() }
 
     item {
         SectionHeading(
@@ -151,23 +156,76 @@ private fun Score(footprint: Footprint, history: History?) {
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
-            // On the second scan the first one is the previous one: said once.
-            history.first
-                ?.takeIf { it != history.previous }
-                ?.let {
-                    Text(
-                        pluralStringResource(
-                            R.plurals.history_first,
-                            it.score,
-                            dateAndTime(it.takenAt),
-                            it.score,
-                        ),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
+            if (history.changes.size > 1) {
+                ScoreOverTime(history.changes)
+            } else {
+                // The score never changed, so there is no list: the first scan is said on its
+                // own, unless it is the previous one, which the line above already gave.
+                history.first
+                    ?.takeIf { it != history.previous }
+                    ?.let {
+                        Text(
+                            pluralStringResource(
+                                R.plurals.history_first,
+                                it.score,
+                                dateAndTime(it.takenAt),
+                                it.score,
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+            }
         }
     }
 }
+
+/**
+ * The score over time, newest first: each scan at which it changed, then the first scan. Whether it
+ * went down or up is said in words. Only the newest changes are listed; the export has all.
+ */
+@Composable
+private fun ScoreOverTime(changes: List<ScoreChange>) {
+    val first = changes.last()
+    val later = changes.dropLast(1)
+    val omitted = later.size - CHANGES_SHOWN
+    Text(
+        stringResource(R.string.progress_heading),
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.padding(top = 8.dp).semantics { heading() },
+    )
+    for (change in later.take(CHANGES_SHOWN)) {
+        val difference = change.difference ?: 0
+        val size = kotlin.math.abs(difference)
+        Text(
+            pluralStringResource(
+                if (difference < 0) R.plurals.progress_fewer else R.plurals.progress_more,
+                size,
+                dateAndTime(change.takenAt),
+                pluralStringResource(R.plurals.points, change.score, change.score),
+                size,
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+    if (omitted > 0) {
+        Text(
+            pluralStringResource(R.plurals.progress_omitted, omitted, omitted),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+    Text(
+        stringResource(
+            R.string.progress_first,
+            dateAndTime(first.takenAt),
+            pluralStringResource(R.plurals.points, first.score, first.score),
+        ),
+        style = MaterialTheme.typography.bodyMedium,
+    )
+}
+
+/** How many changes of the score the screen lists before it points to the export. */
+private const val CHANGES_SHOWN = 10
 
 /**
  * The one step a scan cannot see: Android shows an app the accounts on the phone only with a
@@ -367,6 +425,6 @@ internal fun swapNames(replacement: Replacement): String {
 }
 
 /** A moment in the device's own date and time format (Dutch users exist). */
-private fun dateAndTime(millis: Long): String =
+internal fun dateAndTime(millis: Long): String =
     DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
         .format(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()))

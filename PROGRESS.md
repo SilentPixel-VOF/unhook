@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. It finds Google apps, Play services use and Google trackers, each with evidence. The score (144 points on the Oppo, 406 on the Motorola), the checklist with reviewed cards and the account step are in; progress is kept between scans. Gates run in hook and CI. Next: progress over time and export._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. It finds Google apps, Play services use and Google trackers, each with evidence. In: the score (144 points on the Oppo, 406 on the Motorola) and its history, the checklist with reviewed cards, the account step, a text export. Gates run in hook and CI. Next: the Play services verdict per app._
 
 ---
 
@@ -27,7 +27,6 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. It fi
 - [ ] **Play services verdict per app** ("will break", "partly", "fine"): the evidence is in; the rule is not.
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
 - [ ] **Cards still open** (`docs/cards-draft.md`): a few sentences on the Messages, Phone and Contacts cards shipped on acceptance but were not seen on a phone; six apps at "No advice yet" (33 on the Motorola).
-- [ ] **Progress over time, export as text.**
 - [ ] **F-Droid release** (reproducible build, metadata that matches the app).
 
 ## 🔨 In Progress
@@ -40,6 +39,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Progress over time and export**: the scans at which the score changed, listed under it; the scan as text with evidence, shared or saved; run on the Motorola in both themes (2026-09-30).
 - **Account step**: a section after the Google apps checklist with a button to Android's accounts screen and a hand tick kept on the phone; run on the Motorola in both themes (2026-09-30).
 - **Second phone**: run on a stock Motorola (Android 16) in both themes; 53 certificates added, apps inside Android modules set apart, 428 points matching the raw data (2026-09-30).
 - **Replacement cards**: 29 reviewed entries (14 swaps with links and steps, 15 verdicts), a card per checklist item, internet-access evidence; Messages, Phone and Contacts walked through on the Motorola (2026-09-30).
@@ -50,10 +50,10 @@ _Nothing yet._
 - **Manifest check**: any permission outside the reviewed list fails hook and CI; seen catching an ads SDK's 8 permissions (2026-09-30).
 - **Gradle gates**: ktfmt through Spotless, Lint with warnings as errors, unit tests; hook and CI, each seen failing (2026-09-30).
 - **App scaffolded**: Kotlin and Compose, pinned wrapper, one screen, run on the test phone in both themes (2026-09-30).
-- **Spec moved in as `Planning.md`, with coverage markers** (2026-09-29).
-- **Quality foundation from the siblings**: `CLAUDE.md`, the board, em dash and board checks, pre-commit hook, CI (2026-09-29).
 
 ## 📝 Notes & Decisions
+
+- **2026-09-30 · Progress is a text list of the scans at which the score changed; the export is plain text with the evidence, out through the share sheet or a file the user places.** No chart, no new permission, no file provider. The export's English wording is its own (`Export.kt`), not the screen's resources.
 
 - **2026-09-30 · The account step is ticked by hand and carries no points.** Android shows an app no accounts without a contacts permission (0 of the Motorola's Google accounts were visible), so a scan cannot check it and the score stays a sum of what scans found. The tick is one value in the app's preferences.
 

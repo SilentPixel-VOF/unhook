@@ -36,6 +36,30 @@
     </plurals>
     <string name="history_unavailable">Progress could not be saved on this phone, so this scan is not compared with earlier ones.</string>
 
+    <string name="progress_heading">Progress</string>
+    <plurals name="progress_fewer">
+        <item quantity="one">%1$s: %2$s (%3$d fewer)</item>
+        <item quantity="other">%1$s: %2$s (%3$d fewer)</item>
+    </plurals>
+    <plurals name="progress_more">
+        <item quantity="one">%1$s: %2$s (%3$d more)</item>
+        <item quantity="other">%1$s: %2$s (%3$d more)</item>
+    </plurals>
+    <string name="progress_first">%1$s: %2$s (first scan)</string>
+    <plurals name="progress_omitted">
+        <item quantity="one">%1$d earlier change is not listed here. The export has them all.</item>
+        <item quantity="other">%1$d earlier changes are not listed here. The export has them all.</item>
+    </plurals>
+
+    <string name="section_export">Export</string>
+    <string name="export_note">This scan as text: the score, the checklist and the evidence for each app. It lists the apps on this phone. Unhook sends it nowhere: you choose the app or the folder it goes to, and an app you share it with may send it on.</string>
+    <string name="export_share">Share as text</string>
+    <string name="export_share_title">Unhook scan</string>
+    <string name="export_save">Save as a file</string>
+    <string name="export_share_failed">The text could not be handed to another app from here. Save it as a file instead.</string>
+    <string name="export_saved">Saved.</string>
+    <string name="export_save_failed">The file could not be saved.</string>
+
     <string name="section_checklist">Checklist: Google apps</string>
     <string name="checklist_intro">Most points for the least effort first. Swap or disable an app and scan again: the scan takes it off the list.</string>
     <string name="section_account">Your Google account</string>

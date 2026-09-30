@@ -38,11 +38,7 @@ abstract class ProgressDao {
     @Query("SELECT * FROM items") abstract suspend fun items(): List<ItemEntity>
 
     // By id, not by time: the phone's clock can be set back, the order scans ran in cannot.
-    @Query("SELECT * FROM scans ORDER BY id ASC LIMIT 1")
-    abstract suspend fun firstScan(): ScanEntity?
-
-    @Query("SELECT * FROM scans ORDER BY id DESC LIMIT 1")
-    abstract suspend fun lastScan(): ScanEntity?
+    @Query("SELECT * FROM scans ORDER BY id ASC") abstract suspend fun scans(): List<ScanEntity>
 
     @Insert protected abstract suspend fun insert(scan: ScanEntity)
 
@@ -93,9 +89,7 @@ class RoomProgressStore(private val dao: ProgressDao) : ProgressStore {
             StoredItem(it.packageName, it.label, it.points, it.firstSeenAt, it.doneAt)
         }
 
-    override suspend fun firstScan(): ScanSummary? = dao.firstScan()?.toSummary()
-
-    override suspend fun lastScan(): ScanSummary? = dao.lastScan()?.toSummary()
+    override suspend fun scans(): List<ScanSummary> = dao.scans().map { it.toSummary() }
 
     override suspend fun record(scan: ScanSummary, items: List<StoredItem>) =
         dao.record(

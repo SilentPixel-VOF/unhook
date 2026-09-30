@@ -66,7 +66,7 @@ The MVP is an Android app that scans offline, scores your "Google footprint" and
 - ⬜ Play Services dependency check per app ("will break", "partly", "fine" without Google)
 - ✅ Account step: a to-do to review Google accounts on the phone, with a shortcut to the right Settings screen (ticked by hand, no points: the app cannot see accounts)
 - ✅ Curated replacement database with migration guides
-- ⬜ Progress over time; export results as text
+- ✅ Progress over time; export results as text (a list of the scans at which the score changed; the export goes through the share sheet or into a file the user places)
 
 **Non-goals for the MVP**
 

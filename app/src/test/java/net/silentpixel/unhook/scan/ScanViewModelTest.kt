@@ -12,6 +12,7 @@ import net.silentpixel.unhook.checklist.FakeProgressStore
 import net.silentpixel.unhook.checklist.History
 import net.silentpixel.unhook.checklist.ProgressTracker
 import net.silentpixel.unhook.checklist.ScanSummary
+import net.silentpixel.unhook.checklist.ScoreChange
 import net.silentpixel.unhook.checklist.loadReplacements
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -101,7 +102,15 @@ class ScanViewModelTest {
             val done = vm.state.value as ScanState.Done
             // Gmail is in the bundled replacement set.
             assertEquals(6, done.footprint.score)
-            assertEquals(History(previous = null, first = null, done = emptyList()), done.history)
+            assertEquals(
+                History(
+                    previous = null,
+                    first = null,
+                    done = emptyList(),
+                    changes = listOf(ScoreChange(takenAt = 100, score = 6, difference = null)),
+                ),
+                done.history,
+            )
             assertEquals(listOf(ScanSummary(takenAt = 100, score = 6, appCount = 1)), store.scans)
         }
 

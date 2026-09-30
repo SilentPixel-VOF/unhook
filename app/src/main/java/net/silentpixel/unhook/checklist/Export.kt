@@ -1,0 +1,230 @@
+package net.silentpixel.unhook.checklist
+
+import net.silentpixel.unhook.scan.DefaultRole
+import net.silentpixel.unhook.scan.InstalledApp
+import net.silentpixel.unhook.scan.ScanResult
+
+/**
+ * The scan as plain text, for the user to keep or to show someone: the score, how it changed, and
+ * every checklist item with its points, its reason and the evidence, so a reader can check a
+ * finding from the text alone (CLAUDE.md, "Show the evidence for every finding"). Digests are
+ * written in full here, where the screen shortens them.
+ *
+ * Pure, so its rules have tests (ExportTest). Its wording is its own, in English, not taken from
+ * the screen's string resources: a report is read away from the app, and this way it needs no
+ * Android to build. [date] turns a moment into the device's own date and time format.
+ */
+fun exportText(
+    result: ScanResult,
+    footprint: Footprint,
+    history: History?,
+    accountsReviewedAt: Long?,
+    exportedAt: Long,
+    date: (Long) -> String,
+): String {
+    val lines = mutableListOf<String>()
+    fun heading(text: String) {
+        lines += ""
+        lines += text.uppercase()
+    }
+
+    lines += "Unhook: Google apps, Play services and Google trackers on this phone"
+    lines += "Exported ${date(exportedAt)}. ${counted(result.appCount, "app")} checked."
+    lines += ""
+    lines += "Google footprint: ${points(footprint.score)}"
+    lines +=
+        "Lower is better. The points of the apps listed below add up to this number. " +
+            "A disabled app counts for nothing."
+
+    heading("Progress")
+    val changes = history?.changes.orEmpty()
+    when {
+        history == null -> lines += "Progress could not be saved on this phone."
+        changes.isEmpty() -> lines += "No earlier scan."
+        else -> changes.forEach { lines += changeLine(it, date) }
+    }
+
+    val certificates = result.googleApps.associate { it.app.packageName to it.certificate.sha256 }
+    heading("Checklist: Google apps (${footprint.swaps.size})")
+    if (footprint.swaps.isEmpty()) lines += "None found."
+    for (item in footprint.swaps) {
+        lines += ""
+        lines += appLine(item.app)
+        lines += "  ${points(item.points)}: ${reason(item)}"
+        lines += "  Advice: ${advice(item.replacement)}"
+        lines += googleEvidence(item.app, certificates[item.app.packageName])
+    }
+
+    heading("Your Google account")
+    lines +=
+        if (accountsReviewedAt == null) {
+            "Not reviewed yet."
+        } else {
+            "Reviewed on ${date(accountsReviewedAt)}."
+        }
+    lines +=
+        "Ticked by hand: Unhook cannot see the accounts on a phone, so no scan checks this " +
+            "and it adds no points."
+
+    val playServices = result.playServicesApps.associateBy { it.app.packageName }
+    heading("Other apps to reconsider (${footprint.otherApps.size})")
+    if (footprint.otherApps.isEmpty()) lines += "None found."
+    for (item in footprint.otherApps) {
+        lines += ""
+        lines += appLine(item.app)
+        lines += "  ${points(item.points)}: ${reason(item)}"
+        for (match in item.app.code?.trackers.orEmpty()) {
+            lines += "  Evidence: contains ${match.tracker.name} (class ${match.className})"
+        }
+        playServices[item.app.packageName]?.let { finding ->
+            finding.declaredVersion?.let {
+                lines += "  Evidence: its manifest declares Google Play services version $it"
+            }
+            finding.className?.let {
+                lines += "  Evidence: its code contains Google Play services (class $it)"
+            }
+        }
+    }
+
+    val done = history?.done.orEmpty()
+    if (done.isNotEmpty()) {
+        heading("Done (${done.size})")
+        for (item in done) {
+            lines +=
+                "${item.label} (${item.packageName}): not found, or disabled, since the scan of " +
+                    "${date(item.doneAt ?: item.firstSeenAt)}. It was ${points(item.points)}."
+        }
+    }
+
+    val disabled = result.googleApps.filterNot { it.app.isEnabled }
+    if (disabled.isNotEmpty()) {
+        heading("Google apps that are disabled (${disabled.size})")
+        lines += "On the phone, but switched off: they count for nothing."
+        for (finding in disabled) {
+            lines += ""
+            lines += appLine(finding.app)
+            lines += googleEvidence(finding.app, finding.certificate.sha256)
+        }
+    }
+
+    if (result.googleReplacements.isNotEmpty()) {
+        heading("Replacements for Google's core apps (${result.googleReplacements.size})")
+        for (app in result.googleReplacements) {
+            val signer = app.signers.firstOrNull()
+            lines += ""
+            lines += appLine(app)
+            lines +=
+                "  Evidence: uses the package name of a Google app but is signed by someone " +
+                    "else: ${signer?.subject.orEmpty()} (SHA-256 ${signer?.sha256.orEmpty()})"
+        }
+    }
+
+    heading("Notes")
+    if (result.trackersChecked) {
+        // The Exodus data is under the Open Database License, which asks for this notice wherever
+        // results made with it are shown.
+        lines +=
+            "Tracker signatures from the Exodus Privacy tracker list (exodus-privacy.eu.org), " +
+                "used under the Open Database License. Finding the code of a tracker in an app " +
+                "shows that the tracker is included, not that it is running."
+    } else {
+        lines += "Trackers were not checked: this version of the app has no tracker data."
+    }
+    if (result.codeNotInApk > 0) {
+        lines +=
+            "Preinstalled apps whose code is compiled into the system image, so it could not " +
+                "be checked for trackers: ${result.codeNotInApk}."
+    }
+    if (result.codeUnreadable > 0) {
+        lines +=
+            "Apps that could not be read completely, so their tracker results may be " +
+                "incomplete: ${result.codeUnreadable}."
+    }
+    if (result.androidModules.isNotEmpty()) {
+        lines +=
+            "Parts of Android that Google builds and updates, not listed as something to " +
+                "replace: ${result.androidModules.size}."
+    }
+    return lines.joinToString("\n", postfix = "\n")
+}
+
+private fun appLine(app: InstalledApp) = "${app.label} (${app.packageName})"
+
+private fun googleEvidence(app: InstalledApp, certificate: String?): List<String> = buildList {
+    if (app.isSystem) add("  Evidence: preinstalled")
+    if (certificate != null) {
+        add("  Evidence: signed with a Google certificate (SHA-256 $certificate)")
+    }
+    for (role in app.defaultRoles.sorted()) {
+        add("  Evidence: Android reports it as ${roleText(role)}")
+    }
+    when (app.requestsInternet) {
+        true -> add("  Evidence: its manifest asks for internet access")
+        false -> add("  Evidence: its manifest does not ask for internet access")
+        null -> Unit
+    }
+}
+
+private fun changeLine(change: ScoreChange, date: (Long) -> String): String {
+    val difference = change.difference
+    val note =
+        when {
+            difference == null -> "first scan"
+            difference < 0 -> "${-difference} fewer"
+            else -> "$difference more"
+        }
+    return "${date(change.takenAt)}: ${points(change.score)} ($note)"
+}
+
+private fun points(count: Int) = counted(count, "point")
+
+private fun counted(count: Int, noun: String) = if (count == 1) "1 $noun" else "$count ${noun}s"
+
+private fun reason(item: ChecklistItem): String =
+    when (item.reason) {
+        Reason.DEFAULT_ROLE -> roleText(item.role ?: DefaultRole.KEYBOARD)
+        Reason.CORE_SERVICE -> "a core Google service"
+        Reason.LISTED_GOOGLE_APP -> "a Google app with a suggested swap"
+        Reason.OTHER_GOOGLE_APP -> "a Google app"
+        Reason.LEFT_IN_PLACE -> "a Google app that is best left in place"
+        Reason.TRACKERS ->
+            "${counted(item.trackers.size, "Google tracker")} in its code " +
+                "(${item.trackers.joinToString { it.tracker.name }})"
+        Reason.CRASH_REPORTING_ONLY ->
+            "only crash reporting from Google in its code " +
+                "(${item.trackers.joinToString { it.tracker.name }})"
+        Reason.PLAY_SERVICES_ONLY -> "uses Google Play services"
+    }
+
+private fun roleText(role: DefaultRole): String =
+    when (role) {
+        DefaultRole.KEYBOARD -> "your default keyboard"
+        DefaultRole.BROWSER -> "your default browser"
+        DefaultRole.LAUNCHER -> "your home screen app"
+        DefaultRole.SMS -> "your default SMS app"
+        DefaultRole.PHONE -> "your default phone app"
+    }
+
+private fun advice(replacement: Replacement?): String =
+    when (replacement?.verdict) {
+        null -> "none yet"
+        Verdict.SWAP -> {
+            val names = replacement.swaps
+            val listed =
+                if (names.size <= 1) names.joinToString()
+                else names.dropLast(1).joinToString() + " or " + names.last()
+            val effort = replacement.effort?.let { ", ${effortText(it)}" }.orEmpty()
+            "swap for $listed$effort"
+        }
+        Verdict.DISABLE -> "can be disabled, nothing to move"
+        Verdict.LEAVE -> "leave it, nothing to do"
+        Verdict.LAST -> "do this last"
+    }
+
+private fun effortText(effort: Effort): String =
+    when (effort) {
+        Effort.FIVE_MINUTES -> "about 5 minutes"
+        Effort.FIFTEEN_MINUTES -> "about 15 minutes"
+        Effort.ONE_HOUR -> "about an hour"
+        Effort.HALF_A_DAY -> "about half a day"
+    }

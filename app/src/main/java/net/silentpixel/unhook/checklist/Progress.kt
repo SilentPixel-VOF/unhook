@@ -24,15 +24,42 @@ data class History(
     val first: ScanSummary?,
     /** Items an earlier scan found and a later one no longer did, newest first. */
     val done: List<StoredItem>,
+    /** The score over time, this scan included: see [scoreChanges]. */
+    val changes: List<ScoreChange> = emptyList(),
 )
+
+/** One line of the score's history: the first scan, or a scan at which the score changed. */
+data class ScoreChange(
+    val takenAt: Long,
+    val score: Int,
+    /** Against the scan before it: negative is fewer points. Null for the first scan. */
+    val difference: Int?,
+)
+
+/**
+ * The score over time, newest first: the first scan and every scan whose score differs from the one
+ * before it. Repeat scans with the same score are left out, so scanning ten times in a row does not
+ * read as ten steps. [scans] is in the order they ran.
+ */
+fun scoreChanges(scans: List<ScanSummary>): List<ScoreChange> =
+    scans
+        .mapIndexedNotNull { index, scan ->
+            val before = scans.getOrNull(index - 1)
+            when {
+                before == null -> ScoreChange(scan.takenAt, scan.score, difference = null)
+                before.score != scan.score ->
+                    ScoreChange(scan.takenAt, scan.score, scan.score - before.score)
+                else -> null
+            }
+        }
+        .reversed()
 
 /** Where progress is kept between scans. An interface so the rules can be tested. */
 interface ProgressStore {
     suspend fun items(): List<StoredItem>
 
-    suspend fun firstScan(): ScanSummary?
-
-    suspend fun lastScan(): ScanSummary?
+    /** Every scan so far, in the order they ran. */
+    suspend fun scans(): List<ScanSummary>
 
     /** Saves the scan and replaces the items, together or not at all. */
     suspend fun record(scan: ScanSummary, items: List<StoredItem>)
@@ -50,14 +77,15 @@ class ProgressTracker(
     /** Records the scan just finished and returns what earlier scans say about it. */
     suspend fun record(appCount: Int, footprint: Footprint): History {
         val takenAt = now()
-        val previous = store.lastScan()
-        val first = store.firstScan()
+        val earlier = store.scans()
+        val scan = ScanSummary(takenAt, footprint.score, appCount)
         val items = update(store.items(), footprint, takenAt)
-        store.record(ScanSummary(takenAt, footprint.score, appCount), items)
+        store.record(scan, items)
         return History(
-            previous = previous,
-            first = first,
+            previous = earlier.lastOrNull(),
+            first = earlier.firstOrNull(),
             done = items.filter { it.doneAt != null }.sortedByDescending { it.doneAt },
+            changes = scoreChanges(earlier + scan),
         )
     }
 
