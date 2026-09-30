@@ -24,6 +24,22 @@ class InstalledAppTest {
     }
 
     @Test
+    fun `an app kept inside an Android module is part of that module`() {
+        // The path Android 16 reports for Google's ad privacy app.
+        val inModule =
+            "/apex/com.android.adservices/priv-app/AdServicesApkGoogle@372038020/" +
+                "AdServicesApkGoogle.apk"
+        assertEquals(true, isInsideAndroidModule(inModule))
+    }
+
+    @Test
+    fun `an app installed anywhere else is not`() {
+        assertEquals(false, isInsideAndroidModule("/product/priv-app/Phonesky/Phonesky.apk"))
+        assertEquals(false, isInsideAndroidModule("/data/app/~~x==/org.example-y==/base.apk"))
+        assertEquals(false, isInsideAndroidModule(null))
+    }
+
+    @Test
     fun `the permission name is Android's own`() {
         assertEquals(android.Manifest.permission.INTERNET, INTERNET_PERMISSION)
     }

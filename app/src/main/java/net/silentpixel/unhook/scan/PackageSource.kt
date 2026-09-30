@@ -106,7 +106,7 @@ class AndroidPackageSource(
             isSystem = appInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0,
             isEnabled = appInfo.enabled,
             hasCode = appInfo.flags and ApplicationInfo.FLAG_HAS_CODE != 0,
-            isAndroidModule = packageName in modules,
+            isAndroidModule = packageName in modules || isInsideAndroidModule(appInfo.sourceDir),
             signers = signers(packageName),
             playServicesVersion = playServicesVersion(appInfo),
             defaultRoles = roles[packageName].orEmpty(),

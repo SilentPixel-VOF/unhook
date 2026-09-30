@@ -12,7 +12,7 @@ data class InstalledApp(
     val isEnabled: Boolean,
     /** False for resource-only packages such as overlays, which run no code of their own. */
     val hasCode: Boolean,
-    /** Listed by Android as one of its own updatable modules ("Mainline"). */
+    /** Listed by Android as one of its own updatable modules ("Mainline"), or kept inside one. */
     val isAndroidModule: Boolean,
     /**
      * The signing certificates Android holds for the app: the current one and, where the key was
@@ -43,6 +43,13 @@ fun requestsInternet(requestedPermissions: List<String>, sharedUserId: String?):
         sharedUserId != null -> null
         else -> false
     }
+
+/**
+ * Whether an app's APK is kept inside one of Android's updatable modules. Android's own module list
+ * names only the module's main package; the apps a module carries (ad privacy, Health Connect, the
+ * Wi-Fi dialogs: about twenty on Android 16) are found by where they are installed.
+ */
+fun isInsideAndroidModule(apkPath: String?): Boolean = apkPath?.startsWith("/apex/") == true
 
 data class Signer(
     /** SHA-256 of the certificate, lowercase hex, as `apksigner verify --print-certs` shows it. */

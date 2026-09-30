@@ -113,7 +113,7 @@ class Classifier(
         /**
          * Google's builds of Android's updatable modules and their companion packages, as found on
          * the test phone (Android 11). Android 12 and later add more; `isAndroidModule` covers them
-         * wherever Android answers.
+         * wherever Android answers or the app is installed from inside a module.
          */
         val KNOWN_ANDROID_MODULES =
             setOf(

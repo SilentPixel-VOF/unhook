@@ -140,21 +140,14 @@ class ReplacementsTest {
     }
 
     @Test
-    fun `most entries are apps whose Google certificate the scan knows`() {
+    fun `every entry is an app whose Google certificate the scan knows`() {
         // A typo in a package name would make an entry that never matches. The certificate list
-        // names the apps it was read from, which catches that for the apps on the test phone; the
-        // few not installed there are named here, so a new one is added on purpose.
+        // names the apps it was read from, which catches that for the apps on the test phones; an
+        // entry for an app installed on neither is named here, so it is added on purpose.
         val seen = loadCertificates().certificates.flatMap { it.seenIn }.toSet()
         val unseen = entries.map { it.packageName }.filterNot { it in seen }.toSet()
 
-        assertEquals(
-            setOf(
-                "com.google.android.apps.messaging",
-                "com.google.android.dialer",
-                "com.google.android.contacts",
-            ),
-            unseen,
-        )
+        assertEquals(emptySet<String>(), unseen)
     }
 
     private companion object {
