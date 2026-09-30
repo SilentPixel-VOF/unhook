@@ -8,7 +8,11 @@ on the board has no write-up here.
 
 - **2026-09-30 · The Play services verdict per app: what an app contains decides, and every
   answer is a "may".** The last MVP feature. The rule and its wording were drafted by Claude in
-  the session that built it; the user has not reviewed the wording yet (board, backlog). The spec
+  the session that built it; the user then read all of it (the four verdicts, the section intro,
+  the twelve use sentences, the changed intro of the other apps and the changed sentence on the
+  Play services card) and accepted it "for now". Three sentences were named as the least sure and
+  may be reworded: Play Integrity's "what it guards that way may not work", "Contains signing in
+  with a Google account", and "Unhook cannot tell what it needs Google for". The spec
   asked for "will break", "partly" and "fine". A scan reads what an app contains and never runs
   it, so "will break" and "fine" are claims it cannot show; the four answers are "May not work
   without Google", "Parts may not work without Google", "No sign that it needs Google to work"
