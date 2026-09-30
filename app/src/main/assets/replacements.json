@@ -81,10 +81,18 @@
             { "kind": "FDROID", "url": "https://f-droid.org/packages/org.schabi.newpipe/" },
             { "kind": "SITE", "url": "https://newpipe.net/" }
           ]
+        },
+        {
+          "name": "LibreTube",
+          "note": "Plays YouTube without a Google account. It can sync your subscriptions and playlists between devices through a Piped account.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/com.github.libretube/" },
+            { "kind": "SITE", "url": "https://libretube.dev/" }
+          ]
         }
       ],
       "steps": [
-        "Install NewPipe.",
+        "These steps are for NewPipe. Install it.",
         "To bring your subscriptions: in a browser, open takeout.google.com, deselect everything, select YouTube, and inside it only \"subscriptions\". Create the export and download it.",
         "In NewPipe, go to the Subscriptions tab, choose Import from, then YouTube, then Import file, and pick the downloaded .zip file.",
         "Playlists and watch history do not come along."
@@ -218,10 +226,19 @@
             { "kind": "FDROID", "url": "https://f-droid.org/packages/de.tutao.tutanota/" },
             { "kind": "SITE", "url": "https://tuta.com/" }
           ]
+        },
+        {
+          "name": "Thunderbird",
+          "note": "An open source mail app that works with your existing Gmail account. It swaps the app, not where your mail lives: a first step if you are not ready for a new address.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/net.thunderbird.android/" },
+            { "kind": "SITE", "url": "https://www.thunderbird.net/mobile/" }
+          ]
         }
       ],
       "steps": [
-        "These steps are for Proton Mail. Create the account and install the app.",
+        "With Thunderbird there is nothing to move: install it, add your Gmail account, and disable the Gmail app. The steps below are for Proton Mail.",
+        "Create the Proton account and install the app.",
         "In a browser, sign in at mail.proton.me and open Settings, All settings, Import via Easy Switch. Choose Google, select Emails, Contacts and Calendars, and grant the access it asks for. The import runs in the background.",
         "On a computer, open Gmail's settings, go to the Forwarding tab, add your new address and confirm it, then choose to forward a copy of incoming mail.",
         "Change your address at the accounts that matter, starting with banks and government. This is the long part: expect weeks, not an hour.",

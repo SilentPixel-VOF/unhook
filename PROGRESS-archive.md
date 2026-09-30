@@ -56,7 +56,9 @@ on the board has no write-up here.
   the F-Droid address, the card surviving the theme change, and the cards of the Google app (can
   be disabled), Play services (do this last), Android System WebView and Tags (leave it; Tags
   shows "does not ask for internet access"). Not seen on a phone: a card without steps (none of
-  the three apps is installed) and the "no app can open this link" line.
+  the three apps is installed) and the "no app can open this link" line. The user then accepted
+  two more alternatives, LibreTube on the YouTube card and Thunderbird on the Gmail card (it keeps
+  the Gmail account and only swaps the app, which the card's first step says).
 
 - **2026-09-30 · How the footprint score and the checklist are weighted.** The user decided four
   things. Impact is points per app, from a fact the scan can show: a Google app that is the default

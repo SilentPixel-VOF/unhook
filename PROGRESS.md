@@ -26,7 +26,7 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The s
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
 - [ ] **Play services verdict per app** ("will break", "partly", "fine"): the evidence is in; the rule is not.
 - [ ] **Certificate list coverage**: read the list again on an Android 13+ phone and a Pixel; Google apps signed with a certificate not yet listed are missed silently.
-- [ ] **Cards still open** (`docs/cards-draft.md`): steps for Messages, Phone and Contacts on a phone that has them (and their package names); the user's review of the LibreTube and Thunderbird lines; six apps at "No advice yet".
+- [ ] **Cards still open** (`docs/cards-draft.md`): steps for Messages, Phone and Contacts on a phone that has them (and their package names); six apps at "No advice yet".
 - [ ] **Account step, progress over time, export as text.**
 - [ ] **F-Droid release** (reproducible build, metadata that matches the app).
 
