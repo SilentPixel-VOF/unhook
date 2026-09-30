@@ -6,6 +6,24 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-10-01 · A finished scan is shown in three tabs, and its long sections start closed.** Asked
+  to improve the app's usability, Claude found the results to be one list about 105 screens long
+  on the Motorola, with the score history and the export between the score and the checklist. Now
+  an app bar carries "Scan again", and three tabs split the result: Checklist (the score in a card,
+  the checklist as tappable cards, the account step, other companies' apps, done items), Evidence
+  (Google apps, Play services, trackers, replacements, each a section that opens and closes and
+  starts closed, then the notes) and Progress (the score over time, then the export). A section's
+  heading says "Show" or "Hide" in words; the arrow beside it only repeats that. The account step
+  became a checkbox with its label, the state still said in words under it. The card has an app
+  bar with a back arrow (described as "Back to the checklist") and numbered steps. Still no
+  navigation library: the tab and the open sections are saved state in `ScanScreen`, one bit per
+  section. Three icons are drawn from Material's path data in `ui/Icons.kt` rather than taken from
+  an icon library, which would be a new dependency. `ContrastTest` gained the new colour pairs
+  (secondary text, filled cards, the checkbox, tabs, step numbers) and was seen failing on a faint
+  pair. Walked on the Oppo in both themes: idle, running, all three tabs, a section opened, the
+  checkbox ticked and unticked, the Gboard card and back to the same row; the score (140) is
+  unchanged. Not yet seen on the Motorola.
+
 - **2026-09-30 · A Google app weighs 6 points for what it holds, not for having a swap.** The 33
   cards of the same day gave Calculator, Clock, Files by Google, Translate and Remote Desktop a
   swap, and with it the 6 points meant for "the ones that hold mail, photos, places and so on":
@@ -483,6 +501,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Progress over time and export**: the scans at which the score changed, listed under it; the scan as text with evidence, shared or saved; run on the Motorola in both themes (2026-09-30).
 - **Account step**: a section after the Google apps checklist with a button to Android's accounts screen and a hand tick kept on the phone; run on the Motorola in both themes (2026-09-30).
 - **Second phone**: run on a stock Motorola (Android 16) in both themes; 53 certificates added, apps inside Android modules set apart, 428 points matching the raw data (2026-09-30).
 - **Replacement cards**: 29 reviewed entries (14 swaps with links and steps, 15 verdicts), a card per checklist item, internet-access evidence; Messages, Phone and Contacts walked through on the Motorola (2026-09-30).

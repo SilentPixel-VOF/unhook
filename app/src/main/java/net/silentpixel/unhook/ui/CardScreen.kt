@@ -5,31 +5,48 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
+import java.text.NumberFormat
 import net.silentpixel.unhook.R
 import net.silentpixel.unhook.checklist.Alternative
 import net.silentpixel.unhook.checklist.Card
@@ -51,8 +68,38 @@ import net.silentpixel.unhook.ui.theme.UnhookTheme
  * browser, the app's page to Settings. Unhook itself disables nothing and cannot use the internet
  * (CLAUDE.md, "Hard constraints").
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun CardScreen(card: Card, onBack: () -> Unit, modifier: Modifier = Modifier) {
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            TopAppBar(
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            UnhookIcons.Back,
+                            contentDescription = stringResource(R.string.card_back),
+                        )
+                    }
+                },
+                title = {
+                    Text(
+                        card.item.app.label,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                },
+            )
+        },
+    ) { innerPadding ->
+        CardBody(card, Modifier.padding(innerPadding))
+    }
+}
+
+@Composable
+private fun CardBody(card: Card, modifier: Modifier) {
     val context = LocalContext.current
     val app = card.item.app
     val replacement = card.item.replacement
@@ -61,21 +108,18 @@ internal fun CardScreen(card: Card, onBack: () -> Unit, modifier: Modifier = Mod
     var failedLink by rememberSaveable { mutableStateOf<String?>(null) }
 
     Column(
-        modifier = modifier.verticalScroll(rememberScrollState()).padding(24.dp),
+        modifier =
+            modifier
+                .verticalScroll(rememberScrollState())
+                .padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        OutlinedButton(onClick = onBack) { Text(stringResource(R.string.card_back)) }
-
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                app.label,
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.semantics { heading() },
-            )
             Text(
                 app.packageName,
                 style = MaterialTheme.typography.bodySmall,
                 fontFamily = FontFamily.Monospace,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
                 stringResource(
@@ -115,9 +159,7 @@ internal fun CardScreen(card: Card, onBack: () -> Unit, modifier: Modifier = Mod
                 if (replacement.steps.isEmpty()) {
                     Body(stringResource(R.string.card_steps_missing))
                 }
-                replacement.steps.forEachIndexed { index, step ->
-                    Body(stringResource(R.string.card_step, index + 1, step))
-                }
+                replacement.steps.forEachIndexed { index, step -> Step(index + 1, step) }
 
                 SectionHeading(stringResource(R.string.card_section_after))
                 WayOutText(card.wayOut, app.label)
@@ -143,7 +185,10 @@ internal fun CardScreen(card: Card, onBack: () -> Unit, modifier: Modifier = Mod
             }
         }
 
-        Button(onClick = { settingsFailed = !openAppSettings(context, app.packageName) }) {
+        Button(
+            onClick = { settingsFailed = !openAppSettings(context, app.packageName) },
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        ) {
             Text(stringResource(R.string.card_open_settings, app.label))
         }
         if (settingsFailed) {
@@ -193,7 +238,21 @@ private fun AlternativeBlock(
     failedLink: String?,
     onOpen: (String) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+        AlternativeContent(alternative, failedLink, onOpen)
+    }
+}
+
+@Composable
+private fun AlternativeContent(
+    alternative: Alternative,
+    failedLink: String?,
+    onOpen: (String) -> Unit,
+) {
+    Column(
+        modifier = Modifier.padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
         Text(
             alternative.name,
             style = MaterialTheme.typography.titleMedium,
@@ -218,6 +277,7 @@ private fun AlternativeBlock(
                 link.url,
                 style = MaterialTheme.typography.bodySmall,
                 fontFamily = FontFamily.Monospace,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (failedLink == link.url) {
                 Text(
@@ -226,6 +286,33 @@ private fun AlternativeBlock(
                 )
             }
         }
+    }
+}
+
+/**
+ * One step of moving over, its number in a circle beside it. A screen reader hears the number and
+ * the step as one sentence, as before the circle.
+ */
+@Composable
+private fun Step(number: Int, text: String) {
+    val spoken = stringResource(R.string.card_step, number, text)
+    Row(
+        modifier = Modifier.clearAndSetSemantics { contentDescription = spoken },
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(
+            modifier =
+                Modifier.size(28.dp)
+                    .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                NumberFormat.getIntegerInstance().format(number),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+        }
+        Text(text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
     }
 }
 

@@ -35,6 +35,33 @@ class ContrastTest {
             ColorPair("outlined button edge", s.outline, s.background, 3.0),
             // LinearProgressIndicator: the bar against its track and the page.
             ColorPair("progress bar on its track", s.primary, s.surfaceContainerHighest, 3.0),
+            // Secondary lines (points, package names, notes) on the page and in an outlined card,
+            // whose fill is the surface.
+            ColorPair("secondary text on surface", s.onSurfaceVariant, s.surface, 4.5),
+            // The score and account cards: their text, secondary text, buttons and the checkbox.
+            ColorPair("text on a filled card", s.onSurface, s.surfaceContainer, 4.5),
+            ColorPair(
+                "secondary text on a filled card",
+                s.onSurfaceVariant,
+                s.surfaceContainer,
+                4.5,
+            ),
+            ColorPair("button against a filled card", s.primary, s.surfaceContainer, 3.0),
+            ColorPair(
+                "checkbox edge on a filled card",
+                s.onSurfaceVariant,
+                s.surfaceContainer,
+                3.0,
+            ),
+            ColorPair("checkbox label on a filled card", s.onSurface, s.surfaceContainer, 4.5),
+            ColorPair("checked checkbox tick", s.onPrimary, s.primary, 3.0),
+            // Tabs and the app bar: the selected tab in primary, the others in onSurfaceVariant,
+            // and "Show", "Hide" and "How to switch" on the surface.
+            ColorPair("selected tab label", s.primary, s.surface, 4.5),
+            ColorPair("other tab label", s.onSurfaceVariant, s.surface, 4.5),
+            ColorPair("link text on surface", s.primary, s.surface, 4.5),
+            // A step's number in its circle.
+            ColorPair("step number", s.onPrimaryContainer, s.primaryContainer, 4.5),
         )
 
     private fun ratio(a: Color, b: Color): Double {

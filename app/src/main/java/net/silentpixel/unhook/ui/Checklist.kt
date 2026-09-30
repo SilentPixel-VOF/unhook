@@ -4,32 +4,41 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import java.text.NumberFormat
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -45,23 +54,22 @@ import net.silentpixel.unhook.checklist.ScoreChange
 import net.silentpixel.unhook.checklist.StoredItem
 import net.silentpixel.unhook.checklist.Verdict
 import net.silentpixel.unhook.scan.DefaultRole
+import net.silentpixel.unhook.scan.ScanState
 
 /**
- * The score and the checklist, above the evidence sections. Every item says its points and what
- * they come from in words, so the number at the top can be added up from the list.
+ * The first tab: the score, then the checklist. Every item says its points and what they come from
+ * in words, so the number at the top can be added up from the list.
  */
-internal fun LazyListScope.footprint(
-    footprint: Footprint,
-    history: History?,
+internal fun LazyListScope.checklist(
+    state: ScanState.Done,
     accountsReviewedAt: Long?,
     onOpenCard: (String) -> Unit,
     onAccountsReviewed: (Boolean) -> Unit,
-    export: @Composable () -> Unit,
+    otherAppsOpen: Boolean,
+    onToggleOtherApps: () -> Unit,
 ) {
-    item { Score(footprint, history) }
-
-    item { SectionHeading(stringResource(R.string.section_export)) }
-    item { export() }
+    val footprint = state.footprint
+    item { Score(footprint, state.history, state.result.appCount) }
 
     item {
         SectionHeading(
@@ -94,25 +102,32 @@ internal fun LazyListScope.footprint(
     item { AccountStep(accountsReviewedAt, onAccountsReviewed) }
 
     if (footprint.otherApps.isNotEmpty()) {
-        item {
-            SectionHeading(
+        // Closed at first: on a phone with 540 apps this group alone was over 100 rows.
+        item(key = "fold:" + Fold.OTHER_APPS.name) {
+            FoldHeading(
                 stringResource(
                     R.string.section_with_count,
                     stringResource(R.string.section_other_apps),
                     footprint.otherApps.size,
+                ),
+                otherAppsOpen,
+                onToggleOtherApps,
+            )
+        }
+        if (otherAppsOpen) {
+            item {
+                Text(
+                    stringResource(R.string.other_apps_intro),
+                    style = MaterialTheme.typography.bodyMedium,
                 )
-            )
+            }
+            items(footprint.otherApps, key = { "o:" + it.app.packageName }) {
+                FindingCard { ItemRow(it) }
+            }
         }
-        item {
-            Text(
-                stringResource(R.string.other_apps_intro),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
-        items(footprint.otherApps, key = { "o:" + it.app.packageName }) { ItemRow(it) }
     }
 
-    val done = history?.done.orEmpty()
+    val done = state.history?.done.orEmpty()
     if (done.isNotEmpty()) {
         item {
             SectionHeading(
@@ -123,47 +138,105 @@ internal fun LazyListScope.footprint(
                 )
             )
         }
-        items(done, key = { "d:" + it.packageName }) { DoneRow(it) }
+        items(done, key = { "d:" + it.packageName }) { FindingCard { DoneRow(it) } }
     }
 }
 
+/**
+ * The score as the first thing on the screen: the number large, what it means, and how it compares
+ * with the scan before. A screen reader hears it as one sentence.
+ */
 @Composable
-private fun Score(footprint: Footprint, history: History?) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-            pluralStringResource(R.plurals.footprint_score, footprint.score, footprint.score),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.semantics { heading() },
-        )
-        Text(
-            stringResource(R.string.footprint_explained),
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        if (history == null) {
+private fun Score(footprint: Footprint, history: History?, appCount: Int) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors =
+            CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    ) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            val spoken =
+                pluralStringResource(R.plurals.footprint_score, footprint.score, footprint.score)
+            Column(
+                modifier =
+                    Modifier.clearAndSetSemantics {
+                        heading()
+                        contentDescription = spoken
+                    }
+            ) {
+                Text(
+                    stringResource(R.string.footprint_label),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(
+                        NumberFormat.getIntegerInstance().format(footprint.score),
+                        style = MaterialTheme.typography.displayMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.alignByBaseline(),
+                    )
+                    Text(
+                        pluralStringResource(R.plurals.footprint_unit, footprint.score),
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.padding(start = 8.dp).alignByBaseline(),
+                    )
+                }
+            }
             Text(
-                stringResource(R.string.history_unavailable),
+                stringResource(R.string.footprint_explained),
                 style = MaterialTheme.typography.bodyMedium,
             )
-        } else {
-            history.previous?.let {
+            val comparison =
+                when {
+                    history == null -> stringResource(R.string.history_unavailable)
+                    history.previous != null ->
+                        pluralStringResource(
+                            R.plurals.history_previous,
+                            history.previous.score,
+                            dateAndTime(history.previous.takenAt),
+                            history.previous.score,
+                        )
+                    else -> null
+                }
+            comparison?.let {
                 Text(
-                    pluralStringResource(
-                        R.plurals.history_previous,
-                        it.score,
-                        dateAndTime(it.takenAt),
-                        it.score,
-                    ),
+                    it,
                     style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            if (history.changes.size > 1) {
-                ScoreOverTime(history.changes)
-            } else {
-                // The score never changed, so there is no list: the first scan is said on its
-                // own, unless it is the previous one, which the line above already gave.
-                history.first
-                    ?.takeIf { it != history.previous }
-                    ?.let {
+            Text(
+                pluralStringResource(R.plurals.scan_checked, appCount, appCount),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/** The third tab's first part: the score over time, or why there is none. */
+internal fun LazyListScope.progress(history: History?) {
+    item { SectionHeading(stringResource(R.string.progress_heading)) }
+    item {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            when {
+                history == null ->
+                    Text(
+                        stringResource(R.string.history_unavailable),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                history.changes.size > 1 -> ScoreOverTime(history.changes)
+                history.first == null ->
+                    Text(
+                        stringResource(R.string.progress_only_scan),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                else -> {
+                    // The score never changed, so there is no list: the first scan on its own.
+                    history.first.let {
                         Text(
                             pluralStringResource(
                                 R.plurals.history_first,
@@ -174,6 +247,11 @@ private fun Score(footprint: Footprint, history: History?) {
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     }
+                    Text(
+                        stringResource(R.string.progress_unchanged),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
             }
         }
     }
@@ -188,12 +266,6 @@ private fun ScoreOverTime(changes: List<ScoreChange>) {
     val first = changes.last()
     val later = changes.dropLast(1)
     val omitted = later.size - CHANGES_SHOWN
-    Text(
-        stringResource(R.string.progress_heading),
-        style = MaterialTheme.typography.titleMedium,
-        fontWeight = FontWeight.SemiBold,
-        modifier = Modifier.padding(top = 8.dp).semantics { heading() },
-    )
     for (change in later.take(CHANGES_SHOWN)) {
         val difference = change.difference ?: 0
         val size = kotlin.math.abs(difference)
@@ -236,34 +308,59 @@ private const val CHANGES_SHOWN = 10
 private fun AccountStep(reviewedAt: Long?, onReviewed: (Boolean) -> Unit) {
     val context = LocalContext.current
     var settingsFailed by rememberSaveable { mutableStateOf(false) }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.account_todo), style = MaterialTheme.typography.bodyLarge)
-        Text(stringResource(R.string.account_unseen), style = MaterialTheme.typography.bodyMedium)
-        Button(onClick = { settingsFailed = !openAccountSettings(context) }) {
-            Text(stringResource(R.string.account_open_settings))
-        }
-        if (settingsFailed) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors =
+            CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(stringResource(R.string.account_todo), style = MaterialTheme.typography.bodyLarge)
             Text(
-                stringResource(R.string.account_settings_failed),
+                stringResource(R.string.account_unseen),
                 style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-        }
-        if (reviewedAt == null) {
-            Text(
-                stringResource(R.string.account_not_reviewed),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            OutlinedButton(onClick = { onReviewed(true) }) {
-                Text(stringResource(R.string.account_mark_reviewed))
+            Button(
+                onClick = { settingsFailed = !openAccountSettings(context) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.account_open_settings))
             }
-        } else {
-            Text(
-                stringResource(R.string.account_reviewed, dateAndTime(reviewedAt)),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            OutlinedButton(onClick = { onReviewed(false) }) {
-                Text(stringResource(R.string.account_unmark))
+            if (settingsFailed) {
+                Text(
+                    stringResource(R.string.account_settings_failed),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
             }
+            // A checkbox with its words: the whole line toggles it, and the line under it says
+            // the state in words, with the day it was ticked.
+            Row(
+                modifier =
+                    Modifier.fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .toggleable(
+                            value = reviewedAt != null,
+                            role = Role.Checkbox,
+                            onValueChange = onReviewed,
+                        ),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Checkbox(checked = reviewedAt != null, onCheckedChange = null)
+                Text(
+                    stringResource(R.string.account_mark_reviewed),
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.padding(start = 12.dp),
+                )
+            }
+            Text(
+                if (reviewedAt == null) stringResource(R.string.account_not_reviewed)
+                else stringResource(R.string.account_reviewed, dateAndTime(reviewedAt)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
@@ -279,61 +376,70 @@ private fun openAccountSettings(context: Context): Boolean =
 
 @Composable
 private fun SwapRow(item: ChecklistItem, onOpen: () -> Unit) {
-    // The whole row is the button; its last line says in words what a tap opens. The padding keeps
-    // that line with its own row rather than reading as a heading for the next one.
-    Column(
-        modifier =
-            Modifier.fillMaxWidth()
-                .clickable(role = Role.Button, onClick = onOpen)
-                .padding(vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        ItemHeader(item)
-        val replacement = item.replacement
-        val effort = replacement?.effort
-        Text(
-            when (replacement?.verdict) {
-                null -> stringResource(R.string.swap_none)
-                Verdict.SWAP ->
-                    if (effort == null) {
-                        swapNames(replacement)
-                    } else {
-                        stringResource(
-                            R.string.swap_suggested,
-                            swapNames(replacement),
-                            stringResource(effortText(effort)),
-                        )
-                    }
-                Verdict.DISABLE -> stringResource(R.string.row_disable)
-                Verdict.LEAVE -> stringResource(R.string.row_leave)
-                Verdict.LAST -> stringResource(R.string.row_last)
-            },
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        Text(
-            stringResource(
-                when (replacement?.verdict) {
-                    null -> R.string.row_open_details
-                    Verdict.SWAP -> R.string.row_open_swap
-                    Verdict.DISABLE -> R.string.row_open_lose
-                    Verdict.LEAVE,
-                    Verdict.LAST -> R.string.row_open_why
-                }
-            ),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary,
-        )
+    // The whole card is the button; its last line says in words what a tap opens, and the arrow
+    // only repeats it.
+    OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                ItemHeader(item)
+                val replacement = item.replacement
+                val effort = replacement?.effort
+                Text(
+                    when (replacement?.verdict) {
+                        null -> stringResource(R.string.swap_none)
+                        Verdict.SWAP ->
+                            if (effort == null) {
+                                swapNames(replacement)
+                            } else {
+                                stringResource(
+                                    R.string.swap_suggested,
+                                    swapNames(replacement),
+                                    stringResource(effortText(effort)),
+                                )
+                            }
+                        Verdict.DISABLE -> stringResource(R.string.row_disable)
+                        Verdict.LEAVE -> stringResource(R.string.row_leave)
+                        Verdict.LAST -> stringResource(R.string.row_last)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Text(
+                    stringResource(
+                        when (replacement?.verdict) {
+                            null -> R.string.row_open_details
+                            Verdict.SWAP -> R.string.row_open_swap
+                            Verdict.DISABLE -> R.string.row_open_lose
+                            Verdict.LEAVE,
+                            Verdict.LAST -> R.string.row_open_why
+                        }
+                    ),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+            }
+            Icon(
+                UnhookIcons.Open,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 8.dp),
+            )
+        }
     }
 }
 
 @Composable
 private fun ItemRow(item: ChecklistItem) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        ItemHeader(item)
-        // In words, and with its evidence in the Play services section further down.
-        item.withoutGoogle?.let {
-            Text(stringResource(withoutGoogleText(it)), style = MaterialTheme.typography.bodyMedium)
-        }
+    ItemHeader(item)
+    // In words, and with its evidence in the Play services section of the Evidence tab.
+    item.withoutGoogle?.let {
+        Text(stringResource(withoutGoogleText(it)), style = MaterialTheme.typography.bodyMedium)
     }
 }
 
@@ -351,32 +457,28 @@ private fun ItemHeader(item: ChecklistItem) {
             reasonText(item),
         ),
         style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
 
 @Composable
 private fun DoneRow(item: StoredItem) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(
-            item.label,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-        )
-        Text(
-            item.packageName,
-            style = MaterialTheme.typography.bodySmall,
-            fontFamily = FontFamily.Monospace,
-        )
-        Text(
-            pluralStringResource(
-                R.plurals.done_item,
-                item.points,
-                dateAndTime(item.doneAt ?: item.firstSeenAt),
-                item.points,
-            ),
-            style = MaterialTheme.typography.bodyMedium,
-        )
-    }
+    Text(item.label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+    Text(
+        item.packageName,
+        style = MaterialTheme.typography.bodySmall,
+        fontFamily = FontFamily.Monospace,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Text(
+        pluralStringResource(
+            R.plurals.done_item,
+            item.points,
+            dateAndTime(item.doneAt ?: item.firstSeenAt),
+            item.points,
+        ),
+        style = MaterialTheme.typography.bodyMedium,
+    )
 }
 
 @Composable

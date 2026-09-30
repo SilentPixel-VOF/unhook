@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Every MVP feature is built: the scan with evidence, the score (140 points on the Oppo, 395 on the Motorola) and its history, the checklist with reviewed cards, the account step, a text export, a Play services verdict per app. Next: the release items._
+_Last updated: 2026-10-01. On GitHub as `SilentPixel-VOF/unhook`, private. Every MVP feature is built: the scan with evidence, the score (140 points on the Oppo, 395 on the Motorola) and its history, the checklist with reviewed cards, the account step, a text export, a Play services verdict per app. Next: the release items._
 
 ---
 
@@ -39,6 +39,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Results in three tabs**: Checklist, Evidence (sections start closed) and Progress; app bars, cards, a checkbox for the account step; the Oppo at 140, both themes (2026-10-01).
 - **Steps for the seven new swaps**: walked, accepted, shipped; RustDesk's tracking noted, Docs and Sheets about 15 minutes; the Motorola at 395, the Oppo at 140, both themes (2026-09-30).
 - **Advice for 33 more Google apps**: 7 swaps, 18 to disable, 8 to leave; the Oppo at 144 points, the Motorola at 395, both themes (2026-09-30).
 - **Play services open ends**: GmsCore a replacement by its push permission; Cronet, account tokens and clearcut known; the Motorola at 403 points, nothing "cannot tell", both themes (2026-09-30).
@@ -50,9 +51,10 @@ _Nothing yet._
 - **Renamed Play services code said once**, in its own sentence, and a part with its `internal` package counted as one; on the Oppo only those lines changed, both themes (2026-09-30).
 - **Apps a phone leaves out of its list**: found by app ID and named on the screen and in the export; the Oppo's two, 306 apps, 148 points, both themes (2026-09-30).
 - **Play services verdict per app**: may not work, parts, no sign or cannot tell, each with its permission, manifest entry or class; 132 apps on the Motorola, score unchanged, both themes (2026-09-30).
-- **Progress over time and export**: the scans at which the score changed, listed under it; the scan as text with evidence, shared or saved; run on the Motorola in both themes (2026-09-30).
 
 ## 📝 Notes & Decisions
+
+- **2026-10-01 · A finished scan is shown in three tabs (Checklist, Evidence, Progress), and its long sections start closed**, each heading saying "Show" or "Hide" in words; still no navigation library, and three icons drawn in `ui/Icons.kt` rather than a new dependency.
 
 - **2026-09-30 · A Google app weighs 6 points for what it holds, not for having a swap**: `holdsData` on the 12 swaps whose why says the data is in the Google account; any other swap weighs 3. Amends the scoring decision (archive).
 
@@ -75,8 +77,6 @@ _Nothing yet._
 - **2026-09-30 · Progress is a text list of the scans at which the score changed; the export is plain text with the evidence, out through the share sheet or a file the user places.** No chart, no new permission, no file provider. The export's English wording is its own (`Export.kt`), not the screen's resources.
 
 - **2026-09-30 · The account step is ticked by hand and carries no points.** Android shows an app no accounts without a contacts permission (0 of the Motorola's Google accounts were visible), so a scan cannot check it and the score stays a sum of what scans found. The tick is one value in the app's preferences.
-
-- **2026-09-30 · A second phone added 53 certificates (92 now), and an app installed under `/apex/` counts as part of an Android module.** On the Motorola the first scan showed Messages, Phone and some thirty more Google apps as other companies' apps; a certificate is added only from a preinstalled or Play-installed `com.google` package.
 
 ## 🧹 How to update this board
 

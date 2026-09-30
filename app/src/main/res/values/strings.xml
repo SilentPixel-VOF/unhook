@@ -3,7 +3,9 @@
     <string name="app_name">Unhook</string>
 
     <string name="scan_intro">Find the Google apps on this phone and the apps that need Google Play services. The scan runs on the phone; nothing is sent anywhere, and this app cannot use the internet.</string>
+    <string name="scan_changes_nothing">Unhook changes nothing on the phone. It shows what it found and how to swap or disable each app; you decide and do it yourself.</string>
     <string name="scan_start">Scan this phone</string>
+    <string name="scan_duration">Each app\'s code is read on the phone, so a scan can take up to a minute.</string>
     <string name="scan_listing">Listing installed apps…</string>
     <plurals name="scan_progress">
         <item quantity="one">Checked %1$d of %2$d app</item>
@@ -12,6 +14,11 @@
     <string name="scan_failed">The scan stopped: %1$s</string>
     <string name="scan_retry">Try again</string>
     <string name="scan_again">Scan again</string>
+    <string name="tab_checklist">Checklist</string>
+    <string name="tab_evidence">Evidence</string>
+    <string name="tab_progress">Progress</string>
+    <string name="fold_show">Show</string>
+    <string name="fold_hide">Hide</string>
     <plurals name="scan_checked">
         <item quantity="one">%1$d app checked</item>
         <item quantity="other">%1$d apps checked</item>
@@ -20,6 +27,11 @@
     <plurals name="points">
         <item quantity="one">%1$d point</item>
         <item quantity="other">%1$d points</item>
+    </plurals>
+    <string name="footprint_label">Google footprint</string>
+    <plurals name="footprint_unit">
+        <item quantity="one">point</item>
+        <item quantity="other">points</item>
     </plurals>
     <plurals name="footprint_score">
         <item quantity="one">Google footprint: %1$d point</item>
@@ -36,7 +48,7 @@
     </plurals>
     <string name="history_unavailable">Progress could not be saved on this phone, so this scan is not compared with earlier ones.</string>
 
-    <string name="progress_heading">Progress</string>
+    <string name="progress_heading">Score over time</string>
     <plurals name="progress_fewer">
         <item quantity="one">%1$s: %2$s (%3$d fewer)</item>
         <item quantity="other">%1$s: %2$s (%3$d fewer)</item>
@@ -46,6 +58,8 @@
         <item quantity="other">%1$s: %2$s (%3$d more)</item>
     </plurals>
     <string name="progress_first">%1$s: %2$s (first scan)</string>
+    <string name="progress_unchanged">The score has not changed since. Swap or disable an app and scan again to see it go down.</string>
+    <string name="progress_only_scan">This is the first scan. Scan again after swapping or disabling an app to see the score change.</string>
     <plurals name="progress_omitted">
         <item quantity="one">%1$d earlier change is not listed here. The export has them all.</item>
         <item quantity="other">%1$d earlier changes are not listed here. The export has them all.</item>
@@ -70,9 +84,8 @@
     <string name="account_not_reviewed">Not reviewed yet.</string>
     <string name="account_mark_reviewed">I have reviewed my accounts</string>
     <string name="account_reviewed">Reviewed on %1$s. You ticked this yourself; Unhook did not check it.</string>
-    <string name="account_unmark">Mark as not reviewed</string>
     <string name="section_other_apps">Other apps to reconsider</string>
-    <string name="other_apps_intro">Other companies\' apps with Google trackers, or that use Google Play services or the Play Store. The line under an app\'s points says what may happen to it without Google; the evidence is further down.</string>
+    <string name="other_apps_intro">Other companies\' apps with Google trackers, or that use Google Play services or the Play Store. The line under an app\'s points says what may happen to it without Google; the evidence is on the Evidence tab.</string>
     <string name="section_done">Done</string>
     <plurals name="done_item">
         <item quantity="one">Not found, or disabled, since the scan of %1$s. It was %2$d point.</item>
@@ -140,6 +153,7 @@
     <string name="card_section_evidence">Evidence</string>
 
     <string name="section_with_count">%1$s (%2$d)</string>
+    <string name="evidence_intro">What each finding rests on. Open a section to see its apps, each with the certificate, manifest entry or class that shows it.</string>
     <string name="section_google_apps">Google apps</string>
     <string name="section_play_services">Apps that need Google Play</string>
     <string name="play_services_intro">What may happen to each app when Google Play services and the Play Store are gone or disabled. Unhook reads this from what an app contains and has not run any of them, so an app can do better or worse than it says here.</string>
