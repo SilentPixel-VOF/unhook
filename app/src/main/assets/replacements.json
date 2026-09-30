@@ -115,6 +115,13 @@
           ]
         }
       ],
+      "steps": [
+        "In Google Messages, open its settings, then \"RCS chats\", and switch \"Turn on RCS chats\" off. Confirm with \"Turn off\". Otherwise messages from people who also use it may keep going out as chats and not reach you.",
+        "Google warns there that you are removed from all RCS group chats once it has been off for 30 days.",
+        "Install Fossify Messages and open it. Android asks \"Set Messages as your default SMS app?\". Both apps are called Messages there: choose the one that is not marked \"Current default\", then \"Set as default\".",
+        "Your SMS and MMS are already there. Android stores them, not the app.",
+        "RCS chats are not stored that way and do not come along."
+      ],
       "reviewed": "2026-09-30"
     },
     {
@@ -132,6 +139,12 @@
           ]
         }
       ],
+      "steps": [
+        "Install Fossify Phone and open it. Android asks \"Set Phone as your default phone app?\". Both apps are called Phone there: choose the one that is not marked \"Current default\", then \"Set as default\".",
+        "Your call history is already there, under \"Call History\". Android stores it, not the app.",
+        "Call yourself from another phone, and make one call out, before you disable Google's Phone app."
+      ],
+      "whenDisabled": "Google's caller ID and spam screening stop.",
       "reviewed": "2026-09-30"
     },
     {
@@ -180,6 +193,13 @@
             { "kind": "SITE", "url": "https://www.fossify.org/" }
           ]
         }
+      ],
+      "steps": [
+        "In Google Contacts, open the \"Organise\" tab and choose \"Export to file\". Tick every account you want to take along, tap \"Export\" and save the .vcf file.",
+        "Install Fossify Contacts and open it. In its menu choose \"Settings\", and at the bottom, under \"Migrating\", \"Import contacts from a .vcf file\". Pick the file you saved.",
+        "It then asks where to store them and may offer an account first: change that to \"Phone storage\", so they are not put back into an account.",
+        "Check that the count matches.",
+        "Then switch Contacts off in the sync options of your Google account. The copies that lived in the account disappear from the phone; the imported ones stay."
       ],
       "reviewed": "2026-09-30"
     },

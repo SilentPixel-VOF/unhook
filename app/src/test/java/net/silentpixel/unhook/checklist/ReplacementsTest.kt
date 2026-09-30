@@ -112,14 +112,10 @@ class ReplacementsTest {
 
     @Test
     fun `a swap has its steps, except the apps nobody has walked through on a phone yet`() {
-        // Their steps wait in docs/cards-draft.md until someone has done them on a phone with the
-        // app installed. An entry leaves this list when its steps go in.
+        // Steps wait in a draft until someone has done them on a phone with the app installed and
+        // the text is accepted. An entry without steps is named here, so it is left out on purpose.
         assertEquals(
-            setOf(
-                "com.google.android.apps.messaging",
-                "com.google.android.dialer",
-                "com.google.android.contacts",
-            ),
+            emptySet<String>(),
             bad { it.verdict == Verdict.SWAP && it.steps.isEmpty() }.toSet(),
         )
     }

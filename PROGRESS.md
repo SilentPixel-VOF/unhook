@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. It finds Google apps, Play services use and Google trackers, each with evidence. The score (144 points on the Oppo, 428 on the Motorola) and checklist are in, with progress kept between scans. Each item opens a card with reviewed advice. Gates run in the hook and CI. Next: the account step._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. It finds Google apps, Play services use and Google trackers, each with evidence. The score (144 points on the Oppo, 412 on the Motorola) and checklist are in, with progress kept between scans. Each item opens a card with reviewed advice. Gates run in the hook and CI. Next: the account step._
 
 ---
 
@@ -26,7 +26,7 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. It fi
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
 - [ ] **Play services verdict per app** ("will break", "partly", "fine"): the evidence is in; the rule is not.
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
-- [ ] **Cards still open** (`docs/cards-draft.md`): the steps for Messages, Phone and Contacts were walked through on the Motorola and corrected, and wait for the user's review; six apps at "No advice yet" (33 on the Motorola).
+- [ ] **Cards still open** (`docs/cards-draft.md`): a few sentences on the Messages, Phone and Contacts cards shipped on acceptance but were not seen on a phone; six apps at "No advice yet" (33 on the Motorola).
 - [ ] **Account step, progress over time, export as text.**
 - [ ] **F-Droid release** (reproducible build, metadata that matches the app).
 
@@ -41,7 +41,7 @@ _Nothing yet._
 ## ✅ Done
 
 - **Second phone**: run on a stock Motorola (Android 16) in both themes; 53 certificates added, apps inside Android modules set apart, 428 points matching the raw data (2026-09-30).
-- **Replacement cards**: 29 reviewed entries (14 swaps with links and steps, 15 verdicts), a card per checklist item, internet-access evidence; run on the test phone in both themes (2026-09-30).
+- **Replacement cards**: 29 reviewed entries (14 swaps with links and steps, 15 verdicts), a card per checklist item, internet-access evidence; Messages, Phone and Contacts walked through on the Motorola (2026-09-30).
 - **Score and checklist**: points per app, Google apps ordered by points over effort, Room keeps scans, a rescan ticks items off; run on the test phone in both themes (2026-09-30).
 - **Exodus tracker list bundled**: 7 Google trackers from the live endpoint (2026-09-30 01:10 GMT); data tests on, and now re-run when a data file changes (2026-09-30).
 - **Tracker scan**: own DEX reader, Exodus signatures with class evidence, Play services in code, 12 s for 304 apps; "not checked" until the data lands (2026-09-30).

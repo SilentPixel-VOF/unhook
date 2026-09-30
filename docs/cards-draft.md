@@ -5,65 +5,25 @@ Updated 2026-09-30, after the user's review. The reviewed cards now live in
 moves into the data file only after the user has accepted it, and the entry's `reviewed` date
 moves then. Delete this file when the last item below is gone.
 
-## 1. Steps for Messages, Phone and Contacts
+## 1. Shipped on the user's acceptance, not yet seen on a phone
 
-All three were walked through on 2026-09-30 on the second test phone (a stock Motorola edge 60
-fusion, Android 16, Google Messages, Phone and Contacts as shipped, Fossify Messages 1.9.1, Phone
-1.11.1 and Contacts 1.6.0 from F-Droid). The texts below are corrected to what the phone showed,
-and each says what was seen and what was not. They still wait for the user's review: until then
-the cards ship the alternative and its links and say no checked steps exist yet. On acceptance,
-move them over and take the entry off the list of swaps without steps in `ReplacementsTest`.
+The steps for Messages, Phone and Contacts were walked through on 2026-09-30 on the second test
+phone (a stock Motorola edge 60 fusion, Android 16; Fossify Messages 1.9.1, Phone 1.11.1 and
+Contacts 1.6.0 from F-Droid), corrected to what it showed, accepted by the user and moved into
+the data file the same day. Google's Messages and Phone were then disabled from their cards'
+Settings button, and the next scan took both off the checklist. What the cards say that nobody
+has watched happen, to check when a phone allows it:
 
-**Messages to Fossify Messages**
-
-1. In Google Messages, open its settings, then "RCS chats", and switch "Turn on RCS chats" off.
-   Confirm with "Turn off". Otherwise messages from people who also use it may keep going out as
-   chats and not reach you.
-2. Install Fossify Messages and open it. Android asks "Set Messages as your default SMS app?".
-   Both apps are called Messages there: choose the one that is not marked "Current default", then
-   "Set as default".
-3. Your SMS and MMS are already there. Android stores them, not the app.
-4. RCS chats are not stored that way and do not come along.
-
-Seen: the settings entry and the switch (the settings screen was opened directly, so the way to
-it from the conversation list was not walked); Google's own warning on switching off, "You will
-be removed from all RCS group chats after 30 days", which the card should repeat; the default
-prompt with two entries both named Messages; the conversation list filled in Fossify Messages
-straight after. Not seen: step 4 (nobody compared the RCS chats), and the "otherwise" in step 1.
-
-**Phone to Fossify Phone**
-
-1. Install Fossify Phone and open it. Android asks "Set Phone as your default phone app?". Both
-   apps are called Phone there: choose the one that is not marked "Current default", then "Set as
-   default".
-2. Your call history is already there, under "Call History". Android stores it, not the app.
-3. Call yourself from another phone, and make one call out, before you disable Google's Phone app.
-
-When disabled: Google's caller ID and spam screening stop.
-
-Seen: the prompt, the role change, the call history filled. The user made the test calls of step
-3, in and out, and both worked. Not seen: the "when disabled" sentence (Google's Phone app is
-still enabled).
-
-**Contacts to Fossify Contacts**
-
-1. In Google Contacts, open the "Organise" tab and choose "Export to file". Tick every account
-   you want to take along, tap "Export" and save the .vcf file.
-2. Install Fossify Contacts and open it. In its menu choose "Settings", and at the bottom, under
-   "Migrating", "Import contacts from a .vcf file". Pick the file you saved.
-3. It then asks where to store them and may offer an account first: change that to "Phone
-   storage", so they are not put back into an account.
-4. Check that the count matches.
-5. Then switch Contacts off in the sync options of your Google account. The copies that lived in
-   the account disappear from the phone; the imported ones stay.
-
-Seen: the tab is "Organise" on this phone (English, United Kingdom; "Fix and manage" was wrong),
-the account checkboxes start empty and "Export" stays grey until one is ticked, the file held 126
-entries for 126 contacts. In Fossify Contacts the import sits under Settings, not in the menu
-itself, and its dialog preselected the WhatsApp account, with "Phone storage" further down the
-list. Not seen: the import itself (cancelled, as the phone's contacts live in Tuta, WhatsApp and
-Signal and would have been doubled), and steps 4 and 5, because no contact on this phone is kept
-in a Google account.
+- Messages: that RCS chats do not come along, and that messages "may keep going out as chats"
+  when RCS is left on. The way from the conversation list to the settings screen was not walked
+  (the screen was opened directly).
+- Phone: that Google's caller ID and spam screening stop. It follows from the app being
+  disabled, but no call from a flagged number was there to show it.
+- Contacts: the import itself (cancelled, as this phone's contacts live in Tuta, WhatsApp and
+  Signal and would have been doubled), the count check after an import, and switching Contacts
+  off in the Google account's sync options: no contact on this phone is kept in a Google account.
+  The tab is "Organise" on a phone set to English (United Kingdom); what it is called in other
+  languages was not looked at.
 
 ## 2. Six apps at "No advice yet"
 
