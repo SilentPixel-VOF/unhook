@@ -94,8 +94,13 @@ fun exportText(
             }
             for (className in finding.unknownParts) {
                 lines +=
-                    "  Evidence: contains a part of Google Play services that Unhook does not " +
-                        "know (class $className)"
+                    if (GoogleUses.isRenamed(className)) {
+                        "  Evidence: some of its Google Play services code has been renamed, " +
+                            "so Unhook cannot tell what it is for (class $className)"
+                    } else {
+                        "  Evidence: contains a part of Google Play services that Unhook does " +
+                            "not know (class $className)"
+                    }
             }
         }
     }

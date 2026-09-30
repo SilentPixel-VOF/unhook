@@ -201,6 +201,31 @@ class ExportTest {
     }
 
     @Test
+    fun `renamed Play services code is said as renamed, not as an unknown part`() {
+        val renamed =
+            app(
+                "com.example.system",
+                "System",
+                code =
+                    CodeEvidence(
+                        CodeStatus.READ,
+                        emptyList(),
+                        "com.google.android.gms.a.a",
+                        unknownParts = listOf("com.google.android.gms.a.a"),
+                    ),
+            )
+
+        val text = export(apps = listOf(renamed))
+
+        assertTrue(
+            text,
+            "  Evidence: some of its Google Play services code has been renamed, so Unhook " +
+                "cannot tell what it is for (class com.google.android.gms.a.a)\n" in text,
+        )
+        assertFalse(text, "does not know" in text)
+    }
+
+    @Test
     fun `an export without a Play services app says nothing about doing without Google`() {
         val text = export(apps = listOf(chrome))
 

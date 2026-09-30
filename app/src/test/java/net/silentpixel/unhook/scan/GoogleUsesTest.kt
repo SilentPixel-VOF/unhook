@@ -1,6 +1,7 @@
 package net.silentpixel.unhook.scan
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -129,15 +130,46 @@ class GoogleUsesTest {
                 "com.google.android.gms.internal.wearable.zzb",
             )
 
-        // Under "internal" every part has its own package, so that is where the part is read.
+        // A part and its inside under "internal" are one part: it is said once.
         assertEquals(
             listOf(
                 "com.google.android.gms.fitness.Fitness",
-                "com.google.android.gms.internal.fitness.zza",
                 "com.google.android.gms.internal.wearable.zzb",
             ),
             found.unknownParts,
         )
+    }
+
+    @Test
+    fun `renamed packages are one unknown, however many there are`() {
+        // What the first test phone's OplusExSystemService contains.
+        val found =
+            classes(
+                "com.google.android.gms.a.a.a\$a",
+                "com.google.android.gms.b.a",
+                "com.google.android.gms.c.a.a",
+                "com.google.android.gms.internal.ab.c",
+            )
+
+        assertEquals(listOf("com.google.android.gms.a.a.a\$a"), found.unknownParts)
+        assertEquals(
+            WithoutGoogle.CANNOT_TELL,
+            GoogleUses.withoutGoogle(
+                emptyList(),
+                code("com.google.android.gms.a.a.a\$a"),
+            ),
+        )
+    }
+
+    @Test
+    fun `a package of one or two letters is renamed, a part's own name is not`() {
+        assertTrue(GoogleUses.isRenamed("com.google.android.gms.a.a\$a"))
+        assertTrue(GoogleUses.isRenamed("com.google.android.gms.internal.zz.a"))
+        // Three letters is the shortest name Google gives a part.
+        assertFalse(GoogleUses.isRenamed("com.google.android.gms.iid.InstanceID"))
+        assertFalse(GoogleUses.isRenamed("com.google.android.gms.appset.AppSet"))
+        assertFalse(GoogleUses.isRenamed("com.google.android.gms.R"))
+        assertFalse(GoogleUses.isRenamed("com.example.a.B"))
     }
 
     @Test

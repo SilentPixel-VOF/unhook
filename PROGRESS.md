@@ -25,7 +25,7 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 - [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs`, check on the phone.
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
 - [ ] **Play services verdict, open ends**: three sentences accepted "for now" that could be plainer (Play Integrity, Google sign-in, "cannot tell"); apps that lean on the Play Store alone (licence check, purchases) are not listed; ReVanced's GmsCore is listed as a user of Play services; parts left unknown (ML Kit, FIDO, app set ID and more).
-- [ ] **Play services verdict, from the Oppo** (10 apps: 1 may not work, 6 parts, 3 cannot tell, permissions matching the raw data): renamed Play services classes (`gms.a.a`, `gms.b`) each show as an unknown part, and `appset` shows twice.
+- [ ] **Two new sentences to read**: the note on apps a phone left out of its list, and the evidence line for renamed Play services code; both written by Claude and shipped unread.
 - [ ] **Apps left out of the list, on the Motorola**: the lookup by app ID is run on the Oppo only; check what Android 16 answers and that the numbers there hold.
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
 - [ ] **Cards still open** (`docs/cards-draft.md`): a few sentences on the Messages, Phone and Contacts cards shipped on acceptance but were not seen on a phone; six apps at "No advice yet" (33 on the Motorola).
@@ -41,6 +41,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Renamed Play services code said once**, in its own sentence, and a part with its `internal` package counted as one; on the Oppo only those lines changed, both themes (2026-09-30).
 - **Apps a phone leaves out of its list**: found by app ID and named on the screen and in the export; the Oppo's two, 306 apps, 148 points, both themes (2026-09-30).
 - **Play services verdict per app**: may not work, parts, no sign or cannot tell, each with its permission, manifest entry or class; 132 apps on the Motorola, score unchanged, both themes (2026-09-30).
 - **Progress over time and export**: the scans at which the score changed, listed under it; the scan as text with evidence, shared or saved; run on the Motorola in both themes (2026-09-30).
@@ -52,9 +53,10 @@ _Nothing yet._
 - **Tracker scan**: own DEX reader, Exodus signatures with class evidence, Play services in code, 12 s for 304 apps; "not checked" until the data lands (2026-09-30).
 - **Scan**: every installed app including system apps, off the main thread, Google apps and Play services buckets with evidence, 19 unit tests; run on the test phone in both themes (2026-09-30).
 - **Manifest check**: any permission outside the reviewed list fails hook and CI; seen catching an ads SDK's 8 permissions (2026-09-30).
-- **Gradle gates**: ktfmt through Spotless, Lint with warnings as errors, unit tests; hook and CI, each seen failing (2026-09-30).
 
 ## 📝 Notes & Decisions
+
+- **2026-09-30 · In the verdict, renamed Play services code (a package name of one or two letters) is one entry with its own sentence, and a part and its `internal` package are one part.** The verdict itself is unchanged: renamed code still means "cannot tell".
 
 - **2026-09-30 · Apps a phone leaves out of its list of installed apps are found by asking for every app ID of this user** (`packagesLeftOut`). ColorOS kept back Phone Manager and Security Centre; a library with an ID of its own is passed over, so the count equals `pm list packages`.
 
@@ -77,8 +79,6 @@ _Nothing yet._
 - **2026-09-30 · Toolchain: AGP 9.4.1 (built-in Kotlin), Kotlin 2.4.20, Compose BOM 2026.09.00, Gradle 9.8.0, compileSdk and targetSdk 37, minSdk 26**, the newest stable releases; emoji2's initializer is removed because it loads fonts from Play Services.
 
 - **2026-09-30 · Published under SilentPixel, as the private repository `SilentPixel-VOF/unhook`** like its siblings, so the unregistered-company rule applies. Toolchains get installed in a later session in this folder.
-
-- **2026-09-29 · The repository starts from the siblings' practices, before any code**: spec in `Planning.md`, a checked board, the em dash rule, a hook and a one-job CI on `main` and pull requests. Stack gates land with the scaffold.
 
 ## 🧹 How to update this board
 

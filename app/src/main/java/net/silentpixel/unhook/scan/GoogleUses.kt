@@ -66,7 +66,10 @@ enum class WithoutGoogle {
 data class CodeUses(
     /** One entry per use, with the first class that showed it. */
     val uses: List<UseEvidence>,
-    /** The first class of each part of Play services that [GoogleUses] does not know. */
+    /**
+     * The first class of each part of Play services that [GoogleUses] does not know, and the first
+     * class of any renamed code ([GoogleUses.isRenamed]), which counts as one.
+     */
     val unknownParts: List<String>,
 )
 
@@ -199,18 +202,40 @@ object GoogleUses {
     }
 
     /**
-     * The part of Play services a class belongs to: the package under `com.google.android.gms`, and
-     * one deeper under `internal`, where Google keeps the inside of every part. Null for a class
-     * directly in the package, which belongs to none.
+     * The part of Play services a class belongs to: the package under `com.google.android.gms`, or
+     * the one under `internal`, where Google keeps the inside of every part (`appset` and
+     * `internal.appset` are one part). Null for a class directly in the package, which belongs to
+     * none. A package name of one or two letters is no part but a renamed one: all of those are
+     * [RENAMED], because their names say nothing about how many parts they were.
      */
     private fun part(className: String): String? {
         val rest = className.substring(PLAY_SERVICES_PACKAGE.length)
         val first = rest.indexOf('.')
         if (first < 0) return null
-        if (!rest.startsWith("internal.")) return rest.substring(0, first)
-        val second = rest.indexOf('.', first + 1)
-        return if (second < 0) null else rest.substring(0, second)
+        val name =
+            if (rest.startsWith("internal.")) {
+                val second = rest.indexOf('.', first + 1)
+                if (second < 0) return null
+                rest.substring(first + 1, second)
+            } else {
+                rest.substring(0, first)
+            }
+        return if (name.length <= RENAMED_PACKAGE_LENGTH) RENAMED else name
     }
+
+    /**
+     * Whether a class of Play services sits in a package whose name a build tool shortened
+     * (`com.google.android.gms.a.a`, seen in apps preinstalled on the first test phone). What such
+     * code does cannot be read from its name.
+     */
+    fun isRenamed(className: String): Boolean =
+        className.startsWith(PLAY_SERVICES_PACKAGE) && part(className) == RENAMED
+
+    // No package can be called this.
+    private const val RENAMED = "?"
+
+    // The shortest names Google gives a part have three letters (ads, gcm, iid, pay).
+    private const val RENAMED_PACKAGE_LENGTH = 2
 
     /**
      * The rule. The most serious use decides. Without one, "no sign" is said only when all of the

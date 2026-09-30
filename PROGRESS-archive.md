@@ -6,6 +6,22 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · In the Play services verdict, renamed code is said once, and a part and its
+  `internal` package are one part.** Two things the run on the Oppo showed. OplusExSystemService
+  got three "a part of Google Play services that Unhook does not know" lines, for
+  `com.google.android.gms.a.a.a$a`, `gms.b.a` and `gms.c.a.a`: packages a build tool shortened,
+  not parts. Lock Screen Magazine got the same line twice for app set ID, once for `gms.appset`
+  and once for `gms.internal.appset`. Now a package under `com.google.android.gms` (or under its
+  `internal`) with a name of one or two letters counts as renamed, and all renamed packages in an
+  app are one entry with its first class; the shortest names Google gives a part have three
+  letters (`ads`, `gcm`, `iid`, `pay`). The part of a class under `internal` is the name after
+  it, so it falls together with the part itself. The verdict does not change: renamed code still
+  means "cannot tell", as an unknown part does. Renamed code has its own evidence sentence on the
+  screen and in the export, written by Claude and not yet read by the user: "Some of its Google
+  Play services code has been renamed, so Unhook cannot tell what it is for (class ...)". On the
+  Oppo the results differ from the scan before in these lines only: still 10 apps (1, 6 and 3)
+  and 148 points. Both themes looked at. Not run on the Motorola.
+
 - **2026-09-30 · Apps a phone leaves out of its list of installed apps are found by their app
   ID.** Found while running the Play services verdict on the Oppo (ColorOS 11): `pm list packages`
   gave 306 packages for the user, the scan said 304. `getInstalledPackages` and
@@ -347,6 +363,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Gradle gates**: ktfmt through Spotless, Lint with warnings as errors, unit tests; hook and CI, each seen failing (2026-09-30).
 - **App scaffolded**: Kotlin and Compose, pinned wrapper, one screen, run on the test phone in both themes (2026-09-30).
 - **Spec moved in as `Planning.md`, with coverage markers** (2026-09-29).
 - **Quality foundation from the siblings**: `CLAUDE.md`, the board, em dash and board checks, pre-commit hook, CI (2026-09-29).

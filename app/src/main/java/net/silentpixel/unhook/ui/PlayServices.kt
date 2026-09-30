@@ -71,7 +71,10 @@ internal fun PlayServicesRow(finding: PlayServicesFinding) {
             )
         }
         for (className in finding.unknownParts) {
-            Evidence(stringResource(R.string.evidence_unknown_part, className))
+            val text =
+                if (GoogleUses.isRenamed(className)) R.string.evidence_renamed_code
+                else R.string.evidence_unknown_part
+            Evidence(stringResource(text, className))
         }
     }
 }

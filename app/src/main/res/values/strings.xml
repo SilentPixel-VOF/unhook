@@ -179,6 +179,7 @@
     <string name="mark_meta_data">manifest entry %1$s</string>
     <string name="mark_class">class %1$s</string>
     <string name="evidence_unknown_part">Contains a part of Google Play services that Unhook does not know (class %1$s)</string>
+    <string name="evidence_renamed_code">Some of its Google Play services code has been renamed, so Unhook cannot tell what it is for (class %1$s)</string>
     <string name="evidence_tracker">Contains %1$s (class %2$s)</string>
     <string name="evidence_replacement">Uses the package name of a Google app but is signed by someone else: %1$s (SHA-256 %2$s)</string>
 
