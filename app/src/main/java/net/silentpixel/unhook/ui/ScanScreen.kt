@@ -50,7 +50,12 @@ import net.silentpixel.unhook.scan.TrackerFinding
 import net.silentpixel.unhook.ui.theme.UnhookTheme
 
 @Composable
-fun ScanScreen(state: ScanState, onScan: () -> Unit) {
+fun ScanScreen(
+    state: ScanState,
+    accountsReviewedAt: Long?,
+    onScan: () -> Unit,
+    onAccountsReviewed: (Boolean) -> Unit,
+) {
     // The second screen, without a navigation library (PROGRESS.md, 2026-09-30): the package whose
     // card is open is saved state, and Back closes it. The list's position is held here, above both
     // screens, so closing a card returns to the row it was opened from.
@@ -72,7 +77,9 @@ fun ScanScreen(state: ScanState, onScan: () -> Unit) {
                 } else {
                     Results(
                         state,
+                        accountsReviewedAt,
                         onScan,
+                        onAccountsReviewed,
                         onOpenCard = { openCard = it },
                         listState,
                         Modifier.padding(innerPadding).fillMaxSize(),
@@ -137,7 +144,9 @@ private fun Progress(state: ScanState.Running) {
 @Composable
 private fun Results(
     state: ScanState.Done,
+    accountsReviewedAt: Long?,
     onScan: () -> Unit,
+    onAccountsReviewed: (Boolean) -> Unit,
     onOpenCard: (String) -> Unit,
     listState: LazyListState,
     modifier: Modifier = Modifier,
@@ -158,7 +167,13 @@ private fun Results(
         }
         item { OutlinedButton(onClick = onScan) { Text(stringResource(R.string.scan_again)) } }
 
-        footprint(state.footprint, state.history, onOpenCard)
+        footprint(
+            state.footprint,
+            state.history,
+            accountsReviewedAt,
+            onOpenCard,
+            onAccountsReviewed,
+        )
 
         section(
             title = R.string.section_google_apps,
@@ -367,7 +382,9 @@ internal fun shortDigest(sha256: String): String =
 @Preview(showBackground = true)
 @Composable
 private fun IdlePreview() {
-    UnhookTheme { ScanScreen(ScanState.Idle, onScan = {}) }
+    UnhookTheme {
+        ScanScreen(ScanState.Idle, accountsReviewedAt = null, onScan = {}, onAccountsReviewed = {})
+    }
 }
 
 @Preview(showBackground = true)
@@ -404,5 +421,12 @@ private fun ResultsPreview() {
             swaps = listOf(ChecklistItem(gmail, 3, Reason.OTHER_GOOGLE_APP)),
             otherApps = emptyList(),
         )
-    UnhookTheme { ScanScreen(ScanState.Done(result, footprint, history = null), onScan = {}) }
+    UnhookTheme {
+        ScanScreen(
+            ScanState.Done(result, footprint, history = null),
+            accountsReviewedAt = null,
+            onScan = {},
+            onAccountsReviewed = {},
+        )
+    }
 }

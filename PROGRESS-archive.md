@@ -6,6 +6,33 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · The account step: ticked by hand, no points, after the Google apps.** The spec
+  asks for "a to-do to review Google accounts on the phone, with a shortcut to the right Settings
+  screen". The user decided two things. How it behaves: an item with a button to Android's
+  accounts screen and a button "I have reviewed my accounts"; the tick and its date are kept on
+  the phone and can be undone; it adds no points. Where it sits: its own section, "Your Google
+  account", after the Google apps checklist and before "Other apps to reconsider", because most
+  cards have the user move data out before touching the account. It is shown whatever the scan
+  found, since an account can be on a phone without a Google app. Why no detection: since Android
+  8 an app sees the accounts on a phone only if their owner shares them with it or it holds a
+  contacts permission, and the manifest gains no permission for this. Checked on the Motorola with
+  a temporary log line: `AccountManager` gave Unhook 0 accounts, of any type, on a phone with
+  several Google accounts. Why no points: the score is a sum anyone can add up from what a scan
+  found; an item that drops because the user says so would make the number unverifiable. The rule
+  in `ProgressTracker`, "nothing is ticked by hand, so done always means a scan saw it", still
+  holds for every scanned item: this tick lives apart from it, outside the Done section, and its
+  text says "You ticked this yourself; Unhook did not check it". The shortcut is
+  `Settings.ACTION_SYNC_SETTINGS`, which needs no permission; on the Motorola (Android 16) it
+  opens "Passwords, passkeys & accounts", where the accounts are listed. It was not tried on the
+  Oppo (Android 11), which was not connected. Storage: one number in the app's own preferences
+  (`PreferencesAccountReviewStore`), not the Room database, where a single value would have
+  needed a table and the project's first migration; like the database it never leaves the phone
+  (no network permission, backups off). The tick shows only once it is saved, and an unreadable
+  value shows as open; both have a test seen failing. The copy makes no claim about what removing
+  an account does: advice of that kind (what leaves the phone, what the Play Store needs) would
+  be a published claim and waits for a source and the user's review. Not seen: the section on a
+  phone where the scan finds no Google app.
+
 - **2026-09-30 · A second phone: 53 more certificates, and an app kept inside an Android module is
   part of Android.** The app ran for the first time on a stock Motorola edge 60 fusion (Android 16,
   bootloader locked, the owner's profile, 539 packages). The first scan showed what the backlog

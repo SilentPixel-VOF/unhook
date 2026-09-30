@@ -1,5 +1,9 @@
 package net.silentpixel.unhook.ui
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.provider.Settings
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -7,10 +11,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -41,7 +52,9 @@ import net.silentpixel.unhook.scan.DefaultRole
 internal fun LazyListScope.footprint(
     footprint: Footprint,
     history: History?,
+    accountsReviewedAt: Long?,
     onOpenCard: (String) -> Unit,
+    onAccountsReviewed: (Boolean) -> Unit,
 ) {
     item { Score(footprint, history) }
 
@@ -69,6 +82,11 @@ internal fun LazyListScope.footprint(
             SwapRow(item, onOpen = { onOpenCard(item.app.packageName) })
         }
     }
+
+    // After the apps, whose cards say how to move data out of the account first, and shown even
+    // when no Google app was found: an account can be on the phone without one.
+    item { SectionHeading(stringResource(R.string.section_account)) }
+    item { AccountStep(accountsReviewedAt, onAccountsReviewed) }
 
     if (footprint.otherApps.isNotEmpty()) {
         item {
@@ -150,6 +168,56 @@ private fun Score(footprint: Footprint, history: History?) {
         }
     }
 }
+
+/**
+ * The one step a scan cannot see: Android shows an app the accounts on the phone only with a
+ * permission Unhook does not ask for. So it carries no points, the user ticks it by hand, and the
+ * text says so. The button hands over to Android's accounts screen, which needs no permission.
+ */
+@Composable
+private fun AccountStep(reviewedAt: Long?, onReviewed: (Boolean) -> Unit) {
+    val context = LocalContext.current
+    var settingsFailed by rememberSaveable { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.account_todo), style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(R.string.account_unseen), style = MaterialTheme.typography.bodyMedium)
+        Button(onClick = { settingsFailed = !openAccountSettings(context) }) {
+            Text(stringResource(R.string.account_open_settings))
+        }
+        if (settingsFailed) {
+            Text(
+                stringResource(R.string.account_settings_failed),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+        if (reviewedAt == null) {
+            Text(
+                stringResource(R.string.account_not_reviewed),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            OutlinedButton(onClick = { onReviewed(true) }) {
+                Text(stringResource(R.string.account_mark_reviewed))
+            }
+        } else {
+            Text(
+                stringResource(R.string.account_reviewed, dateAndTime(reviewedAt)),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            OutlinedButton(onClick = { onReviewed(false) }) {
+                Text(stringResource(R.string.account_unmark))
+            }
+        }
+    }
+}
+
+/** Opens Android's list of accounts. False when no Settings app answers, which the step says. */
+private fun openAccountSettings(context: Context): Boolean =
+    try {
+        context.startActivity(Intent(Settings.ACTION_SYNC_SETTINGS))
+        true
+    } catch (e: ActivityNotFoundException) {
+        false
+    }
 
 @Composable
 private fun SwapRow(item: ChecklistItem, onOpen: () -> Unit) {

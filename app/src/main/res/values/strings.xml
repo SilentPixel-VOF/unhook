@@ -38,6 +38,15 @@
 
     <string name="section_checklist">Checklist: Google apps</string>
     <string name="checklist_intro">Most points for the least effort first. Swap or disable an app and scan again: the scan takes it off the list.</string>
+    <string name="section_account">Your Google account</string>
+    <string name="account_todo">Review the Google accounts on this phone: open the accounts screen in Settings and decide, for each Google account listed there, whether this phone still needs it. The apps above come first: their cards say how to move your data out.</string>
+    <string name="account_unseen">Unhook cannot see the accounts on this phone: Android shows them only to an app with a permission that Unhook does not ask for. So no scan can tick this step off, and it adds no points. You tick it yourself.</string>
+    <string name="account_open_settings">Open accounts in Settings</string>
+    <string name="account_settings_failed">Settings did not open from here. Look for the accounts in the Settings app.</string>
+    <string name="account_not_reviewed">Not reviewed yet.</string>
+    <string name="account_mark_reviewed">I have reviewed my accounts</string>
+    <string name="account_reviewed">Reviewed on %1$s. You ticked this yourself; Unhook did not check it.</string>
+    <string name="account_unmark">Mark as not reviewed</string>
     <string name="section_other_apps">Other apps to reconsider</string>
     <string name="other_apps_intro">Apps from other companies that contain Google trackers or use Google Play services. The evidence for each is further down.</string>
     <string name="section_done">Done</string>

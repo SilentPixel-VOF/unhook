@@ -1,11 +1,13 @@
 package net.silentpixel.unhook.scan
 
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import net.silentpixel.unhook.checklist.AccountReviewStore
 import net.silentpixel.unhook.checklist.FakeProgressStore
 import net.silentpixel.unhook.checklist.History
 import net.silentpixel.unhook.checklist.ProgressTracker
@@ -42,6 +44,23 @@ class ScanViewModelTest {
 
     private val store = FakeProgressStore()
 
+    private val reviews = FakeAccountReviewStore()
+
+    private class FakeAccountReviewStore : AccountReviewStore {
+        var saved: Long? = null
+        var failing = false
+
+        override suspend fun reviewedAt(): Long? {
+            if (failing) throw IOException("disk full")
+            return saved
+        }
+
+        override suspend fun set(reviewedAt: Long?) {
+            if (failing) throw IOException("disk full")
+            saved = reviewedAt
+        }
+    }
+
     private fun viewModel(source: PackageSource) =
         ScanViewModel(
             source,
@@ -49,6 +68,8 @@ class ScanViewModelTest {
             trackersBundled = true,
             loadReplacements = ::loadReplacements,
             progress = ProgressTracker(store) { 100 },
+            accountReviews = reviews,
+            now = { 250 },
             dispatcher = dispatcher,
         )
 
@@ -155,6 +176,73 @@ class ScanViewModelTest {
             vm.scan()
             advanceUntilIdle()
             assertTrue(vm.state.value is ScanState.Done)
+        }
+
+    @Test
+    fun `the account step starts as the phone remembers it`() =
+        runTest(dispatcher) {
+            reviews.saved = 90
+            val vm = viewModel { _, _ -> emptyList() }
+            advanceUntilIdle()
+
+            assertEquals(90L, vm.accountsReviewedAt.value)
+        }
+
+    @Test
+    fun `ticking the account step saves the moment, and unticking clears it`() =
+        runTest(dispatcher) {
+            val vm = viewModel { _, _ -> emptyList() }
+            advanceUntilIdle()
+            assertEquals(null, vm.accountsReviewedAt.value)
+
+            vm.setAccountsReviewed(true)
+            advanceUntilIdle()
+            assertEquals(250L, vm.accountsReviewedAt.value)
+            assertEquals(250L, reviews.saved)
+
+            vm.setAccountsReviewed(false)
+            advanceUntilIdle()
+            assertEquals(null, vm.accountsReviewedAt.value)
+            assertEquals(null, reviews.saved)
+        }
+
+    @Test
+    fun `a tick that could not be saved is not shown as ticked`() =
+        runTest(dispatcher) {
+            val vm = viewModel { _, _ -> emptyList() }
+            advanceUntilIdle()
+            reviews.failing = true
+
+            vm.setAccountsReviewed(true)
+            advanceUntilIdle()
+
+            assertEquals(null, vm.accountsReviewedAt.value)
+        }
+
+    @Test
+    fun `an account review that cannot be read is shown as open`() =
+        runTest(dispatcher) {
+            reviews.saved = 90
+            reviews.failing = true
+            val vm = viewModel { _, _ -> emptyList() }
+            advanceUntilIdle()
+
+            assertEquals(null, vm.accountsReviewedAt.value)
+        }
+
+    @Test
+    fun `the account step adds nothing to the score`() =
+        runTest(dispatcher) {
+            val vm = viewModel { _, _ -> listOf(gmail) }
+            vm.scan()
+            advanceUntilIdle()
+            val before = (vm.state.value as ScanState.Done).footprint.score
+
+            vm.setAccountsReviewed(true)
+            vm.scan()
+            advanceUntilIdle()
+
+            assertEquals(before, (vm.state.value as ScanState.Done).footprint.score)
         }
 
     @Test

@@ -11,6 +11,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import net.silentpixel.unhook.checklist.ProgressTracker
 import net.silentpixel.unhook.checklist.Replacements
+import net.silentpixel.unhook.data.PreferencesAccountReviewStore
 import net.silentpixel.unhook.data.RoomProgressStore
 import net.silentpixel.unhook.data.UnhookDatabase
 import net.silentpixel.unhook.scan.AndroidDefaultApps
@@ -56,6 +57,7 @@ class MainActivity : ComponentActivity() {
                         ProgressTracker(
                             RoomProgressStore(UnhookDatabase.get(applicationContext).progress())
                         ),
+                    accountReviews = PreferencesAccountReviewStore(applicationContext),
                 )
             }
         }
@@ -63,7 +65,14 @@ class MainActivity : ComponentActivity() {
             UnhookTheme {
                 val scanViewModel: ScanViewModel = viewModel(factory = factory)
                 val state by scanViewModel.state.collectAsStateWithLifecycle()
-                ScanScreen(state, onScan = scanViewModel::scan)
+                val accountsReviewedAt by
+                    scanViewModel.accountsReviewedAt.collectAsStateWithLifecycle()
+                ScanScreen(
+                    state,
+                    accountsReviewedAt,
+                    onScan = scanViewModel::scan,
+                    onAccountsReviewed = scanViewModel::setAccountsReviewed,
+                )
             }
         }
     }

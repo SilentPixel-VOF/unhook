@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import net.silentpixel.unhook.checklist.AccountReviewStore
 import net.silentpixel.unhook.checklist.Footprint
 import net.silentpixel.unhook.checklist.FootprintScorer
 import net.silentpixel.unhook.checklist.History
@@ -46,11 +47,47 @@ class ScanViewModel(
     private val trackersBundled: Boolean,
     private val loadReplacements: () -> Replacements,
     private val progress: ProgressTracker,
+    private val accountReviews: AccountReviewStore,
+    private val now: () -> Long = System::currentTimeMillis,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<ScanState>(ScanState.Idle)
     val state: StateFlow<ScanState> = _state.asStateFlow()
+
+    private val _accountsReviewedAt = MutableStateFlow<Long?>(null)
+
+    /** When the user ticked the account step; null while it is open. Not part of a scan. */
+    val accountsReviewedAt: StateFlow<Long?> = _accountsReviewedAt.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            // Unreadable is shown as open: the step then asks again rather than claiming a review.
+            _accountsReviewedAt.value =
+                try {
+                    withContext(dispatcher) { accountReviews.reviewedAt() }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    null
+                }
+        }
+    }
+
+    /** Ticks the account step, or unticks it. The screen changes only once it is saved. */
+    fun setAccountsReviewed(reviewed: Boolean) {
+        val at = if (reviewed) now() else null
+        viewModelScope.launch {
+            try {
+                withContext(dispatcher) { accountReviews.set(at) }
+                _accountsReviewedAt.value = at
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Not saved, so not shown as ticked: the button is still there to try again.
+            }
+        }
+    }
 
     fun scan() {
         if (_state.value is ScanState.Running) return
