@@ -30,18 +30,41 @@ has watched happen, to check when a phone allows it:
 33 entries moved into the data file on 2026-09-30 (7 swaps, 18 to disable, 8 to leave), and the
 seven swaps' steps, RustDesk's tracking sentence and Docs and Sheets at about 15 minutes followed
 the same day on the user's acceptance. The drafts with every claim's footing are in this file's
-history (commits 4625515 and d60ad4a). What the steps say that nobody has watched happen, to
-check when a phone allows it:
+history (commits 4625515 and d60ad4a).
 
-- Files by Google: moving files out of the Safe folder (from Google's help page).
+Walked on 2026-10-01:
+
+- Docs and Sheets, step 4: on the Oppo's Test profile, Collabora's folder icon opens Android's
+  file picker, and a .docx and an .xlsx (the formats Drive exports) opened, the spreadsheet's
+  formula calculated. The files went in through `content write` to the media store, which adb
+  can do for a profile whose storage it cannot list. Collabora's blog gives the repository at
+  collaboraonline.com, which redirects, and F-Droid refuses the redirect: if the address in the
+  steps ever moves, check it in F-Droid, not in a browser.
+- Files by Google, step 1: on the Motorola (the user typed a throwaway PIN), a file moved into
+  the Safe folder and out again as the step says; out took a second for one file, landed back in
+  Download and showed "1 file moved". Two things for the user to decide: the menu item reads
+  "Move out of safe folder" and the button is "More options", not "More"; and the Safe folder
+  itself says "Uninstalling Files by Google deletes files in safe folder", which is the reason
+  step 1 comes first and could be said on the card.
+- Remote Desktop: RustDesk 1.4.9 installed on a Windows computer (from the release that
+  rustdesk.com links to). On the Oppo, the Remote ID field and the arrow work as step 3 says,
+  and after "Password required" and the password the computer showed, the computer's screen
+  appeared on the phone. That connection went by the computer's LAN address with "Enable
+  direct IP access" on, not through RustDesk's public server: by ID it failed every time with
+  "Failed to connect via rendezvous server: Please try later". Two causes on this setup, not
+  in the steps: the computer showed "Not ready" behind its VPN (Mullvad), and without the VPN
+  both devices were on one home network, which RustDesk's own discussion #14770 describes as
+  failing with that dialog. RustDesk's Windows service also vanished once after quitting from
+  the tray, which leaves the computer "Not ready" until the service is installed again. The
+  public server does not take "Use WebSocket". Whether any of this belongs on the card (for
+  example "a VPN on the computer can stop it connecting") is the user's call.
+
+Still not watched:
+
 - Translate: exporting saved translations at translate.google.com (from Google's help page;
-  Android has no export).
-- Docs and Sheets: opening files with Collabora's folder icon (adb cannot put a file in the
-  Oppo's Test profile's storage). Collabora's blog gives the repository at collaboraonline.com,
-  which redirects, and F-Droid refuses the redirect: if the address in the steps ever moves,
-  check it in F-Droid, not in a browser.
-- Remote Desktop: installing RustDesk on a computer (by the user's choice), and connecting past
-  the Remote ID field (the password step is from RustDesk's documentation).
+  Android has no export). The user walks it on a computer.
+- Remote Desktop: a connection by ID through RustDesk's public server, from a phone on another
+  network (the Oppo has no SIM).
 
 **Android Developer Verifier stays at "No advice yet"** (the user's decision): Google does not
 say what disabling it does, and it is not enforced in the Netherlands yet.
