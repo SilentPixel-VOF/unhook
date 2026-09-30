@@ -15,6 +15,7 @@
         "com.google.android.apps.work.oobconfig",
         "com.google.android.calendar",
         "com.google.android.configupdater",
+        "com.google.android.deskclock",
         "com.google.android.feedback",
         "com.google.android.gm",
         "com.google.android.gms",
@@ -42,6 +43,7 @@
         "com.google.android.apps.photos",
         "com.google.android.apps.translate",
         "com.google.android.apps.youtube.creator",
+        "com.google.android.videos",
         "com.google.android.youtube",
         "com.google.earth"
       ]

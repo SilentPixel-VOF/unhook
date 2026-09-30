@@ -425,6 +425,112 @@
       "reviewed": "2026-09-30"
     },
     {
+      "packageName": "com.google.android.calculator",
+      "verdict": "SWAP",
+      "effort": "FIVE_MINUTES",
+      "why": "A calculator needs nothing from Google, and one without internet access cannot send anything anywhere.",
+      "alternatives": [
+        {
+          "name": "Fossify Calculator",
+          "note": "Works entirely offline and asks for no internet access.",
+          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.math/" }]
+        }
+      ],
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.deskclock",
+      "verdict": "SWAP",
+      "effort": "FIVE_MINUTES",
+      "why": "Your alarms, timers and world clocks can live in an app that asks for nothing from Google.",
+      "alternatives": [
+        {
+          "name": "Fossify Clock",
+          "note": "Alarms, timers, a stopwatch and world clocks. Asks for no internet access.",
+          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.clock/" }]
+        }
+      ],
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.nbu.files",
+      "verdict": "SWAP",
+      "effort": "FIVE_MINUTES",
+      "why": "A file manager needs no internet access, so your files stay on the phone.",
+      "alternatives": [
+        {
+          "name": "Fossify File Manager",
+          "note": "Asks for no internet access, and can lock hidden files.",
+          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.filemanager/" }]
+        },
+        {
+          "name": "Material Files",
+          "note": "Open source, and can also reach files on FTP, SFTP, SMB and WebDAV servers.",
+          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/me.zhanghai.android.files/" }]
+        }
+      ],
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.translate",
+      "verdict": "SWAP",
+      "effort": "FIVE_MINUTES",
+      "why": "Google Translate can send what you translate to Google. An app that translates on the phone keeps it there.",
+      "alternatives": [
+        {
+          "name": "Offline Translator",
+          "note": "Translates text, pictures and PDF or ODT documents on the phone, in 61 languages. Once a language is downloaded, it needs no internet.",
+          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/dev.davidv.translator/" }]
+        }
+      ],
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.docs.editors.docs",
+      "verdict": "SWAP",
+      "effort": "FIVE_MINUTES",
+      "why": "Documents written in Docs are stored in your Google account. An office app that edits files on the phone keeps them out of it.",
+      "alternatives": [
+        {
+          "name": "Collabora Office",
+          "note": "Built on LibreOffice. Opens and edits Word, Excel and PowerPoint files as well as ODF, and works without an account. It is in Collabora's own F-Droid repository, not F-Droid's main one.",
+          "links": [{ "kind": "SITE", "url": "https://www.collaboraoffice.com/" }]
+        }
+      ],
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.docs.editors.sheets",
+      "verdict": "SWAP",
+      "effort": "FIVE_MINUTES",
+      "why": "Spreadsheets made in Sheets are stored in your Google account. An office app that edits files on the phone keeps them out of it.",
+      "alternatives": [
+        {
+          "name": "Collabora Office",
+          "note": "Built on LibreOffice. Opens and edits Word, Excel and PowerPoint files as well as ODF, and works without an account. It is in Collabora's own F-Droid repository, not F-Droid's main one.",
+          "links": [{ "kind": "SITE", "url": "https://www.collaboraoffice.com/" }]
+        }
+      ],
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.chromeremotedesktop",
+      "verdict": "SWAP",
+      "effort": "FIFTEEN_MINUTES",
+      "why": "Chrome Remote Desktop has you sign in with your Google account. RustDesk needs no account and can run through a server you host yourself.",
+      "alternatives": [
+        {
+          "name": "RustDesk",
+          "note": "Controls a computer from the phone and moves files between them. It is installed on the computer too.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/com.carriez.flutter_hbb/" },
+            { "kind": "SITE", "url": "https://rustdesk.com/" }
+          ]
+        }
+      ],
+      "reviewed": "2026-09-30"
+    },
+    {
       "packageName": "com.google.android.googlequicksearchbox",
       "verdict": "DISABLE",
       "whenDisabled": "You lose what the Google app provides, such as the Google search bar on the home screen and Google Assistant.",
@@ -491,6 +597,114 @@
       "reviewed": "2026-09-30"
     },
     {
+      "packageName": "com.google.android.as",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose the features it runs on the phone itself, such as Live Caption, smart text selection, app suggestions, recognising music playing nearby and keeping the screen on while you look at it. Keep it if you rely on Live Caption.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.as.oss",
+      "verdict": "DISABLE",
+      "whenDisabled": "Android System Intelligence stops receiving updates to its features through it.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.contactkeys",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose checking a contact's encryption keys in Google Messages and Contacts.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.safetyhub",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose car crash detection, safety check, emergency sharing and crisis alerts. Keep it if you count on any of them.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.accessibility.switchaccess",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose Switch Access, which controls the phone with switches, a keyboard or face gestures instead of the touch screen. Keep it if anybody using this phone needs it.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.subscriptions.red",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose the app for managing your Google storage. Disabling it does not end a paid plan: cancel that first, in the app or under Subscriptions in the Play Store.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.play.games",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose the Play Games app. Game progress saved to your Google account stays there.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.videos",
+      "verdict": "DISABLE",
+      "whenDisabled": "You can no longer watch films and shows bought on Google Play on this phone. They stay in your library.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.ar.lens",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose Google Lens: searching with the camera.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.youtube.creator",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose managing a YouTube channel from this phone. The channel itself is not touched.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.ambient.streaming",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose using this phone's apps from a Chromebook.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.vr.vrcore",
+      "verdict": "DISABLE",
+      "whenDisabled": "Apps for Google's Daydream VR headsets stop working.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.setupwizard.searchselector",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose the screen for choosing a search engine while setting up the phone. Nothing changes once the phone is set up.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.feedback",
+      "verdict": "DISABLE",
+      "whenDisabled": "When an app stops, you can no longer send Google a report about it for its developer.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.gms.location.history",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose nothing that we could find: it holds no code that runs, only a name, an icon and permission to use your location.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.onetimeinitializer",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose nothing once the phone is set up: it does its work the first time the phone starts.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.partnersetup",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose nothing that you would notice, as far as we can tell. It tells Google which phone maker's deal your Google searches came through.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.ims",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose chat features (RCS) in Google Messages.",
+      "reviewed": "2026-09-30"
+    },
+    {
       "packageName": "com.google.android.webview",
       "verdict": "LEAVE",
       "why": "Other apps use it to show web pages inside themselves, and its updates fix security problems. Disabling it can break those apps.",
@@ -512,6 +726,54 @@
       "packageName": "com.google.android.tag",
       "verdict": "LEAVE",
       "why": "It shows what is on an NFC tag you tap.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.carrier",
+      "verdict": "LEAVE",
+      "why": "It holds your carrier's settings. Disabling it can cost you mobile data.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.euicc",
+      "verdict": "LEAVE",
+      "why": "It manages eSIMs. Without it you may not be able to add or switch an eSIM.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.wfcactivation",
+      "verdict": "LEAVE",
+      "why": "Some carriers need it to turn on Wi-Fi calling.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.carrier.carrierwifi",
+      "verdict": "LEAVE",
+      "why": "It updates the settings for your carrier's Wi-Fi networks.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.configupdater",
+      "verdict": "LEAVE",
+      "why": "It installs updates to security data between Android updates, such as the certificate pins for secure connections and the emergency numbers.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.turbo",
+      "verdict": "LEAVE",
+      "why": "It estimates how long the battery will last. Disabling it can break the phone's battery settings.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.wallpaper",
+      "verdict": "LEAVE",
+      "why": "The phone's settings may use it to change the wallpaper. Disabling it can take that screen away. Your current wallpaper stays.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.work.oobconfig",
+      "verdict": "LEAVE",
+      "why": "It sets up phones that an employer manages. Android does not allow it to be disabled on at least one of the phones we tried.",
       "reviewed": "2026-09-30"
     }
   ]
