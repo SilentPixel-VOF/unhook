@@ -1,84 +1,480 @@
 {
-  "_about": "Suggested swaps for Google apps, with a rough effort for each. Our own data (SilentPixel), no third-party licence. A first small set: it supplies the effort the checklist sorts by, and marks which Google apps weigh 6 points in the score. Alternatives are named only; links and migration steps come with the replacement cards.",
+  "_about": "What Unhook advises for Google apps: a swap with alternatives and the steps to move over, or a verdict for an app with nothing to swap. Our own data (SilentPixel), no third-party licence. Every entry is a published claim: its text was checked against the projects' and Google's own documentation or on a phone, and accepted by a person on the day in 'reviewed'.",
+  "_verdict": "SWAP: another app does the job ('alternatives', 'effort', 'why', 'steps'). DISABLE: nothing to move, and 'whenDisabled' says what is lost. LEAVE: better left in place, and 'why' says why; it weighs 1 point. LAST: Play services and what belongs to it. An app with no entry gets no advice.",
   "_effort": "One of FIVE_MINUTES, FIFTEEN_MINUTES, ONE_HOUR, HALF_A_DAY: bands, not measurements. The effort is for moving what the Google app holds (bookmarks, mail, photos), not only for installing another app.",
+  "_steps": "An empty 'steps' on a SWAP means the steps have not been walked through on a phone with that app yet. ReplacementsTest names those entries.",
+  "_links": "https only, kind FDROID (the app's page on f-droid.org) or SITE (the project's own site). ReplacementsTest holds the list of hosts.",
   "_reviewed": "Each entry carries the date a person last checked it. Entries older than a year are due for another look.",
   "replacements": [
     {
       "packageName": "com.android.chrome",
-      "swaps": ["Firefox", "Brave"],
+      "verdict": "SWAP",
       "effort": "FIVE_MINUTES",
+      "why": "When you are signed in to Chrome with sync on, your history, bookmarks and passwords are stored in your Google account. A browser from someone else keeps your browsing out of it.",
+      "alternatives": [
+        {
+          "name": "Firefox",
+          "note": "From Mozilla. Takes extensions, including content blockers. On F-Droid it is published as Fennec F-Droid, a build of Firefox with the proprietary parts removed.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/org.mozilla.fennec_fdroid/" },
+            { "kind": "SITE", "url": "https://www.mozilla.org/firefox/browsers/mobile/android/" }
+          ]
+        },
+        {
+          "name": "Brave",
+          "note": "Built on Chromium, the open source base of Chrome, and blocks ads and trackers without setup. Not on F-Droid.",
+          "links": [{ "kind": "SITE", "url": "https://brave.com/" }]
+        }
+      ],
+      "steps": [
+        "Install one of them.",
+        "Make it your default browser: search Settings for \"Default apps\", then choose it under Browser app.",
+        "Bookmarks are optional and need a computer: Firefox for Android cannot import from Chrome. On a computer, import Chrome's bookmarks into Firefox, sign in to a Mozilla account there and in Firefox on the phone, and let them sync.",
+        "Passwords: in Chrome's settings, open Google Password Manager, then its own Settings, and export your passwords. Import the file into a password manager you trust, then delete the file: it is not encrypted."
+      ],
+      "whenDisabled": "Links open in your new browser. On Android 8 and 9, Chrome also draws web pages inside other apps; when it is disabled, Android System WebView takes that over.",
       "reviewed": "2026-09-30"
     },
     {
       "packageName": "com.google.android.inputmethod.latin",
-      "swaps": ["HeliBoard", "FlorisBoard"],
+      "verdict": "SWAP",
       "effort": "FIVE_MINUTES",
+      "why": "A keyboard sees everything you type, in every app. Gboard asks for internet access. HeliBoard does not: it works offline only.",
+      "alternatives": [
+        {
+          "name": "HeliBoard",
+          "note": "Asks for no internet permission. Suggestions and spell check come from dictionaries you add. Glide typing needs a closed-source library that is not included.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/helium314.keyboard/" },
+            { "kind": "SITE", "url": "https://github.com/Helium314/HeliBoard" }
+          ]
+        },
+        {
+          "name": "FlorisBoard",
+          "note": "In beta. Current releases have no word suggestions or spell check.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/dev.patrickgold.florisboard/" },
+            { "kind": "SITE", "url": "https://florisboard.org/" }
+          ]
+        }
+      ],
+      "steps": [
+        "Install one of them and switch it on: search Settings for \"On-screen keyboard\" or \"Manage keyboards\".",
+        "Android warns that the keyboard may collect what you type. It shows that warning for every keyboard you add.",
+        "Choose it while typing: tap the keyboard icon that appears beside or below the keyboard.",
+        "Restart the phone once and check that you can type your PIN or password with it.",
+        "Only then disable Gboard. Never disable the only keyboard on the phone."
+      ],
+      "whenDisabled": "Voice typing through Gboard stops.",
       "reviewed": "2026-09-30"
     },
     {
       "packageName": "com.google.android.youtube",
-      "swaps": ["NewPipe"],
+      "verdict": "SWAP",
       "effort": "FIVE_MINUTES",
+      "why": "The YouTube app works with your Google account, which keeps what you watch and search for unless you switch that off.",
+      "alternatives": [
+        {
+          "name": "NewPipe",
+          "note": "Plays YouTube without a Google account. Your subscriptions and history stay on the phone.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/org.schabi.newpipe/" },
+            { "kind": "SITE", "url": "https://newpipe.net/" }
+          ]
+        }
+      ],
+      "steps": [
+        "Install NewPipe.",
+        "To bring your subscriptions: in a browser, open takeout.google.com, deselect everything, select YouTube, and inside it only \"subscriptions\". Create the export and download it.",
+        "In NewPipe, go to the Subscriptions tab, choose Import from, then YouTube, then Import file, and pick the downloaded .zip file.",
+        "Playlists and watch history do not come along."
+      ],
+      "whenDisabled": "YouTube links open in NewPipe if you allow it, or in your browser.",
       "reviewed": "2026-09-30"
     },
     {
       "packageName": "com.google.android.apps.messaging",
-      "swaps": ["Fossify Messages"],
+      "verdict": "SWAP",
       "effort": "FIVE_MINUTES",
+      "why": "Text messages do not need an app from Google: SMS works with any messaging app.",
+      "alternatives": [
+        {
+          "name": "Fossify Messages",
+          "note": "SMS and MMS, with no ads. Open source.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.messages/" },
+            { "kind": "SITE", "url": "https://www.fossify.org/" }
+          ]
+        }
+      ],
       "reviewed": "2026-09-30"
     },
     {
       "packageName": "com.google.android.dialer",
-      "swaps": ["Fossify Phone"],
+      "verdict": "SWAP",
       "effort": "FIVE_MINUTES",
+      "why": "Calling does not need an app from Google: any phone app can make and receive calls.",
+      "alternatives": [
+        {
+          "name": "Fossify Phone",
+          "note": "An open source dialer from Fossify.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.phone/" },
+            { "kind": "SITE", "url": "https://www.fossify.org/" }
+          ]
+        }
+      ],
       "reviewed": "2026-09-30"
     },
     {
       "packageName": "com.google.android.apps.maps",
-      "swaps": ["Organic Maps", "OsmAnd"],
+      "verdict": "SWAP",
       "effort": "FIFTEEN_MINUTES",
+      "why": "Google Maps works with your Google account, which can keep the places you search for and visit.",
+      "alternatives": [
+        {
+          "name": "Organic Maps",
+          "note": "Offline maps made from OpenStreetMap. Its makers promise no ads and no tracking.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/app.organicmaps/" },
+            { "kind": "SITE", "url": "https://organicmaps.app/" }
+          ]
+        },
+        {
+          "name": "OsmAnd",
+          "note": "Also offline and built on OpenStreetMap. On F-Droid it is published as OsmAnd~.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/net.osmand.plus/" },
+            { "kind": "SITE", "url": "https://osmand.net/" }
+          ]
+        }
+      ],
+      "steps": [
+        "Install one of them and download the map of your region inside the app.",
+        "To bring your saved places: in a browser, open takeout.google.com, deselect everything, select \"Saved\" and \"Maps (your places)\", create the export and download it.",
+        "Unpack it. In Organic Maps, open Bookmarks and tracks, choose Import bookmarks and tracks, and pick the folder. It reads KML, KMZ, GPX and GeoJSON files; anything else in the export has to be added again by hand.",
+        "Check that your places arrived before you rely on them."
+      ],
+      "whenDisabled": "Address links open in your new maps app once you choose it.",
       "reviewed": "2026-09-30"
     },
     {
       "packageName": "com.google.android.contacts",
-      "swaps": ["Fossify Contacts"],
+      "verdict": "SWAP",
       "effort": "FIFTEEN_MINUTES",
+      "why": "Google Contacts is built to keep your address book in your Google account.",
+      "alternatives": [
+        {
+          "name": "Fossify Contacts",
+          "note": "An open source contacts app from Fossify.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.contacts/" },
+            { "kind": "SITE", "url": "https://www.fossify.org/" }
+          ]
+        }
+      ],
       "reviewed": "2026-09-30"
     },
     {
       "packageName": "com.google.android.apps.authenticator2",
-      "swaps": ["Aegis Authenticator"],
+      "verdict": "SWAP",
       "effort": "FIFTEEN_MINUTES",
+      "why": "Google Authenticator can sync your codes to your Google account. Aegis keeps them in a vault on the phone, with backups you control.",
+      "alternatives": [
+        {
+          "name": "Aegis Authenticator",
+          "note": "Keeps your codes in a secure vault, with optional automatic backups. Imports from other authenticator apps.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/com.beemdevelopment.aegis/" },
+            { "kind": "SITE", "url": "https://getaegis.app/" }
+          ]
+        }
+      ],
+      "steps": [
+        "Install Aegis and set a password for its vault.",
+        "For each account in Google Authenticator, sign in to that service and set up two-step verification again, scanning the new code with Aegis. This always works.",
+        "With a second phone at hand there is a shortcut: Aegis lists Google Authenticator among the apps it can import from.",
+        "Sign in somewhere with a code from Aegis, for every account, before you remove anything.",
+        "Make a backup of the Aegis vault and keep a copy off the phone."
+      ],
+      "whenDisabled": "Any account you did not move is locked out. Check every account first.",
       "reviewed": "2026-09-30"
     },
     {
       "packageName": "com.google.android.gm",
-      "swaps": ["Proton Mail", "Tuta"],
+      "verdict": "SWAP",
       "effort": "ONE_HOUR",
+      "why": "Gmail is a Google account with your mail in it. Leaving it means a new address with another provider, not only another app.",
+      "alternatives": [
+        {
+          "name": "Proton Mail",
+          "note": "Encrypted mail from Switzerland, with a free plan. Its Easy Switch tool copies mail, contacts and calendars from Google. The Android app is not on F-Droid.",
+          "links": [{ "kind": "SITE", "url": "https://proton.me/mail" }]
+        },
+        {
+          "name": "Tuta",
+          "note": "Encrypted mail from Germany, with a free plan. Importing old mail is limited to some paid plans.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/de.tutao.tutanota/" },
+            { "kind": "SITE", "url": "https://tuta.com/" }
+          ]
+        }
+      ],
+      "steps": [
+        "These steps are for Proton Mail. Create the account and install the app.",
+        "In a browser, sign in at mail.proton.me and open Settings, All settings, Import via Easy Switch. Choose Google, select Emails, Contacts and Calendars, and grant the access it asks for. The import runs in the background.",
+        "On a computer, open Gmail's settings, go to the Forwarding tab, add your new address and confirm it, then choose to forward a copy of incoming mail.",
+        "Change your address at the accounts that matter, starting with banks and government. This is the long part: expect weeks, not an hour.",
+        "When mail to the old address has dried up, disable the Gmail app."
+      ],
+      "whenDisabled": "Mail still arrives in the Google account; you no longer see it on the phone. Keep the forwarding on.",
       "reviewed": "2026-09-30"
     },
     {
       "packageName": "com.google.android.calendar",
-      "swaps": ["Fossify Calendar", "Etar"],
+      "verdict": "SWAP",
       "effort": "ONE_HOUR",
+      "why": "Google Calendar keeps your appointments in your Google account.",
+      "alternatives": [
+        {
+          "name": "Fossify Calendar",
+          "note": "An open source calendar from Fossify.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.calendar/" },
+            { "kind": "SITE", "url": "https://www.fossify.org/" }
+          ]
+        },
+        {
+          "name": "Etar",
+          "note": "Shows the calendars stored on the phone, works offline, and imports and exports .ics files. It does not sync by itself.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/ws.xsoh.etar/" },
+            { "kind": "SITE", "url": "https://github.com/Etar-Group/Etar-Calendar" }
+          ]
+        }
+      ],
+      "steps": [
+        "On a computer, open Google Calendar, click Settings, then Import & export, then Export. You get a .zip with one .ics file per calendar.",
+        "Copy the .ics files to the phone and import each one into your new calendar app.",
+        "Check a few dates you know.",
+        "If you want the calendar on more than one device, you need a calendar service that is not Google's, and an app such as DAVx5 to sync it.",
+        "Then switch Calendar off in the sync options of your Google account, in Settings."
+      ],
+      "whenDisabled": "Events stay in your Google account until you delete them there.",
       "reviewed": "2026-09-30"
     },
     {
       "packageName": "com.google.android.keep",
-      "swaps": ["Joplin", "Standard Notes"],
+      "verdict": "SWAP",
       "effort": "ONE_HOUR",
+      "why": "Keep stores your notes in your Google account.",
+      "alternatives": [
+        {
+          "name": "Standard Notes",
+          "note": "Encrypted notes that sync through its own account, with a free plan. It has an import for Google Keep.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/com.standardnotes/" },
+            { "kind": "SITE", "url": "https://standardnotes.com/" }
+          ]
+        },
+        {
+          "name": "Joplin",
+          "note": "Open source notes in Markdown. It has no Google Keep import of its own: that takes a community plugin in its desktop app.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/net.cozic.joplin/" },
+            { "kind": "SITE", "url": "https://joplinapp.org/" }
+          ]
+        }
+      ],
+      "steps": [
+        "These steps are for Standard Notes. In a browser, open takeout.google.com, deselect everything, select Keep, create the export and download it. Unpack it.",
+        "In Standard Notes, open the Account menu, choose Import, then Google Keep.",
+        "Select all the .html files in the Keep folder, not the .json files, and choose Import.",
+        "If the phone app does not offer the import, do these steps in Standard Notes on a computer.",
+        "Check that your notes and lists arrived before you delete anything in Keep."
+      ],
+      "whenDisabled": "Notes stay in your Google account until you delete them there.",
       "reviewed": "2026-09-30"
     },
     {
       "packageName": "com.google.android.apps.photos",
-      "swaps": ["Ente Photos", "Immich"],
+      "verdict": "SWAP",
       "effort": "HALF_A_DAY",
+      "why": "Google Photos uploads your pictures to your Google account when backup is on.",
+      "alternatives": [
+        {
+          "name": "Ente Photos",
+          "note": "Encrypted cloud storage for photos. Imports a Google Takeout export and keeps its dates and albums.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/io.ente.photos.fdroid/" },
+            { "kind": "SITE", "url": "https://ente.io/" }
+          ]
+        },
+        {
+          "name": "Immich",
+          "note": "The same idea on a server you run yourself. Only a fit if you have one.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/app.alextran.immich/" },
+            { "kind": "SITE", "url": "https://immich.app/" }
+          ]
+        }
+      ],
+      "steps": [
+        "These steps are for Ente Photos and need a computer. Open takeout.google.com, deselect everything, select Google Photos, choose .zip, create the export and download every part. A large library takes Google a while to prepare.",
+        "Unpack all parts into one folder.",
+        "In the Ente desktop app, click Upload, choose Google takeout and pick the folder.",
+        "Install Ente on the phone and check that albums and dates are right.",
+        "In Google Photos, tap your profile picture, then Photos settings, then Backup, and turn it off. Your pictures stay in the Google account until you delete them there; do that only when you trust the copy."
+      ],
+      "whenDisabled": "New pictures are no longer uploaded to Google.",
       "reviewed": "2026-09-30"
     },
     {
       "packageName": "com.google.android.apps.docs",
-      "swaps": ["Nextcloud", "Proton Drive"],
+      "verdict": "SWAP",
       "effort": "HALF_A_DAY",
+      "why": "Drive keeps your files in your Google account.",
+      "alternatives": [
+        {
+          "name": "Nextcloud",
+          "note": "Open source file storage on a server you run yourself or rent from a provider.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/com.nextcloud.client/" },
+            { "kind": "SITE", "url": "https://nextcloud.com/" }
+          ]
+        },
+        {
+          "name": "Proton Drive",
+          "note": "Encrypted storage from Proton, with a free plan. Not on F-Droid.",
+          "links": [{ "kind": "SITE", "url": "https://proton.me/drive" }]
+        }
+      ],
+      "steps": [
+        "On a computer, open takeout.google.com, deselect everything, select Drive, create the export and download every part.",
+        "Google Docs, Sheets and Slides arrive converted to other formats, such as office files. Open a few to check them.",
+        "The export holds the files you own. Files that others shared with you may be missing: download the ones you need by hand.",
+        "Upload the folder to the new storage from the computer, then install its app on the phone.",
+        "Delete from Drive only when the copy is complete."
+      ],
+      "whenDisabled": "Files stay in your Google account until you delete them there.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.android.vending",
+      "verdict": "SWAP",
+      "effort": "FIFTEEN_MINUTES",
+      "why": "The Play Store installs and updates apps through your Google account.",
+      "alternatives": [
+        {
+          "name": "F-Droid",
+          "note": "A catalogue of free and open source apps. You install it from its own site.",
+          "links": [{ "kind": "SITE", "url": "https://f-droid.org/" }]
+        },
+        {
+          "name": "Aurora Store",
+          "note": "An open source client for Google Play that also works with an anonymous account instead of your own.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/com.aurora.store/" },
+            { "kind": "SITE", "url": "https://auroraoss.com/" }
+          ]
+        }
+      ],
+      "steps": [
+        "Open f-droid.org in your browser and install F-Droid from there. Android asks you to allow your browser to install apps.",
+        "Install Aurora Store from F-Droid.",
+        "Look up each app you rely on in one of the two before you disable the Play Store."
+      ],
+      "whenDisabled": "Apps no longer update through Google Play, and purchases through Google Play stop working.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.googlequicksearchbox",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose what the Google app provides, such as the Google search bar on the home screen and Google Assistant.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.gms",
+      "verdict": "LAST",
+      "why": "Many apps from other companies lean on Google Play services, for example for notifications, location, signing in with Google and maps inside the app. The list \"Apps that use Google Play services\" further down the results shows which of yours do. Unhook cannot yet say which of them stop working without it, so swap and disable everything else first. Many phones do not allow it to be disabled at all.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.gsf",
+      "verdict": "LAST",
+      "why": "It belongs with Google Play services. Treat the two as one, and leave it until Play services go.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.projection.gearhead",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose Android Auto: the phone's apps on a car's display. Nothing changes if you never connect the phone to a car.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.wellbeing",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose Digital Wellbeing's screen time figures, app timers and bedtime mode.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.ar.core",
+      "verdict": "DISABLE",
+      "whenDisabled": "Apps that use augmented reality through it stop doing so.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.accessibility.soundamplifier",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose Sound Amplifier, which boosts and filters sound through headphones. Keep it if you use it.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.printservice.recommendation",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose the suggestions for which print service to install. Printing itself stays.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.apps.restore",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose the tool that copies data from an old phone during setup. Nothing changes once the phone is set up.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.syncadapters.contacts",
+      "verdict": "DISABLE",
+      "whenDisabled": "Contacts stop syncing with your Google account. Export them first.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.tts",
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose Google's voice for reading text aloud and its speech recognition. Keep it if anything on the phone speaks to you or listens to you.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.webview",
+      "verdict": "LEAVE",
+      "why": "Other apps use it to show web pages inside themselves, and its updates fix security problems. Disabling it can break those apps.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.marvin.talkback",
+      "verdict": "LEAVE",
+      "why": "It holds the screen reader and other accessibility tools. Disable it only if you are sure nobody using this phone needs them.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.setupwizard",
+      "verdict": "LEAVE",
+      "why": "It runs when the phone is first set up, and again after a reset.",
+      "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.tag",
+      "verdict": "LEAVE",
+      "why": "It shows what is on an NFC tag you tap.",
       "reviewed": "2026-09-30"
     }
   ]

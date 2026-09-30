@@ -55,6 +55,7 @@
     <string name="reason_core">a core Google service</string>
     <string name="reason_listed">a Google app with a suggested swap</string>
     <string name="reason_other_google">a Google app</string>
+    <string name="reason_left_in_place">a Google app that is best left in place</string>
     <plurals name="reason_trackers">
         <item quantity="one">%1$d Google tracker in its code (%2$s)</item>
         <item quantity="other">%1$d Google trackers in its code (%2$s)</item>
@@ -63,7 +64,10 @@
     <string name="reason_play_services">uses Google Play services</string>
 
     <string name="swap_suggested">Suggested swap: %1$s · %2$s</string>
-    <string name="swap_none">No swap suggested yet.</string>
+    <string name="swap_none">No advice yet.</string>
+    <string name="row_disable">Can be disabled. Nothing to move.</string>
+    <string name="row_leave">Leave it. Nothing to do.</string>
+    <string name="row_last">Do this last.</string>
     <string name="swap_two">%1$s or %2$s</string>
     <string name="swap_three">%1$s, %2$s or %3$s</string>
     <string name="effort_five_minutes">about 5 minutes</string>
@@ -73,13 +77,27 @@
 
     <string name="row_open_swap">How to switch</string>
     <string name="row_open_details">What was found</string>
+    <string name="row_open_lose">What you lose</string>
+    <string name="row_open_why">Why</string>
 
     <string name="card_back">Back to the checklist</string>
-    <string name="card_section_swap">Suggested swap</string>
-    <string name="card_swap">%1$s. Moving over takes %2$s.</string>
+    <string name="card_section_why">Why switch</string>
+    <string name="card_section_alternatives">Alternatives</string>
+    <string name="card_link_fdroid">%1$s on F-Droid</string>
+    <string name="card_link_site">%1$s: project site</string>
+    <string name="card_link_failed">No app on this phone can open this link. Type the address into a browser.</string>
+    <string name="card_links_note">A link opens in your browser. Unhook itself cannot use the internet.</string>
+    <string name="card_section_steps">Moving over</string>
+    <string name="card_effort">Takes %1$s.</string>
+    <string name="card_step">%1$d. %2$s</string>
+    <string name="card_steps_missing">Unhook has no checked steps for moving your data out of this app yet.</string>
+    <string name="card_section_disable">Can be disabled</string>
+    <string name="card_section_last">Do this last</string>
+    <string name="card_section_leave">Leave it</string>
+    <string name="card_leave_points">It still counts, because it is Google\'s, but there is nothing to do about it.</string>
     <string name="card_section_after">When you have switched</string>
     <string name="card_uninstall">Uninstall %1$s from its page in Settings.</string>
-    <string name="card_disable">%1$s came with the phone, so Settings has no Uninstall for it. Tap Disable on its page in Settings instead. A disabled app does not run, and you can enable it again in the same place. If Disable is greyed out, this phone does not allow it for this app.</string>
+    <string name="card_disable">It came with the phone, so it can only be disabled. Tap Disable on its page in Settings; you can enable it again there. If Disable is greyed out, this phone does not allow it.</string>
     <string name="card_rescan">Unhook changes nothing on the phone itself. Scan again afterwards, and the app leaves the checklist.</string>
     <string name="card_section_no_advice">No advice yet</string>
     <string name="card_no_advice">Unhook has not reviewed this app, so it does not say whether to swap it, disable it or leave it alone. Its page in Settings shows what it is and what it is allowed to do.</string>
@@ -101,6 +119,8 @@
 
     <string name="evidence_google_certificate">Signed with a Google certificate (SHA-256 %1$s)</string>
     <string name="evidence_default_role">Android reports it as %1$s</string>
+    <string name="evidence_internet_requested">Its manifest asks for internet access</string>
+    <string name="evidence_internet_not_requested">Its manifest does not ask for internet access</string>
     <string name="evidence_play_services_meta">Its manifest declares Google Play services version %1$s</string>
     <string name="evidence_play_services_code">Its code contains Google Play services (class %1$s)</string>
     <string name="evidence_tracker">Contains %1$s (class %2$s)</string>

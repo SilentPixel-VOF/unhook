@@ -26,29 +26,39 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import net.silentpixel.unhook.R
+import net.silentpixel.unhook.checklist.Alternative
 import net.silentpixel.unhook.checklist.Card
 import net.silentpixel.unhook.checklist.ChecklistItem
 import net.silentpixel.unhook.checklist.Effort
+import net.silentpixel.unhook.checklist.Link
+import net.silentpixel.unhook.checklist.LinkKind
 import net.silentpixel.unhook.checklist.Reason
 import net.silentpixel.unhook.checklist.Replacement
+import net.silentpixel.unhook.checklist.Verdict
 import net.silentpixel.unhook.checklist.WayOut
 import net.silentpixel.unhook.scan.GoogleCertificate
 import net.silentpixel.unhook.scan.InstalledApp
 import net.silentpixel.unhook.ui.theme.UnhookTheme
 
 /**
- * The card of one checklist item: what to switch to, how the Google app leaves the phone
- * afterwards, and the evidence it is Google's. The button opens the app's page in Settings, where
- * the user disables or uninstalls it; Unhook never does (CLAUDE.md, "Hard constraints").
+ * The card of one checklist item: what Unhook advises and why, how the Google app leaves the phone,
+ * and the evidence it is Google's. The buttons hand over to other apps: a link to the phone's
+ * browser, the app's page to Settings. Unhook itself disables nothing and cannot use the internet
+ * (CLAUDE.md, "Hard constraints").
  */
 @Composable
 internal fun CardScreen(card: Card, onBack: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val app = card.item.app
+    val replacement = card.item.replacement
     var settingsFailed by rememberSaveable { mutableStateOf(false) }
+    // The address of the link that nothing on the phone could open, so the note sits under it.
+    var failedLink by rememberSaveable { mutableStateOf<String?>(null) }
 
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()).padding(24.dp),
@@ -77,50 +87,67 @@ internal fun CardScreen(card: Card, onBack: () -> Unit, modifier: Modifier = Mod
             )
         }
 
-        card.item.replacement?.let {
-            SectionHeading(stringResource(R.string.card_section_swap))
-            Text(
-                stringResource(
-                    R.string.card_swap,
-                    swapNames(it),
-                    stringResource(effortText(it.effort)),
-                ),
-                style = MaterialTheme.typography.bodyLarge,
-            )
-        }
-
-        when (card.wayOut) {
+        when (replacement?.verdict) {
             null -> {
                 SectionHeading(stringResource(R.string.card_section_no_advice))
-                Text(
-                    stringResource(R.string.card_no_advice),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+                Body(stringResource(R.string.card_no_advice))
             }
-            else -> {
+            Verdict.SWAP -> {
+                replacement.why?.let {
+                    SectionHeading(stringResource(R.string.card_section_why))
+                    Body(it)
+                }
+                SectionHeading(stringResource(R.string.card_section_alternatives))
+                for (alternative in replacement.alternatives) {
+                    AlternativeBlock(alternative, failedLink) { url ->
+                        failedLink = if (openLink(context, url)) null else url
+                    }
+                }
+                Text(
+                    stringResource(R.string.card_links_note),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+
+                SectionHeading(stringResource(R.string.card_section_steps))
+                replacement.effort?.let {
+                    Body(stringResource(R.string.card_effort, stringResource(effortText(it))))
+                }
+                if (replacement.steps.isEmpty()) {
+                    Body(stringResource(R.string.card_steps_missing))
+                }
+                replacement.steps.forEachIndexed { index, step ->
+                    Body(stringResource(R.string.card_step, index + 1, step))
+                }
+
                 SectionHeading(stringResource(R.string.card_section_after))
-                Text(
-                    stringResource(
-                        if (card.wayOut == WayOut.DISABLE) R.string.card_disable
-                        else R.string.card_uninstall,
-                        app.label,
-                    ),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-                Text(
-                    stringResource(R.string.card_rescan),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+                WayOutText(card.wayOut, app.label)
+                replacement.whenDisabled?.let { Body(it) }
+                Body(stringResource(R.string.card_rescan))
+            }
+            Verdict.DISABLE -> {
+                SectionHeading(stringResource(R.string.card_section_disable))
+                replacement.whenDisabled?.let { Body(it) }
+                WayOutText(card.wayOut, app.label)
+                Body(stringResource(R.string.card_rescan))
+            }
+            Verdict.LAST -> {
+                SectionHeading(stringResource(R.string.card_section_last))
+                replacement.why?.let { Body(it) }
+                WayOutText(card.wayOut, app.label)
+                Body(stringResource(R.string.card_rescan))
+            }
+            Verdict.LEAVE -> {
+                SectionHeading(stringResource(R.string.card_section_leave))
+                replacement.why?.let { Body(it) }
+                Body(stringResource(R.string.card_leave_points))
             }
         }
+
         Button(onClick = { settingsFailed = !openAppSettings(context, app.packageName) }) {
             Text(stringResource(R.string.card_open_settings, app.label))
         }
         if (settingsFailed) {
-            Text(
-                stringResource(R.string.card_settings_failed, app.label),
-                style = MaterialTheme.typography.bodyLarge,
-            )
+            Body(stringResource(R.string.card_settings_failed, app.label))
         }
 
         SectionHeading(stringResource(R.string.card_section_evidence))
@@ -137,9 +164,82 @@ internal fun CardScreen(card: Card, onBack: () -> Unit, modifier: Modifier = Mod
                     stringResource(R.string.evidence_default_role, stringResource(roleText(role)))
                 )
             }
+            when (app.requestsInternet) {
+                true -> Evidence(stringResource(R.string.evidence_internet_requested))
+                false -> Evidence(stringResource(R.string.evidence_internet_not_requested))
+                null -> Unit
+            }
         }
     }
 }
+
+@Composable
+private fun Body(text: String) {
+    Text(text, style = MaterialTheme.typography.bodyLarge)
+}
+
+@Composable
+private fun WayOutText(wayOut: WayOut?, label: String) {
+    when (wayOut) {
+        WayOut.DISABLE -> Body(stringResource(R.string.card_disable))
+        WayOut.UNINSTALL -> Body(stringResource(R.string.card_uninstall, label))
+        null -> Unit
+    }
+}
+
+@Composable
+private fun AlternativeBlock(
+    alternative: Alternative,
+    failedLink: String?,
+    onOpen: (String) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            alternative.name,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+        )
+        Body(alternative.note)
+        for (link in alternative.links) {
+            OutlinedButton(onClick = { onOpen(link.url) }) {
+                Text(
+                    stringResource(
+                        when (link.kind) {
+                            LinkKind.FDROID -> R.string.card_link_fdroid
+                            LinkKind.SITE -> R.string.card_link_site
+                        },
+                        alternative.name,
+                    )
+                )
+            }
+            // The address in full, so it is clear where the button leads before it is tapped, and
+            // so it can be typed elsewhere.
+            Text(
+                link.url,
+                style = MaterialTheme.typography.bodySmall,
+                fontFamily = FontFamily.Monospace,
+            )
+            if (failedLink == link.url) {
+                Text(
+                    stringResource(R.string.card_link_failed),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Hands a link to whatever app on the phone opens web addresses. That needs no permission: the
+ * other app goes online, Unhook does not. False when nothing answers, which the card then says.
+ */
+private fun openLink(context: Context, url: String): Boolean =
+    try {
+        context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+        true
+    } catch (e: ActivityNotFoundException) {
+        false
+    }
 
 /**
  * Opens Android's own page for the app. It needs no permission, and it is the user who acts there.
@@ -169,6 +269,7 @@ private fun previewCard(replacement: Replacement?, wayOut: WayOut?): Card {
             isAndroidModule = false,
             signers = emptyList(),
             playServicesVersion = null,
+            requestsInternet = true,
         )
     return Card(
         ChecklistItem(app, 6, Reason.LISTED_GOOGLE_APP, replacement = replacement),
@@ -181,7 +282,23 @@ private fun previewCard(replacement: Replacement?, wayOut: WayOut?): Card {
 @Composable
 private fun CardPreview() {
     val swap =
-        Replacement("com.android.chrome", listOf("Firefox", "Brave"), Effort.FIVE_MINUTES, "")
+        Replacement(
+            packageName = "com.android.chrome",
+            verdict = Verdict.SWAP,
+            effort = Effort.FIVE_MINUTES,
+            why = "A browser from someone else keeps your browsing out of your Google account.",
+            alternatives =
+                listOf(
+                    Alternative(
+                        "Firefox",
+                        "From Mozilla.",
+                        listOf(Link(LinkKind.SITE, "https://www.mozilla.org/")),
+                    )
+                ),
+            steps = listOf("Install it.", "Make it your default browser."),
+            whenDisabled = "Links open in your new browser.",
+            reviewed = "",
+        )
     UnhookTheme { CardScreen(previewCard(swap, WayOut.DISABLE), onBack = {}) }
 }
 

@@ -12,8 +12,8 @@ data class Card(
     /** The Google certificate the app is signed with: the evidence for the finding. */
     val certificate: GoogleCertificate,
     /**
-     * Null when no reviewed entry covers the app: the card then shows what was found and the way to
-     * its page in Settings, and recommends nothing.
+     * Null when no reviewed entry covers the app, or the entry says to leave it in place: the card
+     * then does not tell anyone to disable or uninstall it.
      */
     val wayOut: WayOut?,
 )
@@ -31,7 +31,7 @@ fun cardFor(packageName: String, result: ScanResult, footprint: Footprint): Card
     val finding = result.googleApps.firstOrNull { it.app.packageName == packageName } ?: return null
     val wayOut =
         when {
-            item.replacement == null -> null
+            item.replacement == null || item.replacement.verdict == Verdict.LEAVE -> null
             item.app.isSystem -> WayOut.DISABLE
             else -> WayOut.UNINSTALL
         }

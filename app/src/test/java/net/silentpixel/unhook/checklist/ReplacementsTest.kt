@@ -1,6 +1,7 @@
 package net.silentpixel.unhook.checklist
 
 import java.io.File
+import java.net.URI
 import java.time.LocalDate
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
@@ -14,6 +15,13 @@ import org.junit.Test
 class ReplacementsTest {
 
     private val entries = loadReplacements().replacements
+
+    private fun bad(rule: (Replacement) -> Boolean) = entries.filter(rule).map { it.packageName }
+
+    private fun assertNone(message: String, rule: (Replacement) -> Boolean) {
+        val found = bad(rule)
+        assertTrue("$message: $found", found.isEmpty())
+    }
 
     @Test
     fun `the file says whose data it is`() {
@@ -32,34 +40,103 @@ class ReplacementsTest {
     }
 
     @Test
-    fun `every entry names at least one swap and at most three`() {
-        val bad =
-            entries
-                .filter { it.swaps.size !in 1..3 || it.swaps.any(String::isBlank) }
-                .map { it.packageName }
-        assertTrue("Swaps missing or too many: $bad", bad.isEmpty())
+    fun `a swap names one to three alternatives, an effort and why`() {
+        assertNone("Swap without alternatives, effort or a why") {
+            it.verdict == Verdict.SWAP &&
+                (it.alternatives.size !in 1..3 || it.effort == null || it.why.isNullOrBlank())
+        }
+    }
+
+    @Test
+    fun `only a swap has alternatives, an effort or steps`() {
+        assertNone("Not a swap, yet it has alternatives, an effort or steps") {
+            it.verdict != Verdict.SWAP &&
+                (it.alternatives.isNotEmpty() || it.effort != null || it.steps.isNotEmpty())
+        }
+    }
+
+    @Test
+    fun `an app to disable says what is lost, and one to leave or do last says why`() {
+        assertNone("Disable without what is lost") {
+            it.verdict == Verdict.DISABLE && it.whenDisabled.isNullOrBlank()
+        }
+        assertNone("Leave or last without a why") {
+            it.verdict in setOf(Verdict.LEAVE, Verdict.LAST) && it.why.isNullOrBlank()
+        }
+    }
+
+    @Test
+    fun `an app to leave in place is not told what disabling it costs`() {
+        // The card of such an app has no "disable it" section to put that under.
+        assertNone("Leave with a whenDisabled") {
+            it.verdict == Verdict.LEAVE && it.whenDisabled != null
+        }
+    }
+
+    @Test
+    fun `every alternative has a name, a note and a link`() {
+        assertNone("Alternative without a name, a note or a link") { e ->
+            e.alternatives.any { it.name.isBlank() || it.note.isBlank() || it.links.isEmpty() }
+        }
+    }
+
+    @Test
+    fun `every link is https on a reviewed host, and an F-Droid link is an app's page`() {
+        val links = entries.flatMap { e -> e.alternatives.flatMap { it.links } }
+        val wrong = links.filterNot { link ->
+            val uri = URI(link.url)
+            uri.scheme == "https" &&
+                uri.host in REVIEWED_HOSTS &&
+                uri.userInfo == null &&
+                uri.query == null &&
+                when (link.kind) {
+                    LinkKind.FDROID ->
+                        uri.host == "f-droid.org" &&
+                            Regex("/packages/[A-Za-z0-9_.]+/").matches(uri.path)
+                    LinkKind.SITE -> true
+                }
+        }
+
+        assertTrue("$wrong", wrong.isEmpty())
+        assertTrue("No links were read", links.size > 20)
+    }
+
+    @Test
+    fun `no step or text is blank`() {
+        assertNone("Blank text") { e ->
+            e.steps.any(String::isBlank) ||
+                e.why?.isBlank() == true ||
+                e.whenDisabled?.isBlank() == true
+        }
+    }
+
+    @Test
+    fun `a swap has its steps, except the apps nobody has walked through on a phone yet`() {
+        // Their steps wait in docs/cards-draft.md until someone has done them on a phone with the
+        // app installed. An entry leaves this list when its steps go in.
+        assertEquals(
+            setOf(
+                "com.google.android.apps.messaging",
+                "com.google.android.dialer",
+                "com.google.android.contacts",
+            ),
+            bad { it.verdict == Verdict.SWAP && it.steps.isEmpty() }.toSet(),
+        )
     }
 
     @Test
     fun `every entry carries the day it was reviewed, and none from the future`() {
         val today = LocalDate.now()
-        val bad =
-            entries
-                .filter { runCatching { LocalDate.parse(it.reviewed) > today }.getOrDefault(true) }
-                .map { it.packageName }
-        assertTrue("No valid review date: $bad", bad.isEmpty())
+        assertNone("No valid review date") {
+            runCatching { LocalDate.parse(it.reviewed) > today }.getOrDefault(true)
+        }
     }
 
     @Test
     fun `no swap suggests an app from Google`() {
-        val bad = entries.filter { e -> e.swaps.any { it.contains("Google", ignoreCase = true) } }
-        assertTrue("$bad", bad.isEmpty())
-    }
-
-    @Test
-    fun `the core services are not in the set, so they keep their own weight`() {
-        val core = entries.map { it.packageName }.filter { it in Weights.CORE_PACKAGES }
-        assertTrue("$core", core.isEmpty())
+        assertNone("Suggests a Google app") { e ->
+            e.swaps.any { it.contains("Google", ignoreCase = true) }
+        }
     }
 
     @Test
@@ -78,5 +155,33 @@ class ReplacementsTest {
             ),
             unseen,
         )
+    }
+
+    private companion object {
+        /**
+         * Where a card may send someone: F-Droid and each suggested project's own site. A new host
+         * is added here on purpose, after looking at it.
+         */
+        val REVIEWED_HOSTS =
+            setOf(
+                "f-droid.org",
+                "www.mozilla.org",
+                "brave.com",
+                "github.com",
+                "florisboard.org",
+                "newpipe.net",
+                "www.fossify.org",
+                "organicmaps.app",
+                "osmand.net",
+                "getaegis.app",
+                "proton.me",
+                "tuta.com",
+                "standardnotes.com",
+                "joplinapp.org",
+                "ente.io",
+                "immich.app",
+                "nextcloud.com",
+                "auroraoss.com",
+            )
     }
 }

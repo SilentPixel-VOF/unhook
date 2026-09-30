@@ -26,7 +26,23 @@ data class InstalledApp(
     val code: CodeEvidence? = null,
     /** The default roles Android reports this app as holding (keyboard, browser and so on). */
     val defaultRoles: Set<DefaultRole> = emptySet(),
+    /** Whether the app asks for internet access; null when its manifest alone cannot say. */
+    val requestsInternet: Boolean? = null,
 )
+
+const val INTERNET_PERMISSION = "android.permission.INTERNET"
+
+/**
+ * Whether an app asks for internet access, from the permissions its manifest requests. Apps that
+ * share a user id also share their permissions, so for one of those a manifest without the
+ * permission proves nothing: the answer is null, and the card then says nothing either way.
+ */
+fun requestsInternet(requestedPermissions: List<String>, sharedUserId: String?): Boolean? =
+    when {
+        INTERNET_PERMISSION in requestedPermissions -> true
+        sharedUserId != null -> null
+        else -> false
+    }
 
 data class Signer(
     /** SHA-256 of the certificate, lowercase hex, as `apksigner verify --print-certs` shows it. */

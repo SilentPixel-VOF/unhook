@@ -12,7 +12,12 @@ class CardTest {
 
     private val replacements =
         Replacements(
-            listOf(Replacement("com.android.chrome", listOf("Firefox"), Effort.FIVE_MINUTES, "x"))
+            listOf(
+                swap("com.android.chrome", "Firefox", Effort.FIVE_MINUTES),
+                advice("com.google.android.apps.wellbeing", Verdict.DISABLE),
+                advice("com.google.android.gms", Verdict.LAST),
+                advice("com.google.android.webview", Verdict.LEAVE),
+            )
         )
     private val certificate = GoogleCertificate("f0".repeat(32), "", emptyList())
 
@@ -63,10 +68,26 @@ class CardTest {
 
     @Test
     fun `an app without a reviewed entry gets no advice, preinstalled or not`() {
-        val webView = "com.google.android.webview"
+        val tasks = "com.google.android.apps.tasks"
 
-        assertNull(card(webView, google(webView, system = true))?.wayOut)
-        assertNull(card(webView, google(webView, system = false))?.wayOut)
+        assertNull(card(tasks, google(tasks, system = true))?.wayOut)
+        assertNull(card(tasks, google(tasks, system = false))?.wayOut)
+    }
+
+    @Test
+    fun `an app to leave in place has a card that tells nobody to disable it`() {
+        val webView = "com.google.android.webview"
+        val card = card(webView, google(webView, system = true))
+
+        assertEquals(Verdict.LEAVE, card?.item?.replacement?.verdict)
+        assertNull(card?.wayOut)
+    }
+
+    @Test
+    fun `an app to disable, or to do last, is disabled when it came with the phone`() {
+        for (name in listOf("com.google.android.apps.wellbeing", "com.google.android.gms")) {
+            assertEquals(name, WayOut.DISABLE, card(name, google(name, system = true))?.wayOut)
+        }
     }
 
     @Test

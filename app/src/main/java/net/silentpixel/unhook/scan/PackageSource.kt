@@ -92,8 +92,14 @@ class AndroidPackageSource(
         modules: Set<String>,
         roles: Map<String, Set<DefaultRole>>,
     ): InstalledApp? {
-        val info = packageManager.getPackageInfo(packageName, PackageManager.GET_META_DATA)
+        val info =
+            packageManager.getPackageInfo(
+                packageName,
+                PackageManager.GET_META_DATA or PackageManager.GET_PERMISSIONS,
+            )
         val appInfo = info.applicationInfo ?: return null
+        // Deprecated because new apps may not share a user id; preinstalled ones still do.
+        @Suppress("DEPRECATION") val sharedUserId = info.sharedUserId
         return InstalledApp(
             packageName = packageName,
             label = appInfo.loadLabel(packageManager).toString(),
@@ -104,6 +110,8 @@ class AndroidPackageSource(
             signers = signers(packageName),
             playServicesVersion = playServicesVersion(appInfo),
             defaultRoles = roles[packageName].orEmpty(),
+            requestsInternet =
+                requestsInternet(info.requestedPermissions.orEmpty().toList(), sharedUserId),
         )
     }
 

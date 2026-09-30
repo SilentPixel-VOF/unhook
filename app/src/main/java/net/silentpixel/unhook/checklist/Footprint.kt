@@ -18,9 +18,14 @@ object Weights {
     const val DEFAULT_LAUNCHER_SMS_OR_PHONE = 8
     /** Play services, the Services Framework, the Play Store and the Google app. */
     const val CORE_SERVICE = 8
-    /** A Google app in the replacement set: the ones that hold mail, photos, places and so on. */
+    /** A Google app with a suggested swap: the ones that hold mail, photos, places and so on. */
     const val LISTED_GOOGLE_APP = 6
     const val OTHER_GOOGLE_APP = 3
+    /**
+     * A Google app the replacement set says to leave in place, such as Android System WebView: it
+     * is still Google's, so it counts, but less than an app there is something to do about.
+     */
+    const val LEFT_IN_PLACE = 1
     /** Per tracker that is not only crash reporting, up to [TRACKERS_MAX] for one app. */
     const val PER_TRACKER = 2
     const val TRACKERS_MAX = 4
@@ -51,6 +56,7 @@ enum class Reason {
     CORE_SERVICE,
     LISTED_GOOGLE_APP,
     OTHER_GOOGLE_APP,
+    LEFT_IN_PLACE,
     TRACKERS,
     CRASH_REPORTING_ONLY,
     PLAY_SERVICES_ONLY,
@@ -63,7 +69,7 @@ data class ChecklistItem(
     val reason: Reason,
     /** The role that set the weight, when [reason] is [Reason.DEFAULT_ROLE]. */
     val role: DefaultRole? = null,
-    /** The suggested swap, for a Google app in the replacement set. */
+    /** What Unhook advises, for a Google app in the replacement set. */
     val replacement: Replacement? = null,
     /**
      * The trackers counted, when [reason] is [Reason.TRACKERS] or [Reason.CRASH_REPORTING_ONLY].
@@ -74,7 +80,7 @@ data class ChecklistItem(
 data class Footprint(
     /** The sum of every item's points. Lower is better; 0 means nothing enabled was found. */
     val score: Int,
-    /** Google's own apps: the ones with a suggested swap first, most points for least effort. */
+    /** Google's own apps: the ones to act on first, most points for the least effort on top. */
     val swaps: List<ChecklistItem>,
     /** Other companies' apps with Google's trackers or Play services, most points first. */
     val otherApps: List<ChecklistItem>,
@@ -94,9 +100,9 @@ class FootprintScorer(private val replacements: Replacements) {
                 .filter { it.app.isEnabled }
                 .map(::googleApp)
                 .sortedWith(
-                    // With a suggested swap first, the most points for the least effort on top;
-                    // without one there is no effort to divide by, so by points alone.
-                    compareBy<ChecklistItem> { it.replacement == null }
+                    // What can be acted on first, the most points for the least effort on top;
+                    // where there is no effort to divide by, by points alone.
+                    compareBy<ChecklistItem> { rank(it.replacement?.verdict) }
                         .thenByDescending {
                             it.points.toDouble() / (it.replacement?.effort?.divisor ?: 1)
                         }
@@ -132,8 +138,15 @@ class FootprintScorer(private val replacements: Replacements) {
             if (app.packageName in Weights.CORE_PACKAGES) {
                 add(Weights.CORE_SERVICE to Reason.CORE_SERVICE)
             }
-            if (replacement != null) add(Weights.LISTED_GOOGLE_APP to Reason.LISTED_GOOGLE_APP)
-            add(Weights.OTHER_GOOGLE_APP to Reason.OTHER_GOOGLE_APP)
+            if (replacement?.verdict == Verdict.SWAP) {
+                add(Weights.LISTED_GOOGLE_APP to Reason.LISTED_GOOGLE_APP)
+            }
+            // The lowest row: an app to leave in place weighs less than any other Google app.
+            if (replacement?.verdict == Verdict.LEAVE) {
+                add(Weights.LEFT_IN_PLACE to Reason.LEFT_IN_PLACE)
+            } else {
+                add(Weights.OTHER_GOOGLE_APP to Reason.OTHER_GOOGLE_APP)
+            }
         }
         val (points, reason) = candidates.maxBy { it.first }
         return ChecklistItem(
@@ -144,6 +157,17 @@ class FootprintScorer(private val replacements: Replacements) {
             replacement = replacement,
         )
     }
+
+    // Swaps and apps to disable are what the user can do now. Apps nobody reviewed follow, then
+    // Play services ("do this last"), and the ones to leave in place close the list.
+    private fun rank(verdict: Verdict?): Int =
+        when (verdict) {
+            Verdict.SWAP,
+            Verdict.DISABLE -> 0
+            null -> 1
+            Verdict.LAST -> 2
+            Verdict.LEAVE -> 3
+        }
 
     private fun otherApp(app: InstalledApp, trackers: List<TrackerMatch>): ChecklistItem {
         val following = trackers.filter { it.tracker.id !in Weights.CRASH_REPORTING_TRACKERS }

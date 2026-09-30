@@ -31,6 +31,7 @@ import net.silentpixel.unhook.checklist.History
 import net.silentpixel.unhook.checklist.Reason
 import net.silentpixel.unhook.checklist.Replacement
 import net.silentpixel.unhook.checklist.StoredItem
+import net.silentpixel.unhook.checklist.Verdict
 import net.silentpixel.unhook.scan.DefaultRole
 
 /**
@@ -163,21 +164,35 @@ private fun SwapRow(item: ChecklistItem, onOpen: () -> Unit) {
     ) {
         ItemHeader(item)
         val replacement = item.replacement
+        val effort = replacement?.effort
         Text(
-            if (replacement == null) {
-                stringResource(R.string.swap_none)
-            } else {
-                stringResource(
-                    R.string.swap_suggested,
-                    swapNames(replacement),
-                    stringResource(effortText(replacement.effort)),
-                )
+            when (replacement?.verdict) {
+                null -> stringResource(R.string.swap_none)
+                Verdict.SWAP ->
+                    if (effort == null) {
+                        swapNames(replacement)
+                    } else {
+                        stringResource(
+                            R.string.swap_suggested,
+                            swapNames(replacement),
+                            stringResource(effortText(effort)),
+                        )
+                    }
+                Verdict.DISABLE -> stringResource(R.string.row_disable)
+                Verdict.LEAVE -> stringResource(R.string.row_leave)
+                Verdict.LAST -> stringResource(R.string.row_last)
             },
             style = MaterialTheme.typography.bodyMedium,
         )
         Text(
             stringResource(
-                if (replacement == null) R.string.row_open_details else R.string.row_open_swap
+                when (replacement?.verdict) {
+                    null -> R.string.row_open_details
+                    Verdict.SWAP -> R.string.row_open_swap
+                    Verdict.DISABLE -> R.string.row_open_lose
+                    Verdict.LEAVE,
+                    Verdict.LAST -> R.string.row_open_why
+                }
             ),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary,
@@ -239,6 +254,7 @@ internal fun reasonText(item: ChecklistItem): String =
         Reason.CORE_SERVICE -> stringResource(R.string.reason_core)
         Reason.LISTED_GOOGLE_APP -> stringResource(R.string.reason_listed)
         Reason.OTHER_GOOGLE_APP -> stringResource(R.string.reason_other_google)
+        Reason.LEFT_IN_PLACE -> stringResource(R.string.reason_left_in_place)
         Reason.TRACKERS ->
             pluralStringResource(
                 R.plurals.reason_trackers,

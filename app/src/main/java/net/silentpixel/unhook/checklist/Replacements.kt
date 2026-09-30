@@ -4,9 +4,10 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * The suggested swaps for Google apps, from `assets/replacements.json`: a first small set, our own
- * data. It supplies the effort the checklist sorts by, and an app listed here weighs more in the
- * score than a Google app that is not.
+ * What Unhook advises for a Google app, from `assets/replacements.json`: our own data, and every
+ * entry a published claim that a person reviewed (PROGRESS.md, 2026-09-30). An entry supplies the
+ * text of the app's card, the effort the checklist sorts by, and through its [Verdict] what the app
+ * weighs in the score.
  */
 @Serializable
 data class Replacements(val replacements: List<Replacement>) {
@@ -23,15 +24,58 @@ data class Replacements(val replacements: List<Replacement>) {
     }
 }
 
+/** What the advice comes down to. An app without an entry has no verdict: "No advice yet". */
+@Serializable
+enum class Verdict {
+    /** Another app does the job: the entry names it and how to move over. */
+    SWAP,
+    /** Nothing to move: the app can be disabled, and the entry says what is lost. */
+    DISABLE,
+    /** Better left in place, and the entry says why. It weighs [Weights.LEFT_IN_PLACE]. */
+    LEAVE,
+    /** Play services and what belongs to it: other apps lean on it, so it goes after the rest. */
+    LAST,
+}
+
 @Serializable
 data class Replacement(
     val packageName: String,
-    /** The alternatives, by name. Links and migration steps come with the replacement cards. */
-    val swaps: List<String>,
-    val effort: Effort,
+    val verdict: Verdict,
+    /** How long moving over takes. Set for a [Verdict.SWAP], and only for one. */
+    val effort: Effort? = null,
+    /** Why to swap it, to leave it, or to do it last. Not set for a [Verdict.DISABLE]. */
+    val why: String? = null,
+    /** One to three for a [Verdict.SWAP], none otherwise. */
+    val alternatives: List<Alternative> = emptyList(),
+    /** Moving your data over, in order. Empty until the steps have been checked on a phone. */
+    val steps: List<String> = emptyList(),
+    /** What stops working once the Google app is disabled. */
+    val whenDisabled: String? = null,
     /** The day a person last checked this entry, as an ISO date. */
     val reviewed: String,
+) {
+    /** The alternatives by name, as the checklist row lists them. */
+    val swaps: List<String>
+        get() = alternatives.map { it.name }
+}
+
+@Serializable
+data class Alternative(
+    val name: String,
+    /** One or two sentences: what it is, and what it does not do. */
+    val note: String,
+    val links: List<Link>,
 )
+
+/** Where to get an alternative. Always `https`; the card opens it in the phone's browser. */
+@Serializable data class Link(val kind: LinkKind, val url: String)
+
+@Serializable
+enum class LinkKind {
+    FDROID,
+    /** The project's own site, for an app that is not on F-Droid or to read more. */
+    SITE,
+}
 
 /**
  * How long a swap takes, in bands rather than minutes nobody measured. [divisor] is what the

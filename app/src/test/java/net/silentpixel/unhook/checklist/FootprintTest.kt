@@ -19,26 +19,35 @@ import org.junit.Test
 fun loadReplacements(): Replacements =
     Replacements.parse(File("src/main/assets/${Replacements.ASSET}").readText())
 
+/** A swap entry for the rule tests, carrying only what the rules read. */
+fun swap(packageName: String, name: String, effort: Effort) =
+    Replacement(
+        packageName = packageName,
+        verdict = Verdict.SWAP,
+        effort = effort,
+        why = "x",
+        alternatives = listOf(Alternative(name, "x", emptyList())),
+        reviewed = "x",
+    )
+
+/** An entry without a swap: an app to disable, to leave in place or to do last. */
+fun advice(packageName: String, verdict: Verdict) =
+    Replacement(packageName = packageName, verdict = verdict, reviewed = "x")
+
 class FootprintTest {
 
     // A set of our own, so a change to the bundled data cannot move these rules' tests.
     private val replacements =
         Replacements(
             listOf(
-                Replacement("com.android.chrome", listOf("Firefox"), Effort.FIVE_MINUTES, "x"),
-                Replacement("com.google.android.gm", listOf("Proton Mail"), Effort.ONE_HOUR, "x"),
-                Replacement(
-                    "com.google.android.apps.maps",
-                    listOf("OsmAnd"),
-                    Effort.FIFTEEN_MINUTES,
-                    "x",
-                ),
-                Replacement(
-                    "com.google.android.apps.photos",
-                    listOf("Immich"),
-                    Effort.HALF_A_DAY,
-                    "x",
-                ),
+                swap("com.android.chrome", "Firefox", Effort.FIVE_MINUTES),
+                swap("com.google.android.gm", "Proton Mail", Effort.ONE_HOUR),
+                swap("com.google.android.apps.maps", "OsmAnd", Effort.FIFTEEN_MINUTES),
+                swap("com.google.android.apps.photos", "Immich", Effort.HALF_A_DAY),
+                swap("com.android.vending", "F-Droid", Effort.FIFTEEN_MINUTES),
+                advice("com.google.android.apps.wellbeing", Verdict.DISABLE),
+                advice("com.google.android.webview", Verdict.LEAVE),
+                advice("com.google.android.gsf", Verdict.LAST),
             )
         )
     private val scorer = FootprintScorer(replacements)
@@ -153,6 +162,40 @@ class FootprintTest {
         assertEquals(3, item.points)
         assertEquals(Reason.OTHER_GOOGLE_APP, item.reason)
         assertEquals(null, item.replacement)
+    }
+
+    @Test
+    fun `a Google app to disable weighs 3 like any other, and carries its advice`() {
+        val item = single(google("com.google.android.apps.wellbeing"))
+
+        assertEquals(3, item.points)
+        assertEquals(Reason.OTHER_GOOGLE_APP, item.reason)
+        assertEquals(Verdict.DISABLE, item.replacement?.verdict)
+    }
+
+    @Test
+    fun `a Google app to leave in place weighs 1`() {
+        val item = single(google("com.google.android.webview"))
+
+        assertEquals(1, item.points)
+        assertEquals(Reason.LEFT_IN_PLACE, item.reason)
+    }
+
+    @Test
+    fun `an app to leave in place that holds a default role still weighs what the role does`() {
+        val item = single(google("com.google.android.webview", true, DefaultRole.BROWSER))
+
+        assertEquals(10, item.points)
+        assertEquals(Reason.DEFAULT_ROLE, item.reason)
+    }
+
+    @Test
+    fun `a core service with a swap keeps its 8 points and carries the swap`() {
+        val item = single(google("com.android.vending"))
+
+        assertEquals(8, item.points)
+        assertEquals(Reason.CORE_SERVICE, item.reason)
+        assertEquals(listOf("F-Droid"), item.replacement?.swaps)
     }
 
     @Test
@@ -358,6 +401,36 @@ class FootprintTest {
                 "com.google.android.apps.photos",
                 "com.google.android.gms",
                 "com.google.android.apps.tasks",
+            ),
+            footprint.swaps.map { it.app.packageName },
+        )
+    }
+
+    @Test
+    fun `what can be done comes first, then no advice, then do-this-last, then leave-it`() {
+        val footprint =
+            scorer.score(
+                result(
+                    googleApps =
+                        listOf(
+                            google("com.google.android.webview"), // leave it, 1
+                            google("com.google.android.gsf"), // do this last, 8
+                            google("com.google.android.apps.tasks"), // no entry, 3
+                            google("com.google.android.apps.wellbeing"), // disable, 3 / 1
+                            google("com.android.vending"), // swap, 8 / 2
+                            google("com.google.android.apps.photos"), // swap, 6 / 8
+                        )
+                )
+            )
+
+        assertEquals(
+            listOf(
+                "com.android.vending",
+                "com.google.android.apps.wellbeing",
+                "com.google.android.apps.photos",
+                "com.google.android.apps.tasks",
+                "com.google.android.gsf",
+                "com.google.android.webview",
             ),
             footprint.swaps.map { it.app.packageName },
         )
