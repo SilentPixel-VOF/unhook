@@ -447,6 +447,7 @@
           "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.math/" }]
         }
       ],
+      "steps": ["Install Fossify Calculator. There is nothing to move over: past calculations stay behind."],
       "reviewed": "2026-09-30"
     },
     {
@@ -460,6 +461,10 @@
           "note": "Alarms, timers, a stopwatch and world clocks. Asks for no internet access.",
           "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.clock/" }]
         }
+      ],
+      "steps": [
+        "Install Fossify Clock.",
+        "Set your alarms again in it, and any timers and world clocks you use: they do not move over."
       ],
       "reviewed": "2026-09-30"
     },
@@ -480,6 +485,10 @@
           "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/me.zhanghai.android.files/" }]
         }
       ],
+      "steps": [
+        "If you keep files in Files by Google's Safe folder, move them out first: open Safe folder, enter your PIN, press and hold the files, then tap More and Move out of Safe folder. Stay in Safe folder until it finishes.",
+        "Install Fossify File Manager. When it asks, allow it access to all files: a file manager needs that to show them."
+      ],
       "reviewed": "2026-09-30"
     },
     {
@@ -494,13 +503,18 @@
           "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/dev.davidv.translator/" }]
         }
       ],
+      "steps": [
+        "To keep your saved translations, export them first on a computer: at translate.google.com, click Saved, then Export to Google Sheets.",
+        "Install Offline Translator.",
+        "Download each language you use while on Wi-Fi: a language takes about 45 to 80 MB. After that, translating works without internet."
+      ],
       "reviewed": "2026-09-30"
     },
     {
       "packageName": "com.google.android.apps.docs.editors.docs",
       "verdict": "SWAP",
       "holdsData": true,
-      "effort": "FIVE_MINUTES",
+      "effort": "FIFTEEN_MINUTES",
       "why": "Documents written in Docs are stored in your Google account. An office app that edits files on the phone keeps them out of it.",
       "alternatives": [
         {
@@ -509,13 +523,19 @@
           "links": [{ "kind": "SITE", "url": "https://www.collaboraoffice.com/" }]
         }
       ],
+      "steps": [
+        "Move your documents out of Google Drive first: the Drive card has the steps.",
+        "Install F-Droid if you do not have it. In F-Droid, open Settings, then Repositories, tap the + button and choose Enter repository URL manually. Enter https://www.collaboraoffice.com/downloads/fdroid/repo/ and tap Add, then Add repository.",
+        "Install Collabora Office from it, not Collabora Office Snapshot. The first time, Android asks whether F-Droid may install apps: tap Settings and allow it.",
+        "Open a few of your files with the folder icon to check them."
+      ],
       "reviewed": "2026-09-30"
     },
     {
       "packageName": "com.google.android.apps.docs.editors.sheets",
       "verdict": "SWAP",
       "holdsData": true,
-      "effort": "FIVE_MINUTES",
+      "effort": "FIFTEEN_MINUTES",
       "why": "Spreadsheets made in Sheets are stored in your Google account. An office app that edits files on the phone keeps them out of it.",
       "alternatives": [
         {
@@ -523,6 +543,12 @@
           "note": "Built on LibreOffice. Opens and edits Word, Excel and PowerPoint files as well as ODF, and works without an account. It is in Collabora's own F-Droid repository, not F-Droid's main one.",
           "links": [{ "kind": "SITE", "url": "https://www.collaboraoffice.com/" }]
         }
+      ],
+      "steps": [
+        "Move your spreadsheets out of Google Drive first: the Drive card has the steps.",
+        "Install F-Droid if you do not have it. In F-Droid, open Settings, then Repositories, tap the + button and choose Enter repository URL manually. Enter https://www.collaboraoffice.com/downloads/fdroid/repo/ and tap Add, then Add repository.",
+        "Install Collabora Office from it, not Collabora Office Snapshot. The first time, Android asks whether F-Droid may install apps: tap Settings and allow it.",
+        "Open a few of your files with the folder icon to check them."
       ],
       "reviewed": "2026-09-30"
     },
@@ -534,12 +560,18 @@
       "alternatives": [
         {
           "name": "RustDesk",
-          "note": "Controls a computer from the phone and moves files between them. It is installed on the computer too.",
+          "note": "Controls a computer from the phone and moves files between them. It is installed on the computer too. F-Droid marks it as reporting to its developer: the device's IP address and details, and when sessions start and how long they last.",
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/com.carriez.flutter_hbb/" },
             { "kind": "SITE", "url": "https://rustdesk.com/" }
           ]
         }
+      ],
+      "steps": [
+        "Install RustDesk on each computer you reach from the phone, from rustdesk.com.",
+        "Install RustDesk on the phone from F-Droid.",
+        "Enter the ID that RustDesk shows on the computer under Remote ID, tap the arrow, and enter the password it shows.",
+        "To use a server of your own, enter it under Settings, ID/Relay server, on the phone and on each computer."
       ],
       "reviewed": "2026-09-30"
     },

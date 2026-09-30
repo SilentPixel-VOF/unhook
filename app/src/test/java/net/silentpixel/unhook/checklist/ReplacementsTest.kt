@@ -124,15 +124,7 @@ class ReplacementsTest {
         // Steps wait in a draft until someone has done them on a phone with the app installed and
         // the text is accepted. An entry without steps is named here, so it is left out on purpose.
         assertEquals(
-            setOf(
-                "com.google.android.calculator",
-                "com.google.android.deskclock",
-                "com.google.android.apps.nbu.files",
-                "com.google.android.apps.translate",
-                "com.google.android.apps.docs.editors.docs",
-                "com.google.android.apps.docs.editors.sheets",
-                "com.google.chromeremotedesktop",
-            ),
+            emptySet<String>(),
             bad { it.verdict == Verdict.SWAP && it.steps.isEmpty() }.toSet(),
         )
     }
