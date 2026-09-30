@@ -38,9 +38,14 @@ claim comes from:
 - **Oppo**: read from the app's manifest or APK on the Oppo the same day.
 - **UAD**: the Universal Android Debloater list (`uad_lists.json`, GPL-3.0). It is volunteers'
   notes, so it points at a risk but is not proof of one. No text is taken from it.
+- **Tried on the Oppo**: disabled in its Test profile, the phone restarted, then the Google app,
+  the Play Store, Chrome, the location settings and the camera opened with no crash and no error
+  naming the part, and a scan dropped each from the checklist (148 to 136 points). Everything was
+  enabled again afterwards (148). A few minutes of use, not a day.
 - **Unverified**: not checked anywhere.
 
-Disabling an app was not tried for any of them. Every link below answered on 2026-09-30. A SWAP
+Only the apps marked "Tried on the Oppo" were disabled. Nothing was disabled on the Motorola, the
+user's own phone. Every link below answered on 2026-09-30. A SWAP
 card has its steps drafted, but it ships with empty `steps` (the data file's rule for steps not
 walked on a phone) until someone has walked them.
 
@@ -50,24 +55,17 @@ walked on a phone) until someone has walked them.
    from outside the Play Store come from a developer registered with Google. Google applies that
    from September 2026 in Brazil, Indonesia, Singapore and Thailand, and everywhere in 2027. Its
    help page says nothing about what happens when the app is disabled: installs might be blocked,
-   or might be let through unchecked. I would not advise either way until that has been tried.
+   or might be let through unchecked. Trying it now would prove nothing: Google does not enforce
+   the check in the Netherlands yet, so a test here cannot show what disabling does once it does.
    The draft gives it a LEAVE card that only says what it is. The other choice is to leave it at
    "No advice yet".
-2. **Carrier Services: disable, or leave it?** Google's listing ties it to chat features (RCS) in
-   Google Messages. Its package name is Android's name for calls over 4G and Wi-Fi (IMS), and UAD
-   calls it safe to remove. The Motorola already has Google Messages disabled, so disabling Carrier
-   Services there and then making a call and sending a text would settle it. Until then the draft
-   gives it LEAVE.
-3. **Clock: a warning from UAD.** On some phones, without Google's Clock, alarms from every app
+2. **Clock: a warning from UAD.** On some phones, without Google's Clock, alarms from every app
    only vibrate. That is unverified, but losing an alarm is costly. The draft's steps say to test
-   an alarm in the new app before disabling Clock. Keep that step, or leave Clock alone?
-4. **Five phone-network parts get LEAVE on thin footing** (Carrier Settings, SIM Manager, Operator
+   an alarm in the new app before disabling Clock. Keep that step, or leave Clock alone? Testing it
+   means installing Fossify Clock on the Motorola, which I have not done without asking.
+3. **Five phone-network parts get LEAVE on thin footing** (Carrier Settings, SIM Manager, Operator
    setup, Wi-Fi Provisioner, ConfigUpdater). Each carries 1 point that way. It is the cautious
    choice: a phone that loses mobile data or an eSIM is worse off than one keeping a Google part.
-5. **Google Partner Setup's card rests on its component names.** Its manifest has an
-   `RlzPingBroadcastReceiver` and a `ClientIdJobService`. RLZ is Google's open-source library
-   for measuring promotions and distribution deals. Disabling it and using the phone for a day on
-   the Oppo would test "nothing you would notice". Shall I try that, or will you?
 
 ### Apps with a swap (7)
 
@@ -187,11 +185,11 @@ Each card is the `whenDisabled` sentence. Footing follows.
 | Cross-device services | `com.google.ambient.streaming` | Motorola | You lose using this phone's apps from a Chromebook. | Google's Play listing, as reported by 9to5Google |
 | Google VR Services | `com.google.vr.vrcore` | Motorola | Apps for Google's Daydream VR headsets stop working. | Unverified; UAD names its Play listing |
 | Search engine selector | `com.google.android.apps.setupwizard.searchselector` | Motorola | You lose the screen for choosing a search engine while setting up the phone. Nothing changes once the phone is set up. | UAD; the wording matches the reviewed Data restore tool card |
-| Market Feedback Agent | `com.google.android.feedback` | both | When an app stops, the button to send a report to its developer no longer does anything. The message that the app stopped still shows. | Google (Android Developers blog, 2010); UAD for the second sentence |
-| Google Location History | `com.google.android.gms.location.history` | both | Nothing that we could find. It holds no code that runs, only a name, an icon and permission to use your location. | Oppo: a 45 KB APK with 1.3 KB of code, no activities, services or receivers, asking for location in the background; UAD says the same |
-| Google One Time Init | `com.google.android.onetimeinitializer` | both | Nothing once the phone is set up: it does its work the first time the phone starts. | Oppo: one receiver, for the phone starting, and permission to switch other apps' parts on and off |
-| Google Partner Setup | `com.google.android.partnersetup` | both | Nothing that you would notice, as far as we can tell. It tells Google which phone maker's deal your Google searches came through. | Oppo: RLZ and client ID parts in its manifest; Google's open-source blog for what RLZ is (question 5) |
-| Device setup | `com.google.android.apps.work.oobconfig` | Oppo | You lose zero-touch setup, with which an employer sets up a phone for work. If your employer manages this phone, leave it. | Oppo: zero-touch activities in its manifest; UAD reports it may refuse to be disabled |
+| Market Feedback Agent | `com.google.android.feedback` | both | When an app stops, you can no longer send Google a report about it for its developer. | Google (Android Developers blog, 2010); tried on the Oppo. The crash window itself was not seen: this Android shows none on a first crash, and ColorOS refused the setting that forces it |
+| Google Location History | `com.google.android.gms.location.history` | both | Nothing that we could find. It holds no code that runs, only a name, an icon and permission to use your location. | Oppo: a 45 KB APK with 1.3 KB of code, no activities, services or receivers, asking for location in the background; UAD says the same; tried on the Oppo |
+| Google One Time Init | `com.google.android.onetimeinitializer` | both | Nothing once the phone is set up: it does its work the first time the phone starts. | Oppo: one receiver, for the phone starting, and permission to switch other apps' parts on and off; tried on the Oppo, including a restart |
+| Google Partner Setup | `com.google.android.partnersetup` | both | Nothing that you would notice, as far as we can tell. It tells Google which phone maker's deal your Google searches came through. | Oppo: RLZ and client ID parts in its manifest; Google's open-source blog for what RLZ is; tried on the Oppo, where Google search still worked |
+| Carrier Services | `com.google.android.ims` | Motorola | You lose chat features (RCS) in Google Messages. | Google's Play listing. On the Motorola Android marks it as never launched, while its calls over 4G (the IMS connection) are up, so calls there do not go through it |
 
 
 ### Apps to leave (9, 1 point each)
@@ -199,7 +197,7 @@ Each card is the `whenDisabled` sentence. Footing follows.
 | App | Package | Phone | Why | Footing |
 | --- | --- | --- | --- | --- |
 | Android Developer Verifier | `com.google.android.verifier` | Motorola | It checks that apps you install from outside the Play Store come from a developer registered with Google, where Google requires it. What disabling it does is not known yet. | Google (Android help, developer verification) |
-| Carrier Services | `com.google.android.ims` | Motorola | It supports chat features (RCS) in Google Messages, and may be part of how calls reach your carrier. Leave it until disabling it has been shown to be safe. | Google's Play listing; the second half is the open question 2 |
+| Device setup | `com.google.android.apps.work.oobconfig` | Oppo | It sets up phones that an employer manages. This phone does not allow it to be disabled. | Oppo: zero-touch activities in its manifest; Android refused `disable-user` ("protected package") and Settings greys out Disable |
 | Carrier Settings | `com.google.android.carrier` | Motorola | It holds your carrier's settings. Disabling it can cost you mobile data. | UAD ("required for 4G") |
 | SIM Manager | `com.google.android.euicc` | Motorola | It manages eSIMs. Without it you may not be able to add or switch an eSIM. | UAD; the eSIM role is in its package name (`euicc`) |
 | Operator setup | `com.google.android.wfcactivation` | Motorola | Some carriers need it to turn on Wi-Fi calling. | UAD; unverified |
