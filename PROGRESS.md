@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Every MVP feature is built: the scan with evidence, the score (144 points on the Oppo, 395 on the Motorola) and its history, the checklist with reviewed cards, the account step, a text export, a Play services verdict per app. Next: the release items._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Every MVP feature is built: the scan with evidence, the score (140 points on the Oppo, 395 on the Motorola) and its history, the checklist with reviewed cards, the account step, a text export, a Play services verdict per app. Next: the release items._
 
 ---
 
@@ -26,7 +26,7 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
 - [ ] **Play services verdict, open ends**: parts not yet marked because no phone showed them (FIDO, other ML Kit parts). On the two phones nothing is unknown now, apart from the Oppo's renamed code and Photos backup.
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
-- [ ] **Cards still open** (`docs/cards-draft.md`): a few sentences on the Messages, Phone and Contacts cards shipped on acceptance but were not seen on a phone; seven new swaps have no steps yet; Android Developer Verifier stays at "No advice yet".
+- [ ] **Cards still open** (`docs/cards-draft.md`): a few steps on the Messages, Phone, Contacts, Files, Translate, Docs, Sheets and Remote Desktop cards shipped on acceptance but were not seen on a phone; Android Developer Verifier stays at "No advice yet".
 - [ ] **F-Droid release** (reproducible build, metadata that matches the app).
 
 ## 🔨 In Progress
@@ -39,6 +39,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Steps for the seven new swaps**: walked, accepted, shipped; RustDesk's tracking noted, Docs and Sheets about 15 minutes; the Motorola at 395, the Oppo at 140, both themes (2026-09-30).
 - **Advice for 33 more Google apps**: 7 swaps, 18 to disable, 8 to leave; the Oppo at 144 points, the Motorola at 395, both themes (2026-09-30).
 - **Play services open ends**: GmsCore a replacement by its push permission; Cronet, account tokens and clearcut known; the Motorola at 403 points, nothing "cannot tell", both themes (2026-09-30).
 - **Scan report for checks on a phone**: debug builds write the whole result to private files, read with `run-as` in seconds, not ten minutes; none in release (2026-09-30).
@@ -50,7 +51,6 @@ _Nothing yet._
 - **Apps a phone leaves out of its list**: found by app ID and named on the screen and in the export; the Oppo's two, 306 apps, 148 points, both themes (2026-09-30).
 - **Play services verdict per app**: may not work, parts, no sign or cannot tell, each with its permission, manifest entry or class; 132 apps on the Motorola, score unchanged, both themes (2026-09-30).
 - **Progress over time and export**: the scans at which the score changed, listed under it; the scan as text with evidence, shared or saved; run on the Motorola in both themes (2026-09-30).
-- **Account step**: a section after the Google apps checklist with a button to Android's accounts screen and a hand tick kept on the phone; run on the Motorola in both themes (2026-09-30).
 
 ## 📝 Notes & Decisions
 

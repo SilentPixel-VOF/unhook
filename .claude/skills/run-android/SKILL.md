@@ -147,7 +147,9 @@ the screens a change touches are still looked at in both themes.
   in the evidence matched each app's `requested permissions` in `dumpsys package <package>`; read
   only that block, because `install permissions` lists the whole shared user's.
 - The score was 148 points on the same day (152 before the four "leave it" apps went from 3 points
-  to 1, then 144 until Phone Manager was found, at 4), with Chrome and Gboard at 10 as the default browser and keyboard. Add up the points on the checklist: they must equal the number at the top. Check the
+  to 1, then 144 until Phone Manager was found, at 4), with Chrome and Gboard at 10 as the default browser and keyboard. After the walks of the new
+  swaps' steps the Test profile held six more apps (312) and no default browser (a link opens the
+  chooser), so Chrome fell to 6 and the score to 140 over 39 items. Add up the points on the checklist: they must equal the number at the top. Check the
   defaults with `adb shell settings get --user 11 secure default_input_method` and
   `adb shell cmd package resolve-activity --user 11 --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d http://example.com`.
 - To see an item tick off without swapping anything: `adb shell pm disable-user --user 11 <package>`,
