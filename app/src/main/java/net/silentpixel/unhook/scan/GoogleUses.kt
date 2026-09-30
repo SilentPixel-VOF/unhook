@@ -42,6 +42,16 @@ enum class GoogleUse(
     PAY(Reach.PART),
     CAST(Reach.PART),
     GAMES(Reach.PART),
+    /**
+     * Barcode scanning through ML Kit with the model Play services downloads (Google's
+     * `play-services-mlkit-barcode-scanning`). Not said when [BARCODES_BUNDLED] is there too.
+     */
+    BARCODES(Reach.PART),
+    /**
+     * Mobile Vision, ML Kit's predecessor: its barcode, text and face detectors are loaded from
+     * Play services, and the library carries no model of its own.
+     */
+    VISION(Reach.PART),
     ADS(Reach.NOTHING),
     MEASUREMENT(Reach.NOTHING),
     /**
@@ -49,6 +59,12 @@ enum class GoogleUse(
      * their analytics and fraud checks. Google's ads and measurement libraries bring it along.
      */
     APP_SET_ID(Reach.NOTHING),
+    /**
+     * Barcode scanning through ML Kit with the model inside the app (Google's `barcode-scanning`,
+     * about 10 MB with the model). That library always brings the one of [BARCODES] along, so its
+     * classes are there too and say nothing on their own.
+     */
+    BARCODES_BUNDLED(Reach.NOTHING),
 }
 
 /** Where a use was seen. Declared in the order a finding lists them: the manifest first. */
@@ -165,6 +181,12 @@ object GoogleUses {
                 "com.google.android.gms.internal.gtm." to GoogleUse.MEASUREMENT,
                 "com.google.android.gms.appset." to GoogleUse.APP_SET_ID,
                 "com.google.android.gms.internal.appset." to GoogleUse.APP_SET_ID,
+                // Package names checked against the libraries in Google's Maven repository.
+                "com.google.android.gms.internal.mlkit_vision_barcode." to GoogleUse.BARCODES,
+                "com.google.android.gms.internal.mlkit_vision_barcode_bundled." to
+                    GoogleUse.BARCODES_BUNDLED,
+                "com.google.android.gms.vision." to GoogleUse.VISION,
+                "com.google.android.gms.internal.vision." to GoogleUse.VISION,
                 // What the base libraries bring into every app that has any of Play services.
                 "com.google.android.gms.auth.api.signin." to null,
                 "com.google.android.gms.common." to null,
@@ -182,6 +204,9 @@ object GoogleUses {
                 "com.google.android.gms.internal.stats." to null,
                 "com.google.android.gms.flags." to null,
                 "com.google.android.gms.internal.flags." to null,
+                // ML Kit's base, which comes with every part of it.
+                "com.google.android.gms.internal.mlkit_common." to null,
+                "com.google.android.gms.internal.mlkit_vision_common." to null,
             )
             .sortedByDescending { it.first.length }
 
@@ -209,6 +234,8 @@ object GoogleUses {
                     part(name)?.let { unknown.putIfAbsent(it, name) }
             }
         }
+        // With the model inside the app, the classes that download it are only along for the ride.
+        if (GoogleUse.BARCODES_BUNDLED in uses) uses.remove(GoogleUse.BARCODES)
         return CodeUses(
             uses = uses.map { UseEvidence(it.key, EvidenceKind.CLASS, it.value) }.sortedWith(ORDER),
             unknownParts = unknown.values.toList(),

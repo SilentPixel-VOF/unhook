@@ -259,12 +259,21 @@ private fun useText(use: GoogleUse): String =
         GoogleUse.CAST -> "can send video or sound to a Chromecast; that may not work"
         GoogleUse.GAMES ->
             "contains Google Play Games; signing in there and its achievements may not work"
+        GoogleUse.BARCODES ->
+            "scans barcodes with Google's ML Kit, whose model Google Play services downloads; " +
+                "scanning may not work"
+        GoogleUse.VISION ->
+            "can scan barcodes, read text or find faces through Google Play services (Mobile " +
+                "Vision); that may not work"
         GoogleUse.ADS ->
             "contains Google's ads, or can read the advertising ID; not something the app " +
                 "needs to work"
         GoogleUse.MEASUREMENT ->
             "contains Google's measurement of how the app is used; not something the app " +
                 "needs to work"
+        GoogleUse.BARCODES_BUNDLED ->
+            "scans barcodes with Google's ML Kit, with the model inside the app; not " +
+                "something that needs Google"
         GoogleUse.APP_SET_ID ->
             "can read the app set ID, which Google gives all the apps of one company on a " +
                 "phone; not something the app needs to work"

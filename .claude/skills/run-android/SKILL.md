@@ -53,8 +53,8 @@ matter:
   Brave and the keyboard FUTO, so nothing scores 10. Then 407 over 166 items, once an app that
   relies on the Play Store alone was listed (the Pydroid repository plugin, 1 point).
 - Android 16 gives the app all 542 packages, so there is no note on left-out apps.
-- **Play services verdicts on 2026-09-30:** 133 apps in the section: 14 may not work, 100 parts
-  may not work, 14 no sign, 5 cannot tell (the four lines under the section's intro; they must
+- **Play services verdicts on 2026-09-30:** 133 apps in the section: 14 may not work, 101 parts
+  may not work, 16 no sign, 2 cannot tell (after ML Kit and Mobile Vision became known) (the four lines under the section's intro; they must
   add up to the heading's count). The 14 are the apps with `com.android.vending.CHECK_LICENSE`,
   one of them without any of Play services. The export shows only enabled apps, so its "Without
   Google" lines add up to less. To

@@ -24,8 +24,8 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 
 - [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs`, check on the phone.
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
-- [ ] **Play services verdict, open ends**: three sentences accepted "for now" that could be plainer (Play Integrity, Google sign-in, "cannot tell"); ReVanced's GmsCore is listed as a user of Play services; parts left unknown (on the Motorola: ML Kit barcode and vision, clearcut, auth, net, vision; FIDO and more elsewhere).
-- [ ] **New wording to read** (all written by Claude, shipped unread): the note on apps a phone left out of its list; the evidence lines for renamed Play services code and the app set ID; the section heading "Apps that use Google Play services or the Play Store", the other apps' intro and the reason "relies on the Play Store".
+- [ ] **Play services verdict, open ends**: three sentences accepted "for now" that could be plainer (Play Integrity, Google sign-in, "cannot tell"); ReVanced's GmsCore is listed as a user of Play services; parts left unknown (on the Motorola: `auth`, `net`, `clearcut`; FIDO and more elsewhere).
+- [ ] **New wording to read**, all written by Claude and shipped unread: the note on apps left out of a phone's list; the evidence lines for renamed code, the app set ID, ML Kit (two) and Mobile Vision; the Play Store section heading, the other apps' intro and the reason "relies on the Play Store".
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
 - [ ] **Cards still open** (`docs/cards-draft.md`): a few sentences on the Messages, Phone and Contacts cards shipped on acceptance but were not seen on a phone; six apps at "No advice yet" (33 on the Motorola).
 - [ ] **F-Droid release** (reproducible build, metadata that matches the app).
@@ -40,6 +40,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **ML Kit and Mobile Vision known to the verdict**: on the Motorola 3 apps left "cannot tell" (now 2), no unknown ML Kit parts left, both themes (2026-09-30).
 - **Apps that rely on the Play Store alone**: listed with their verdict and on the checklist at 1 point; the Motorola's one, 133 apps in the section, 407 points, both themes (2026-09-30).
 - **Today's scan changes on the Motorola**: all 542 packages given, so nothing left out; 406 points over 165 items unchanged; verdicts 13, 100, 14 no sign, 5 cannot tell (2026-09-30).
 - **App set ID known to the verdict**: a use the app does not need; Lock Screen Magazine now "no sign", two more apps show it; both themes on the Oppo (2026-09-30).
@@ -51,9 +52,10 @@ _Nothing yet._
 - **Second phone**: run on a stock Motorola (Android 16) in both themes; 53 certificates added, apps inside Android modules set apart, 428 points matching the raw data (2026-09-30).
 - **Replacement cards**: 29 reviewed entries (14 swaps with links and steps, 15 verdicts), a card per checklist item, internet-access evidence; Messages, Phone and Contacts walked through on the Motorola (2026-09-30).
 - **Score and checklist**: points per app, Google apps ordered by points over effort, Room keeps scans, a rescan ticks items off; run on the test phone in both themes (2026-09-30).
-- **Exodus tracker list bundled**: 7 Google trackers from the live endpoint (2026-09-30 01:10 GMT); data tests on, and now re-run when a data file changes (2026-09-30).
 
 ## 📝 Notes & Decisions
+
+- **2026-09-30 · ML Kit barcode scanning with the model inside the app needs nothing; with the model from Play services, or through Mobile Vision, a part may not work.** Checked against the libraries on Google's Maven: the bundled library always brings the downloading one, so only the bundled package decides.
 
 - **2026-09-30 · An app that uses the Play Store without Play services (a licence check, Play Integrity, purchases) is listed with its verdict and weighs 1 point, "relies on the Play Store"**, the same as an app with Play services alone; amends the scoring below. Other uses without Play services list nothing.
 
@@ -76,8 +78,6 @@ _Nothing yet._
 - **2026-09-30 · The score is a plain sum of points per app, and the checklist sorts by points over effort.** Defaults 10 or 8, core services 8, listed Google apps 6, others 3, trackers up to 4, disabled 0; effort from a small bundled replacement set, reviewed by the user; no usage data, no new permission.
 
 - **2026-09-30 · Trackers: Exodus' list under the ODbL, read by our own DEX reader, Google's by website domain.** Data only from Exodus' endpoint (directly or archived), never a third party's copy; signature-less entries left out.
-
-- **2026-09-30 · Google apps are found by signing certificate, never by name alone**, against 39 certificates read from the test phone; Google-signed Android modules are set apart, and microG under Google's package names is a replacement. The scan is a ViewModel coroutine, not WorkManager.
 
 ## 🧹 How to update this board
 

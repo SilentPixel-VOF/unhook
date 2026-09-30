@@ -142,6 +142,48 @@ class GoogleUsesTest {
     }
 
     @Test
+    fun `barcode scanning with the model inside the app needs nothing, and hides the download`() {
+        // What the second test phone's camera app contains: the bundled library brings the one
+        // that downloads the model along, and ML Kit's base.
+        val names =
+            arrayOf(
+                "com.google.android.gms.internal.mlkit_common.zzan",
+                "com.google.android.gms.internal.mlkit_vision_barcode.zzai",
+                "com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzan",
+                "com.google.android.gms.internal.mlkit_vision_common.zzaf",
+            )
+        val found = classes(*names)
+
+        assertEquals(listOf(GoogleUse.BARCODES_BUNDLED), found.uses.map { it.use })
+        assertTrue(found.unknownParts.isEmpty())
+        assertEquals(WithoutGoogle.NO_SIGN, verdict(code(*names)))
+    }
+
+    @Test
+    fun `barcode scanning with the model from Play services is a part that may not work`() {
+        val names =
+            arrayOf(
+                "com.google.android.gms.internal.mlkit_common.zza",
+                "com.google.android.gms.internal.mlkit_vision_barcode.zza",
+            )
+
+        assertEquals(listOf(GoogleUse.BARCODES), classes(*names).uses.map { it.use })
+        assertEquals(WithoutGoogle.PARTS_MAY_NOT_WORK, verdict(code(*names)))
+    }
+
+    @Test
+    fun `Mobile Vision is a part that may not work, whichever of its packages is seen`() {
+        assertEquals(
+            listOf(GoogleUse.VISION),
+            classes("com.google.android.gms.internal.vision.o2").uses.map { it.use },
+        )
+        assertEquals(
+            listOf(GoogleUse.VISION),
+            classes("com.google.android.gms.vision.barcode.BarcodeDetector").uses.map { it.use },
+        )
+    }
+
+    @Test
     fun `a part that is not on the list is kept as unknown, once, with its first class`() {
         val found =
             classes(

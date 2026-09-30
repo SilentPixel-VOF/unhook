@@ -99,9 +99,12 @@ private fun useText(use: GoogleUse): Int =
         GoogleUse.PAY -> R.string.use_pay
         GoogleUse.CAST -> R.string.use_cast
         GoogleUse.GAMES -> R.string.use_games
+        GoogleUse.BARCODES -> R.string.use_barcodes
+        GoogleUse.VISION -> R.string.use_vision
         GoogleUse.ADS -> R.string.use_ads
         GoogleUse.MEASUREMENT -> R.string.use_measurement
         GoogleUse.APP_SET_ID -> R.string.use_app_set_id
+        GoogleUse.BARCODES_BUNDLED -> R.string.use_barcodes_bundled
     }
 
 private fun markText(kind: EvidenceKind): Int =

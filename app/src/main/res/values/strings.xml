@@ -173,8 +173,11 @@
     <string name="use_pay">Contains Google Pay or Google Wallet; paying or adding a card that way may not work</string>
     <string name="use_cast">Can send video or sound to a Chromecast; that may not work</string>
     <string name="use_games">Contains Google Play Games; signing in there and its achievements may not work</string>
+    <string name="use_barcodes">Scans barcodes with Google\'s ML Kit, whose model Google Play services downloads; scanning may not work</string>
+    <string name="use_vision">Can scan barcodes, read text or find faces through Google Play services (Mobile Vision); that may not work</string>
     <string name="use_ads">Contains Google\'s ads, or can read the advertising ID; not something the app needs to work</string>
     <string name="use_measurement">Contains Google\'s measurement of how the app is used; not something the app needs to work</string>
+    <string name="use_barcodes_bundled">Scans barcodes with Google\'s ML Kit, with the model inside the app; not something that needs Google</string>
     <string name="use_app_set_id">Can read the app set ID, which Google gives all the apps of one company on a phone; not something the app needs to work</string>
     <string name="evidence_use">%1$s (%2$s)</string>
     <string name="mark_permission">permission %1$s</string>

@@ -6,6 +6,25 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-09-30 · ML Kit and Mobile Vision in the Play services verdict.** The most common
+  unknown parts on the Motorola. What each library brings was read from Google's Maven
+  repository (the POM files and the classes in the AARs), not guessed. `com.google.mlkit:
+  barcode-scanning` 17.3.0, the bundled one, is 9.9 MB with the model and native code, and its
+  classes are in `gms.internal.mlkit_vision_barcode_bundled`; it depends on
+  `play-services-mlkit-barcode-scanning` 18.3.1, the one whose model "is dynamically downloaded
+  via Google Play Services" (Google's barcode scanning page), with its classes in
+  `gms.internal.mlkit_vision_barcode`. So an app with the bundled library carries both, and only
+  the bundled package can decide: `BARCODES_BUNDLED` (reach nothing) removes `BARCODES` (a part)
+  from the same app. ML Kit's base (`mlkit_common`, `mlkit_vision_common`, from
+  `com.google.mlkit:common` and `vision-common`) is known and moves nothing. Mobile Vision
+  (`play-services-vision`, 95 KB, no model; `vision-common` names the Play services module
+  `com.google.android.gms.vision.dynamite`) loads its detectors from Play services, so any class
+  in `gms.vision` or `gms.internal.vision` is `VISION`, a part. Other ML Kit parts (face, text,
+  labeling) are not marked yet: no phone showed them. Three sentences, written by Claude and not
+  yet read by the user. On the Motorola: 133 apps, 14 may not work, 101 parts, 16 no sign, 2
+  cannot tell (Motorola Camera and Orbot to "no sign", Anderzorg to parts); no app shows both
+  barcode lines; no unknown ML Kit part left; points unchanged at 407; both themes looked at.
+
 - **2026-09-30 · Apps that rely on the Play Store alone are listed, and weigh 1 point.** An open
   end of the verdict: an app entered the section only if it declared or contained Play services,
   so one that uses only the Play Store was missed, although a Play Store licence check is the one
@@ -398,6 +417,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Exodus tracker list bundled**: 7 Google trackers from the live endpoint (2026-09-30 01:10 GMT); data tests on, and now re-run when a data file changes (2026-09-30).
 - **Tracker scan**: own DEX reader, Exodus signatures with class evidence, Play services in code, 12 s for 304 apps; "not checked" until the data lands (2026-09-30).
 - **Scan**: every installed app including system apps, off the main thread, Google apps and Play services buckets with evidence, 19 unit tests; run on the test phone in both themes (2026-09-30).
 - **Manifest check**: any permission outside the reviewed list fails hook and CI; seen catching an ads SDK's 8 permissions (2026-09-30).
