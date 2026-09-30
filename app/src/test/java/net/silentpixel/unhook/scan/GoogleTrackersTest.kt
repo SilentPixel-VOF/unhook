@@ -9,7 +9,6 @@ import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
-import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -17,10 +16,6 @@ import org.junit.rules.TemporaryFolder
 /** The bundled tracker file, as the app reads it. Unit tests run in the module folder. */
 private val trackerFile = File("src/main/assets/${GoogleTrackers.ASSET}")
 
-// The tracker file is not in the repository yet: Exodus' endpoint and its archived copy could not
-// be reached on 2026-09-30 (PROGRESS.md, board). Remove this line when the file is added; these
-// tests are what hold it to its licence, its source and the fixtures.
-@Ignore("Waits for the Exodus tracker list (PROGRESS.md, board)")
 class GoogleTrackersTest {
 
     @get:Rule val tmp = TemporaryFolder()

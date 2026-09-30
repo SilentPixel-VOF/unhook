@@ -62,7 +62,7 @@ The MVP is an Android app that scans offline, scores your "Google footprint" and
 **Features**
 
 - ✅ Offline scan of all installed apps, including system apps
-- ⬜ Tracker detection using the Exodus signature list, bundled and updated with the app
+- ✅ Tracker detection using the Exodus signature list, bundled and updated with the app
 - ⬜ Play Services dependency check per app ("will break", "partly", "fine" without Google)
 - ⬜ Account step: a to-do to review Google accounts on the phone, with a shortcut to the right Settings screen
 - ⬜ Curated replacement database with migration guides

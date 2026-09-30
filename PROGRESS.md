@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The scan runs on the test phone: Google apps by certificate, Play services by manifest and by code, with evidence. Gates run in the hook and CI. Tracker scan built, waiting only for the Exodus data. Next: bundle it, then the checklist._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The scan runs on the test phone: Google apps by certificate, Play services by manifest and by code, with evidence. Gates run in the hook and CI. Trackers from the Exodus list (7 Google trackers) found with evidence. Next: the score and the checklist._
 
 ---
 
@@ -22,7 +22,7 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The s
 
 ### MVP (`Planning.md`, "MVP scope")
 
-- [ ] **Bundle the Exodus tracker list**: Exodus and the archived copy (web.archive.org, 2026-03-06 snapshot) were unreachable on 2026-09-30. Save `/api/trackers`, run `scripts/build-google-trackers.mjs`, un-ignore `GoogleTrackersTest`, check on the phone.
+- [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs`, check on the phone.
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
 - [ ] **Play services verdict per app** ("will break", "partly", "fine"): the evidence is in; the rule is not.
 - [ ] **Certificate list coverage**: read the list again on an Android 13+ phone and a Pixel; Google apps signed with a certificate not yet listed are missed silently.
@@ -41,6 +41,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Exodus tracker list bundled**: 7 Google trackers from the live endpoint (2026-09-30 01:10 GMT); data tests on, and now re-run when a data file changes (2026-09-30).
 - **Tracker scan**: own DEX reader, Exodus signatures with class evidence, Play services in code, 12 s for 304 apps; "not checked" until the data lands (2026-09-30).
 - **Scan**: every installed app including system apps, off the main thread, Google apps and Play services buckets with evidence, 19 unit tests; run on the test phone in both themes (2026-09-30).
 - **Manifest check**: any permission outside the reviewed list fails hook and CI; seen catching an ads SDK's 8 permissions (2026-09-30).

@@ -1,0 +1,57 @@
+{
+  "_licence": "This file is a filtered copy of the Exodus Privacy tracker database (https://exodus-privacy.eu.org), made available under the Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1.0/); individual entries under the Database Contents License 1.0 (https://opendatacommons.org/licenses/dbcl/1.0/). This filtered copy is itself offered under the ODbL 1.0.",
+  "_attribution": "Tracker signatures: Exodus Privacy (https://exodus-privacy.eu.org).",
+  "_source": "https://reports.exodus-privacy.eu.org/api/trackers, fetched directly on 2026-09-30 01:10 GMT (HTTP Date header).",
+  "_filter": "Kept: trackers whose website is on a domain Google owns (see scripts/build-google-trackers.mjs) and that have a code signature. Fields renamed to camelCase; ownerEvidence added.",
+  "trackers": [
+    {
+      "id": 27,
+      "name": "Google CrashLytics",
+      "codeSignature": "io.fabric.|com.crashlytics.|com.google.firebase.crashlytics|com.google.firebase.crash.|io.invertase.firebase.crashlytics.",
+      "website": "http://crashlytics.com",
+      "ownerEvidence": "Website crashlytics.com: Crashlytics, owned by Google since 2017 (now Firebase Crashlytics)"
+    },
+    {
+      "id": 48,
+      "name": "Google Analytics",
+      "codeSignature": "com.google.android.apps.analytics.|com.google.android.gms.analytics.|com.google.analytics.",
+      "website": "http://www.google.com/analytics/",
+      "ownerEvidence": "Website www.google.com: Google's own domain"
+    },
+    {
+      "id": 49,
+      "name": "Google Firebase Analytics",
+      "codeSignature": "com.google.firebase.analytics.FirebaseAnalytics|com.google.android.gms.measurement.|com.google.firebase.firebase_analytics",
+      "website": "https://firebase.google.com/",
+      "ownerEvidence": "Website firebase.google.com: Google's own domain"
+    },
+    {
+      "id": 105,
+      "name": "Google Tag Manager",
+      "codeSignature": "com.google.tagmanager|com.google.android.gms.tagmanager",
+      "website": "https://www.google.com/analytics/tag-manager/",
+      "ownerEvidence": "Website www.google.com: Google's own domain"
+    },
+    {
+      "id": 240,
+      "name": "Google Analytics Plugin (Cordova)",
+      "codeSignature": "com.danielcwilson.plugins.analytics",
+      "website": "https://analytics.withgoogle.com/",
+      "ownerEvidence": "Website analytics.withgoogle.com: a Google domain (Google's product sites)"
+    },
+    {
+      "id": 312,
+      "name": "Google AdMob",
+      "codeSignature": "com.google.ads.|com.google.android.gms.ads.AdView|com.google.android.gms.ads.AdActivity|com.google.android.gms.ads.AdRequest|com.google.android.gms.ads.mediation|com.google.android.gms.ads.doubleclick|com.google.android.ads.|com.google.unity.ads.|com.google.android.gms.admob|com.google.firebase.firebase_ads.",
+      "website": "https://admob.google.com",
+      "ownerEvidence": "Website admob.google.com: Google's own domain"
+    },
+    {
+      "id": 387,
+      "name": "Anvato (A Google Company)",
+      "codeSignature": "com.anvato.androidsdk.",
+      "website": "https://cloud.google.com/solutions/media-entertainment/?a=2",
+      "ownerEvidence": "Website cloud.google.com: Google's own domain"
+    }
+  ]
+}

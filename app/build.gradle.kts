@@ -49,6 +49,16 @@ android {
     }
 }
 
+// The unit tests read the bundled data files (Google's certificates, the Exodus trackers) straight
+// from src/main/assets, which Gradle cannot see on its own: without this, a changed data file
+// reused old test results and a broken one passed (seen 2026-09-30).
+tasks.withType<Test>().configureEach {
+    inputs
+        .dir("src/main/assets")
+        .withPropertyName("bundledData")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
 dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.startup.runtime)
