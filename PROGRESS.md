@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. It finds Google apps, Play services use and Google trackers, each with evidence. The score (144 points on the Oppo, 412 on the Motorola) and checklist are in, with progress kept between scans. Each item opens a card with reviewed advice. Gates run in the hook and CI. Next: the account step._
+_Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. It finds Google apps, Play services use and Google trackers, each with evidence. The score (144 points on the Oppo, 406 on the Motorola) and checklist are in, with progress kept between scans. Each item opens a card with reviewed advice. Gates run in the hook and CI. Next: the account step._
 
 ---
 
