@@ -24,7 +24,9 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 
 - [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs`, check on the phone.
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
-- [ ] **Play services verdict, open ends**: three sentences accepted "for now" that could be plainer (Play Integrity, Google sign-in, "cannot tell"); apps that lean on the Play Store alone (licence check, purchases) are not listed; ReVanced's GmsCore is listed as a user of Play services; parts left unknown (ML Kit, FIDO, app set ID and more); not yet run on the Oppo.
+- [ ] **Play services verdict, open ends**: three sentences accepted "for now" that could be plainer (Play Integrity, Google sign-in, "cannot tell"); apps that lean on the Play Store alone (licence check, purchases) are not listed; ReVanced's GmsCore is listed as a user of Play services; parts left unknown (ML Kit, FIDO, app set ID and more).
+- [ ] **Play services verdict, from the Oppo** (9 apps: 6 parts, 3 cannot tell, permissions matching the raw data): renamed Play services classes (`gms.a.a`, `gms.b`) each show as an unknown part, and `appset` shows twice.
+- [ ] **ColorOS hides two apps from the scan**: the Oppo has 306 packages and hands Unhook 304. Phone Manager (the phone's one app that asks for the Play Store licence check) and SafeCenter are left out of the list, though Android answers for them by name; "304 apps checked" does not say so.
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
 - [ ] **Cards still open** (`docs/cards-draft.md`): a few sentences on the Messages, Phone and Contacts cards shipped on acceptance but were not seen on a phone; six apps at "No advice yet" (33 on the Motorola).
 - [ ] **F-Droid release** (reproducible build, metadata that matches the app).
