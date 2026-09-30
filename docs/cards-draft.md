@@ -49,19 +49,15 @@ phone, only Google's Clock was disabled, for the alarm test on its card, and ena
 card has its steps drafted, but it ships with empty `steps` (the data file's rule for steps not
 walked on a phone) until someone has walked them.
 
-### Questions that came out of drafting
+### Decided by the user, 2026-09-30
 
-1. **Android Developer Verifier: a card, or "No advice yet"?** It checks whether apps you install
-   from outside the Play Store come from a developer registered with Google. Google applies that
-   from September 2026 in Brazil, Indonesia, Singapore and Thailand, and everywhere in 2027. Its
-   help page says nothing about what happens when the app is disabled: installs might be blocked,
-   or might be let through unchecked. Trying it now would prove nothing: Google does not enforce
-   the check in the Netherlands yet, so a test here cannot show what disabling does once it does.
-   The draft gives it a LEAVE card that only says what it is. The other choice is to leave it at
-   "No advice yet".
-2. **Five phone-network parts get LEAVE on thin footing** (Carrier Settings, SIM Manager, Operator
-   setup, Wi-Fi Provisioner, ConfigUpdater). Each carries 1 point that way. It is the cautious
-   choice: a phone that loses mobile data or an eSIM is worse off than one keeping a Google part.
+- **Android Developer Verifier stays at "No advice yet".** It checks whether apps installed from
+  outside the Play Store come from a developer registered with Google (enforced from September
+  2026 in Brazil, Indonesia, Singapore and Thailand, everywhere in 2027). Google does not say what
+  disabling it does, and a test in the Netherlands could not show it before enforcement.
+- **The five phone-network parts stay LEAVE** (Carrier Settings, SIM Manager, Operator setup,
+  Wi-Fi Provisioner, ConfigUpdater), at 1 point each: losing mobile data or an eSIM costs more
+  than a point.
 
 ### Apps with a swap (7)
 
@@ -193,11 +189,10 @@ Each card is the `whenDisabled` sentence. Footing follows.
 | Carrier Services | `com.google.android.ims` | Motorola | You lose chat features (RCS) in Google Messages. | Google's Play listing. On the Motorola Android marks it as never launched, while its calls over 4G (the IMS connection) are up, so calls there do not go through it |
 
 
-### Apps to leave (9, 1 point each)
+### Apps to leave (8, 1 point each)
 
 | App | Package | Phone | Why | Footing |
 | --- | --- | --- | --- | --- |
-| Android Developer Verifier | `com.google.android.verifier` | Motorola | It checks that apps you install from outside the Play Store come from a developer registered with Google, where Google requires it. What disabling it does is not known yet. | Google (Android help, developer verification) |
 | Device setup | `com.google.android.apps.work.oobconfig` | Oppo | It sets up phones that an employer manages. This phone does not allow it to be disabled. | Oppo: zero-touch activities in its manifest; Android refused `disable-user` ("protected package") and Settings greys out Disable |
 | Carrier Settings | `com.google.android.carrier` | Motorola | It holds your carrier's settings. Disabling it can cost you mobile data. | UAD ("required for 4G") |
 | SIM Manager | `com.google.android.euicc` | Motorola | It manages eSIMs. Without it you may not be able to add or switch an eSIM. | UAD; the eSIM role is in its package name (`euicc`) |
@@ -207,7 +202,8 @@ Each card is the `whenDisabled` sentence. Footing follows.
 | Device Health Services | `com.google.android.apps.turbo` | Motorola | It estimates how long the battery will last. Disabling it can break the phone's battery settings. | Google's Play listing for the estimates, via 9to5Google; UAD for the battery settings |
 | Wallpaper and style | `com.google.android.apps.wallpaper` | Motorola | The phone's settings may use it to change the wallpaper. Disabling it can take that screen away. Your current wallpaper stays. | UAD |
 
-Together: 7 swaps, 18 to disable and 9 to leave, 34 apps.
+Together: 7 swaps, 18 to disable and 8 to leave, 33 apps; Android Developer Verifier stays at
+"No advice yet".
 
 ## 3. Claims that were softened or dropped, for the record
 
