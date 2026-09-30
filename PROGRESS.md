@@ -39,7 +39,7 @@ _Nothing yet._
 
 ## ✅ Done
 
-- **Scan**: every installed app including system apps, off the main thread, Google apps and Play services buckets with evidence, 15 unit tests; run on the test phone in both themes (2026-09-30).
+- **Scan**: every installed app including system apps, off the main thread, Google apps and Play services buckets with evidence, 19 unit tests; run on the test phone in both themes (2026-09-30).
 - **Manifest check**: any permission outside the reviewed list fails hook and CI; seen catching an ads SDK's 8 permissions (2026-09-30).
 - **Gradle gates**: ktfmt through Spotless, Lint with warnings as errors, unit tests; hook and CI, each seen failing (2026-09-30).
 - **App scaffolded**: Kotlin and Compose, pinned wrapper, one screen, run on the test phone in both themes (2026-09-30).

@@ -10,6 +10,7 @@ startup = "1.2.0"
 coreKtx = "1.19.1"
 lifecycle = "2.11.0"
 serialization = "1.11.0"
+coroutines = "1.11.0"
 junit = "4.13.2"
 spotless = "8.9.0"
 ktfmt = "0.64"
@@ -21,6 +22,9 @@ androidx-startup-runtime = { module = "androidx.startup:startup-runtime", versio
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
 androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+# Used directly by the scan, so declared rather than inherited; the test library moves with it.
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 junit = { module = "junit:junit", version.ref = "junit" }
 androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
