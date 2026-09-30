@@ -29,7 +29,8 @@ on the board has no write-up here.
   merges one non-exported service and no permission into the release manifest. On the test phone:
   152 points (Chrome and Gboard 10 each as defaults, 5 listed apps, 4 core services, 18 other Google
   apps, 9 other apps at 16 together); disabling Keep in the test profile gave 146 and a Done entry,
-  enabling it gave 152 again. The replacement entries are drafts until the user has reviewed them.
+  enabling it gave 152 again. The replacement entries were drafted by Claude; the user reviewed the 13 swaps and effort bands
+  and accepted them the same day, which is what each entry's review date stands for.
 
 - **2026-09-30 · How the tracker scan works, and where its data may come from.** The user chose
   to use Exodus Privacy's tracker list under its licence (database ODbL 1.0, entries DbCL 1.0,

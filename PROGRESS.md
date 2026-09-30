@@ -18,7 +18,6 @@ _Last updated: 2026-09-30. On GitHub as `SilentPixel-VOF/unhook`, private. The s
 ### Decisions for the user
 
 - [ ] **Open source from day one, or not.** `Planning.md` recommends it for trust; the repository stays private until this is decided.
-- [ ] **Review the replacement set**: 13 drafted entries in `assets/replacements.json` (swap names, effort bands) are published claims and carry a review date nobody but Claude stands behind yet.
 - [ ] **Partner with Plexus or Exodus**, or build overlapping data. Checked 2026-09-30: Exodus' tracker data is ODbL 1.0 (entries DbCL 1.0), code AGPL-3.0. Bundling a filtered copy needs attribution and that file under ODbL, not an open-source app; their code is not copied.
 
 ### MVP (`Planning.md`, "MVP scope")
@@ -53,7 +52,7 @@ _Nothing yet._
 
 ## 📝 Notes & Decisions
 
-- **2026-09-30 · The score is a plain sum of points per app, and the checklist sorts by points over effort.** Defaults 10 or 8, core services 8, listed Google apps 6, others 3, trackers up to 4, disabled 0; effort from a small bundled replacement set; no usage data, no new permission.
+- **2026-09-30 · The score is a plain sum of points per app, and the checklist sorts by points over effort.** Defaults 10 or 8, core services 8, listed Google apps 6, others 3, trackers up to 4, disabled 0; effort from a small bundled replacement set, reviewed by the user; no usage data, no new permission.
 
 - **2026-09-30 · Trackers: Exodus' list under the ODbL, read by our own DEX reader, Google's by website domain.** Data only from Exodus' endpoint (directly or archived), never a third party's copy; signature-less entries left out.
 
