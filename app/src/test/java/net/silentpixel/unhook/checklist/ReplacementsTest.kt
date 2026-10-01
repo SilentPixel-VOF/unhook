@@ -90,6 +90,18 @@ class ReplacementsTest {
     }
 
     @Test
+    fun `every alternative says where else it runs, and what it lacks only in words`() {
+        // Empty platforms means Android only, a claim; a missing field would show nothing at all.
+        assertNone("Alternative without platforms, or with a blank or repeated one") { e ->
+            e.alternatives.any {
+                it.platforms == null ||
+                    it.platforms.size != it.platforms.toSet().size ||
+                    it.missing?.isBlank() == true
+            }
+        }
+    }
+
+    @Test
     fun `every link is https on a reviewed host, and an F-Droid link is an app's page`() {
         val links = entries.flatMap { e -> e.alternatives.flatMap { it.links } }
         val wrong = links.filterNot { link ->

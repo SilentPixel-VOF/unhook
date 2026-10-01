@@ -59,6 +59,7 @@ import net.silentpixel.unhook.checklist.ChecklistItem
 import net.silentpixel.unhook.checklist.Effort
 import net.silentpixel.unhook.checklist.Link
 import net.silentpixel.unhook.checklist.LinkKind
+import net.silentpixel.unhook.checklist.Platform
 import net.silentpixel.unhook.checklist.Reason
 import net.silentpixel.unhook.checklist.Replacement
 import net.silentpixel.unhook.checklist.Verdict
@@ -340,6 +341,8 @@ private fun AlternativeContent(
             fontWeight = FontWeight.SemiBold,
         )
         Body(alternative.note)
+        alternative.missing?.let { Body(stringResource(R.string.card_alternative_missing, it)) }
+        alternative.platforms?.let { Body(platformsText(it)) }
         for (link in alternative.links) {
             OutlinedButton(onClick = { onOpen(link.url) }) {
                 Text(
@@ -369,6 +372,27 @@ private fun AlternativeContent(
         }
     }
 }
+
+/** Where an alternative runs: "Only on Android", or "Also on:" and the others in a fixed order. */
+@Composable
+private fun platformsText(platforms: List<Platform>): String =
+    if (platforms.isEmpty()) {
+        stringResource(R.string.card_platforms_android_only)
+    } else {
+        val names =
+            platforms.sorted().map {
+                stringResource(
+                    when (it) {
+                        Platform.WINDOWS -> R.string.platform_windows
+                        Platform.MAC -> R.string.platform_mac
+                        Platform.LINUX -> R.string.platform_linux
+                        Platform.IPHONE -> R.string.platform_iphone
+                        Platform.WEB -> R.string.platform_web
+                    }
+                )
+            }
+        stringResource(R.string.card_platforms_also, names.joinToString(", "))
+    }
 
 /**
  * One step of moving over, its number in a circle beside it. A screen reader hears the number and
@@ -461,6 +485,8 @@ private fun CardPreview() {
                         "Firefox",
                         "From Mozilla.",
                         listOf(Link(LinkKind.SITE, "https://www.mozilla.org/")),
+                        platforms = listOf(Platform.WINDOWS, Platform.MAC, Platform.IPHONE),
+                        missing = "Nothing you would notice.",
                     )
                 ),
             steps = listOf("Install it.", "Make it your default browser."),

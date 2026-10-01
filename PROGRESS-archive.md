@@ -6,6 +6,17 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-10-01 · Each alternative carries where else it runs and what it does not do.** The user
+  asked whether the alternatives are mobile only and whether they do everything the Google app
+  does. `Alternative` gained `platforms` (required in the data file: an empty list is the claim
+  "only on Android") and an optional `missing`; the card shows "What it does not do:" and "Only
+  on Android." or "Also on: ...". The gaps rest on the projects' own pages (Tuta has no IMAP;
+  Proton Mail's Bridge, and its computer app after a 14-day trial, need a paid plan; Standard
+  Notes is plain text on the free plan; Ente's free plan is 10 GB) or on manifests (HeliBoard and
+  FlorisBoard request no microphone, nor does Offline Translator 0.8.5 on the Oppo). Left out on
+  purpose: Proton Drive on Linux (a command-line tool only), Thunderbird on iPhone (in testing),
+  and any gap nobody could source.
+
 - **2026-10-01 · The last scan is kept on the phone, and the app reopens on it.** The user found
   that leaving the app lost the results: the scan lived only in the ViewModel, so Android stopping
   the app in the background (ColorOS does it quickly) or Back from the results meant a new scan,
@@ -602,6 +613,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Scan report for checks on a phone**: debug builds write the whole result to private files, read with `run-as` in seconds, not ten minutes; none in release (2026-09-30).
 - **ML Kit and Mobile Vision known to the verdict**: on the Motorola 3 apps left "cannot tell" (now 2), no unknown ML Kit parts left, both themes (2026-09-30).
 - **Apps that rely on the Play Store alone**: listed with their verdict and on the checklist at 1 point; the Motorola's one, 133 apps in the section, 407 points, both themes (2026-09-30).
 - **Today's scan changes on the Motorola**: all 542 packages given, so nothing left out; 406 points over 165 items unchanged; verdicts 13, 100, 14 no sign, 5 cannot tell (2026-09-30).

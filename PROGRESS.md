@@ -40,6 +40,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Platforms and gaps on every alternative**: 36 alternatives, 20 with a "what it does not do" line; seen on the Gboard and Chrome cards on the Oppo (2026-10-01).
 - **Cards from the user's list**: FUTO Keyboard for Gboard, Lens a swap, Clock, Messages and Wellbeing warnings checked against UAD-NG, the Verifier "leave it"; no app left without advice (2026-10-01).
 - **The last scan survives closing the app**: reopens on its results with their date; the Oppo after a force-stop, both themes (2026-10-01).
 - **Background parts and apps the phone won't disable**: 17 of the Oppo's 29 Google apps in a closed section, a box for greyed-out Disable; both themes (2026-10-01).
@@ -51,9 +52,10 @@ _Nothing yet._
 - **Steps for the seven new swaps**: walked, accepted, shipped; RustDesk's tracking noted, Docs and Sheets about 15 minutes; the Motorola at 395, the Oppo at 140, both themes (2026-09-30).
 - **Advice for 33 more Google apps**: 7 swaps, 18 to disable, 8 to leave; the Oppo at 144 points, the Motorola at 395, both themes (2026-09-30).
 - **Play services open ends**: GmsCore a replacement by its push permission; Cronet, account tokens and clearcut known; the Motorola at 403 points, nothing "cannot tell", both themes (2026-09-30).
-- **Scan report for checks on a phone**: debug builds write the whole result to private files, read with `run-as` in seconds, not ten minutes; none in release (2026-09-30).
 
 ## 📝 Notes & Decisions
+
+- **2026-10-01 · Every alternative says where else it runs (empty: Android only) and, where it stood out, what the Google app does that it does not**, each checked against the project's own pages or the app's manifest; the user asked for both.
 
 - **2026-10-01 · The last scan's apps are kept in the app's private files and the app reopens on them**, sorted and scored again, with the scan's date on the score card; amends "nothing has to survive the app closing" (2026-09-30).
 
@@ -76,8 +78,6 @@ _Nothing yet._
 - **2026-09-30 · ML Kit barcode scanning with the model inside the app needs nothing; with the model from Play services, or through Mobile Vision, a part may not work.** Checked against the libraries on Google's Maven: the bundled library always brings the downloading one, so only the bundled package decides.
 
 - **2026-09-30 · An app that uses the Play Store without Play services (a licence check, Play Integrity, purchases) is listed with its verdict and weighs 1 point, "relies on the Play Store"**, the same as an app with Play services alone; amends the scoring decision (archive, 2026-09-30). Other uses without Play services list nothing.
-
-- **2026-09-30 · The app set ID is a use of its own that the app does not need to work**, like ads and measurement, so it moves no verdict towards "may not work"; it has its own sentence rather than being called ads.
 
 ## 🧹 How to update this board
 

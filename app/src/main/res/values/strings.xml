@@ -171,6 +171,14 @@
     <string name="card_link_fdroid">%1$s on F-Droid</string>
     <string name="card_link_site">%1$s: project site</string>
     <string name="card_link_failed">No app on this phone can open this link. Type the address into a browser.</string>
+    <string name="card_alternative_missing">What it does not do: %1$s</string>
+    <string name="card_platforms_android_only">Only on Android.</string>
+    <string name="card_platforms_also">Also on: %1$s.</string>
+    <string name="platform_windows">Windows</string>
+    <string name="platform_mac">Mac</string>
+    <string name="platform_linux">Linux</string>
+    <string name="platform_iphone">iPhone</string>
+    <string name="platform_web">the web</string>
     <string name="card_links_note">A link opens in your browser. Unhook itself cannot use the internet.</string>
     <string name="card_section_steps">Moving over</string>
     <string name="card_effort">Takes %1$s.</string>

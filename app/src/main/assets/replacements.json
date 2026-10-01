@@ -4,6 +4,7 @@
   "_holdsData": "Set on a SWAP whose Google app keeps your data (mail, photos, places, history) in your Google account, as its why says. Only those weigh 6 points; any other Google app weighs 3.",
   "_effort": "One of FIVE_MINUTES, FIFTEEN_MINUTES, ONE_HOUR, HALF_A_DAY: bands, not measurements. The effort is for moving what the Google app holds (bookmarks, mail, photos), not only for installing another app.",
   "_steps": "An empty 'steps' on a SWAP means the steps have not been walked through on a phone with that app yet. ReplacementsTest names those entries.",
+  "_platforms": "Each alternative lists where else it runs (empty: Android only), and 'missing' says what the Google app does that it does not, when that stood out. Checked 2026-10-01 against each project's own pages and, for permissions, the app's manifest.",
   "_links": "https only, kind FDROID (the app's page on f-droid.org) or SITE (the project's own site). ReplacementsTest holds the list of hosts.",
   "_reviewed": "Each entry carries the date a person last checked it. Entries older than a year are due for another look.",
   "replacements": [
@@ -20,12 +21,14 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/org.mozilla.fennec_fdroid/" },
             { "kind": "SITE", "url": "https://www.mozilla.org/firefox/browsers/mobile/android/" }
-          ]
+          ],
+          "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE"]
         },
         {
           "name": "Brave",
           "note": "Built on Chromium, the open source base of Chrome, and blocks ads and trackers without setup. Not on F-Droid.",
-          "links": [{ "kind": "SITE", "url": "https://brave.com/" }]
+          "links": [{ "kind": "SITE", "url": "https://brave.com/" }],
+          "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE"]
         }
       ],
       "steps": [
@@ -35,7 +38,7 @@
         "Passwords: in Chrome's settings, open Google Password Manager, then its own Settings, and export your passwords. Import the file into a password manager you trust, then delete the file: it is not encrypted."
       ],
       "whenDisabled": "Links open in your new browser. On Android 8 and 9, Chrome also draws web pages inside other apps; when it is disabled, Android System WebView takes that over.",
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.inputmethod.latin",
@@ -49,7 +52,9 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/helium314.keyboard/" },
             { "kind": "SITE", "url": "https://github.com/Helium314/HeliBoard" }
-          ]
+          ],
+          "platforms": [],
+          "missing": "No voice typing of its own."
         },
         {
           "name": "FlorisBoard",
@@ -57,12 +62,16 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/dev.patrickgold.florisboard/" },
             { "kind": "SITE", "url": "https://florisboard.org/" }
-          ]
+          ],
+          "platforms": [],
+          "missing": "No voice typing of its own."
         },
         {
           "name": "FUTO Keyboard",
           "note": "From FUTO. Swipe typing and voice typing, both on the phone, and it asks for no internet permission. Its code is published under FUTO's own licence, which is not an open-source one. Not on F-Droid; get it from its site or the Play Store.",
-          "links": [{ "kind": "SITE", "url": "https://keyboard.futo.tech/" }]
+          "links": [{ "kind": "SITE", "url": "https://keyboard.futo.tech/" }],
+          "platforms": [],
+          "missing": "Some languages and features are still missing, as FUTO says itself."
         }
       ],
       "steps": [
@@ -88,7 +97,9 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/org.schabi.newpipe/" },
             { "kind": "SITE", "url": "https://newpipe.net/" }
-          ]
+          ],
+          "platforms": [],
+          "missing": "No signing in, so no comments, likes or uploads of your own."
         },
         {
           "name": "LibreTube",
@@ -96,7 +107,9 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/com.github.libretube/" },
             { "kind": "SITE", "url": "https://libretube.dev/" }
-          ]
+          ],
+          "platforms": [],
+          "missing": "No signing in to YouTube, so no comments, likes or uploads of your own."
         }
       ],
       "steps": [
@@ -106,7 +119,7 @@
         "Playlists and watch history do not come along."
       ],
       "whenDisabled": "YouTube links open in NewPipe if you allow it, or in your browser.",
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.apps.messaging",
@@ -120,7 +133,9 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.messages/" },
             { "kind": "SITE", "url": "https://www.fossify.org/" }
-          ]
+          ],
+          "platforms": [],
+          "missing": "No RCS chats: text messages and MMS only."
         }
       ],
       "steps": [
@@ -145,7 +160,9 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.phone/" },
             { "kind": "SITE", "url": "https://www.fossify.org/" }
-          ]
+          ],
+          "platforms": [],
+          "missing": "No caller ID for unknown numbers."
         }
       ],
       "steps": [
@@ -154,7 +171,7 @@
         "Call yourself from another phone, and make one call out, before you disable Google's Phone app."
       ],
       "whenDisabled": "Google's caller ID and spam screening stop.",
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.apps.maps",
@@ -169,7 +186,9 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/app.organicmaps/" },
             { "kind": "SITE", "url": "https://organicmaps.app/" }
-          ]
+          ],
+          "platforms": ["IPHONE"],
+          "missing": "No live traffic, and no reviews or photos of places."
         },
         {
           "name": "OsmAnd",
@@ -177,7 +196,9 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/net.osmand.plus/" },
             { "kind": "SITE", "url": "https://osmand.net/" }
-          ]
+          ],
+          "platforms": ["IPHONE"],
+          "missing": "No live traffic, and no reviews or photos of places."
         }
       ],
       "steps": [
@@ -187,7 +208,7 @@
         "Check that your places arrived before you rely on them."
       ],
       "whenDisabled": "Address links open in your new maps app once you choose it.",
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.contacts",
@@ -202,7 +223,8 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.contacts/" },
             { "kind": "SITE", "url": "https://www.fossify.org/" }
-          ]
+          ],
+          "platforms": []
         }
       ],
       "steps": [
@@ -212,7 +234,7 @@
         "Check that the count matches.",
         "Then switch Contacts off in the sync options of your Google account. The copies that lived in the account disappear from the phone; the imported ones stay."
       ],
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.apps.authenticator2",
@@ -227,7 +249,9 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/com.beemdevelopment.aegis/" },
             { "kind": "SITE", "url": "https://getaegis.app/" }
-          ]
+          ],
+          "platforms": [],
+          "missing": "No copy of your codes in a cloud account: its backups go to a folder you choose."
         }
       ],
       "steps": [
@@ -238,7 +262,7 @@
         "Make a backup of the Aegis vault and keep a copy off the phone."
       ],
       "whenDisabled": "Any account you did not move is locked out. Check every account first.",
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.gm",
@@ -250,7 +274,9 @@
         {
           "name": "Proton Mail",
           "note": "Encrypted mail from Switzerland, with a free plan. Its Easy Switch tool copies mail, contacts and calendars from Google. The Android app is not on F-Droid.",
-          "links": [{ "kind": "SITE", "url": "https://proton.me/mail" }]
+          "links": [{ "kind": "SITE", "url": "https://proton.me/mail" }],
+          "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE", "WEB"],
+          "missing": "Other mail apps reach it only through Proton Mail Bridge, on a paid plan. The computer app is free for 14 days, then needs a paid plan too."
         },
         {
           "name": "Tuta",
@@ -258,7 +284,9 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/de.tutao.tutanota/" },
             { "kind": "SITE", "url": "https://tuta.com/" }
-          ]
+          ],
+          "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE", "WEB"],
+          "missing": "No other mail app can reach it: only Tuta's own apps."
         },
         {
           "name": "Thunderbird",
@@ -266,7 +294,8 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/net.thunderbird.android/" },
             { "kind": "SITE", "url": "https://www.thunderbird.net/mobile/" }
-          ]
+          ],
+          "platforms": ["WINDOWS", "MAC", "LINUX"]
         }
       ],
       "steps": [
@@ -278,7 +307,7 @@
         "When mail to the old address has dried up, disable the Gmail app."
       ],
       "whenDisabled": "Mail still arrives in the Google account; you no longer see it on the phone. Keep the forwarding on.",
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.calendar",
@@ -293,7 +322,8 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.calendar/" },
             { "kind": "SITE", "url": "https://www.fossify.org/" }
-          ]
+          ],
+          "platforms": []
         },
         {
           "name": "Etar",
@@ -301,7 +331,8 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/ws.xsoh.etar/" },
             { "kind": "SITE", "url": "https://github.com/Etar-Group/Etar-Calendar" }
-          ]
+          ],
+          "platforms": []
         }
       ],
       "steps": [
@@ -312,7 +343,7 @@
         "Then switch Calendar off in the sync options of your Google account, in Settings."
       ],
       "whenDisabled": "Events stay in your Google account until you delete them there.",
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.keep",
@@ -327,7 +358,9 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/com.standardnotes/" },
             { "kind": "SITE", "url": "https://standardnotes.com/" }
-          ]
+          ],
+          "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE", "WEB"],
+          "missing": "On the free plan, notes are plain text: checklists, formatting and pictures take a paid plan."
         },
         {
           "name": "Joplin",
@@ -335,7 +368,8 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/net.cozic.joplin/" },
             { "kind": "SITE", "url": "https://joplinapp.org/" }
-          ]
+          ],
+          "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE"]
         }
       ],
       "steps": [
@@ -346,7 +380,7 @@
         "Check that your notes and lists arrived before you delete anything in Keep."
       ],
       "whenDisabled": "Notes stay in your Google account until you delete them there.",
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.apps.photos",
@@ -361,7 +395,9 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/io.ente.photos.fdroid/" },
             { "kind": "SITE", "url": "https://ente.io/" }
-          ]
+          ],
+          "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE", "WEB"],
+          "missing": "The free plan holds 10 GB, where a Google account has 15 GB."
         },
         {
           "name": "Immich",
@@ -369,7 +405,8 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/app.alextran.immich/" },
             { "kind": "SITE", "url": "https://immich.app/" }
-          ]
+          ],
+          "platforms": ["IPHONE", "WEB"]
         }
       ],
       "steps": [
@@ -380,7 +417,7 @@
         "In Google Photos, tap your profile picture, then Photos settings, then Backup, and turn it off. Your pictures stay in the Google account until you delete them there; do that only when you trust the copy."
       ],
       "whenDisabled": "New pictures are no longer uploaded to Google.",
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.apps.docs",
@@ -395,12 +432,14 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/com.nextcloud.client/" },
             { "kind": "SITE", "url": "https://nextcloud.com/" }
-          ]
+          ],
+          "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE", "WEB"]
         },
         {
           "name": "Proton Drive",
           "note": "Encrypted storage from Proton, with a free plan. Not on F-Droid.",
-          "links": [{ "kind": "SITE", "url": "https://proton.me/drive" }]
+          "links": [{ "kind": "SITE", "url": "https://proton.me/drive" }],
+          "platforms": ["WINDOWS", "MAC", "IPHONE", "WEB"]
         }
       ],
       "steps": [
@@ -411,7 +450,7 @@
         "Delete from Drive only when the copy is complete."
       ],
       "whenDisabled": "Files stay in your Google account until you delete them there.",
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.android.vending",
@@ -422,7 +461,9 @@
         {
           "name": "F-Droid",
           "note": "A catalogue of free and open source apps. You install it from its own site.",
-          "links": [{ "kind": "SITE", "url": "https://f-droid.org/" }]
+          "links": [{ "kind": "SITE", "url": "https://f-droid.org/" }],
+          "platforms": [],
+          "missing": "Only free and open source apps: most companies' apps are not in it."
         },
         {
           "name": "Aurora Store",
@@ -430,7 +471,9 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/com.aurora.store/" },
             { "kind": "SITE", "url": "https://auroraoss.com/" }
-          ]
+          ],
+          "platforms": [],
+          "missing": "Cannot buy apps."
         }
       ],
       "steps": [
@@ -439,7 +482,7 @@
         "Look up each app you rely on in one of the two before you disable the Play Store."
       ],
       "whenDisabled": "Apps no longer update through Google Play, and purchases through Google Play stop working.",
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.calculator",
@@ -450,11 +493,12 @@
         {
           "name": "Fossify Calculator",
           "note": "Works entirely offline and asks for no internet access.",
-          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.math/" }]
+          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.math/" }],
+          "platforms": []
         }
       ],
       "steps": ["Install Fossify Calculator. There is nothing to move over: past calculations stay behind."],
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.deskclock",
@@ -465,7 +509,8 @@
         {
           "name": "Fossify Clock",
           "note": "Alarms, timers, a stopwatch and world clocks. Asks for no internet access.",
-          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.clock/" }]
+          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.clock/" }],
+          "platforms": []
         }
       ],
       "steps": [
@@ -484,19 +529,22 @@
         {
           "name": "Fossify File Manager",
           "note": "Asks for no internet access, and can lock hidden files.",
-          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.filemanager/" }]
+          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.filemanager/" }],
+          "platforms": [],
+          "missing": "Cannot send files to nearby phones, as Files by Google does with Quick Share."
         },
         {
           "name": "Material Files",
           "note": "Open source, and can also reach files on FTP, SFTP, SMB and WebDAV servers.",
-          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/me.zhanghai.android.files/" }]
+          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/me.zhanghai.android.files/" }],
+          "platforms": []
         }
       ],
       "steps": [
         "If you keep files in Files by Google's Safe folder, move them out first: uninstalling Files by Google deletes what is in it. Open Safe folder, enter your PIN, press and hold the files, then tap \"More options\" and \"Move out of safe folder\". Stay in Safe folder until it finishes.",
         "Install Fossify File Manager. When it asks, allow it access to all files: a file manager needs that to show them."
       ],
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.apps.translate",
@@ -507,7 +555,9 @@
         {
           "name": "Offline Translator",
           "note": "Translates text, pictures and PDF or ODT documents on the phone, in 61 languages. Once a language is downloaded, it needs no internet.",
-          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/dev.davidv.translator/" }]
+          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/dev.davidv.translator/" }],
+          "platforms": [],
+          "missing": "It cannot listen: no speaking to it, and no conversation mode."
         }
       ],
       "steps": [
@@ -515,7 +565,7 @@
         "Install Offline Translator.",
         "Download each language you use while on Wi-Fi: a language takes about 45 to 80 MB. After that, translating works without internet."
       ],
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.apps.docs.editors.docs",
@@ -527,7 +577,9 @@
         {
           "name": "Collabora Office",
           "note": "Built on LibreOffice. Opens and edits Word, Excel and PowerPoint files as well as ODF, and works without an account. It is in Collabora's own F-Droid repository, not F-Droid's main one.",
-          "links": [{ "kind": "SITE", "url": "https://www.collaboraoffice.com/" }]
+          "links": [{ "kind": "SITE", "url": "https://www.collaboraoffice.com/" }],
+          "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE"],
+          "missing": "No editing together with others at the same time, as in Google Docs and Sheets."
         }
       ],
       "steps": [
@@ -536,7 +588,7 @@
         "Install Collabora Office from it, not Collabora Office Snapshot. The first time, Android asks whether F-Droid may install apps: tap Settings and allow it.",
         "Open a few of your files with the folder icon to check them."
       ],
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.apps.docs.editors.sheets",
@@ -548,7 +600,9 @@
         {
           "name": "Collabora Office",
           "note": "Built on LibreOffice. Opens and edits Word, Excel and PowerPoint files as well as ODF, and works without an account. It is in Collabora's own F-Droid repository, not F-Droid's main one.",
-          "links": [{ "kind": "SITE", "url": "https://www.collaboraoffice.com/" }]
+          "links": [{ "kind": "SITE", "url": "https://www.collaboraoffice.com/" }],
+          "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE"],
+          "missing": "No editing together with others at the same time, as in Google Docs and Sheets."
         }
       ],
       "steps": [
@@ -557,7 +611,7 @@
         "Install Collabora Office from it, not Collabora Office Snapshot. The first time, Android asks whether F-Droid may install apps: tap Settings and allow it.",
         "Open a few of your files with the folder icon to check them."
       ],
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.chromeremotedesktop",
@@ -571,7 +625,8 @@
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/com.carriez.flutter_hbb/" },
             { "kind": "SITE", "url": "https://rustdesk.com/" }
-          ]
+          ],
+          "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE"]
         }
       ],
       "steps": [
@@ -580,7 +635,7 @@
         "Enter the ID that RustDesk shows on the computer under Remote ID, tap the arrow, and enter the password it shows.",
         "To use a server of your own, enter it under Settings, ID/Relay server, on the phone and on each computer."
       ],
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.googlequicksearchbox",
@@ -705,12 +760,14 @@
         {
           "name": "Binary Eye",
           "note": "Reads QR codes and barcodes, and makes them. No ads.",
-          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/de.markusfisch.android.binaryeye/" }]
+          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/de.markusfisch.android.binaryeye/" }],
+          "platforms": []
         },
         {
           "name": "MakeACopy",
           "note": "Scans documents and recognises their text on the phone, into a searchable PDF. Not a quick way to copy one line. Needs Android 10 or later.",
-          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/de.schliweb.makeacopy/" }]
+          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/de.schliweb.makeacopy/" }],
+          "platforms": []
         }
       ],
       "whenDisabled": "You lose Google Lens: searching with the camera.",

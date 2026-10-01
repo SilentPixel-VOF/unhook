@@ -71,7 +71,27 @@ data class Alternative(
     /** One or two sentences: what it is, and what it does not do. */
     val note: String,
     val links: List<Link>,
+    /**
+     * Where else it runs besides Android; empty for Android only. Required in the data file
+     * (ReplacementsTest), so "only on Android" is a claim someone checked, not a field left out.
+     */
+    val platforms: List<Platform>? = null,
+    /**
+     * What the Google app does that this one does not, when that is worth knowing before the swap;
+     * null when nothing stood out. A published claim like the rest, with its footing.
+     */
+    val missing: String? = null,
 )
+
+/** Somewhere an alternative runs besides Android, in the order the card lists them. */
+@Serializable
+enum class Platform {
+    WINDOWS,
+    MAC,
+    LINUX,
+    IPHONE,
+    WEB,
+}
 
 /** Where to get an alternative. Always `https`; the card opens it in the phone's browser. */
 @Serializable data class Link(val kind: LinkKind, val url: String)
