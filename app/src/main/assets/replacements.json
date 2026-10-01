@@ -759,7 +759,7 @@
       "alternatives": [
         {
           "name": "Binary Eye",
-          "note": "Reads QR codes and barcodes, and makes them. No ads.",
+          "note": "Reads QR codes and barcodes, and makes them. No ads. Asks for internet access only to forward scans to an address you set, which is off until you turn it on.",
           "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/de.markusfisch.android.binaryeye/" }],
           "platforms": []
         },
@@ -770,8 +770,15 @@
           "platforms": []
         }
       ],
+      "steps": [
+        "Install Binary Eye for QR codes and barcodes, MakeACopy for text on paper, or both.",
+        "Binary Eye reads a code through the camera, or from a picture with \"Pick image file\" in its menu. If a picture says \"No barcode found\", zoom out until the whole code sits inside the frame.",
+        "Binary Eye asks for internet access, but uses it only to send your scans to an address you set under \"Forward scans\" in its settings, which is off until you turn it on.",
+        "In MakeACopy, scan a page or load a photo of one, adjust the corners, and save it as a PDF. Open the PDF and check that you can search for a word in it.",
+        "Then disable Lens."
+      ],
       "whenDisabled": "You lose Google Lens: searching with the camera.",
-      "reviewed": "2026-10-01"
+      "reviewed": "2026-10-02"
     },
     {
       "packageName": "com.google.android.apps.youtube.creator",

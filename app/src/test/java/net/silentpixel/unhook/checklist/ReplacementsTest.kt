@@ -136,7 +136,7 @@ class ReplacementsTest {
         // Steps wait in a draft until someone has done them on a phone with the app installed and
         // the text is accepted. An entry without steps is named here, so it is left out on purpose.
         assertEquals(
-            setOf("com.google.ar.lens"),
+            emptySet<String>(),
             bad { it.verdict == Verdict.SWAP && it.steps.isEmpty() }.toSet(),
         )
     }
