@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -365,15 +366,21 @@ internal fun FoldHeading(text: String, open: Boolean, onToggle: () -> Unit) {
     }
 }
 
-/** One finding, in a card of its own so where one app ends and the next begins is clear. */
+/**
+ * One finding, in a card of its own so where one app ends and the next begins is clear. Its text
+ * can be selected and copied, as on an app's card: these rows open nothing, so a long press is free
+ * for it.
+ */
 @Composable
 internal fun FindingCard(content: @Composable () -> Unit) {
     OutlinedCard(modifier = Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            content()
+        SelectionContainer {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                content()
+            }
         }
     }
 }

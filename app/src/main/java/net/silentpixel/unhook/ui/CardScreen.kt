@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -97,7 +98,9 @@ internal fun CardScreen(card: Card, onBack: () -> Unit, modifier: Modifier = Mod
             )
         },
     ) { innerPadding ->
-        CardBody(card, Modifier.padding(innerPadding))
+        // Selectable, so a package name, a class, a digest or an address can be copied to check
+        // it elsewhere; Compose text is not selectable unless it sits in a SelectionContainer.
+        SelectionContainer { CardBody(card, Modifier.padding(innerPadding)) }
     }
 }
 
