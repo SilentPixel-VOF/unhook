@@ -6,6 +6,22 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-10-01 · Google apps without a drawer icon are "Background Google parts", and the user can
+  mark an app this phone will not let them disable.** The user asked whether system apps should be
+  separated; not by "preinstalled", since nearly every Google app is (Gboard, Chrome, Maps
+  included) and Disable worked for all 25 on the Motorola. What a user cannot act on is a part
+  they never open, or an app Settings will not disable. The first is checkable:
+  `InstalledApp.hasLauncherIcon`, from one launcher query, matched `cmd package query-activities`
+  on the Oppo. A Google app without one moves to a closed section, except core services and
+  default apps (a keyboard has no drawer icon on many phones); on the Oppo the list goes from 29
+  to 12 with 17 parts. The second is not checkable (Android does not say whether Disable is
+  greyed out), so a card whose way out is Disable has a box, ticked by hand like the account step
+  and kept in preferences (`PreferencesCannotDisableStore`); a ticked app moves to "Can't change
+  on this phone" and the score card says how many points those apps hold. Every app keeps its
+  points; the score and the export are unchanged. `checklist/Groups.kt` (`GroupsTest`) and
+  `ScanViewModelTest`, sabotage-checked; checked on the Oppo in both themes (tick, restart,
+  untick).
+
 - **2026-10-01 · The checklist has a search field and five filters (All, Swap, Disable, Trackers,
   Needs Google Play).** Asked for by the user after the Evidence tab went, and it brings back what
   that tab's sections gave: every app with trackers, or every app that needs Google Play, at once.
@@ -568,6 +584,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Today's scan changes on the Motorola**: all 542 packages given, so nothing left out; 406 points over 165 items unchanged; verdicts 13, 100, 14 no sign, 5 cannot tell (2026-09-30).
 - **App set ID known to the verdict**: a use the app does not need; Lock Screen Magazine now "no sign", two more apps show it; both themes on the Oppo (2026-09-30).
 - **Renamed Play services code said once**, in its own sentence, and a part with its `internal` package counted as one; on the Oppo only those lines changed, both themes (2026-09-30).
 - **Apps a phone leaves out of its list**: found by app ID and named on the screen and in the export; the Oppo's two, 306 apps, 148 points, both themes (2026-09-30).
