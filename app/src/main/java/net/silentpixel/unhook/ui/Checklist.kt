@@ -197,19 +197,32 @@ internal fun LazyListScope.checklist(
     }
 
     // Google apps that are disabled count for nothing and are on no list above; shown so it is
-    // clear they were seen, with what shows they are Google's.
-    val disabled = result.googleApps.filterNot { it.app.isEnabled }
-    fold(
-        Fold.DISABLED,
-        R.string.section_disabled,
-        disabled,
-        { it.app.packageName },
-        unfolded,
-        toggle,
-        intro = R.string.disabled_intro,
-    ) {
-        AppHeader(it.app)
-        GoogleAppEvidence(it.app, it.certificate, withFacts = false)
+    // clear they were seen, and each opens its card, whose alternatives still apply.
+    val disabled = footprint.disabled
+    if (disabled.isNotEmpty()) {
+        val open = unfolded and Fold.DISABLED.bit != 0
+        item(key = "fold:" + Fold.DISABLED.name) {
+            FoldHeading(
+                stringResource(
+                    R.string.section_with_count,
+                    stringResource(R.string.section_disabled),
+                    disabled.size,
+                ),
+                open,
+                onToggle = { toggle(Fold.DISABLED) },
+            )
+        }
+        if (open) {
+            item {
+                Text(
+                    stringResource(R.string.disabled_intro),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            items(disabled, key = { Fold.DISABLED.name + ":" + it.app.packageName }) { item ->
+                DisabledRow(item, onOpen = { onOpenCard(item.app.packageName) })
+            }
+        }
     }
     fold(
         Fold.REPLACEMENTS,
@@ -243,9 +256,7 @@ private fun LazyListScope.searchResults(
     val byNameOnly = search.filter == ChecklistFilter.ALL
     val disabled =
         if (byNameOnly) {
-            state.result.googleApps.filter {
-                !it.app.isEnabled && search.matchesName(it.app.label, it.app.packageName)
-            }
+            state.footprint.disabled.filter { search.matchesName(it.app.label, it.app.packageName) }
         } else {
             emptyList()
         }
@@ -313,13 +324,8 @@ private fun LazyListScope.searchResults(
     }
     if (disabled.isNotEmpty()) {
         heading(R.string.section_disabled, disabled.size)
-        items(disabled, key = { "x:" + it.app.packageName }) {
-            FindingCard {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    AppHeader(it.app)
-                    GoogleAppEvidence(it.app, it.certificate, withFacts = false)
-                }
-            }
+        items(disabled, key = { "x:" + it.app.packageName }) { item ->
+            DisabledRow(item, onOpen = { onOpenCard(item.app.packageName) })
         }
     }
     if (replacements.isNotEmpty()) {
@@ -738,22 +744,47 @@ private fun SwapRow(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Text(
-                stringResource(
-                    when (replacement?.verdict) {
-                        null -> R.string.row_open_details
-                        Verdict.SWAP -> R.string.row_open_swap
-                        Verdict.DISABLE -> R.string.row_open_lose
-                        Verdict.LEAVE,
-                        Verdict.LAST -> R.string.row_open_why
-                    }
-                ),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(top = 4.dp),
-            )
+            OpenLine(replacement?.verdict)
         }
     }
+}
+
+/**
+ * A disabled Google app: no points and nothing to do, so no badge, but its alternatives and a tap
+ * to its card, where they are in full.
+ */
+@Composable
+private fun DisabledRow(item: ChecklistItem, onOpen: () -> Unit) {
+    OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            AppHeader(item.app)
+            // Only the swap: "Disable it" or "Do this last" no longer applies to it.
+            if (item.replacement?.verdict == Verdict.SWAP) AdviceLine(item)
+            OpenLine(item.replacement?.verdict)
+        }
+    }
+}
+
+/** The last line of a row, saying in words what a tap opens. */
+@Composable
+private fun OpenLine(verdict: Verdict?) {
+    Text(
+        stringResource(
+            when (verdict) {
+                null -> R.string.row_open_details
+                Verdict.SWAP -> R.string.row_open_swap
+                Verdict.DISABLE -> R.string.row_open_lose
+                Verdict.LEAVE,
+                Verdict.LAST -> R.string.row_open_why
+            }
+        ),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(top = 4.dp),
+    )
 }
 
 /** What to do with a Google app, in one line: the swap and its effort, or disable, or leave. */

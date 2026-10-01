@@ -111,13 +111,32 @@ class CardTest {
     }
 
     @Test
-    fun `there is no card for an app the scan did not list as open`() {
-        val chrome = google("com.android.chrome", system = true)
+    fun `there is no card for an app the scan did not find`() {
+        assertNull(card("org.example.absent", google("com.android.chrome", system = true)))
+    }
 
-        assertNull(card("org.example.absent", chrome))
-        // Disabled: it is not an open item, so a card saved from an earlier scan does not reopen.
+    @Test
+    fun `a disabled Google app has a card with its alternatives and no way out`() {
+        val chrome = "com.android.chrome"
+        val card = card(chrome, google(chrome, system = true, enabled = false))
+
+        assertEquals(Verdict.SWAP, card?.item?.replacement?.verdict)
+        assertEquals(0, card?.item?.points)
+        assertEquals(certificate, card?.certificate)
+        // It is disabled already, so nothing tells the user to disable or uninstall it.
+        assertNull(card?.wayOut)
+    }
+
+    @Test
+    fun `a disabled app with only trackers has no card, as it is on no list`() {
+        val name = "org.example.weather"
+        val match = TrackerMatch(adMob, "com.google.android.gms.ads.AdView")
+
         assertNull(
-            card("com.android.chrome", google("com.android.chrome", system = true, enabled = false))
+            card(
+                name,
+                trackerApps = listOf(TrackerFinding(app(name, enabled = false), listOf(match))),
+            )
         )
     }
 

@@ -46,16 +46,9 @@ internal fun Finding(sentence: String, proofs: List<String> = emptyList()) {
     }
 }
 
-/**
- * What shows that an app is Google's, and the plain facts about it; without the facts under a
- * header that already says them.
- */
+/** What shows that an app is Google's, and the plain facts about it. */
 @Composable
-internal fun GoogleAppEvidence(
-    app: InstalledApp,
-    certificate: GoogleCertificate,
-    withFacts: Boolean = true,
-) {
+internal fun GoogleAppEvidence(app: InstalledApp, certificate: GoogleCertificate) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Finding(
             stringResource(R.string.evidence_google_certificate),
@@ -64,7 +57,7 @@ internal fun GoogleAppEvidence(
         for (role in app.defaultRoles.sorted()) {
             Finding(stringResource(R.string.evidence_default_role, stringResource(roleText(role))))
         }
-        if (withFacts) AppFacts(app)
+        AppFacts(app)
     }
 }
 

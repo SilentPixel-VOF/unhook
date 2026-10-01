@@ -127,6 +127,9 @@ private fun CardBody(
     val context = LocalContext.current
     val app = card.item.app
     val replacement = card.item.replacement
+    // A disabled Google app: the advice still stands (its data may still be in the account), but
+    // there is no way out left to take.
+    val disabled = !app.isEnabled
     var settingsFailed by rememberSaveable { mutableStateOf(false) }
     // The address of the link that nothing on the phone could open, so the note sits under it.
     var failedLink by rememberSaveable { mutableStateOf<String?>(null) }
@@ -146,11 +149,15 @@ private fun CardBody(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                stringResource(
-                    R.string.points_because,
-                    pluralStringResource(R.plurals.points, card.item.points, card.item.points),
-                    reasonText(card.item),
-                ),
+                if (disabled) {
+                    stringResource(R.string.card_disabled_points)
+                } else {
+                    stringResource(
+                        R.string.points_because,
+                        pluralStringResource(R.plurals.points, card.item.points, card.item.points),
+                        reasonText(card.item),
+                    )
+                },
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
@@ -194,7 +201,7 @@ private fun CardBody(
                 SectionHeading(stringResource(R.string.card_section_after))
                 WayOutText(card.wayOut, app.label, cannotDisable, onCannotDisable)
                 replacement.whenDisabled?.let { Body(it) }
-                Body(stringResource(R.string.card_rescan))
+                Rescan(disabled)
             }
             Verdict.DISABLE -> {
                 // The checklist row opens this card with "What you lose", so that comes first.
@@ -202,20 +209,24 @@ private fun CardBody(
                     SectionHeading(stringResource(R.string.card_section_lose))
                     Body(it)
                 }
-                SectionHeading(stringResource(R.string.card_section_disable))
+                if (!disabled) SectionHeading(stringResource(R.string.card_section_disable))
                 WayOutText(card.wayOut, app.label, cannotDisable, onCannotDisable)
-                Body(stringResource(R.string.card_rescan))
+                Rescan(disabled)
             }
             Verdict.LAST -> {
                 SectionHeading(stringResource(R.string.card_section_last))
                 replacement.why?.let { Body(it) }
                 WayOutText(card.wayOut, app.label, cannotDisable, onCannotDisable)
-                Body(stringResource(R.string.card_rescan))
+                Rescan(disabled)
             }
             Verdict.LEAVE -> {
                 SectionHeading(stringResource(R.string.card_section_leave))
                 replacement.why?.let { Body(it) }
-                Body(stringResource(R.string.card_leave_points))
+                Body(
+                    stringResource(
+                        if (disabled) R.string.card_disabled_already else R.string.card_leave_points
+                    )
+                )
             }
         }
 
@@ -254,6 +265,12 @@ private fun CardBody(
 @Composable
 private fun Body(text: String) {
     Text(text, style = MaterialTheme.typography.bodyLarge)
+}
+
+/** What a scan afterwards does; for an app that is disabled already, what enabling it does. */
+@Composable
+private fun Rescan(disabled: Boolean) {
+    Body(stringResource(if (disabled) R.string.card_disabled_already else R.string.card_rescan))
 }
 
 @Composable

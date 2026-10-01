@@ -17,7 +17,8 @@ data class Card(
     val certificate: GoogleCertificate?,
     /**
      * Null when no reviewed entry covers the app, the entry says to leave it in place, or the app
-     * is not Google's: the card then does not tell anyone to disable or uninstall it.
+     * is not Google's or already disabled: the card then does not tell anyone to disable or
+     * uninstall it.
      */
     val wayOut: WayOut?,
     /** What the app uses Google Play services for, when it does. */
@@ -34,18 +35,21 @@ enum class WayOut {
 }
 
 /**
- * The card for [packageName], a Google app on the checklist or another app under it, or null when
- * the last scan has no open item for it.
+ * The card for [packageName], a Google app on the checklist, another app under it or a disabled
+ * Google app, or null when the last scan has no item for it.
  */
 fun cardFor(packageName: String, result: ScanResult, footprint: Footprint): Card? {
     val item =
-        (footprint.swaps + footprint.otherApps).firstOrNull { it.app.packageName == packageName }
-            ?: return null
+        (footprint.swaps + footprint.otherApps + footprint.disabled).firstOrNull {
+            it.app.packageName == packageName
+        } ?: return null
     val certificate =
         result.googleApps.firstOrNull { it.app.packageName == packageName }?.certificate
     val wayOut =
         when {
             certificate == null -> null
+            // Already gone the way the card would point; the alternatives still apply.
+            !item.app.isEnabled -> null
             item.replacement == null || item.replacement.verdict == Verdict.LEAVE -> null
             item.app.isSystem -> WayOut.DISABLE
             else -> WayOut.UNINSTALL

@@ -184,6 +184,8 @@
     <string name="card_disable">It came with the phone, so it can only be disabled. Tap Disable on its page in Settings; you can enable it again there.</string>
     <string name="card_disable_greyed">Some phones grey out Disable for apps like this one. If it is greyed out here, this phone does not allow it: tick the box below, and the checklist moves the app out of the way. It keeps its points, because it is still on the phone.</string>
     <string name="card_rescan">Unhook changes nothing on the phone itself. Scan again afterwards, and the app leaves the checklist.</string>
+    <string name="card_disabled_points">Disabled, so it counts for nothing.</string>
+    <string name="card_disabled_already">It is disabled on this phone already, so there is nothing to remove. If you enable it again, it goes back on the checklist.</string>
     <string name="card_section_no_advice">No advice yet</string>
     <string name="card_no_advice">Unhook has not reviewed this app, so it does not say whether to swap it, disable it or leave it alone. Its page in Settings shows what it is and what it is allowed to do.</string>
     <string name="card_open_settings">Open %1$s in Settings</string>

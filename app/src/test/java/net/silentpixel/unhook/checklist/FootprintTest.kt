@@ -255,6 +255,11 @@ class FootprintTest {
 
         assertEquals(0, footprint.score)
         assertTrue(footprint.swaps.isEmpty())
+        // Listed apart, with its advice, so its card can still show the alternatives.
+        val disabled = footprint.disabled.single()
+        assertEquals("com.google.android.gm", disabled.app.packageName)
+        assertEquals(0, disabled.points)
+        assertEquals(Verdict.SWAP, disabled.replacement?.verdict)
     }
 
     @Test

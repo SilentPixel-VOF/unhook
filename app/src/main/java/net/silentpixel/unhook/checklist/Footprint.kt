@@ -100,6 +100,12 @@ data class Footprint(
      * points first.
      */
     val otherApps: List<ChecklistItem>,
+    /**
+     * Google apps that are disabled, with Unhook's advice for each. They add no points and are not
+     * open items, but their cards still show the alternatives: the data may still be in the
+     * account, and a disabled app is one tap from coming back.
+     */
+    val disabled: List<ChecklistItem> = emptyList(),
 )
 
 /**
@@ -151,10 +157,17 @@ class FootprintScorer(private val replacements: Replacements) {
                         .thenBy { it.app.label.lowercase() }
                 )
 
+        val disabled =
+            result.googleApps
+                .filterNot { it.app.isEnabled }
+                .map { googleApp(it).copy(points = 0) }
+                .sortedBy { it.app.label.lowercase() }
+
         return Footprint(
             score = (swaps + otherApps).sumOf { it.points },
             swaps = swaps,
             otherApps = otherApps,
+            disabled = disabled,
         )
     }
 
