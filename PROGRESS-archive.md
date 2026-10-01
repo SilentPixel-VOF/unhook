@@ -6,6 +6,17 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-10-01 · The checklist has a search field and five filters (All, Swap, Disable, Trackers,
+  Needs Google Play).** Asked for by the user after the Evidence tab went, and it brings back what
+  that tab's sections gave: every app with trackers, or every app that needs Google Play, at once.
+  One filter at a time, as chips that wrap; a name matches ignoring case and accents, a package
+  name only when what is typed has a dot ("goo" found 28 of 29 Google apps by package name on the
+  Oppo before that rule). While a search or filter is on, the score, the account step and the
+  notes step aside and the matches show open under their headings; disabled apps, replacements
+  and done items are matched by name, without a filter. Rules in `checklist/Search.kt`
+  (`SearchTest`, both rules sabotage-checked). Checked on the Oppo in both themes: typing, a
+  filter, no matches, a card and Back with the filter kept.
+
 - **2026-10-01 · Each app's evidence is on its card; the Evidence tab is gone.** Amends the
   three tabs decided the same morning. The user, looking at the app as a user would, asked whether
   the evidence belonged with the app on the checklist rather than on a tab of its own, and chose
@@ -557,6 +568,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **App set ID known to the verdict**: a use the app does not need; Lock Screen Magazine now "no sign", two more apps show it; both themes on the Oppo (2026-09-30).
 - **Renamed Play services code said once**, in its own sentence, and a part with its `internal` package counted as one; on the Oppo only those lines changed, both themes (2026-09-30).
 - **Apps a phone leaves out of its list**: found by app ID and named on the screen and in the export; the Oppo's two, 306 apps, 148 points, both themes (2026-09-30).
 - **Play services verdict per app**: may not work, parts, no sign or cannot tell, each with its permission, manifest entry or class; 132 apps on the Motorola, score unchanged, both themes (2026-09-30).
