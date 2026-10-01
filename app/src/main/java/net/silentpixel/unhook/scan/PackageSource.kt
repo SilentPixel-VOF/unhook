@@ -1,5 +1,6 @@
 package net.silentpixel.unhook.scan
 
+import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Build
@@ -52,6 +53,7 @@ class AndroidPackageSource(
         val listed = packageManager.getInstalledPackages(0).map { it.packageName }
         val modules = androidModules()
         val roles = rolesByPackage(defaultApps.holders())
+        val launchable = launchable()
         val done = AtomicInteger()
 
         // Reading code is about 100 ms an app, spread over all of them (measured on the test phone:
@@ -66,7 +68,7 @@ class AndroidPackageSource(
             val results = packages.map { packageName ->
                 pool.submit<InstalledApp?> {
                     try {
-                        runCatching { describe(packageName, modules, roles) }
+                        runCatching { describe(packageName, modules, roles, launchable) }
                             .map { it?.copy(leftOutOfAppList = packageName in leftOut) }
                             .getOrNull()
                             ?.let { app ->
@@ -109,6 +111,19 @@ class AndroidPackageSource(
             .toSet()
     }
 
+    // The packages with an icon in the app drawer, asked once for all of them. Null when the phone
+    // refuses: then no app is called a background part.
+    private fun launchable(): Set<String>? = runCatching {
+        packageManager
+            .queryIntentActivities(
+                Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),
+                PackageManager.MATCH_ALL,
+            )
+            .map { it.activityInfo.packageName }
+            .toSet()
+    }
+        .getOrNull()
+
     // The base APK and any split APKs: an app's code can be spread over them.
     private fun apkPaths(app: InstalledApp): List<String> {
         val info = packageManager.getApplicationInfo(app.packageName, 0)
@@ -119,6 +134,7 @@ class AndroidPackageSource(
         packageName: String,
         modules: Set<String>,
         roles: Map<String, Set<DefaultRole>>,
+        launchable: Set<String>?,
     ): InstalledApp? {
         val info =
             packageManager.getPackageInfo(
@@ -139,6 +155,7 @@ class AndroidPackageSource(
             signers = signers(packageName),
             playServicesVersion = playServicesVersion(appInfo),
             defaultRoles = roles[packageName].orEmpty(),
+            hasLauncherIcon = launchable?.let { packageName in it },
             requestsInternet = requestsInternet(requestedPermissions, sharedUserId),
             declaredPushService =
                 info.permissions

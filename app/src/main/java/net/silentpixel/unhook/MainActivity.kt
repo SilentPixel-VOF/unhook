@@ -12,6 +12,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import net.silentpixel.unhook.checklist.ProgressTracker
 import net.silentpixel.unhook.checklist.Replacements
 import net.silentpixel.unhook.data.PreferencesAccountReviewStore
+import net.silentpixel.unhook.data.PreferencesCannotDisableStore
 import net.silentpixel.unhook.data.RoomProgressStore
 import net.silentpixel.unhook.data.UnhookDatabase
 import net.silentpixel.unhook.scan.AndroidDefaultApps
@@ -58,6 +59,7 @@ class MainActivity : ComponentActivity() {
                             RoomProgressStore(UnhookDatabase.get(applicationContext).progress())
                         ),
                     accountReviews = PreferencesAccountReviewStore(applicationContext),
+                    cannotDisableStore = PreferencesCannotDisableStore(applicationContext),
                     onDone = { ScanDump.write(applicationContext, it) },
                 )
             }
@@ -68,11 +70,14 @@ class MainActivity : ComponentActivity() {
                 val state by scanViewModel.state.collectAsStateWithLifecycle()
                 val accountsReviewedAt by
                     scanViewModel.accountsReviewedAt.collectAsStateWithLifecycle()
+                val cannotDisable by scanViewModel.cannotDisable.collectAsStateWithLifecycle()
                 ScanScreen(
                     state,
                     accountsReviewedAt,
                     onScan = scanViewModel::scan,
                     onAccountsReviewed = scanViewModel::setAccountsReviewed,
+                    cannotDisable = cannotDisable,
+                    onCannotDisable = scanViewModel::setCannotDisable,
                 )
             }
         }

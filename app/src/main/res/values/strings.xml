@@ -99,6 +99,17 @@
     <string name="disabled_intro">Google apps that are disabled on this phone. They count for nothing; enabling one puts it back on the checklist.</string>
     <string name="replacements_intro">Apps that take the place of Google Play services or the Play Store, such as microG. They are not Google\'s, so they count for nothing.</string>
     <string name="section_about_scan">About this scan</string>
+    <string name="section_background">Background Google parts</string>
+    <string name="background_intro">Google parts with no icon in the app drawer: they run in the background, and most people never open one. They count like the apps above; deal with them once those are done.</string>
+    <string name="section_cannot_change">Can\'t change on this phone</string>
+    <string name="cannot_change_intro">Apps you marked because this phone greys out Disable for them. They still count, because they are still on the phone. If an update lets you disable one, untick it on its card.</string>
+    <string name="checklist_rest_below">Nothing left here: the rest of Google\'s apps are in the sections below.</string>
+    <string name="card_cannot_disable">This phone won\'t let me disable it</string>
+    <string name="row_marked">You marked that this phone won\'t let you disable it.</string>
+    <plurals name="footprint_cannot_change">
+        <item quantity="one">%1$d of these points is in apps this phone won\'t let you disable.</item>
+        <item quantity="other">%1$d of these points are in apps this phone won\'t let you disable.</item>
+    </plurals>
     <string name="search_label">Search apps by name</string>
     <string name="search_clear">Clear the search</string>
     <string name="filter_all">All</string>
@@ -170,7 +181,7 @@
     <string name="card_section_after">When you have switched</string>
     <string name="card_uninstall">Uninstall %1$s from its page in Settings.</string>
     <string name="card_disable">It came with the phone, so it can only be disabled. Tap Disable on its page in Settings; you can enable it again there.</string>
-    <string name="card_disable_greyed">Some phones grey out Disable for apps like this one. If it is greyed out here, this phone does not allow it: the app stays on the checklist with its points, and there is nothing more to do about it.</string>
+    <string name="card_disable_greyed">Some phones grey out Disable for apps like this one. If it is greyed out here, this phone does not allow it: tick the box below, and the checklist moves the app out of the way. It keeps its points, because it is still on the phone.</string>
     <string name="card_rescan">Unhook changes nothing on the phone itself. Scan again afterwards, and the app leaves the checklist.</string>
     <string name="card_section_no_advice">No advice yet</string>
     <string name="card_no_advice">Unhook has not reviewed this app, so it does not say whether to swap it, disable it or leave it alone. Its page in Settings shows what it is and what it is allowed to do.</string>

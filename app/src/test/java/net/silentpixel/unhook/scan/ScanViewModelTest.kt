@@ -8,6 +8,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import net.silentpixel.unhook.checklist.AccountReviewStore
+import net.silentpixel.unhook.checklist.CannotDisableStore
 import net.silentpixel.unhook.checklist.FakeProgressStore
 import net.silentpixel.unhook.checklist.History
 import net.silentpixel.unhook.checklist.ProgressTracker
@@ -62,6 +63,23 @@ class ScanViewModelTest {
         }
     }
 
+    private val marks = FakeCannotDisableStore()
+
+    private class FakeCannotDisableStore : CannotDisableStore {
+        val saved = mutableSetOf<String>()
+        var failing = false
+
+        override suspend fun all(): Set<String> {
+            if (failing) throw IOException("disk full")
+            return saved.toSet()
+        }
+
+        override suspend fun set(packageName: String, cannotDisable: Boolean) {
+            if (failing) throw IOException("disk full")
+            if (cannotDisable) saved += packageName else saved -= packageName
+        }
+    }
+
     private val finished = mutableListOf<ScanState.Done>()
 
     private fun viewModel(source: PackageSource) =
@@ -72,6 +90,7 @@ class ScanViewModelTest {
             loadReplacements = ::loadReplacements,
             progress = ProgressTracker(store) { 100 },
             accountReviews = reviews,
+            cannotDisableStore = marks,
             now = { 250 },
             onDone = { finished += it },
             dispatcher = dispatcher,
@@ -273,5 +292,55 @@ class ScanViewModelTest {
             advanceUntilIdle()
 
             assertEquals(1, loads)
+        }
+
+    @Test
+    fun `marking an app saves it, and clearing the mark removes it`() =
+        runTest(dispatcher) {
+            val vm = viewModel { _, _ -> listOf(gmail) }
+            advanceUntilIdle()
+
+            vm.setCannotDisable("com.google.android.gm", true)
+            advanceUntilIdle()
+            assertEquals(setOf("com.google.android.gm"), vm.cannotDisable.value)
+            assertEquals(setOf("com.google.android.gm"), marks.saved)
+
+            vm.setCannotDisable("com.google.android.gm", false)
+            advanceUntilIdle()
+            assertEquals(emptySet<String>(), vm.cannotDisable.value)
+            assertEquals(emptySet<String>(), marks.saved)
+        }
+
+    @Test
+    fun `marks saved earlier are read back when the screen opens`() =
+        runTest(dispatcher) {
+            marks.saved += "com.google.android.gm"
+            val vm = viewModel { _, _ -> listOf(gmail) }
+            advanceUntilIdle()
+
+            assertEquals(setOf("com.google.android.gm"), vm.cannotDisable.value)
+        }
+
+    @Test
+    fun `a mark that could not be saved is not shown`() =
+        runTest(dispatcher) {
+            val vm = viewModel { _, _ -> listOf(gmail) }
+            advanceUntilIdle()
+            marks.failing = true
+
+            vm.setCannotDisable("com.google.android.gm", true)
+            advanceUntilIdle()
+
+            assertEquals(emptySet<String>(), vm.cannotDisable.value)
+        }
+
+    @Test
+    fun `marks that cannot be read leave every app on the list`() =
+        runTest(dispatcher) {
+            marks.failing = true
+            val vm = viewModel { _, _ -> listOf(gmail) }
+            advanceUntilIdle()
+
+            assertEquals(emptySet<String>(), vm.cannotDisable.value)
         }
 }

@@ -11,13 +11,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -37,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -71,7 +75,14 @@ import net.silentpixel.unhook.ui.theme.UnhookTheme
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun CardScreen(card: Card, onBack: () -> Unit, modifier: Modifier = Modifier) {
+internal fun CardScreen(
+    card: Card,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    /** The user marked this app as one the phone will not let them disable. */
+    cannotDisable: Boolean = false,
+    onCannotDisable: (Boolean) -> Unit = {},
+) {
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -100,12 +111,19 @@ internal fun CardScreen(card: Card, onBack: () -> Unit, modifier: Modifier = Mod
     ) { innerPadding ->
         // Selectable, so a package name, a class, a digest or an address can be copied to check
         // it elsewhere; Compose text is not selectable unless it sits in a SelectionContainer.
-        SelectionContainer { CardBody(card, Modifier.padding(innerPadding)) }
+        SelectionContainer {
+            CardBody(card, Modifier.padding(innerPadding), cannotDisable, onCannotDisable)
+        }
     }
 }
 
 @Composable
-private fun CardBody(card: Card, modifier: Modifier) {
+private fun CardBody(
+    card: Card,
+    modifier: Modifier,
+    cannotDisable: Boolean,
+    onCannotDisable: (Boolean) -> Unit,
+) {
     val context = LocalContext.current
     val app = card.item.app
     val replacement = card.item.replacement
@@ -174,20 +192,20 @@ private fun CardBody(card: Card, modifier: Modifier) {
                 replacement.steps.forEachIndexed { index, step -> Step(index + 1, step) }
 
                 SectionHeading(stringResource(R.string.card_section_after))
-                WayOutText(card.wayOut, app.label)
+                WayOutText(card.wayOut, app.label, cannotDisable, onCannotDisable)
                 replacement.whenDisabled?.let { Body(it) }
                 Body(stringResource(R.string.card_rescan))
             }
             Verdict.DISABLE -> {
                 SectionHeading(stringResource(R.string.card_section_disable))
                 replacement.whenDisabled?.let { Body(it) }
-                WayOutText(card.wayOut, app.label)
+                WayOutText(card.wayOut, app.label, cannotDisable, onCannotDisable)
                 Body(stringResource(R.string.card_rescan))
             }
             Verdict.LAST -> {
                 SectionHeading(stringResource(R.string.card_section_last))
                 replacement.why?.let { Body(it) }
-                WayOutText(card.wayOut, app.label)
+                WayOutText(card.wayOut, app.label, cannotDisable, onCannotDisable)
                 Body(stringResource(R.string.card_rescan))
             }
             Verdict.LEAVE -> {
@@ -235,16 +253,42 @@ private fun Body(text: String) {
 }
 
 @Composable
-private fun WayOutText(wayOut: WayOut?, label: String) {
+private fun WayOutText(
+    wayOut: WayOut?,
+    label: String,
+    cannotDisable: Boolean,
+    onCannotDisable: (Boolean) -> Unit,
+) {
     when (wayOut) {
         WayOut.DISABLE -> {
             Body(stringResource(R.string.card_disable))
             // Right after the instruction: on some phones (the Oppo, 2026-10-01) Settings greys out
-            // Disable for every app like this, and the scan cannot tell beforehand.
+            // Disable for every app like this, and the scan cannot tell beforehand. So the user
+            // says so here, and the checklist moves the app out of the way.
             Body(stringResource(R.string.card_disable_greyed))
+            CannotDisableBox(cannotDisable, onCannotDisable)
         }
         WayOut.UNINSTALL -> Body(stringResource(R.string.card_uninstall, label))
         null -> Unit
+    }
+}
+
+/** A checkbox with its words: the whole line toggles it, at least 48 dp high. */
+@Composable
+private fun CannotDisableBox(checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        modifier =
+            Modifier.fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .toggleable(value = checked, role = Role.Checkbox, onValueChange = onChange),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(checked = checked, onCheckedChange = null)
+        Text(
+            stringResource(R.string.card_cannot_disable),
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.padding(start = 12.dp),
+        )
     }
 }
 

@@ -84,7 +84,9 @@ private enum class ResultsTab(val label: Int) {
 internal enum class Fold {
     OTHER_APPS,
     DISABLED,
-    REPLACEMENTS;
+    REPLACEMENTS,
+    BACKGROUND,
+    CANNOT_CHANGE;
 
     val bit: Int
         get() = 1 shl ordinal
@@ -97,6 +99,8 @@ fun ScanScreen(
     accountsReviewedAt: Long?,
     onScan: () -> Unit,
     onAccountsReviewed: (Boolean) -> Unit,
+    cannotDisable: Set<String> = emptySet(),
+    onCannotDisable: (String, Boolean) -> Unit = { _, _ -> },
 ) {
     // The second screen, without a navigation library (PROGRESS.md, 2026-09-30): the package whose
     // card is open is saved state, and Back closes it. The tab, the open sections and each tab's
@@ -119,7 +123,14 @@ fun ScanScreen(
         }
     if (card != null) {
         BackHandler { openCard = null }
-        CardScreen(card, onBack = { openCard = null }, Modifier.fillMaxSize())
+        val packageName = card.item.app.packageName
+        CardScreen(
+            card,
+            onBack = { openCard = null },
+            Modifier.fillMaxSize(),
+            cannotDisable = packageName in cannotDisable,
+            onCannotDisable = { onCannotDisable(packageName, it) },
+        )
         return
     }
 
@@ -174,6 +185,7 @@ fun ScanScreen(
                                 unfolded,
                                 toggle,
                                 ChecklistSearch(query, filter),
+                                cannotDisable = cannotDisable,
                                 onSearch = {
                                     query = it.query
                                     filter = it.filter

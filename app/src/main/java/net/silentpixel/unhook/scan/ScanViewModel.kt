@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import net.silentpixel.unhook.checklist.AccountReviewStore
+import net.silentpixel.unhook.checklist.CannotDisableStore
 import net.silentpixel.unhook.checklist.Footprint
 import net.silentpixel.unhook.checklist.FootprintScorer
 import net.silentpixel.unhook.checklist.History
@@ -48,6 +49,7 @@ class ScanViewModel(
     private val loadReplacements: () -> Replacements,
     private val progress: ProgressTracker,
     private val accountReviews: AccountReviewStore,
+    private val cannotDisableStore: CannotDisableStore,
     private val now: () -> Long = System::currentTimeMillis,
     /** Called off the main thread with each finished scan; the debug build writes it to a file. */
     private val onDone: (ScanState.Done) -> Unit = {},
@@ -62,7 +64,26 @@ class ScanViewModel(
     /** When the user ticked the account step; null while it is open. Not part of a scan. */
     val accountsReviewedAt: StateFlow<Long?> = _accountsReviewedAt.asStateFlow()
 
+    private val _cannotDisable = MutableStateFlow<Set<String>>(emptySet())
+
+    /**
+     * The apps the user marked because this phone will not let them disable it. Not part of a scan:
+     * the checklist groups the scan's apps by it.
+     */
+    val cannotDisable: StateFlow<Set<String>> = _cannotDisable.asStateFlow()
+
     init {
+        viewModelScope.launch {
+            // Unreadable is shown as no marks: every app then stays on the list, which is safe.
+            _cannotDisable.value =
+                try {
+                    withContext(dispatcher) { cannotDisableStore.all() }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    emptySet()
+                }
+        }
         viewModelScope.launch {
             // Unreadable is shown as open: the step then asks again rather than claiming a review.
             _accountsReviewedAt.value =
@@ -87,6 +108,22 @@ class ScanViewModel(
                 throw e
             } catch (e: Exception) {
                 // Not saved, so not shown as ticked: the button is still there to try again.
+            }
+        }
+    }
+
+    /** Marks an app as one this phone will not let the user disable, or clears the mark. */
+    fun setCannotDisable(packageName: String, cannotDisable: Boolean) {
+        viewModelScope.launch {
+            try {
+                withContext(dispatcher) { cannotDisableStore.set(packageName, cannotDisable) }
+                _cannotDisable.value =
+                    if (cannotDisable) _cannotDisable.value + packageName
+                    else _cannotDisable.value - packageName
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Not saved, so not shown: the box stays as it was, to try again.
             }
         }
     }

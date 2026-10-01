@@ -32,7 +32,9 @@ object ScanDump {
 fun scanReport(result: ScanResult, footprint: Footprint): String = buildString {
     fun line(text: String) = append(text).append('\n')
     fun app(app: InstalledApp) =
-        "${app.label} (${app.packageName})" + if (app.isEnabled) "" else " DISABLED"
+        "${app.label} (${app.packageName})" +
+            (if (app.isEnabled) "" else " DISABLED") +
+            (if (app.hasLauncherIcon == false) " NO_ICON" else "")
 
     line("apps ${result.appCount}")
     line("score ${footprint.score}, ${footprint.swaps.size + footprint.otherApps.size} items")

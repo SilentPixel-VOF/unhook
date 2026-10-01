@@ -61,6 +61,7 @@ import net.silentpixel.unhook.checklist.Replacement
 import net.silentpixel.unhook.checklist.ScoreChange
 import net.silentpixel.unhook.checklist.StoredItem
 import net.silentpixel.unhook.checklist.Verdict
+import net.silentpixel.unhook.checklist.groups
 import net.silentpixel.unhook.scan.DefaultRole
 import net.silentpixel.unhook.scan.ScanResult
 import net.silentpixel.unhook.scan.ScanState
@@ -79,29 +80,37 @@ internal fun LazyListScope.checklist(
     toggle: (Fold) -> Unit,
     search: ChecklistSearch,
     onSearch: (ChecklistSearch) -> Unit,
+    cannotDisable: Set<String>,
 ) {
     val result = state.result
     val footprint = state.footprint
+    val groups = footprint.groups(cannotDisable)
     // One key, so the field keeps its focus and the keyboard stays up while the list below changes.
     item(key = "search") { SearchControls(search, onSearch) }
     if (search.active) {
-        searchResults(state, search, onSearch, onOpenCard)
+        searchResults(state, search, onSearch, onOpenCard, cannotDisable)
         return
     }
-    item { Score(footprint, state.history, state.result.appCount) }
+    item { Score(footprint, state.history, state.result.appCount, groups.cannotChangePoints) }
 
     item {
         SectionHeading(
             stringResource(
                 R.string.section_with_count,
                 stringResource(R.string.section_checklist),
-                footprint.swaps.size,
+                groups.toDo.size,
             )
         )
     }
-    if (footprint.swaps.isEmpty()) {
+    if (groups.toDo.isEmpty()) {
         item {
-            Text(stringResource(R.string.none_found), style = MaterialTheme.typography.bodyMedium)
+            Text(
+                stringResource(
+                    if (footprint.swaps.isEmpty()) R.string.none_found
+                    else R.string.checklist_rest_below
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+            )
         }
     } else {
         item {
@@ -110,7 +119,7 @@ internal fun LazyListScope.checklist(
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
-        items(footprint.swaps, key = { "c:" + it.app.packageName }) { item ->
+        items(groups.toDo, key = { "c:" + it.app.packageName }) { item ->
             SwapRow(item, onOpen = { onOpenCard(item.app.packageName) })
         }
     }
@@ -119,6 +128,28 @@ internal fun LazyListScope.checklist(
     // when no Google app was found: an account can be on the phone without one.
     item { SectionHeading(stringResource(R.string.section_account)) }
     item { AccountStep(accountsReviewedAt, onAccountsReviewed) }
+
+    // Google apps too, so straight after the account step, but closed: the parts nobody opens,
+    // and the apps this phone will not let the user disable.
+    appsFold(
+        Fold.BACKGROUND,
+        R.string.section_background,
+        R.string.background_intro,
+        groups.background,
+        unfolded,
+        toggle,
+        onOpenCard,
+    )
+    appsFold(
+        Fold.CANNOT_CHANGE,
+        R.string.section_cannot_change,
+        R.string.cannot_change_intro,
+        groups.cannotChange,
+        unfolded,
+        toggle,
+        onOpenCard,
+        marked = true,
+    )
 
     if (footprint.otherApps.isNotEmpty()) {
         // Closed at first: on a phone with 540 apps this group alone was over 100 rows.
@@ -206,6 +237,7 @@ private fun LazyListScope.searchResults(
     search: ChecklistSearch,
     onSearch: (ChecklistSearch) -> Unit,
     onOpenCard: (String) -> Unit,
+    cannotDisable: Set<String>,
 ) {
     val found = search.apply(state.footprint)
     val byNameOnly = search.filter == ChecklistFilter.ALL
@@ -259,7 +291,11 @@ private fun LazyListScope.searchResults(
     if (found.swaps.isNotEmpty()) {
         heading(R.string.section_checklist, found.swaps.size)
         items(found.swaps, key = { "c:" + it.app.packageName }) { item ->
-            SwapRow(item, onOpen = { onOpenCard(item.app.packageName) })
+            SwapRow(
+                item,
+                onOpen = { onOpenCard(item.app.packageName) },
+                marked = item.app.packageName in cannotDisable,
+            )
         }
     }
     if (found.otherApps.isNotEmpty()) {
@@ -295,6 +331,37 @@ private fun LazyListScope.searchResults(
                     ReplacementEvidence(it)
                 }
             }
+        }
+    }
+}
+
+/**
+ * A closed section of checklist items, each a row that opens its card. Left out when empty.
+ * [marked] rows say that the user marked them.
+ */
+private fun LazyListScope.appsFold(
+    fold: Fold,
+    title: Int,
+    intro: Int,
+    items: List<ChecklistItem>,
+    unfolded: Int,
+    toggle: (Fold) -> Unit,
+    onOpenCard: (String) -> Unit,
+    marked: Boolean = false,
+) {
+    if (items.isEmpty()) return
+    val open = unfolded and fold.bit != 0
+    item(key = "fold:" + fold.name) {
+        FoldHeading(
+            stringResource(R.string.section_with_count, stringResource(title), items.size),
+            open,
+            onToggle = { toggle(fold) },
+        )
+    }
+    if (open) {
+        item { Text(stringResource(intro), style = MaterialTheme.typography.bodyMedium) }
+        items(items, key = { fold.name + ":" + it.app.packageName }) { item ->
+            SwapRow(item, onOpen = { onOpenCard(item.app.packageName) }, marked = marked)
         }
     }
 }
@@ -391,7 +458,7 @@ private enum class Note {
  * sentence.
  */
 @Composable
-private fun Score(footprint: Footprint, history: History?, appCount: Int) {
+private fun Score(footprint: Footprint, history: History?, appCount: Int, cannotChange: Int) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors =
@@ -435,6 +502,16 @@ private fun Score(footprint: Footprint, history: History?, appCount: Int) {
                 stringResource(R.string.footprint_explained),
                 style = MaterialTheme.typography.bodyMedium,
             )
+            if (cannotChange > 0) {
+                Text(
+                    pluralStringResource(
+                        R.plurals.footprint_cannot_change,
+                        cannotChange,
+                        cannotChange,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
             val comparison =
                 when {
                     history == null -> stringResource(R.string.history_unavailable)
@@ -626,7 +703,13 @@ private fun openAccountSettings(context: Context): Boolean =
     }
 
 @Composable
-private fun SwapRow(item: ChecklistItem, onOpen: () -> Unit, otherApp: Boolean = false) {
+private fun SwapRow(
+    item: ChecklistItem,
+    onOpen: () -> Unit,
+    otherApp: Boolean = false,
+    /** The user marked it as one this phone will not let them disable. */
+    marked: Boolean = false,
+) {
     // The whole card is the button, and its last line says in words what a tap opens.
     OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -647,6 +730,13 @@ private fun SwapRow(item: ChecklistItem, onOpen: () -> Unit, otherApp: Boolean =
                         )
                     }
                 else -> AdviceLine(item)
+            }
+            if (marked) {
+                Text(
+                    stringResource(R.string.row_marked),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
             Text(
                 stringResource(

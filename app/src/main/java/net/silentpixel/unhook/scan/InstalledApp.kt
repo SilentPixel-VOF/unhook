@@ -42,6 +42,12 @@ data class InstalledApp(
      * push messages asks for Google's, and declares none.
      */
     val declaredPushService: String? = null,
+    /**
+     * Whether the app has an icon in the app drawer (an activity Android lists under the launcher
+     * category); null when the phone would not say. A Google app without one is a part that runs in
+     * the background, such as Market Feedback Agent, rather than an app someone opens.
+     */
+    val hasLauncherIcon: Boolean? = null,
 )
 
 /**
