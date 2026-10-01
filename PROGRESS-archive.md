@@ -6,6 +6,17 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-10-01 · The app draws in its own green, and the start screen explains it before the scan.**
+  Asked for better usability and look. The schemes were Material's baseline purple, which matched
+  nothing the app is; they are now a green family around the launcher tile (#1B4332 is the dark
+  theme's primary container), hand-picked rather than generated, still without dynamic colour so
+  `ContrastTest` can hold them to WCAG 2.2 AA. The start screen shows the mark, a question as its
+  heading, what the scan finds and the three promises (offline, changes nothing, evidence for
+  every finding), with the button at the bottom of the screen. A checklist row puts its points in
+  a badge beside the name and the reason under it, without the arrow that only repeated the row's
+  last line; the score card says how the score moved since the previous scan. Checked on the Oppo
+  in light and dark: start, running, results, a card, Progress.
+
 - **2026-10-01 · The verdict knows FIDO, the rest of ML Kit and Google Photos' backup kit.** Three
   uses were added, each with its own sentence on the screen and in the export. FIDO
   (`play-services-fido`, packages `gms.fido` and `internal.fido`): passkeys and security keys
@@ -528,6 +539,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Apps a phone leaves out of its list**: found by app ID and named on the screen and in the export; the Oppo's two, 306 apps, 148 points, both themes (2026-09-30).
 - **Play services verdict per app**: may not work, parts, no sign or cannot tell, each with its permission, manifest entry or class; 132 apps on the Motorola, score unchanged, both themes (2026-09-30).
 - **Progress over time and export**: the scans at which the score changed, listed under it; the scan as text with evidence, shared or saved; run on the Motorola in both themes (2026-09-30).
 - **Account step**: a section after the Google apps checklist with a button to Android's accounts screen and a hand tick kept on the phone; run on the Motorola in both themes (2026-09-30).

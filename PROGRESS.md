@@ -40,6 +40,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Look and usability pass**: own green palette, a start screen with the promises, points badges on rows, the score's change in words; the Oppo, both themes (2026-10-01).
 - **Verdict open ends**: FIDO, the rest of ML Kit and the Oppo gallery's Photos backup kit known; the Oppo's gallery now "parts may not work", score 140, both themes (2026-10-01).
 - **Results in three tabs**: Checklist, Evidence (sections start closed) and Progress; app bars, cards with each app's own icon, a checkbox for the account step; the Oppo at 140, both themes (2026-10-01).
 - **Steps for the seven new swaps**: walked, accepted, shipped; RustDesk's tracking noted, Docs and Sheets about 15 minutes; the Motorola at 395, the Oppo at 140, both themes (2026-09-30).
@@ -51,9 +52,10 @@ _Nothing yet._
 - **Today's scan changes on the Motorola**: all 542 packages given, so nothing left out; 406 points over 165 items unchanged; verdicts 13, 100, 14 no sign, 5 cannot tell (2026-09-30).
 - **App set ID known to the verdict**: a use the app does not need; Lock Screen Magazine now "no sign", two more apps show it; both themes on the Oppo (2026-09-30).
 - **Renamed Play services code said once**, in its own sentence, and a part with its `internal` package counted as one; on the Oppo only those lines changed, both themes (2026-09-30).
-- **Apps a phone leaves out of its list**: found by app ID and named on the screen and in the export; the Oppo's two, 306 apps, 148 points, both themes (2026-09-30).
 
 ## 📝 Notes & Decisions
+
+- **2026-10-01 · The app draws in a green family around the launcher tile (#1B4332)**, hand-picked and held to AA by `ContrastTest`, still no dynamic colour; the start screen lists the three promises with the button at the bottom.
 
 - **2026-10-01 · The verdict knows FIDO (a part), ML Kit part by part (bundled needs nothing, the Play services form is a part) and Google Photos' backup kit (a part, through the Google Photos app)**; ML Kit translation, entity extraction, digital ink and custom models stay unknown.
 
@@ -76,8 +78,6 @@ _Nothing yet._
 - **2026-09-30 · Apps a phone leaves out of its list of installed apps are found by asking for every app ID of this user** (`packagesLeftOut`). ColorOS kept back Phone Manager and Security Centre; a library with an ID of its own is passed over, so the count equals `pm list packages`.
 
 - **2026-09-30 · The Play services verdict is read from what an app contains, so it says "may", never "will break".** Twelve uses from permissions, manifest entries and class names (`GoogleUses.kt`); only a Play Store licence check makes "may not work", Play Integrity is a part, an unknown part means "cannot tell". It moves no points. The user read the wording the same day and accepted it for now.
-
-- **2026-09-30 · Progress is a text list of the scans at which the score changed; the export is plain text with the evidence, out through the share sheet or a file the user places.** No chart, no new permission, no file provider. The export's English wording is its own (`Export.kt`), not the screen's resources.
 
 ## 🧹 How to update this board
 
