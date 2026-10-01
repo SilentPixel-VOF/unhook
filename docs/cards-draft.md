@@ -30,6 +30,12 @@ has watched happen, to check when a phone allows it:
   left the wording to it).
   The tab is "Organise" on a phone set to English (United Kingdom); what it is called in other
   languages was not looked at.
+  Looked for on 2026-10-02 on the Motorola (Android 16, Google Contacts disabled): Account sync
+  lists Docs, Drive, Gmail, Play Movies and Sheets but no Contacts, and Settings, Google, All
+  services has no contacts sync either. Contacts sync is done by Play services there and is "not
+  syncable" on all four Google accounts (`dumpsys content`, last run February 2026), so the
+  switch step 5 names could not be seen. It may sit in Google Contacts' own settings; turning
+  that app on to look was not approved. Step 5 stays as it is until a phone shows the switch.
 
 ## 2. The 34 apps that were at "No advice yet"
 
@@ -72,6 +78,10 @@ Still not watched:
   Android has no export). The user walks it on a computer.
 - Remote Desktop: a connection by ID through RustDesk's public server, from a phone on another
   network (the Oppo has no SIM).
+  Tried on 2026-10-02 on the Motorola (Android 16): installing RustDesk from F-Droid was stopped
+  by Play Protect, "Unsafe app blocked", because the app "was built for an older version of
+  Android", with "Install anyway" under "More details". The user chose to stop there, so the
+  connection was not tried. Step 2 says nothing about this block; whether it should is open.
 
 **Android Developer Verifier**: "No advice yet" until 2026-10-01, then "leave it" (section 4).
 
