@@ -112,7 +112,7 @@
 
     <string name="swap_suggested">Suggested swap: %1$s · %2$s</string>
     <string name="swap_none">No advice yet.</string>
-    <string name="row_disable">Can be disabled. Nothing to move.</string>
+    <string name="row_disable">Disable it if this phone allows it. Nothing to move.</string>
     <string name="row_leave">Leave it. Nothing to do.</string>
     <string name="row_last">Do this last.</string>
     <string name="swap_two">%1$s or %2$s</string>
@@ -138,13 +138,14 @@
     <string name="card_effort">Takes %1$s.</string>
     <string name="card_step">%1$d. %2$s</string>
     <string name="card_steps_missing">Unhook has no checked steps for moving your data out of this app yet.</string>
-    <string name="card_section_disable">Can be disabled</string>
+    <string name="card_section_disable">Disable it</string>
     <string name="card_section_last">Do this last</string>
     <string name="card_section_leave">Leave it</string>
     <string name="card_leave_points">It still counts, because it is Google\'s, but there is nothing to do about it.</string>
     <string name="card_section_after">When you have switched</string>
     <string name="card_uninstall">Uninstall %1$s from its page in Settings.</string>
-    <string name="card_disable">It came with the phone, so it can only be disabled. Tap Disable on its page in Settings; you can enable it again there. If Disable is greyed out, this phone does not allow it.</string>
+    <string name="card_disable">It came with the phone, so it can only be disabled. Tap Disable on its page in Settings; you can enable it again there.</string>
+    <string name="card_disable_greyed">Some phones grey out Disable for apps like this one. If it is greyed out here, this phone does not allow it: the app stays on the checklist with its points, and there is nothing more to do about it.</string>
     <string name="card_rescan">Unhook changes nothing on the phone itself. Scan again afterwards, and the app leaves the checklist.</string>
     <string name="card_section_no_advice">No advice yet</string>
     <string name="card_no_advice">Unhook has not reviewed this app, so it does not say whether to swap it, disable it or leave it alone. Its page in Settings shows what it is and what it is allowed to do.</string>

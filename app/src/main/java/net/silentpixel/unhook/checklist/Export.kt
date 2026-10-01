@@ -320,7 +320,7 @@ private fun advice(replacement: Replacement?): String =
             val effort = replacement.effort?.let { ", ${effortText(it)}" }.orEmpty()
             "swap for $listed$effort"
         }
-        Verdict.DISABLE -> "can be disabled, nothing to move"
+        Verdict.DISABLE -> "disable it if this phone allows it, nothing to move"
         Verdict.LEAVE -> "leave it, nothing to do"
         Verdict.LAST -> "do this last"
     }

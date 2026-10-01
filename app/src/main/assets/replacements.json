@@ -733,9 +733,9 @@
     },
     {
       "packageName": "com.google.android.onetimeinitializer",
-      "verdict": "LEAVE",
-      "why": "It does its work the first time the phone starts, and some phones do not let you disable it.",
-      "reviewed": "2026-10-01"
+      "verdict": "DISABLE",
+      "whenDisabled": "You lose nothing once the phone is set up: it does its work the first time the phone starts.",
+      "reviewed": "2026-09-30"
     },
     {
       "packageName": "com.google.android.partnersetup",

@@ -229,7 +229,12 @@ private fun Body(text: String) {
 @Composable
 private fun WayOutText(wayOut: WayOut?, label: String) {
     when (wayOut) {
-        WayOut.DISABLE -> Body(stringResource(R.string.card_disable))
+        WayOut.DISABLE -> {
+            Body(stringResource(R.string.card_disable))
+            // Right after the instruction: on some phones (the Oppo, 2026-10-01) Settings greys out
+            // Disable for every app like this, and the scan cannot tell beforehand.
+            Body(stringResource(R.string.card_disable_greyed))
+        }
         WayOut.UNINSTALL -> Body(stringResource(R.string.card_uninstall, label))
         null -> Unit
     }
