@@ -24,9 +24,11 @@ import net.silentpixel.unhook.scan.WithoutGoogle
 
 /**
  * One finding: what it means, in a sentence, then what shows it (a permission, a manifest entry, a
- * class, a certificate) on lines of its own in a small fixed-width face. The identifiers are for
- * the people who check them; kept apart, they no longer break up the sentence, and a long class
- * name wraps on its own line instead of in the middle of the words.
+ * class, a certificate) on lines of its own in a small fixed-width face. Each is shown whole, a
+ * certificate's SHA-256 included, written as `apksigner` writes it, so a copied value can be
+ * compared with it as it is. The identifiers are for the people who check them; kept apart, they no
+ * longer break up the sentence, and a long class name wraps on its own line instead of in the
+ * middle of the words.
  */
 @Composable
 internal fun Finding(sentence: String, proofs: List<String> = emptyList()) {
@@ -57,7 +59,7 @@ internal fun GoogleAppEvidence(
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Finding(
             stringResource(R.string.evidence_google_certificate),
-            listOf(stringResource(R.string.proof_sha256, shortDigest(certificate.sha256))),
+            listOf(stringResource(R.string.proof_sha256, certificate.sha256)),
         )
         for (role in app.defaultRoles.sorted()) {
             Finding(stringResource(R.string.evidence_default_role, stringResource(roleText(role))))
@@ -163,7 +165,7 @@ internal fun ReplacementEvidence(app: InstalledApp) {
             stringResource(R.string.evidence_replacement),
             listOf(
                 signer?.subject.orEmpty(),
-                stringResource(R.string.proof_sha256, shortDigest(signer?.sha256.orEmpty())),
+                stringResource(R.string.proof_sha256, signer?.sha256.orEmpty()),
             ),
         )
     }

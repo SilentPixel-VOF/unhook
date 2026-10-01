@@ -435,10 +435,6 @@ internal fun AppHeader(app: InstalledApp) {
     }
 }
 
-/** The first 16 hex digits, grouped by four: enough to compare with `apksigner` output. */
-internal fun shortDigest(sha256: String): String =
-    sha256.take(16).chunked(4).joinToString(" ") + "…"
-
 @Preview(showBackground = true)
 @Composable
 private fun IdlePreview() {
