@@ -6,6 +6,24 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-10-01 · Each app's evidence is on its card; the Evidence tab is gone.** Amends the
+  three tabs decided the same morning. The user, looking at the app as a user would, asked whether
+  the evidence belonged with the app on the checklist rather than on a tab of its own, and chose
+  it. The tab sorted findings by how Unhook found them (Google apps, Play services, trackers,
+  replacements), so the answer to "why is this app on the list?" sat apart from the app, and its
+  rows ran the plain sentence and the identifiers together. Now every checklist row opens a card,
+  other companies' apps included (`cardFor` looks in both lists; a card carries the Play services
+  finding and the tracker matches beside the certificate). Each finding is a sentence with its
+  permission, manifest entry, class or certificate on lines of its own in a small fixed-width face
+  (`Finding` in `ui/Evidence.kt`). What only the tab showed moved to the end of the checklist:
+  disabled Google apps and replacements in closed sections, and the notes under "About this scan".
+  The Exodus notice now sits wherever tracker names are shown: above the other apps' rows and on a
+  card with trackers. A Google app never has Play services or tracker findings (the classifier
+  stops at its certificate), so its card shows only the certificate and facts. Lost: browsing all
+  apps with trackers at once; the export still lists every section. Checked on the Oppo in both
+  themes (other apps' rows and a card, a disabled app, About this scan) and on the Motorola (the
+  replacements section, MicroG RE).
+
 - **2026-10-01 · The app draws in its own green, and the start screen explains it before the scan.**
   Asked for better usability and look. The schemes were Material's baseline purple, which matched
   nothing the app is; they are now a green family around the launcher tile (#1B4332 is the dark
@@ -539,6 +557,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Renamed Play services code said once**, in its own sentence, and a part with its `internal` package counted as one; on the Oppo only those lines changed, both themes (2026-09-30).
 - **Apps a phone leaves out of its list**: found by app ID and named on the screen and in the export; the Oppo's two, 306 apps, 148 points, both themes (2026-09-30).
 - **Play services verdict per app**: may not work, parts, no sign or cannot tell, each with its permission, manifest entry or class; 132 apps on the Motorola, score unchanged, both themes (2026-09-30).
 - **Progress over time and export**: the scans at which the score changed, listed under it; the scan as text with evidence, shared or saved; run on the Motorola in both themes (2026-09-30).

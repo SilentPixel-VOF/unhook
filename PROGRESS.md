@@ -40,6 +40,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Evidence on the cards**: every row opens a card, findings as a sentence with their identifiers apart, the Evidence tab gone; the Oppo in both themes, the Motorola's replacements (2026-10-01).
 - **Look and usability pass**: own green palette, a start screen with the promises, points badges on rows, the score's change in words; the Oppo, both themes (2026-10-01).
 - **Verdict open ends**: FIDO, the rest of ML Kit and the Oppo gallery's Photos backup kit known; the Oppo's gallery now "parts may not work", score 140, both themes (2026-10-01).
 - **Results in three tabs**: Checklist, Evidence (sections start closed) and Progress; app bars, cards with each app's own icon, a checkbox for the account step; the Oppo at 140, both themes (2026-10-01).
@@ -51,7 +52,6 @@ _Nothing yet._
 - **Apps that rely on the Play Store alone**: listed with their verdict and on the checklist at 1 point; the Motorola's one, 133 apps in the section, 407 points, both themes (2026-09-30).
 - **Today's scan changes on the Motorola**: all 542 packages given, so nothing left out; 406 points over 165 items unchanged; verdicts 13, 100, 14 no sign, 5 cannot tell (2026-09-30).
 - **App set ID known to the verdict**: a use the app does not need; Lock Screen Magazine now "no sign", two more apps show it; both themes on the Oppo (2026-09-30).
-- **Renamed Play services code said once**, in its own sentence, and a part with its `internal` package counted as one; on the Oppo only those lines changed, both themes (2026-09-30).
 
 ## 📝 Notes & Decisions
 
@@ -59,7 +59,7 @@ _Nothing yet._
 
 - **2026-10-01 · The verdict knows FIDO (a part), ML Kit part by part (bundled needs nothing, the Play services form is a part) and Google Photos' backup kit (a part, through the Google Photos app)**; ML Kit translation, entity extraction, digital ink and custom models stay unknown.
 
-- **2026-10-01 · A finished scan is shown in three tabs (Checklist, Evidence, Progress), and its long sections start closed**, each heading saying "Show" or "Hide" in words; still no navigation library, and three icons drawn in `ui/Icons.kt` rather than a new dependency.
+- **2026-10-01 · Each app's evidence is on its card, and the Evidence tab is gone (amends the three tabs of the same day)**: every checklist row opens a card, other companies' apps included; disabled Google apps, replacements and the scan's notes close the checklist; two tabs, Checklist and Progress.
 
 - **2026-09-30 · A Google app weighs 6 points for what it holds, not for having a swap**: `holdsData` on the 12 swaps whose why says the data is in the Google account; any other swap weighs 3. Amends the scoring decision (archive).
 
