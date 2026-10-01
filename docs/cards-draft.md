@@ -42,10 +42,9 @@ Walked on 2026-10-01:
   steps ever moves, check it in F-Droid, not in a browser.
 - Files by Google, step 1: on the Motorola (the user typed a throwaway PIN), a file moved into
   the Safe folder and out again as the step says; out took a second for one file, landed back in
-  Download and showed "1 file moved". Two things for the user to decide: the menu item reads
-  "Move out of safe folder" and the button is "More options", not "More"; and the Safe folder
-  itself says "Uninstalling Files by Google deletes files in safe folder", which is the reason
-  step 1 comes first and could be said on the card.
+  Download and showed "1 file moved". Decided 2026-10-01 (the user left the wording to Claude):
+  step 1 now names "More options" and "Move out of safe folder" as the phone shows them, and says
+  that uninstalling Files by Google deletes what is in the Safe folder, as the folder itself warns.
 - Remote Desktop: RustDesk 1.4.9 installed on a Windows computer (from the release that
   rustdesk.com links to). On the Oppo, the Remote ID field and the arrow work as step 3 says,
   and after "Password required" and the password the computer showed, the computer's screen
@@ -56,8 +55,10 @@ Walked on 2026-10-01:
   both devices were on one home network, which RustDesk's own discussion #14770 describes as
   failing with that dialog. RustDesk's Windows service also vanished once after quitting from
   the tray, which leaves the computer "Not ready" until the service is installed again. The
-  public server does not take "Use WebSocket". Whether any of this belongs on the card (for
-  example "a VPN on the computer can stop it connecting") is the user's call.
+  public server does not take "Use WebSocket". Decided 2026-10-01 (the user left the wording to
+  Claude): none of this goes on the card. It was seen once, on one setup, with two causes mixed
+  (the VPN and one home network), so a sentence would rest on a guess; a walk from another
+  network (below) may show which of them it was.
 
 Still not watched:
 

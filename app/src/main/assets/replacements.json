@@ -486,7 +486,7 @@
         }
       ],
       "steps": [
-        "If you keep files in Files by Google's Safe folder, move them out first: open Safe folder, enter your PIN, press and hold the files, then tap More and Move out of Safe folder. Stay in Safe folder until it finishes.",
+        "If you keep files in Files by Google's Safe folder, move them out first: uninstalling Files by Google deletes what is in it. Open Safe folder, enter your PIN, press and hold the files, then tap \"More options\" and \"Move out of safe folder\". Stay in Safe folder until it finishes.",
         "Install Fossify File Manager. When it asks, allow it access to all files: a file manager needs that to show them."
       ],
       "reviewed": "2026-09-30"
