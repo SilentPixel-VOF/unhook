@@ -1,8 +1,10 @@
 package net.silentpixel.unhook.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -10,11 +12,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -39,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -198,45 +205,113 @@ private fun TabList(
     )
 }
 
-/** Before a scan, while it runs, and when it stopped. */
+/**
+ * Before a scan, while it runs, and when it stopped. The words scroll; the button stays at the
+ * bottom of the screen, where a thumb reaches it, however large the phone's text is.
+ */
 @Composable
 private fun Start(state: ScanState, onScan: () -> Unit, modifier: Modifier) {
-    Column(
-        modifier = modifier.padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        when (state) {
-            ScanState.Idle -> {
-                Text(
-                    stringResource(R.string.scan_intro),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-                Text(
-                    stringResource(R.string.scan_changes_nothing),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Button(onClick = onScan, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.scan_start))
+    Column(modifier = modifier) {
+        Column(
+            modifier =
+                Modifier.weight(1f)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 24.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Mark()
+            when (state) {
+                ScanState.Idle -> {
+                    Text(
+                        stringResource(R.string.scan_headline),
+                        style = MaterialTheme.typography.headlineSmall,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    Text(
+                        stringResource(R.string.scan_intro),
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                    Column(
+                        modifier = Modifier.padding(top = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Promise(stringResource(R.string.scan_promise_offline))
+                        Promise(stringResource(R.string.scan_promise_changes_nothing))
+                        Promise(stringResource(R.string.scan_promise_evidence))
+                    }
                 }
+                is ScanState.Running -> Progress(state)
+                is ScanState.Failed ->
+                    Text(
+                        stringResource(R.string.scan_failed, state.reason),
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                is ScanState.Done -> Unit
             }
-            is ScanState.Running -> Progress(state)
-            is ScanState.Failed -> {
-                Text(
-                    stringResource(R.string.scan_failed, state.reason),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-                Button(onClick = onScan, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.scan_retry))
-                }
-            }
-            is ScanState.Done -> Unit
         }
+        val action =
+            when (state) {
+                ScanState.Idle -> R.string.scan_start
+                is ScanState.Failed -> R.string.scan_retry
+                else -> null
+            }
+        if (action != null) {
+            Button(
+                onClick = onScan,
+                modifier =
+                    Modifier.fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 16.dp)
+                        .heightIn(min = 56.dp),
+            ) {
+                Text(stringResource(action), style = MaterialTheme.typography.titleMedium)
+            }
+        }
+    }
+}
+
+/** The app's mark on its tile, as on the launcher. Decorative: the app bar names the app. */
+@Composable
+private fun Mark() {
+    Box(
+        Modifier.size(72.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(MaterialTheme.colorScheme.primaryContainer)
+    ) {
+        Icon(
+            painterResource(R.drawable.ic_launcher_foreground),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+/** One thing the app promises, after a tick that only repeats it. */
+@Composable
+private fun Promise(text: String) {
+    Row(verticalAlignment = Alignment.Top) {
+        Icon(
+            UnhookIcons.Check,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(top = 2.dp).size(20.dp),
+        )
+        Text(
+            text,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 12.dp),
+        )
     }
 }
 
 @Composable
 private fun Progress(state: ScanState.Running) {
+    Text(
+        stringResource(R.string.scan_running_headline),
+        style = MaterialTheme.typography.headlineSmall,
+        modifier = Modifier.semantics { heading() },
+    )
     if (state.total == 0) {
         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
         Text(stringResource(R.string.scan_listing), style = MaterialTheme.typography.bodyLarge)

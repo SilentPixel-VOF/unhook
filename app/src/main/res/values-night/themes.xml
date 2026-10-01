@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- The window behind Compose, seen while the app starts. Matches the dark scheme. -->
-    <style name="Theme.Unhook" parent="android:Theme.Material.NoActionBar" />
+    <!-- The window behind Compose, seen while the app starts. Its background is the dark scheme's. -->
+    <style name="Theme.Unhook" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#101411</item>
+    </style>
 </resources>

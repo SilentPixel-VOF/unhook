@@ -2,8 +2,12 @@
 <resources>
     <string name="app_name">Unhook</string>
 
-    <string name="scan_intro">Find the Google apps on this phone and the apps that need Google Play services. The scan runs on the phone; nothing is sent anywhere, and this app cannot use the internet.</string>
-    <string name="scan_changes_nothing">Unhook changes nothing on the phone. It shows what it found and how to swap or disable each app; you decide and do it yourself.</string>
+    <string name="scan_headline">How much of Google is on this phone?</string>
+    <string name="scan_intro">Unhook finds the Google apps on this phone and the apps that need Google Play services, then turns them into a checklist of what to swap or disable.</string>
+    <string name="scan_promise_offline">The scan runs on the phone. Nothing is sent anywhere: this app cannot use the internet.</string>
+    <string name="scan_promise_changes_nothing">Unhook changes nothing on the phone. You decide, and you do it yourself.</string>
+    <string name="scan_promise_evidence">Every finding comes with what shows it: the certificate, the manifest entry or the class.</string>
+    <string name="scan_running_headline">Scanning this phone</string>
     <string name="scan_start">Scan this phone</string>
     <string name="scan_duration">Each app\'s code is read on the phone, so a scan can take up to a minute.</string>
     <string name="scan_listing">Listing installed apps…</string>

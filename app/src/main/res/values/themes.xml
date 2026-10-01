@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- The window behind Compose, seen while the app starts. Matches the light scheme. -->
-    <style name="Theme.Unhook" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- The window behind Compose, seen while the app starts. Its background is the light scheme's. -->
+    <style name="Theme.Unhook" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F7FAF7</item>
+    </style>
 </resources>
