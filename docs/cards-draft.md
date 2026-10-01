@@ -73,8 +73,7 @@ Still not watched:
 - Remote Desktop: a connection by ID through RustDesk's public server, from a phone on another
   network (the Oppo has no SIM).
 
-**Android Developer Verifier stays at "No advice yet"** (the user's decision): Google does not
-say what disabling it does, and it is not enforced in the Netherlands yet.
+**Android Developer Verifier**: "No advice yet" until 2026-10-01, then "leave it" (section 4).
 
 ## 3. Claims that were softened or dropped, for the record
 
@@ -101,57 +100,11 @@ What the first draft said from memory, and what shipped instead:
 - `https://tuta.com/` did not answer a plain request from this machine on 2026-09-30, though its
   support pages were readable through a browser fetch the same day.
 
-## 4. Drafts of 2026-10-01, waiting for the user
+## 4. Accepted 2026-10-01
 
-From the user's list of 2026-10-01. Universal Android Debloater Next Generation (UAD-NG, GPL-3.0)
-is used as a reference only (the user's decision): its notes point at what to check, and nothing
-of its text is copied. A claim found only in UAD-NG is marked so.
-
-**Gboard: FUTO Keyboard as a third alternative.** Checked: the Play build 0.1.30 on the Motorola
-requests no internet permission (`dumpsys package`); keyboard.futo.tech says offline voice input
-and swipe typing, and "still under active development"; the repository says "FUTO Source First
-License 1.1". Not on f-droid.org (404), so a SITE link only (a new host, keyboard.futo.tech).
-
-- Note: "From FUTO. Swipe typing and voice typing, both on the phone, and it asks for no internet
-  permission. Its code is published under FUTO's own licence, which is not an open-source one. Not
-  on F-Droid; get it from its site or the Play Store."
-- Why, second sentence: "Gboard asks for internet access. HeliBoard and FUTO Keyboard do not."
-- When disabled: "Voice typing through Gboard stops. FUTO Keyboard has voice typing of its own."
-
-**Lens: a swap rather than "disable".** Nothing open source searches what the camera sees as Lens
-does, so the swap covers its everyday jobs and says what is missing. Same weight as now (3).
-
-- Why: "Lens sends what your camera sees to Google to search for it. No other app searches
-  pictures the same way, but its everyday jobs, reading codes and copying text from paper, work
-  on the phone."
-- Binary Eye (F-Droid, MIT): "Reads QR codes and barcodes, and makes them. No ads."
-  Its F-Droid page lists network access; to check on a phone before this ships.
-- MakeACopy (F-Droid, Apache 2.0, Android 10 and later): "Scans documents and recognises their
-  text on the phone, into a searchable PDF. Not a quick way to copy one line."
-- Steps: empty until walked on a phone. Effort: about 5 minutes.
-
-**Clock: one step added** (UAD-NG reports that on some phones alarms only vibrate once Google's
-Clock is removed; not seen here): "Before you disable Google's Clock, set an alarm in Fossify
-Clock for two minutes ahead and check that it rings with sound."
-
-**Messages: one step added** (UAD-NG reports that some phones lean on Google Messages for codes
-sent by text, and needed a factory reset to get it back fully; neither seen here): "Before you
-disable Google's Messages, check that a text reaches Fossify Messages, such as a sign-in code.
-Disable it rather than uninstalling its updates, so it can be turned on again."
-
-**Digital Wellbeing** (UAD-NG, Pixels on Android 12 and later; not seen here): "On a Pixel,
-Settings may show an empty Digital Wellbeing entry until the phone restarts."
-
-**Not taken from UAD-NG:** Chrome breaking passkeys. On Android passkeys are kept by the phone's
-password manager, not by Chrome, so the claim does not hold as written.
-
-**Android Developer Verifier: leave it** (amends the user's decision to keep "No advice yet").
-From Android Authority and Google's announcements: it checks whether an app installed from
-outside the Play Store comes from a developer registered with Google; Google installs and
-updates it through system updates; it is dormant until Google switches the checks on in a
-country (from 30 September 2026 in Brazil, Indonesia, Singapore and Thailand); installs over a
-computer with ADB are not checked.
-
-- Why: "It checks whether an app you install from outside the Play Store comes from a developer
-  who registered with Google. Google puts it on the phone through system updates, and may put it
-  back if it is removed. In most countries the check is not switched on yet, so it does nothing."
+The drafts of 2026-10-01 (FUTO Keyboard on the Gboard card, Lens as a swap, the Clock, Messages
+and Digital Wellbeing warnings checked against UAD-NG, Android Developer Verifier as "leave it")
+were accepted by the user and moved into the data file the same day; their footing is in this
+file's history (commit 2d70b56). UAD-NG (GPL-3.0) stays a reference only: none of its text is
+copied. Still open: Lens's steps (not walked on a phone), and whether Binary Eye's network access
+does anything without being asked.

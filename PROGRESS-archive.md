@@ -602,6 +602,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **ML Kit and Mobile Vision known to the verdict**: on the Motorola 3 apps left "cannot tell" (now 2), no unknown ML Kit parts left, both themes (2026-09-30).
 - **Apps that rely on the Play Store alone**: listed with their verdict and on the checklist at 1 point; the Motorola's one, 133 apps in the section, 407 points, both themes (2026-09-30).
 - **Today's scan changes on the Motorola**: all 542 packages given, so nothing left out; 406 points over 165 items unchanged; verdicts 13, 100, 14 no sign, 5 cannot tell (2026-09-30).
 - **App set ID known to the verdict**: a use the app does not need; Lock Screen Magazine now "no sign", two more apps show it; both themes on the Oppo (2026-09-30).

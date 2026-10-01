@@ -26,7 +26,7 @@ _Last updated: 2026-10-01. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
 - [ ] **Play services verdict, open ends**: ML Kit translation, entity extraction, digital ink and custom models stay unknown until a phone shows one. The Oppo's OplusExSystemService stays "cannot tell" (renamed code), though its strings name only the advertising ID: judging renamed code by its strings would be a new rule, for the user.
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
-- [ ] **Cards still open** (`docs/cards-draft.md`): a few steps on the Messages, Phone, Contacts, Files, Translate, Docs, Sheets and Remote Desktop cards shipped on acceptance but were not seen on a phone; Android Developer Verifier stays at "No advice yet". Drafts of 2026-10-01 wait for the user (section 4): FUTO Keyboard, Lens as a swap, three warnings checked against UAD-NG, the Verifier as "leave it".
+- [ ] **Cards still open** (`docs/cards-draft.md`): a few steps on the Messages, Phone, Contacts, Files, Translate, Docs, Sheets and Remote Desktop cards shipped on acceptance but were not seen on a phone; Lens has no steps yet.
 - [ ] **Disable greyed out on the Oppo**: all 13 "disable it" apps in its Test profile, none of the 25 on the Motorola (2026-10-01). The row and card now say "if this phone allows it"; still open whether ColorOS or the secondary user causes it.
 - [ ] **F-Droid release** (reproducible build, metadata that matches the app).
 
@@ -40,6 +40,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Cards from the user's list**: FUTO Keyboard for Gboard, Lens a swap, Clock, Messages and Wellbeing warnings checked against UAD-NG, the Verifier "leave it"; no app left without advice (2026-10-01).
 - **The last scan survives closing the app**: reopens on its results with their date; the Oppo after a force-stop, both themes (2026-10-01).
 - **Background parts and apps the phone won't disable**: 17 of the Oppo's 29 Google apps in a closed section, a box for greyed-out Disable; both themes (2026-10-01).
 - **Search and filters on the checklist**: by name (package names with a dot), five filter chips that wrap, matches shown open; the Oppo, both themes (2026-10-01).
@@ -51,7 +52,6 @@ _Nothing yet._
 - **Advice for 33 more Google apps**: 7 swaps, 18 to disable, 8 to leave; the Oppo at 144 points, the Motorola at 395, both themes (2026-09-30).
 - **Play services open ends**: GmsCore a replacement by its push permission; Cronet, account tokens and clearcut known; the Motorola at 403 points, nothing "cannot tell", both themes (2026-09-30).
 - **Scan report for checks on a phone**: debug builds write the whole result to private files, read with `run-as` in seconds, not ten minutes; none in release (2026-09-30).
-- **ML Kit and Mobile Vision known to the verdict**: on the Motorola 3 apps left "cannot tell" (now 2), no unknown ML Kit parts left, both themes (2026-09-30).
 
 ## 📝 Notes & Decisions
 

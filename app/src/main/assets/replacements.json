@@ -41,7 +41,7 @@
       "packageName": "com.google.android.inputmethod.latin",
       "verdict": "SWAP",
       "effort": "FIVE_MINUTES",
-      "why": "A keyboard sees everything you type, in every app. Gboard asks for internet access. HeliBoard does not: it works offline only.",
+      "why": "A keyboard sees everything you type, in every app. Gboard asks for internet access. HeliBoard and FUTO Keyboard do not.",
       "alternatives": [
         {
           "name": "HeliBoard",
@@ -58,6 +58,11 @@
             { "kind": "FDROID", "url": "https://f-droid.org/packages/dev.patrickgold.florisboard/" },
             { "kind": "SITE", "url": "https://florisboard.org/" }
           ]
+        },
+        {
+          "name": "FUTO Keyboard",
+          "note": "From FUTO. Swipe typing and voice typing, both on the phone, and it asks for no internet permission. Its code is published under FUTO's own licence, which is not an open-source one. Not on F-Droid; get it from its site or the Play Store.",
+          "links": [{ "kind": "SITE", "url": "https://keyboard.futo.tech/" }]
         }
       ],
       "steps": [
@@ -67,8 +72,8 @@
         "Restart the phone once and check that you can type your PIN or password with it.",
         "Only then disable Gboard. Never disable the only keyboard on the phone."
       ],
-      "whenDisabled": "Voice typing through Gboard stops.",
-      "reviewed": "2026-09-30"
+      "whenDisabled": "Voice typing through Gboard stops. FUTO Keyboard has voice typing of its own.",
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.youtube",
@@ -123,9 +128,10 @@
         "Google warns there that you are removed from all RCS group chats once it has been off for 30 days.",
         "Install Fossify Messages and open it. Android asks \"Set Messages as your default SMS app?\". Both apps are called Messages there: choose the one that is not marked \"Current default\", then \"Set as default\".",
         "Your SMS and MMS are already there. Android stores them, not the app.",
-        "RCS chats are not stored that way and do not come along."
+        "RCS chats are not stored that way and do not come along.",
+        "Before you disable Google's Messages, check that a text reaches Fossify Messages, such as a sign-in code. Disable it rather than uninstalling its updates, so it can be turned on again."
       ],
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.dialer",
@@ -464,9 +470,10 @@
       ],
       "steps": [
         "Install Fossify Clock.",
-        "Set your alarms again in it, and any timers and world clocks you use: they do not move over."
+        "Set your alarms again in it, and any timers and world clocks you use: they do not move over.",
+        "Before you disable Google's Clock, set an alarm in Fossify Clock for two minutes ahead and check that it rings with sound."
       ],
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.apps.nbu.files",
@@ -602,8 +609,8 @@
     {
       "packageName": "com.google.android.apps.wellbeing",
       "verdict": "DISABLE",
-      "whenDisabled": "You lose Digital Wellbeing's screen time figures, app timers and bedtime mode.",
-      "reviewed": "2026-09-30"
+      "whenDisabled": "You lose Digital Wellbeing's screen time figures, app timers and bedtime mode. On a Pixel, Settings may show an empty Digital Wellbeing entry until the phone restarts.",
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.ar.core",
@@ -691,9 +698,23 @@
     },
     {
       "packageName": "com.google.ar.lens",
-      "verdict": "DISABLE",
+      "verdict": "SWAP",
+      "effort": "FIVE_MINUTES",
+      "why": "Lens sends what your camera sees to Google to search for it. No other app searches pictures the same way, but its everyday jobs, reading codes and copying text from paper, work on the phone.",
+      "alternatives": [
+        {
+          "name": "Binary Eye",
+          "note": "Reads QR codes and barcodes, and makes them. No ads.",
+          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/de.markusfisch.android.binaryeye/" }]
+        },
+        {
+          "name": "MakeACopy",
+          "note": "Scans documents and recognises their text on the phone, into a searchable PDF. Not a quick way to copy one line. Needs Android 10 or later.",
+          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/de.schliweb.makeacopy/" }]
+        }
+      ],
       "whenDisabled": "You lose Google Lens: searching with the camera.",
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.apps.youtube.creator",
@@ -748,6 +769,12 @@
       "verdict": "DISABLE",
       "whenDisabled": "You lose chat features (RCS) in Google Messages.",
       "reviewed": "2026-09-30"
+    },
+    {
+      "packageName": "com.google.android.verifier",
+      "verdict": "LEAVE",
+      "why": "It checks whether an app you install from outside the Play Store comes from a developer who registered with Google. Google puts it on the phone through system updates, and may put it back if it is removed. In most countries the check is not switched on yet, so it does nothing.",
+      "reviewed": "2026-10-01"
     },
     {
       "packageName": "com.google.android.webview",
