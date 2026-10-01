@@ -108,3 +108,32 @@ were accepted by the user and moved into the data file the same day; their footi
 file's history (commit 2d70b56). UAD-NG (GPL-3.0) stays a reference only: none of its text is
 copied. Still open: Lens's steps (not walked on a phone), and whether Binary Eye's network access
 does anything without being asked.
+
+### Draft 2026-10-02: Lens's steps, for acceptance
+
+Walked on the Oppo's Test profile on 2026-10-02 with Binary Eye 1.75.4 and MakeACopy 4.6.2 (an
+APK from F-Droid's repository, because the F-Droid client stalled at "Installing" twice).
+
+- Binary Eye read a QR code for `https://example.com` from a picture once the code sat inside its
+  crop frame; with the code zoomed past the frame it said "No barcode found".
+- Binary Eye asks for internet, Bluetooth and Wi-Fi permissions. Its own source says what for:
+  "Forward scans" sends each scan to an address you enter (internet) or to a Bluetooth host, and
+  a Wi-Fi code can add that network (Wi-Fi). "Forward scans" was off on a fresh install.
+- MakeACopy asks for the camera and vibration only: no internet permission, so it works offline
+  by construction. It found the page edges of a picture of a typed letter, recognised every word
+  (English, PaddleOCR), and saved a one-page PDF whose text layer held the whole letter.
+
+Steps, as they would go into the data file:
+
+1. Install Binary Eye for QR codes and barcodes, MakeACopy for text on paper, or both.
+2. Binary Eye reads a code through the camera, or from a picture with "Pick image file" in its
+   menu. If a picture says "No barcode found", zoom out until the whole code sits inside the
+   frame.
+3. Binary Eye asks for internet access, but uses it only to send your scans to an address you set
+   under "Forward scans" in its settings, which is off until you turn it on.
+4. In MakeACopy, scan a page or load a photo of one, adjust the corners, and save it as a PDF.
+   Open the PDF and check that you can search for a word in it.
+5. Then disable Lens.
+
+The Binary Eye note on the card would gain the same fact in short: "Asks for internet access only
+to forward scans to an address you set, which is off until you turn it on."
