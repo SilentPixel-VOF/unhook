@@ -27,6 +27,7 @@ _Last updated: 2026-10-01. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 - [ ] **Play services verdict, open ends**: parts not yet marked because no phone showed them (FIDO, other ML Kit parts). On the two phones nothing is unknown now, apart from the Oppo's renamed code and Photos backup.
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
 - [ ] **Cards still open** (`docs/cards-draft.md`): a few steps on the Messages, Phone, Contacts, Files, Translate, Docs, Sheets and Remote Desktop cards shipped on acceptance but were not seen on a phone; Android Developer Verifier stays at "No advice yet".
+- [ ] **"Can be disabled" where Settings will not**: on the Oppo's Test profile every one of the 13 such apps installed there has Disable greyed out (2026-10-01); find out whether that is the phone, the profile or the apps, and whether the row may say "Can be disabled" as a fact.
 - [ ] **F-Droid release** (reproducible build, metadata that matches the app).
 
 ## 🔨 In Progress
