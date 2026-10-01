@@ -19,9 +19,15 @@ has watched happen, to check when a phone allows it:
   (the screen was opened directly).
 - Phone: that Google's caller ID and spam screening stop. It follows from the app being
   disabled, but no call from a flagged number was there to show it.
-- Contacts: the import itself (cancelled, as this phone's contacts live in Tuta, WhatsApp and
-  Signal and would have been doubled), the count check after an import, and switching Contacts
-  off in the Google account's sync options: no contact on this phone is kept in a Google account.
+- Contacts: switching Contacts off in the Google account's sync options: no contact on the
+  Motorola is kept in a Google account, and the Oppo's Test profile has no Google Contacts. The
+  import and the count check were walked on 2026-10-01 on the Oppo's Test profile (Fossify
+  Contacts 1.6.0, a .vcf of five made-up contacts in Download): Settings, "Migrating", "Import
+  contacts from a .vcf file" as step 2 says; the dialog offered "Phone storage (not visible by
+  other apps)" and the phone maker's account ("oppo"); with Phone storage the five arrived and
+  the list showed five. They do not appear in Android's own contacts store, as the option's name
+  says, so step 3 now says that other apps cannot see them (decided by Claude, the user having
+  left the wording to it).
   The tab is "Organise" on a phone set to English (United Kingdom); what it is called in other
   languages was not looked at.
 

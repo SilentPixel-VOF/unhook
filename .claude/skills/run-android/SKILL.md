@@ -22,6 +22,12 @@ phone.
 - **The phone has no PIN.** Wake and unlock with `adb shell input keyevent KEYCODE_WAKEUP` then
   `adb shell wm dismiss-keyguard`. `am start -W` hangs while the screen sleeps, and a screenshot of
   a locked screen is black.
+- **Android's file picker ignores a tapped file** on the Oppo (2026-10-01): the drawer and
+  folders open, but tapping a file picks nothing. Move to it with `KEYCODE_DPAD_DOWN` and press
+  `KEYCODE_ENTER`. To put a test file in a profile whose storage adb cannot list, insert a row in
+  `content://media/external/downloads` (`_display_name`, `mime_type`, `relative_path`
+  `Download/`) and `content write` to it.
+- **Google's "Location Accuracy" prompt** can come up over any app on the Oppo; "No, thanks".
 - **Every scan result depends on what is installed.** An emulator with a clean image proves little
   (CLAUDE.md, "Checking a change").
 

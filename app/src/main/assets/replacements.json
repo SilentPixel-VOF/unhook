@@ -202,7 +202,7 @@
       "steps": [
         "In Google Contacts, open the \"Organise\" tab and choose \"Export to file\". Tick every account you want to take along, tap \"Export\" and save the .vcf file.",
         "Install Fossify Contacts and open it. In its menu choose \"Settings\", and at the bottom, under \"Migrating\", \"Import contacts from a .vcf file\". Pick the file you saved.",
-        "It then asks where to store them and may offer an account first: change that to \"Phone storage\", so they are not put back into an account.",
+        "It then asks where to store them and may offer an account first: choose \"Phone storage (not visible by other apps)\", so they are not put back into an account. As its name says, other apps then cannot see them.",
         "Check that the count matches.",
         "Then switch Contacts off in the sync options of your Google account. The copies that lived in the account disappear from the phone; the imported ones stay."
       ],
