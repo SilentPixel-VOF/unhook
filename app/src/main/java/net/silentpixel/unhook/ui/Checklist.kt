@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,11 +14,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
@@ -28,6 +29,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -143,15 +145,19 @@ internal fun LazyListScope.checklist(
 }
 
 /**
- * The score as the first thing on the screen: the number large, what it means, and how it compares
- * with the scan before. A screen reader hears it as one sentence.
+ * The score as the first thing on the screen, on the brand's own tile colour: the number large,
+ * what it means, and how it compares with the scan before. A screen reader hears the number as one
+ * sentence.
  */
 @Composable
 private fun Score(footprint: Footprint, history: History?, appCount: Int) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors =
-            CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+            CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            ),
     ) {
         Column(
             modifier = Modifier.padding(20.dp),
@@ -169,7 +175,6 @@ private fun Score(footprint: Footprint, history: History?, appCount: Int) {
                 Text(
                     stringResource(R.string.footprint_label),
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Row(verticalAlignment = Alignment.Bottom) {
                     Text(
@@ -192,26 +197,31 @@ private fun Score(footprint: Footprint, history: History?, appCount: Int) {
             val comparison =
                 when {
                     history == null -> stringResource(R.string.history_unavailable)
-                    history.previous != null ->
-                        pluralStringResource(
-                            R.plurals.history_previous,
-                            history.previous.score,
-                            dateAndTime(history.previous.takenAt),
-                            history.previous.score,
-                        )
+                    history.previous != null -> {
+                        val difference = footprint.score - history.previous.score
+                        val size = kotlin.math.abs(difference)
+                        val at = dateAndTime(history.previous.takenAt)
+                        when {
+                            difference < 0 ->
+                                pluralStringResource(R.plurals.history_fewer, size, size, at)
+                            difference > 0 ->
+                                pluralStringResource(R.plurals.history_more, size, size, at)
+                            else -> stringResource(R.string.history_same, at)
+                        }
+                    }
                     else -> null
                 }
             comparison?.let {
                 Text(
                     it,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(top = 4.dp),
                 )
             }
             Text(
                 pluralStringResource(R.plurals.scan_checked, appCount, appCount),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
@@ -376,59 +386,47 @@ private fun openAccountSettings(context: Context): Boolean =
 
 @Composable
 private fun SwapRow(item: ChecklistItem, onOpen: () -> Unit) {
-    // The whole card is the button; its last line says in words what a tap opens, and the arrow
-    // only repeats it.
+    // The whole card is the button, and its last line says in words what a tap opens.
     OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
-        Row(
+        Column(
             modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                ItemHeader(item)
-                val replacement = item.replacement
-                val effort = replacement?.effort
-                Text(
-                    when (replacement?.verdict) {
-                        null -> stringResource(R.string.swap_none)
-                        Verdict.SWAP ->
-                            if (effort == null) {
-                                swapNames(replacement)
-                            } else {
-                                stringResource(
-                                    R.string.swap_suggested,
-                                    swapNames(replacement),
-                                    stringResource(effortText(effort)),
-                                )
-                            }
-                        Verdict.DISABLE -> stringResource(R.string.row_disable)
-                        Verdict.LEAVE -> stringResource(R.string.row_leave)
-                        Verdict.LAST -> stringResource(R.string.row_last)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Text(
-                    stringResource(
-                        when (replacement?.verdict) {
-                            null -> R.string.row_open_details
-                            Verdict.SWAP -> R.string.row_open_swap
-                            Verdict.DISABLE -> R.string.row_open_lose
-                            Verdict.LEAVE,
-                            Verdict.LAST -> R.string.row_open_why
+            ItemHeader(item)
+            val replacement = item.replacement
+            val effort = replacement?.effort
+            Text(
+                when (replacement?.verdict) {
+                    null -> stringResource(R.string.swap_none)
+                    Verdict.SWAP ->
+                        if (effort == null) {
+                            swapNames(replacement)
+                        } else {
+                            stringResource(
+                                R.string.swap_suggested,
+                                swapNames(replacement),
+                                stringResource(effortText(effort)),
+                            )
                         }
-                    ),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(top = 4.dp),
-                )
-            }
-            Icon(
-                UnhookIcons.Open,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 8.dp),
+                    Verdict.DISABLE -> stringResource(R.string.row_disable)
+                    Verdict.LEAVE -> stringResource(R.string.row_leave)
+                    Verdict.LAST -> stringResource(R.string.row_last)
+                },
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Text(
+                stringResource(
+                    when (replacement?.verdict) {
+                        null -> R.string.row_open_details
+                        Verdict.SWAP -> R.string.row_open_swap
+                        Verdict.DISABLE -> R.string.row_open_lose
+                        Verdict.LEAVE,
+                        Verdict.LAST -> R.string.row_open_why
+                    }
+                ),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(top = 4.dp),
             )
         }
     }
@@ -443,24 +441,57 @@ private fun ItemRow(item: ChecklistItem) {
     }
 }
 
+/**
+ * An item's name with its points beside it, as a badge that is easy to find down the list, and
+ * under the name what the points are for. Read aloud as one line: name, points, reason.
+ */
 @Composable
 private fun ItemHeader(item: ChecklistItem) {
-    IconHeader(item.app.packageName) {
-        Text(
-            item.app.label,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-        )
-        Text(
-            stringResource(
-                R.string.points_because,
-                pluralStringResource(R.plurals.points, item.points, item.points),
-                reasonText(item),
-            ),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+    val points = pluralStringResource(R.plurals.points, item.points, item.points)
+    val locale = LocalConfiguration.current.locales[0]
+    val reason = reasonText(item).replaceFirstChar { it.titlecase(locale) }
+    Row(
+        modifier =
+            Modifier.clearAndSetSemantics {
+                contentDescription = "${item.app.label}, $points. $reason"
+            },
+        verticalAlignment = Alignment.Top,
+    ) {
+        AppIcon(item.app.packageName)
+        Column(
+            modifier = Modifier.weight(1f).padding(start = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Row(verticalAlignment = Alignment.Top) {
+                Text(
+                    item.app.label,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f),
+                )
+                PointsBadge(points, Modifier.padding(start = 8.dp))
+            }
+            Text(
+                reason,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
+}
+
+@Composable
+private fun PointsBadge(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onPrimaryContainer,
+        maxLines = 1,
+        modifier =
+            modifier
+                .background(MaterialTheme.colorScheme.primaryContainer, CircleShape)
+                .padding(horizontal = 10.dp, vertical = 4.dp),
+    )
 }
 
 @Composable

@@ -19,8 +19,6 @@ internal object UnhookIcons {
             "M20,11H7.83l5.59,-5.59L12,4l-8,8 8,8 1.41,-1.41L7.83,13H20v-2z",
             mirrored = true,
         )
-    val Open: ImageVector =
-        icon("Open", "M10,6L8.59,7.41 13.17,12l-4.58,4.59L10,18l6,-6z", mirrored = true)
     val Expand: ImageVector = icon("Expand", "M16.59,8.59L12,13.17 7.41,8.59 6,10l6,6 6,-6z")
     val Check: ImageVector = icon("Check", "M9,16.17L4.83,12l-1.42,1.41L9,19 21,7l-1.41,-1.41z")
 

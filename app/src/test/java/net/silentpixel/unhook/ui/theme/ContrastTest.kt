@@ -38,7 +38,7 @@ class ContrastTest {
             // Secondary lines (points, package names, notes) on the page and in an outlined card,
             // whose fill is the surface.
             ColorPair("secondary text on surface", s.onSurfaceVariant, s.surface, 4.5),
-            // The score and account cards: their text, secondary text, buttons and the checkbox.
+            // The account card: its text, secondary text, buttons and the checkbox.
             ColorPair("text on a filled card", s.onSurface, s.surfaceContainer, 4.5),
             ColorPair(
                 "secondary text on a filled card",
@@ -60,7 +60,7 @@ class ContrastTest {
             ColorPair("selected tab label", s.primary, s.surface, 4.5),
             ColorPair("other tab label", s.onSurfaceVariant, s.surface, 4.5),
             ColorPair("link text on surface", s.primary, s.surface, 4.5),
-            // A step's number in its circle.
+            // A step's number in its circle, the score card's text and a row's points badge.
             ColorPair("step number", s.onPrimaryContainer, s.primaryContainer, 4.5),
         )
 
