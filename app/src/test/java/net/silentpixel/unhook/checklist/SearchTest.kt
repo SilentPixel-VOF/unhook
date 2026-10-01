@@ -37,7 +37,7 @@ class SearchTest {
 
     private val chrome =
         ChecklistItem(
-            app("com.android.chrome", "Chrome"),
+            app("com.android.chrome", "Chrome").copy(requestsInternet = true),
             6,
             Reason.LISTED_GOOGLE_APP,
             replacement = advice("com.android.chrome", Verdict.SWAP),
@@ -58,14 +58,14 @@ class SearchTest {
         )
     private val cafe =
         ChecklistItem(
-            app("org.example.finder", "Crème Finder"),
+            app("org.example.finder", "Crème Finder").copy(requestsInternet = true),
             2,
             Reason.TRACKERS,
             trackers = listOf(TrackerMatch(Tracker(312, "Google AdMob", "b.", "", "test"), "b.Ad")),
         )
     private val weather =
         ChecklistItem(
-            app("org.example.weather", "Weather"),
+            app("org.example.weather", "Weather").copy(requestsInternet = false),
             1,
             Reason.PLAY_SERVICES_ONLY,
             withoutGoogle = WithoutGoogle.PARTS_MAY_NOT_WORK,
@@ -118,6 +118,8 @@ class SearchTest {
         assertEquals(listOf(services, wellbeing), kept(ChecklistFilter.DISABLE))
         assertEquals(listOf(cafe), kept(ChecklistFilter.TRACKERS))
         assertEquals(listOf(weather), kept(ChecklistFilter.PLAY_SERVICES))
+        // Weather asks for none; Play services shares its user id, so its manifest cannot say.
+        assertEquals(listOf(chrome, cafe), kept(ChecklistFilter.INTERNET))
     }
 
     @Test

@@ -101,4 +101,5 @@ private fun filterText(filter: ChecklistFilter): Int =
         ChecklistFilter.DISABLE -> R.string.filter_disable
         ChecklistFilter.TRACKERS -> R.string.filter_trackers
         ChecklistFilter.PLAY_SERVICES -> R.string.filter_play_services
+        ChecklistFilter.INTERNET -> R.string.filter_internet
     }

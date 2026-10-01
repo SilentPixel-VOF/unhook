@@ -118,6 +118,7 @@
     <string name="filter_disable">Disable</string>
     <string name="filter_trackers">Trackers</string>
     <string name="filter_play_services">Needs Google Play</string>
+    <string name="filter_internet">Uses the internet</string>
     <plurals name="search_results">
         <item quantity="one">%1$d app matches</item>
         <item quantity="other">%1$d apps match</item>

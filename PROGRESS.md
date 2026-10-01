@@ -59,7 +59,7 @@ _Nothing yet._
 
 - **2026-10-01 · Google apps with no drawer icon go to a closed "Background Google parts" section (not core services or default apps), and a ticked box on a card moves an app to "Can't change on this phone"**; every app keeps its points.
 
-- **2026-10-01 · The checklist has a search by name and five filters (All, Swap, Disable, Trackers, Needs Google Play)**, one at a time; a package name is searched only when what is typed has a dot.
+- **2026-10-01 · The checklist has a search by name and six filters (All, Swap, Disable, Trackers, Needs Google Play, and Uses the internet, added the same day on the user's request)**, one at a time; a package name is searched only when what is typed has a dot.
 
 - **2026-10-01 · The app draws in a green family around the launcher tile (#1B4332)**, hand-picked and held to AA by `ContrastTest`, still no dynamic colour; the start screen lists the three promises with the button at the bottom.
 

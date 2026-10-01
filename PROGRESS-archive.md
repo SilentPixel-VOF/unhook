@@ -46,6 +46,10 @@ on the board has no write-up here.
   and done items are matched by name, without a filter. Rules in `checklist/Search.kt`
   (`SearchTest`, both rules sabotage-checked). Checked on the Oppo in both themes: typing, a
   filter, no matches, a card and Back with the filter kept.
+  Later the same day the user asked for a sixth, "Uses the internet": apps whose manifest asks for
+  `INTERNET`, the ones that can send what they collect. An app sharing its user id is left out,
+  since its manifest alone cannot say. On the Oppo it kept 35 of the 39 items, as the raw package
+  data does.
 
 - **2026-10-01 · Each app's evidence is on its card; the Evidence tab is gone.** Amends the
   three tabs decided the same morning. The user, looking at the app as a user would, asked whether

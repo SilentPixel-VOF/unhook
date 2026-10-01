@@ -16,7 +16,13 @@ enum class ChecklistFilter {
     /** Other companies' apps with Google trackers in their code. */
     TRACKERS,
     /** Other companies' apps that use Google Play services or the Play Store. */
-    PLAY_SERVICES;
+    PLAY_SERVICES,
+    /**
+     * Apps whose manifest asks for internet access: the ones that can send what they collect. An
+     * app that shares its user id is left out, as its manifest alone cannot say (see
+     * requestsInternet).
+     */
+    INTERNET;
 
     fun matches(item: ChecklistItem): Boolean =
         when (this) {
@@ -27,6 +33,7 @@ enum class ChecklistFilter {
                     item.replacement?.verdict == Verdict.LAST
             TRACKERS -> item.trackers.isNotEmpty()
             PLAY_SERVICES -> item.withoutGoogle != null
+            INTERNET -> item.app.requestsInternet == true
         }
 }
 
