@@ -16,14 +16,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -60,33 +58,29 @@ import net.silentpixel.unhook.checklist.ChecklistItem
 import net.silentpixel.unhook.checklist.Footprint
 import net.silentpixel.unhook.checklist.Reason
 import net.silentpixel.unhook.checklist.cardFor
-import net.silentpixel.unhook.scan.Classifier
 import net.silentpixel.unhook.scan.GoogleAppFinding
 import net.silentpixel.unhook.scan.GoogleCertificate
 import net.silentpixel.unhook.scan.InstalledApp
 import net.silentpixel.unhook.scan.ScanResult
 import net.silentpixel.unhook.scan.ScanState
 import net.silentpixel.unhook.scan.Signer
-import net.silentpixel.unhook.scan.TrackerFinding
 import net.silentpixel.unhook.ui.theme.UnhookTheme
 
 /**
- * A finished scan in three tabs: what to do (the score and the checklist), what it rests on (the
- * evidence, section by section), and how it went (the score over time, and the export). One list of
- * everything was about 105 screens long on a phone with 540 apps.
+ * A finished scan in two tabs: what to do (the score and the checklist, each app's evidence on its
+ * card) and how it went (the score over time, and the export). One list of everything was about 105
+ * screens long on a phone with 540 apps; a tab of evidence by section came apart from the apps it
+ * was about, so it went (PROGRESS.md, 2026-10-01).
  */
 private enum class ResultsTab(val label: Int) {
     CHECKLIST(R.string.tab_checklist),
-    EVIDENCE(R.string.tab_evidence),
     PROGRESS(R.string.tab_progress),
 }
 
 /** The sections that open and close, each one bit of saved state. All start closed. */
 internal enum class Fold {
     OTHER_APPS,
-    GOOGLE_APPS,
-    PLAY_SERVICES,
-    TRACKERS,
+    DISABLED,
     REPLACEMENTS;
 
     val bit: Int
@@ -109,7 +103,6 @@ fun ScanScreen(
     var tab by rememberSaveable { mutableStateOf(ResultsTab.CHECKLIST) }
     var unfolded by rememberSaveable { mutableIntStateOf(0) }
     val checklistList = rememberLazyListState()
-    val evidenceList = rememberLazyListState()
     val progressList = rememberLazyListState()
 
     val card =
@@ -172,12 +165,10 @@ fun ScanScreen(
                                 accountsReviewedAt,
                                 onOpenCard = { openCard = it },
                                 onAccountsReviewed,
-                                otherAppsOpen = unfolded and Fold.OTHER_APPS.bit != 0,
-                                onToggleOtherApps = { toggle(Fold.OTHER_APPS) },
+                                unfolded,
+                                toggle,
                             )
                         }
-                    ResultsTab.EVIDENCE ->
-                        TabList(evidenceList, modifier) { evidence(state.result, unfolded, toggle) }
                     ResultsTab.PROGRESS ->
                         TabList(progressList, modifier) {
                             progress(state.history)
@@ -332,175 +323,6 @@ private fun Progress(state: ScanState.Running) {
     )
 }
 
-/** Every finding with what shows it, a section at a time. */
-private fun LazyListScope.evidence(result: ScanResult, unfolded: Int, toggle: (Fold) -> Unit) {
-    item {
-        Text(
-            stringResource(R.string.evidence_intro),
-            style = MaterialTheme.typography.bodyMedium,
-        )
-    }
-
-    section(
-        fold = Fold.GOOGLE_APPS,
-        title = R.string.section_google_apps,
-        findings = result.googleApps,
-        packageName = { it.app.packageName },
-        unfolded = unfolded,
-        toggle = toggle,
-    ) {
-        GoogleAppRow(it)
-    }
-
-    section(
-        fold = Fold.PLAY_SERVICES,
-        title = R.string.section_play_services,
-        findings = result.playServicesApps,
-        packageName = { it.app.packageName },
-        unfolded = unfolded,
-        toggle = toggle,
-        intro = { PlayServicesIntro(result.playServicesApps) },
-    ) {
-        PlayServicesRow(it)
-    }
-
-    if (result.trackersChecked) {
-        section(
-            fold = Fold.TRACKERS,
-            title = R.string.section_trackers,
-            findings = result.trackerApps,
-            packageName = { it.app.packageName },
-            unfolded = unfolded,
-            toggle = toggle,
-        ) {
-            TrackerRow(it)
-        }
-        // The Exodus data is under the Open Database License, which asks for this notice
-        // wherever results made with it are shown.
-        item {
-            Text(
-                stringResource(R.string.trackers_attribution),
-                style = MaterialTheme.typography.bodySmall,
-            )
-        }
-    } else {
-        item { SectionHeading(stringResource(R.string.section_trackers)) }
-        item {
-            Text(
-                stringResource(R.string.trackers_no_data),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
-    }
-
-    if (result.googleReplacements.isNotEmpty()) {
-        section(
-            fold = Fold.REPLACEMENTS,
-            title = R.string.section_replacements,
-            findings = result.googleReplacements,
-            packageName = { it.packageName },
-            unfolded = unfolded,
-            toggle = toggle,
-        ) {
-            ReplacementRow(it)
-        }
-    }
-
-    item { HorizontalDivider(Modifier.padding(top = 8.dp)) }
-    if (result.leftOutOfAppList.isNotEmpty()) {
-        item {
-            Note(
-                pluralStringResource(
-                    R.plurals.left_out_note,
-                    result.leftOutOfAppList.size,
-                    result.leftOutOfAppList.size,
-                    result.leftOutOfAppList.joinToString { it.label },
-                )
-            )
-        }
-    }
-    if (result.codeNotInApk > 0) {
-        item {
-            Note(
-                pluralStringResource(
-                    R.plurals.code_not_in_apk_note,
-                    result.codeNotInApk,
-                    result.codeNotInApk,
-                )
-            )
-        }
-    }
-    if (result.codeUnreadable > 0) {
-        item {
-            Note(
-                pluralStringResource(
-                    R.plurals.code_unreadable_note,
-                    result.codeUnreadable,
-                    result.codeUnreadable,
-                )
-            )
-        }
-    }
-    if (result.androidModules.isNotEmpty()) {
-        item {
-            Note(
-                pluralStringResource(
-                    R.plurals.android_modules_note,
-                    result.androidModules.size,
-                    result.androidModules.size,
-                )
-            )
-        }
-    }
-}
-
-@Composable
-private fun Note(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-}
-
-/**
- * A section that opens and closes: its heading with the count, then, when open, an intro and one
- * card per finding. A section with nothing in it says so and has nothing to open.
- */
-private fun <T> LazyListScope.section(
-    fold: Fold,
-    title: Int,
-    findings: List<T>,
-    packageName: (T) -> String,
-    unfolded: Int,
-    toggle: (Fold) -> Unit,
-    /** Shown above the rows, when the section is open. */
-    intro: (@Composable () -> Unit)? = null,
-    row: @Composable (T) -> Unit,
-) {
-    val open = unfolded and fold.bit != 0
-    val heading =
-        @Composable {
-            stringResource(R.string.section_with_count, stringResource(title), findings.size)
-        }
-    if (findings.isEmpty()) {
-        item { SectionHeading(heading()) }
-        item {
-            Text(stringResource(R.string.none_found), style = MaterialTheme.typography.bodyMedium)
-        }
-        return
-    }
-    item(key = "fold:" + fold.name) {
-        FoldHeading(heading(), open, onToggle = { toggle(fold) })
-    }
-    if (open) {
-        if (intro != null) item { intro() }
-        items(findings, key = { fold.name + ":" + packageName(it) }) {
-            FindingCard { row(it) }
-        }
-    }
-}
-
 /**
  * The heading of a section that opens and closes. The whole line is the button, at least 48 dp
  * high, and it says in words what a tap does ("Show", "Hide"); the arrow only repeats it.
@@ -594,51 +416,6 @@ internal fun AppHeader(app: InstalledApp) {
     if (facts.isNotEmpty()) {
         Text(facts.joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
     }
-}
-
-@Composable
-internal fun Evidence(text: String) {
-    Text(text, style = MaterialTheme.typography.bodyMedium)
-}
-
-@Composable
-private fun GoogleAppRow(finding: GoogleAppFinding) {
-    AppHeader(finding.app)
-    Evidence(
-        stringResource(
-            R.string.evidence_google_certificate,
-            shortDigest(finding.certificate.sha256),
-        )
-    )
-    for (role in finding.app.defaultRoles.sorted()) {
-        Evidence(stringResource(R.string.evidence_default_role, stringResource(roleText(role))))
-    }
-}
-
-@Composable
-private fun TrackerRow(finding: TrackerFinding) {
-    AppHeader(finding.app)
-    for (match in finding.trackers) {
-        Evidence(stringResource(R.string.evidence_tracker, match.tracker.name, match.className))
-    }
-}
-
-@Composable
-private fun ReplacementRow(app: InstalledApp) {
-    AppHeader(app)
-    val signer = app.signers.firstOrNull()
-    val pushService = app.declaredPushService
-    Evidence(
-        if (pushService != null && app.packageName !in Classifier.GOOGLE_CORE_PACKAGES) {
-            stringResource(R.string.evidence_replacement_own_name, pushService)
-        } else {
-            stringResource(
-                R.string.evidence_replacement,
-                signer?.subject.orEmpty(),
-                shortDigest(signer?.sha256.orEmpty()),
-            )
-        }
-    )
 }
 
 /** The first 16 hex digits, grouped by four: enough to compare with `apksigner` output. */

@@ -3,7 +3,12 @@ package net.silentpixel.unhook.checklist
 import net.silentpixel.unhook.scan.GoogleAppFinding
 import net.silentpixel.unhook.scan.GoogleCertificate
 import net.silentpixel.unhook.scan.InstalledApp
+import net.silentpixel.unhook.scan.PlayServicesFinding
 import net.silentpixel.unhook.scan.ScanResult
+import net.silentpixel.unhook.scan.Tracker
+import net.silentpixel.unhook.scan.TrackerFinding
+import net.silentpixel.unhook.scan.TrackerMatch
+import net.silentpixel.unhook.scan.WithoutGoogle
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -21,28 +26,35 @@ class CardTest {
         )
     private val certificate = GoogleCertificate("f0".repeat(32), "", emptyList())
 
-    private fun google(packageName: String, system: Boolean, enabled: Boolean = true) =
-        GoogleAppFinding(
-            InstalledApp(
-                packageName = packageName,
-                label = packageName.substringAfterLast('.'),
-                isSystem = system,
-                isEnabled = enabled,
-                hasCode = true,
-                isAndroidModule = false,
-                signers = emptyList(),
-                playServicesVersion = null,
-            ),
-            certificate,
+    private val adMob = Tracker(312, "Google AdMob", "b.", "", "test")
+
+    private fun app(packageName: String, system: Boolean = false, enabled: Boolean = true) =
+        InstalledApp(
+            packageName = packageName,
+            label = packageName.substringAfterLast('.'),
+            isSystem = system,
+            isEnabled = enabled,
+            hasCode = true,
+            isAndroidModule = false,
+            signers = emptyList(),
+            playServicesVersion = null,
         )
 
-    private fun card(packageName: String, vararg googleApps: GoogleAppFinding): Card? {
+    private fun google(packageName: String, system: Boolean, enabled: Boolean = true) =
+        GoogleAppFinding(app(packageName, system, enabled), certificate)
+
+    private fun card(
+        packageName: String,
+        vararg googleApps: GoogleAppFinding,
+        playServicesApps: List<PlayServicesFinding> = emptyList(),
+        trackerApps: List<TrackerFinding> = emptyList(),
+    ): Card? {
         val result =
             ScanResult(
-                appCount = googleApps.size,
+                appCount = googleApps.size + playServicesApps.size + trackerApps.size,
                 googleApps = googleApps.toList(),
-                playServicesApps = emptyList(),
-                trackerApps = emptyList(),
+                playServicesApps = playServicesApps,
+                trackerApps = trackerApps,
                 androidModules = emptyList(),
                 googleReplacements = emptyList(),
                 codeNotInApk = 0,
@@ -107,5 +119,39 @@ class CardTest {
         assertNull(
             card("com.android.chrome", google("com.android.chrome", system = true, enabled = false))
         )
+    }
+
+    @Test
+    fun `another company's app on the checklist has a card with its Play services and trackers`() {
+        val name = "org.example.weather"
+        val playServices =
+            PlayServicesFinding(
+                app(name),
+                declaredVersion = "12451000",
+                className = null,
+                withoutGoogle = WithoutGoogle.PARTS_MAY_NOT_WORK,
+            )
+        val match = TrackerMatch(adMob, "com.google.android.gms.ads.AdView")
+        val card =
+            card(
+                name,
+                playServicesApps = listOf(playServices),
+                trackerApps = listOf(TrackerFinding(app(name), listOf(match))),
+            )
+
+        assertEquals(name, card?.item?.app?.packageName)
+        assertEquals(playServices, card?.playServices)
+        assertEquals(listOf(match), card?.trackers)
+        // Not Google's: no certificate, and nothing tells anyone to disable or uninstall it.
+        assertNull(card?.certificate)
+        assertNull(card?.wayOut)
+    }
+
+    @Test
+    fun `a Google app's card carries no Play services or trackers`() {
+        val card = card("com.android.chrome", google("com.android.chrome", system = true))
+
+        assertNull(card?.playServices)
+        assertEquals(emptyList<TrackerMatch>(), card?.trackers)
     }
 }

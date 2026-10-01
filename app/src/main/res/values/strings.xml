@@ -19,7 +19,6 @@
     <string name="scan_retry">Try again</string>
     <string name="scan_again">Scan again</string>
     <string name="tab_checklist">Checklist</string>
-    <string name="tab_evidence">Evidence</string>
     <string name="tab_progress">Progress</string>
     <string name="fold_show">Show</string>
     <string name="fold_hide">Hide</string>
@@ -94,8 +93,12 @@
     <string name="account_mark_reviewed">I have reviewed my accounts</string>
     <string name="account_reviewed">Reviewed on %1$s. You ticked this yourself; Unhook did not check it.</string>
     <string name="section_other_apps">Other apps to reconsider</string>
-    <string name="other_apps_intro">Other companies\' apps with Google trackers, or that use Google Play services or the Play Store. The line under an app\'s points says what may happen to it without Google; the evidence is on the Evidence tab.</string>
+    <string name="other_apps_intro">Other companies\' apps with Google trackers, or that use Google Play services or the Play Store. The line under an app\'s reason says what may happen to it without Google; tap an app to see what was found in it.</string>
     <string name="section_done">Done</string>
+    <string name="section_disabled">Disabled Google apps</string>
+    <string name="disabled_intro">Google apps that are disabled on this phone. They count for nothing; enabling one puts it back on the checklist.</string>
+    <string name="replacements_intro">Apps that take the place of Google Play services or the Play Store, such as microG. They are not Google\'s, so they count for nothing.</string>
+    <string name="section_about_scan">About this scan</string>
     <plurals name="done_item">
         <item quantity="one">Not found, or disabled, since the scan of %1$s. It was %2$d point.</item>
         <item quantity="other">Not found, or disabled, since the scan of %1$s. It was %2$d points.</item>
@@ -161,18 +164,18 @@
     <string name="card_open_settings">Open %1$s in Settings</string>
     <string name="card_settings_failed">Settings did not open from here. Look for %1$s under Apps in the Settings app.</string>
     <string name="card_section_evidence">Evidence</string>
+    <string name="card_section_play_services">Google Play services</string>
+    <string name="card_section_trackers">Google trackers</string>
+    <string name="card_section_facts">About this app</string>
+    <string name="card_section_other">Not Google\'s own app</string>
+    <string name="card_other">This app comes from another company, but Google is inside it: what Unhook found is below. Unhook has no reviewed advice for apps like this, so whether to keep it is up to you.</string>
 
     <string name="section_with_count">%1$s (%2$d)</string>
-    <string name="evidence_intro">What each finding rests on. Open a section to see its apps, each with the certificate, manifest entry or class that shows it.</string>
-    <string name="section_google_apps">Google apps</string>
-    <string name="section_play_services">Apps that need Google Play</string>
-    <string name="play_services_intro">What may happen to each app when Google Play services and the Play Store are gone or disabled. Unhook reads this from what an app contains and has not run any of them, so an app can do better or worse than it says here.</string>
+    <string name="play_services_intro">What may happen to this app when Google Play services and the Play Store are gone or disabled. Unhook reads this from what the app contains and has not run it, so it can do better or worse than this says.</string>
     <string name="without_google_may_not_work">May not work without Google</string>
     <string name="without_google_parts">Parts may not work without Google</string>
     <string name="without_google_no_sign">No sign that it needs Google to work</string>
     <string name="without_google_cannot_tell">Uses Google Play services for something Unhook does not recognise</string>
-    <string name="without_google_count">%1$s: %2$d</string>
-    <string name="section_trackers">Google trackers in other apps</string>
     <string name="section_replacements">Replacements for Google\'s core apps</string>
     <string name="none_found">None found.</string>
     <string name="trackers_no_data">Not checked: this version of the app has no tracker data yet.</string>
@@ -181,12 +184,14 @@
     <string name="fact_preinstalled">Preinstalled</string>
     <string name="fact_disabled">Disabled</string>
 
-    <string name="evidence_google_certificate">Signed with a Google certificate (SHA-256 %1$s)</string>
+    <string name="evidence_google_certificate">Signed with a certificate Google signs its apps with</string>
+    <string name="proof_sha256">SHA-256 %1$s</string>
+    <string name="proof_version">version %1$s</string>
     <string name="evidence_default_role">Android reports it as %1$s</string>
     <string name="evidence_internet_requested">Its manifest asks for internet access</string>
     <string name="evidence_internet_not_requested">Its manifest does not ask for internet access</string>
-    <string name="evidence_play_services_meta">Its manifest declares Google Play services version %1$s</string>
-    <string name="evidence_play_services_code">Its code contains Google Play services (class %1$s)</string>
+    <string name="evidence_play_services_meta">Its manifest declares Google Play services</string>
+    <string name="evidence_play_services_code">Its code contains Google Play services</string>
     <string name="use_licence_check">Can check with the Play Store that it was installed or bought there, and may refuse to start without an answer</string>
     <string name="use_integrity">Checks with Google that the phone and the app have not been changed (Play Integrity); features that rely on this check may not work</string>
     <string name="use_push">Can get push messages through Google; notifications may come late or not at all</string>
@@ -209,15 +214,14 @@
     <string name="use_network_own">Uses Google Play services\' internet connection code (Cronet) when it can, and its own otherwise; works without Google</string>
     <string name="use_ml_kit_bundled">Uses Google\'s ML Kit, which it carries itself; works without Google</string>
     <string name="use_app_set_id">Can read the app set ID, a number Google uses to link one company\'s apps on a phone; not something the app needs to work</string>
-    <string name="evidence_use">%1$s (%2$s)</string>
     <string name="mark_permission">permission %1$s</string>
     <string name="mark_meta_data">manifest entry %1$s</string>
     <string name="mark_class">class %1$s</string>
-    <string name="evidence_unknown_part">Contains a part of Google Play services that Unhook does not know (class %1$s)</string>
-    <string name="evidence_renamed_code">Contains Google Play services code under changed names, so what it does cannot be read (class %1$s)</string>
-    <string name="evidence_tracker">Contains %1$s (class %2$s)</string>
-    <string name="evidence_replacement_own_name">Delivers push messages to other apps, as only Google Play services and replacements such as microG do (declares the permission %1$s)</string>
-    <string name="evidence_replacement">Uses the package name of a Google app but is signed by someone else: %1$s (SHA-256 %2$s)</string>
+    <string name="evidence_unknown_part">Contains a part of Google Play services that Unhook does not know</string>
+    <string name="evidence_renamed_code">Contains Google Play services code under changed names, so what it does cannot be read</string>
+    <string name="evidence_tracker">Contains %1$s</string>
+    <string name="evidence_replacement_own_name">Delivers push messages to other apps, as only Google Play services and replacements such as microG do</string>
+    <string name="evidence_replacement">Uses the package name of a Google app but is signed by someone else</string>
 
     <plurals name="left_out_note">
         <item quantity="one">This phone hides %1$d app from other apps: %2$s. Unhook found it anyway and checked it like the rest.</item>

@@ -135,6 +135,12 @@ private fun CardBody(card: Card, modifier: Modifier) {
         }
 
         when (replacement?.verdict) {
+            // Another company's app: no reviewed advice, so the card says what was found and
+            // leaves the choice to the user.
+            null if card.certificate == null -> {
+                SectionHeading(stringResource(R.string.card_section_other))
+                Body(stringResource(R.string.card_other))
+            }
             null -> {
                 SectionHeading(stringResource(R.string.card_section_no_advice))
                 Body(stringResource(R.string.card_no_advice))
@@ -198,25 +204,24 @@ private fun CardBody(card: Card, modifier: Modifier) {
             Body(stringResource(R.string.card_settings_failed, app.label))
         }
 
-        SectionHeading(stringResource(R.string.card_section_evidence))
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            if (app.isSystem) Evidence(stringResource(R.string.fact_preinstalled))
-            Evidence(
-                stringResource(
-                    R.string.evidence_google_certificate,
-                    shortDigest(card.certificate.sha256),
-                )
-            )
-            for (role in app.defaultRoles.sorted()) {
-                Evidence(
-                    stringResource(R.string.evidence_default_role, stringResource(roleText(role)))
-                )
-            }
-            when (app.requestsInternet) {
-                true -> Evidence(stringResource(R.string.evidence_internet_requested))
-                false -> Evidence(stringResource(R.string.evidence_internet_not_requested))
-                null -> Unit
-            }
+        // Everything the scan has on this app, here rather than on a tab of its own: the place a
+        // user asks "why is this on the list?" is the app.
+        val certificate = card.certificate
+        if (certificate != null) {
+            SectionHeading(stringResource(R.string.card_section_evidence))
+            GoogleAppEvidence(app, certificate)
+        }
+        card.playServices?.let {
+            SectionHeading(stringResource(R.string.card_section_play_services))
+            PlayServicesEvidence(it)
+        }
+        if (card.trackers.isNotEmpty()) {
+            SectionHeading(stringResource(R.string.card_section_trackers))
+            TrackerEvidence(card.trackers)
+        }
+        if (certificate == null && (app.isSystem || app.requestsInternet != null)) {
+            SectionHeading(stringResource(R.string.card_section_facts))
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { AppFacts(app) }
         }
     }
 }

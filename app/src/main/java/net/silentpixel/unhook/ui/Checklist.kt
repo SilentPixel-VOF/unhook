@@ -56,6 +56,7 @@ import net.silentpixel.unhook.checklist.ScoreChange
 import net.silentpixel.unhook.checklist.StoredItem
 import net.silentpixel.unhook.checklist.Verdict
 import net.silentpixel.unhook.scan.DefaultRole
+import net.silentpixel.unhook.scan.ScanResult
 import net.silentpixel.unhook.scan.ScanState
 
 /**
@@ -67,9 +68,10 @@ internal fun LazyListScope.checklist(
     accountsReviewedAt: Long?,
     onOpenCard: (String) -> Unit,
     onAccountsReviewed: (Boolean) -> Unit,
-    otherAppsOpen: Boolean,
-    onToggleOtherApps: () -> Unit,
+    unfolded: Int,
+    toggle: (Fold) -> Unit,
 ) {
+    val result = state.result
     val footprint = state.footprint
     item { Score(footprint, state.history, state.result.appCount) }
 
@@ -105,6 +107,7 @@ internal fun LazyListScope.checklist(
 
     if (footprint.otherApps.isNotEmpty()) {
         // Closed at first: on a phone with 540 apps this group alone was over 100 rows.
+        val open = unfolded and Fold.OTHER_APPS.bit != 0
         item(key = "fold:" + Fold.OTHER_APPS.name) {
             FoldHeading(
                 stringResource(
@@ -112,19 +115,23 @@ internal fun LazyListScope.checklist(
                     stringResource(R.string.section_other_apps),
                     footprint.otherApps.size,
                 ),
-                otherAppsOpen,
-                onToggleOtherApps,
+                open,
+                onToggle = { toggle(Fold.OTHER_APPS) },
             )
         }
-        if (otherAppsOpen) {
+        if (open) {
             item {
                 Text(
                     stringResource(R.string.other_apps_intro),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
-            items(footprint.otherApps, key = { "o:" + it.app.packageName }) {
-                FindingCard { ItemRow(it) }
+            // The rows name the trackers found, so the tracker list's notice goes with them.
+            if (footprint.otherApps.any { it.trackers.isNotEmpty() }) {
+                item { TrackerAttribution() }
+            }
+            items(footprint.otherApps, key = { "o:" + it.app.packageName }) { item ->
+                SwapRow(item, onOpen = { onOpenCard(item.app.packageName) }, otherApp = true)
             }
         }
     }
@@ -142,6 +149,122 @@ internal fun LazyListScope.checklist(
         }
         items(done, key = { "d:" + it.packageName }) { FindingCard { DoneRow(it) } }
     }
+
+    // Google apps that are disabled count for nothing and are on no list above; shown so it is
+    // clear they were seen, with what shows they are Google's.
+    val disabled = result.googleApps.filterNot { it.app.isEnabled }
+    fold(
+        Fold.DISABLED,
+        R.string.section_disabled,
+        disabled,
+        { it.app.packageName },
+        unfolded,
+        toggle,
+        intro = R.string.disabled_intro,
+    ) {
+        AppHeader(it.app)
+        GoogleAppEvidence(it.app, it.certificate, withFacts = false)
+    }
+    fold(
+        Fold.REPLACEMENTS,
+        R.string.section_replacements,
+        result.googleReplacements,
+        { it.packageName },
+        unfolded,
+        toggle,
+        intro = R.string.replacements_intro,
+    ) {
+        AppHeader(it)
+        ReplacementEvidence(it)
+    }
+
+    aboutThisScan(result)
+}
+
+/**
+ * A closed section at the end of the checklist: its heading with the count, then, when open, an
+ * intro and one card per app. A section with nothing in it is left out.
+ */
+private fun <T> LazyListScope.fold(
+    fold: Fold,
+    title: Int,
+    apps: List<T>,
+    packageName: (T) -> String,
+    unfolded: Int,
+    toggle: (Fold) -> Unit,
+    intro: Int,
+    row: @Composable (T) -> Unit,
+) {
+    if (apps.isEmpty()) return
+    val open = unfolded and fold.bit != 0
+    item(key = "fold:" + fold.name) {
+        FoldHeading(
+            stringResource(R.string.section_with_count, stringResource(title), apps.size),
+            open,
+            onToggle = { toggle(fold) },
+        )
+    }
+    if (open) {
+        item { Text(stringResource(intro), style = MaterialTheme.typography.bodyMedium) }
+        items(apps, key = { fold.name + ":" + packageName(it) }) {
+            FindingCard { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { row(it) } }
+        }
+    }
+}
+
+/** What the scan could not see, or chose not to list, said once at the end. */
+private fun LazyListScope.aboutThisScan(result: ScanResult) {
+    val notes = buildList {
+        if (!result.trackersChecked) add(Note.NoTrackerData)
+        if (result.leftOutOfAppList.isNotEmpty()) add(Note.LeftOut)
+        if (result.codeNotInApk > 0) add(Note.CodeNotInApk)
+        if (result.codeUnreadable > 0) add(Note.CodeUnreadable)
+        if (result.androidModules.isNotEmpty()) add(Note.AndroidModules)
+    }
+    if (notes.isEmpty()) return
+    item { SectionHeading(stringResource(R.string.section_about_scan)) }
+    items(notes) { note ->
+        Text(
+            when (note) {
+                Note.NoTrackerData -> stringResource(R.string.trackers_no_data)
+                Note.LeftOut ->
+                    pluralStringResource(
+                        R.plurals.left_out_note,
+                        result.leftOutOfAppList.size,
+                        result.leftOutOfAppList.size,
+                        result.leftOutOfAppList.joinToString { it.label },
+                    )
+                Note.CodeNotInApk ->
+                    pluralStringResource(
+                        R.plurals.code_not_in_apk_note,
+                        result.codeNotInApk,
+                        result.codeNotInApk,
+                    )
+                Note.CodeUnreadable ->
+                    pluralStringResource(
+                        R.plurals.code_unreadable_note,
+                        result.codeUnreadable,
+                        result.codeUnreadable,
+                    )
+                Note.AndroidModules ->
+                    pluralStringResource(
+                        R.plurals.android_modules_note,
+                        result.androidModules.size,
+                        result.androidModules.size,
+                    )
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+private enum class Note {
+    NoTrackerData,
+    LeftOut,
+    CodeNotInApk,
+    CodeUnreadable,
+    AndroidModules,
 }
 
 /**
@@ -385,7 +508,7 @@ private fun openAccountSettings(context: Context): Boolean =
     }
 
 @Composable
-private fun SwapRow(item: ChecklistItem, onOpen: () -> Unit) {
+private fun SwapRow(item: ChecklistItem, onOpen: () -> Unit, otherApp: Boolean = false) {
     // The whole card is the button, and its last line says in words what a tap opens.
     OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -394,26 +517,19 @@ private fun SwapRow(item: ChecklistItem, onOpen: () -> Unit) {
         ) {
             ItemHeader(item)
             val replacement = item.replacement
-            val effort = replacement?.effort
-            Text(
-                when (replacement?.verdict) {
-                    null -> stringResource(R.string.swap_none)
-                    Verdict.SWAP ->
-                        if (effort == null) {
-                            swapNames(replacement)
-                        } else {
-                            stringResource(
-                                R.string.swap_suggested,
-                                swapNames(replacement),
-                                stringResource(effortText(effort)),
-                            )
-                        }
-                    Verdict.DISABLE -> stringResource(R.string.row_disable)
-                    Verdict.LEAVE -> stringResource(R.string.row_leave)
-                    Verdict.LAST -> stringResource(R.string.row_last)
-                },
-                style = MaterialTheme.typography.bodyMedium,
-            )
+            val withoutGoogle = item.withoutGoogle
+            when {
+                // Another company's app: what may happen to it without Google, when it uses Play
+                // services; an app with trackers alone has nothing to add under its reason.
+                otherApp ->
+                    withoutGoogle?.let {
+                        Text(
+                            stringResource(withoutGoogleText(it)),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                else -> AdviceLine(item)
+            }
             Text(
                 stringResource(
                     when (replacement?.verdict) {
@@ -432,13 +548,30 @@ private fun SwapRow(item: ChecklistItem, onOpen: () -> Unit) {
     }
 }
 
+/** What to do with a Google app, in one line: the swap and its effort, or disable, or leave. */
 @Composable
-private fun ItemRow(item: ChecklistItem) {
-    ItemHeader(item)
-    // In words, and with its evidence in the Play services section of the Evidence tab.
-    item.withoutGoogle?.let {
-        Text(stringResource(withoutGoogleText(it)), style = MaterialTheme.typography.bodyMedium)
-    }
+private fun AdviceLine(item: ChecklistItem) {
+    val replacement = item.replacement
+    val effort = replacement?.effort
+    Text(
+        when (replacement?.verdict) {
+            null -> stringResource(R.string.swap_none)
+            Verdict.SWAP ->
+                if (effort == null) {
+                    swapNames(replacement)
+                } else {
+                    stringResource(
+                        R.string.swap_suggested,
+                        swapNames(replacement),
+                        stringResource(effortText(effort)),
+                    )
+                }
+            Verdict.DISABLE -> stringResource(R.string.row_disable)
+            Verdict.LEAVE -> stringResource(R.string.row_leave)
+            Verdict.LAST -> stringResource(R.string.row_last)
+        },
+        style = MaterialTheme.typography.bodyMedium,
+    )
 }
 
 /**
