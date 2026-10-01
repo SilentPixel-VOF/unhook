@@ -20,6 +20,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,10 +34,13 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -46,7 +50,9 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import net.silentpixel.unhook.R
+import net.silentpixel.unhook.checklist.ChecklistFilter
 import net.silentpixel.unhook.checklist.ChecklistItem
+import net.silentpixel.unhook.checklist.ChecklistSearch
 import net.silentpixel.unhook.checklist.Effort
 import net.silentpixel.unhook.checklist.Footprint
 import net.silentpixel.unhook.checklist.History
@@ -60,8 +66,9 @@ import net.silentpixel.unhook.scan.ScanResult
 import net.silentpixel.unhook.scan.ScanState
 
 /**
- * The first tab: the score, then the checklist. Every item says its points and what they come from
- * in words, so the number at the top can be added up from the list.
+ * The first tab: the search field and filters, the score, then the checklist. Every item says its
+ * points and what they come from in words, so the number at the top can be added up from the list.
+ * While a search or filter is on, only the apps that match are shown.
  */
 internal fun LazyListScope.checklist(
     state: ScanState.Done,
@@ -70,9 +77,17 @@ internal fun LazyListScope.checklist(
     onAccountsReviewed: (Boolean) -> Unit,
     unfolded: Int,
     toggle: (Fold) -> Unit,
+    search: ChecklistSearch,
+    onSearch: (ChecklistSearch) -> Unit,
 ) {
     val result = state.result
     val footprint = state.footprint
+    // One key, so the field keeps its focus and the keyboard stays up while the list below changes.
+    item(key = "search") { SearchControls(search, onSearch) }
+    if (search.active) {
+        searchResults(state, search, onSearch, onOpenCard)
+        return
+    }
     item { Score(footprint, state.history, state.result.appCount) }
 
     item {
@@ -179,6 +194,109 @@ internal fun LazyListScope.checklist(
     }
 
     aboutThisScan(result)
+}
+
+/**
+ * What matches the search and the filter, each kind under its own heading and every section open:
+ * someone looking for one app should not have to open a section to find it. Disabled apps,
+ * replacements and apps already done are matched by name, and only without a filter.
+ */
+private fun LazyListScope.searchResults(
+    state: ScanState.Done,
+    search: ChecklistSearch,
+    onSearch: (ChecklistSearch) -> Unit,
+    onOpenCard: (String) -> Unit,
+) {
+    val found = search.apply(state.footprint)
+    val byNameOnly = search.filter == ChecklistFilter.ALL
+    val disabled =
+        if (byNameOnly) {
+            state.result.googleApps.filter {
+                !it.app.isEnabled && search.matchesName(it.app.label, it.app.packageName)
+            }
+        } else {
+            emptyList()
+        }
+    val replacements =
+        if (byNameOnly) {
+            state.result.googleReplacements.filter { search.matchesName(it.label, it.packageName) }
+        } else {
+            emptyList()
+        }
+    val done =
+        if (byNameOnly) {
+            state.history?.done.orEmpty().filter { search.matchesName(it.label, it.packageName) }
+        } else {
+            emptyList()
+        }
+    val total = found.size + disabled.size + replacements.size + done.size
+
+    // Spoken when it changes, so a screen reader hears what the typing did.
+    item(key = "search:count") {
+        Text(
+            if (total == 0) stringResource(R.string.search_none)
+            else pluralStringResource(R.plurals.search_results, total, total),
+            style =
+                if (total == 0) MaterialTheme.typography.bodyMedium
+                else MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
+    }
+    if (total == 0) {
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = { onSearch(ChecklistSearch()) }) {
+                    Text(stringResource(R.string.search_reset))
+                }
+            }
+        }
+        return
+    }
+
+    fun heading(title: Int, count: Int) = item {
+        SectionHeading(stringResource(R.string.section_with_count, stringResource(title), count))
+    }
+    if (found.swaps.isNotEmpty()) {
+        heading(R.string.section_checklist, found.swaps.size)
+        items(found.swaps, key = { "c:" + it.app.packageName }) { item ->
+            SwapRow(item, onOpen = { onOpenCard(item.app.packageName) })
+        }
+    }
+    if (found.otherApps.isNotEmpty()) {
+        heading(R.string.section_other_apps, found.otherApps.size)
+        if (found.otherApps.any { it.trackers.isNotEmpty() }) {
+            item { TrackerAttribution() }
+        }
+        items(found.otherApps, key = { "o:" + it.app.packageName }) { item ->
+            SwapRow(item, onOpen = { onOpenCard(item.app.packageName) }, otherApp = true)
+        }
+    }
+    if (done.isNotEmpty()) {
+        heading(R.string.section_done, done.size)
+        items(done, key = { "d:" + it.packageName }) { FindingCard { DoneRow(it) } }
+    }
+    if (disabled.isNotEmpty()) {
+        heading(R.string.section_disabled, disabled.size)
+        items(disabled, key = { "x:" + it.app.packageName }) {
+            FindingCard {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AppHeader(it.app)
+                    GoogleAppEvidence(it.app, it.certificate, withFacts = false)
+                }
+            }
+        }
+    }
+    if (replacements.isNotEmpty()) {
+        heading(R.string.section_replacements, replacements.size)
+        items(replacements, key = { "r:" + it.packageName }) {
+            FindingCard {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AppHeader(it)
+                    ReplacementEvidence(it)
+                }
+            }
+        }
+    }
 }
 
 /**

@@ -99,6 +99,19 @@
     <string name="disabled_intro">Google apps that are disabled on this phone. They count for nothing; enabling one puts it back on the checklist.</string>
     <string name="replacements_intro">Apps that take the place of Google Play services or the Play Store, such as microG. They are not Google\'s, so they count for nothing.</string>
     <string name="section_about_scan">About this scan</string>
+    <string name="search_label">Search apps by name</string>
+    <string name="search_clear">Clear the search</string>
+    <string name="filter_all">All</string>
+    <string name="filter_swap">Swap</string>
+    <string name="filter_disable">Disable</string>
+    <string name="filter_trackers">Trackers</string>
+    <string name="filter_play_services">Needs Google Play</string>
+    <plurals name="search_results">
+        <item quantity="one">%1$d app matches</item>
+        <item quantity="other">%1$d apps match</item>
+    </plurals>
+    <string name="search_none">No app matches. Try another name, or clear the search and the filter.</string>
+    <string name="search_reset">Clear search and filter</string>
     <plurals name="done_item">
         <item quantity="one">Not found, or disabled, since the scan of %1$s. It was %2$d point.</item>
         <item quantity="other">Not found, or disabled, since the scan of %1$s. It was %2$d points.</item>

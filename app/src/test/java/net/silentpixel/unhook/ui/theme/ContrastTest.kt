@@ -60,6 +60,17 @@ class ContrastTest {
             ColorPair("selected tab label", s.primary, s.surface, 4.5),
             ColorPair("other tab label", s.onSurfaceVariant, s.surface, 4.5),
             ColorPair("link text on surface", s.primary, s.surface, 4.5),
+            // The search field: its label and icons in onSurfaceVariant (above), its edge in
+            // outline.
+            ColorPair("search field edge", s.outline, s.surface, 3.0),
+            // A selected filter chip: its label and tick on its fill. The tick and the words carry
+            // the choice, so the fill against the page is not a pair that has to pass.
+            ColorPair(
+                "selected filter chip label",
+                s.onSecondaryContainer,
+                s.secondaryContainer,
+                4.5,
+            ),
             // A step's number in its circle, the score card's text and a row's points badge.
             ColorPair("step number", s.onPrimaryContainer, s.primaryContainer, 4.5),
         )

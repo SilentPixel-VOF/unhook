@@ -54,7 +54,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.silentpixel.unhook.R
+import net.silentpixel.unhook.checklist.ChecklistFilter
 import net.silentpixel.unhook.checklist.ChecklistItem
+import net.silentpixel.unhook.checklist.ChecklistSearch
 import net.silentpixel.unhook.checklist.Footprint
 import net.silentpixel.unhook.checklist.Reason
 import net.silentpixel.unhook.checklist.cardFor
@@ -102,6 +104,9 @@ fun ScanScreen(
     var openCard by rememberSaveable { mutableStateOf<String?>(null) }
     var tab by rememberSaveable { mutableStateOf(ResultsTab.CHECKLIST) }
     var unfolded by rememberSaveable { mutableIntStateOf(0) }
+    // The search and the filter, kept while a card is open so Back returns to the same results.
+    var query by rememberSaveable { mutableStateOf("") }
+    var filter by rememberSaveable { mutableStateOf(ChecklistFilter.ALL) }
     val checklistList = rememberLazyListState()
     val progressList = rememberLazyListState()
 
@@ -167,6 +172,11 @@ fun ScanScreen(
                                 onAccountsReviewed,
                                 unfolded,
                                 toggle,
+                                ChecklistSearch(query, filter),
+                                onSearch = {
+                                    query = it.query
+                                    filter = it.filter
+                                },
                             )
                         }
                     ResultsTab.PROGRESS ->
