@@ -197,8 +197,12 @@ private fun CardBody(
                 Body(stringResource(R.string.card_rescan))
             }
             Verdict.DISABLE -> {
+                // The checklist row opens this card with "What you lose", so that comes first.
+                replacement.whenDisabled?.let {
+                    SectionHeading(stringResource(R.string.card_section_lose))
+                    Body(it)
+                }
                 SectionHeading(stringResource(R.string.card_section_disable))
-                replacement.whenDisabled?.let { Body(it) }
                 WayOutText(card.wayOut, app.label, cannotDisable, onCannotDisable)
                 Body(stringResource(R.string.card_rescan))
             }
