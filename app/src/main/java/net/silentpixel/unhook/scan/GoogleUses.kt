@@ -36,12 +36,19 @@ enum class GoogleUse(
     PUSH(Reach.PART),
     MAPS(Reach.PART),
     SIGN_IN(Reach.PART),
+    /** Passkeys and security keys through Play services (Google's `play-services-fido`). */
+    FIDO(Reach.PART),
     LOCATION(Reach.PART),
     /** Purchases and subscriptions through the Play Store. */
     PURCHASES(Reach.PART, playStore = true),
     PAY(Reach.PART),
     CAST(Reach.PART),
     GAMES(Reach.PART),
+    /**
+     * Google Photos' backup kit, with which a phone maker's gallery shows and switches backup to
+     * Google Photos. It talks to the Google Photos app, which does the backing up.
+     */
+    PHOTOS_BACKUP(Reach.PART),
     /**
      * Barcode scanning through ML Kit with the model Play services downloads (Google's
      * `play-services-mlkit-barcode-scanning`). Not said when [BARCODES_BUNDLED] is there too.
@@ -52,6 +59,12 @@ enum class GoogleUse(
      * Play services, and the library carries no model of its own.
      */
     VISION(Reach.PART),
+    /**
+     * Any other part of ML Kit (text, faces, image labels, languages, smart replies, document
+     * scanning) in the form whose model Play services provides. Not said for a part whose model the
+     * app carries too ([ML_KIT_BUNDLED]).
+     */
+    ML_KIT(Reach.PART),
     /**
      * Cronet, Chrome's network code, loaded from Play services (`play-services-cronet`). Not said
      * when [NETWORK_OWN] is there too.
@@ -75,6 +88,11 @@ enum class GoogleUse(
      * to give. Said only beside [NETWORK]: on its own it has nothing to do with Google.
      */
     NETWORK_OWN(Reach.NOTHING),
+    /**
+     * A part of ML Kit with its model inside the app. Like [BARCODES_BUNDLED], such a library may
+     * bring the Play services form of the same part along, which then says nothing.
+     */
+    ML_KIT_BUNDLED(Reach.NOTHING),
 }
 
 /** Where a use was seen. Declared in the order a finding lists them: the manifest first. */
@@ -215,6 +233,12 @@ object GoogleUses {
                 "com.google.android.gms.clearcut." to GoogleUse.MEASUREMENT,
                 "com.google.android.gms.internal.clearcut." to GoogleUse.MEASUREMENT,
                 "com.google.android.gms.internal.vision." to GoogleUse.VISION,
+                "com.google.android.gms.fido." to GoogleUse.FIDO,
+                "com.google.android.gms.internal.fido." to GoogleUse.FIDO,
+                // Not on Google's Maven: read from the gallery preinstalled on the first test
+                // phone, whose kit names the Google Photos app's backup service.
+                "com.google.android.gms.internal.photos_backup." to GoogleUse.PHOTOS_BACKUP,
+                "com.google.android.libraries.photos.sdk.backup." to GoogleUse.PHOTOS_BACKUP,
                 // What the base libraries bring into every app that has any of Play services.
                 "com.google.android.gms.auth.api.signin." to null,
                 "com.google.android.gms.common." to null,
@@ -235,8 +259,69 @@ object GoogleUses {
                 // ML Kit's base, which comes with every part of it.
                 "com.google.android.gms.internal.mlkit_common." to null,
                 "com.google.android.gms.internal.mlkit_vision_common." to null,
+                "com.google.android.gms.internal.mlkit_vision_label_common." to null,
+                "com.google.android.gms.internal.mlkit_vision_label_custom_common." to null,
+                "com.google.android.gms.internal.mlkit_vision_pose_common." to null,
+                "com.google.android.gms.internal.mlkit_vision_internal_vkp." to null,
+                "com.google.android.gms.internal.mlkit_language_id_common." to null,
+                "com.google.android.gms.internal.mlkit_smart_reply_common." to null,
             )
+            .plus(ML_KIT_PARTS.flatMap { part -> part.marks.map { it.key to it.value } })
             .sortedByDescending { it.first.length }
+
+    /**
+     * The parts of ML Kit other than barcodes, each with the packages of its two forms, checked
+     * against the libraries in Google's Maven repository. A part whose model is inside the app
+     * needs nothing, even when the Play services form came along with it, as it does for faces and
+     * text. Translation, entity extraction, digital ink and the custom models are left unknown: no
+     * true sentence about them was at hand.
+     */
+    // A getter, as CLASSES above is built from it first.
+    private val ML_KIT_PARTS: List<MlKitPart>
+        get() =
+            listOf(
+                MlKitPart(
+                    fromPlayServices = listOf("mlkit_vision_face."),
+                    inApp = listOf("mlkit_vision_face_bundled."),
+                ),
+                MlKitPart(
+                    // The common text package comes with both forms, so the bundled one is told
+                    // apart by its own package or by the descriptor of the module it carries.
+                    fromPlayServices = listOf("mlkit_vision_text_common."),
+                    inApp =
+                        listOf(
+                            "mlkit_vision_text_bundled_common.",
+                            "dynamite.descriptors.com.google.mlkit.dynamite.text.",
+                        ),
+                ),
+                MlKitPart(listOf("mlkit_vision_label."), listOf("mlkit_vision_label_bundled.")),
+                MlKitPart(
+                    listOf("mlkit_vision_label_custom."),
+                    listOf("mlkit_vision_label_custom_bundled."),
+                ),
+                MlKitPart(listOf("mlkit_language_id."), listOf("mlkit_language_id_bundled.")),
+                MlKitPart(listOf("mlkit_smart_reply."), listOf("mlkit_smart_reply_bundled.")),
+                // Only from Play services.
+                MlKitPart(listOf("mlkit_vision_document_scanner."), emptyList()),
+                MlKitPart(listOf("mlkit_vision_subject_segmentation."), emptyList()),
+                // Only inside the app.
+                MlKitPart(emptyList(), listOf("mlkit_vision_object_detection_bundled.")),
+                MlKitPart(emptyList(), listOf("mlkit_vision_segmentation_bundled.")),
+                MlKitPart(emptyList(), listOf("mlkit_vision_pose_bundled.")),
+                MlKitPart(emptyList(), listOf("mlkit_vision_pose_bundled_accurate.")),
+            )
+
+    /** One part of ML Kit: its packages, without `com.google.android.gms.` and `internal.`. */
+    private class MlKitPart(fromPlayServices: List<String>, inApp: List<String>) {
+        private fun full(name: String) =
+            PLAY_SERVICES_PACKAGE + (if (name.startsWith("dynamite.")) "" else "internal.") + name
+
+        val playServices = fromPlayServices.map(::full)
+        val bundled = inApp.map(::full)
+        val marks: Map<String, GoogleUse> =
+            playServices.associateWith { GoogleUse.ML_KIT } +
+                bundled.associateWith { GoogleUse.ML_KIT_BUNDLED }
+    }
 
     /** What the manifest shows: the permissions it asks for and the entries it declares. */
     fun fromManifest(permissions: Collection<String>, metaDataKeys: Collection<String>) =
@@ -252,11 +337,14 @@ object GoogleUses {
     fun fromClasses(classNames: Sequence<String>): CodeUses {
         val uses = LinkedHashMap<GoogleUse, String>()
         val unknown = LinkedHashMap<String, String>()
+        val mlKit = ArrayList<String>()
         for (name in classNames) {
             // Every mark but Cronet's starts with "com.": most classes are passed over at once.
             if (!name.startsWith("com.") && !name.startsWith(CRONET_PACKAGE)) continue
             val rule = CLASSES.firstOrNull { name.startsWith(it.first) }
             when {
+                rule?.second == GoogleUse.ML_KIT || rule?.second == GoogleUse.ML_KIT_BUNDLED ->
+                    mlKit += name
                 rule != null -> rule.second?.let { uses.putIfAbsent(it, name) }
                 name.startsWith(PLAY_SERVICES_PACKAGE) ->
                     part(name)?.let { unknown.putIfAbsent(it, name) }
@@ -264,6 +352,17 @@ object GoogleUses {
         }
         // With the model inside the app, the classes that download it are only along for the ride.
         if (GoogleUse.BARCODES_BUNDLED in uses) uses.remove(GoogleUse.BARCODES)
+        // Part by part: the model inside the app, or else the one from Play services.
+        for (part in ML_KIT_PARTS) {
+            val inApp = mlKit.firstOrNull { name -> part.bundled.any { name.startsWith(it) } }
+            val fromPlay = mlKit.firstOrNull { name ->
+                part.playServices.any { name.startsWith(it) }
+            }
+            when {
+                inApp != null -> uses.putIfAbsent(GoogleUse.ML_KIT_BUNDLED, inApp)
+                fromPlay != null -> uses.putIfAbsent(GoogleUse.ML_KIT, fromPlay)
+            }
+        }
         // Cronet's own code matters only as the fallback for the one from Play services.
         if (GoogleUse.NETWORK_OWN in uses) {
             if (GoogleUse.NETWORK in uses) uses.remove(GoogleUse.NETWORK)

@@ -94,19 +94,23 @@ private fun useText(use: GoogleUse): Int =
         GoogleUse.PUSH -> R.string.use_push
         GoogleUse.MAPS -> R.string.use_maps
         GoogleUse.SIGN_IN -> R.string.use_sign_in
+        GoogleUse.FIDO -> R.string.use_fido
         GoogleUse.LOCATION -> R.string.use_location
         GoogleUse.PURCHASES -> R.string.use_purchases
         GoogleUse.PAY -> R.string.use_pay
         GoogleUse.CAST -> R.string.use_cast
         GoogleUse.GAMES -> R.string.use_games
+        GoogleUse.PHOTOS_BACKUP -> R.string.use_photos_backup
         GoogleUse.BARCODES -> R.string.use_barcodes
         GoogleUse.VISION -> R.string.use_vision
+        GoogleUse.ML_KIT -> R.string.use_ml_kit
         GoogleUse.NETWORK -> R.string.use_network
         GoogleUse.ADS -> R.string.use_ads
         GoogleUse.MEASUREMENT -> R.string.use_measurement
         GoogleUse.APP_SET_ID -> R.string.use_app_set_id
         GoogleUse.BARCODES_BUNDLED -> R.string.use_barcodes_bundled
         GoogleUse.NETWORK_OWN -> R.string.use_network_own
+        GoogleUse.ML_KIT_BUNDLED -> R.string.use_ml_kit_bundled
     }
 
 private fun markText(kind: EvidenceKind): Int =

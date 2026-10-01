@@ -258,6 +258,9 @@ private fun useText(use: GoogleUse): String =
             "can get push messages through Google; notifications may come late or not at all"
         GoogleUse.MAPS -> "can show Google's maps inside the app; they may not load"
         GoogleUse.SIGN_IN -> "lets you sign in with your Google account; that sign-in may not work"
+        GoogleUse.FIDO ->
+            "can sign in with a passkey or security key through Google Play services; that " +
+                "sign-in may not work"
         GoogleUse.LOCATION ->
             "can ask Google Play services for the phone's location; finding your location may " +
                 "not work"
@@ -268,12 +271,18 @@ private fun useText(use: GoogleUse): String =
         GoogleUse.CAST -> "can send video or sound to a Chromecast; that may not work"
         GoogleUse.GAMES ->
             "contains Google Play Games; signing in there and its achievements may not work"
+        GoogleUse.PHOTOS_BACKUP ->
+            "can back photos up to Google Photos through the Google Photos app; that backup " +
+                "may not work"
         GoogleUse.BARCODES ->
             "scans barcodes with Google's ML Kit, which it gets through Google Play services; " +
                 "scanning may not work"
         GoogleUse.VISION ->
             "scans barcodes, text or faces through Google Play services (Mobile Vision); that " +
                 "may not work"
+        GoogleUse.ML_KIT ->
+            "reads text, faces, image labels or languages, suggests replies or scans documents " +
+                "with Google's ML Kit, which it gets through Google Play services; that may not work"
         GoogleUse.NETWORK ->
             "gets its internet connection code (Cronet) from Google Play services; going " +
                 "online may not work"
@@ -288,6 +297,8 @@ private fun useText(use: GoogleUse): String =
         GoogleUse.NETWORK_OWN ->
             "uses Google Play services' internet connection code (Cronet) when it can, and its " +
                 "own otherwise; works without Google"
+        GoogleUse.ML_KIT_BUNDLED ->
+            "uses Google's ML Kit, which it carries itself; works without Google"
         GoogleUse.APP_SET_ID ->
             "can read the app set ID, a number Google uses to link one company's apps on a " +
                 "phone; not something the app needs to work"

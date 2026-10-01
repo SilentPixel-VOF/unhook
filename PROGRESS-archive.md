@@ -6,6 +6,33 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-10-01 · The verdict knows FIDO, the rest of ML Kit and Google Photos' backup kit.** Three
+  uses were added, each with its own sentence on the screen and in the export. FIDO
+  (`play-services-fido`, packages `gms.fido` and `internal.fido`): passkeys and security keys
+  through Play services, a part. ML Kit other than barcodes, part by part, from the libraries on
+  Google's Maven: each part comes in a Play services form (`internal.mlkit_vision_face`, `_label`,
+  `_label_custom`, `_text_common`, `mlkit_language_id`, `mlkit_smart_reply`, and the document
+  scanner and subject segmentation, which exist only in that form) and a bundled one
+  (`..._bundled`, and for text the module descriptor `dynamite.descriptors...mlkit.dynamite.text`,
+  as the bundled text libraries bring the Play services form along, like barcodes do; so do faces).
+  A part with its bundled form is "ML Kit, which it carries itself" and needs nothing; one with only
+  the Play services form is a part that may not work; each part is judged on its own, so bundled
+  faces do not hide labels from Play services. The common packages of labels, custom labels, pose,
+  language ID, smart reply and `mlkit_vision_internal_vkp` come with both forms and are known
+  without a use. Left unknown, so "cannot tell": translation, entity extraction, digital ink and
+  the AutoML and custom object models, because whether their model download needs Play services
+  was not established. Photos backup: the Oppo's gallery (`com.coloros.gallery3d`, its
+  `cloudsyncpage` split) carries `com.google.android.libraries.photos.sdk.backup` with
+  `internal.photos_backup` (version 1.1.0-eap08, not on Maven), which binds to the Google Photos
+  app's `PhotosSdkBackupApiService`: the gallery's switch for backup to Google Photos. A part, and
+  the sentence names the Google Photos app rather than Play services, since that is what it talks
+  to. On the Oppo only the gallery changed, from "cannot tell" to "parts may not work" (verdicts
+  1, 7, 1 no sign, 1 cannot tell); the score stayed 140. Seen in both themes. Six new test cases;
+  five sabotaged rules each turned one red. Not changed: OplusExSystemService's renamed code stays
+  "cannot tell" by the rule for renamed code, although its strings name only the advertising ID
+  service (`ads.identifier.service.START`) besides the base library; reading strings to judge
+  renamed code would be a new rule, for the user to decide.
+
 - **2026-10-01 · A finished scan is shown in three tabs, and its long sections start closed.** Asked
   to improve the app's usability, Claude found the results to be one list about 105 screens long
   on the Motorola, with the score history and the export between the score and the checklist. Now
@@ -501,6 +528,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Play services verdict per app**: may not work, parts, no sign or cannot tell, each with its permission, manifest entry or class; 132 apps on the Motorola, score unchanged, both themes (2026-09-30).
 - **Progress over time and export**: the scans at which the score changed, listed under it; the scan as text with evidence, shared or saved; run on the Motorola in both themes (2026-09-30).
 - **Account step**: a section after the Google apps checklist with a button to Android's accounts screen and a hand tick kept on the phone; run on the Motorola in both themes (2026-09-30).
 - **Second phone**: run on a stock Motorola (Android 16) in both themes; 53 certificates added, apps inside Android modules set apart, 428 points matching the raw data (2026-09-30).

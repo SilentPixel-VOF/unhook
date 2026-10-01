@@ -94,8 +94,8 @@ adb shell am start -S -n net.silentpixel.unhook/.MainActivity
     | grep -oE 'text="[^"]+"[^>]*bounds="[^"]+"' | sed -E 's/text="([^"]+)".*bounds="([^"]+)"/\1  \2/'
   adb shell rm /sdcard/ui.xml
   ```
-  Tap the middle of a bounds box: "Scan this phone" is `[144,774][450,834]`, so
-  `adb shell input tap 297 804`.
+  Tap the middle of a bounds box: "Scan this phone" is `[387,1038][693,1098]` since the app bar
+  came (2026-10-01), so `adb shell input tap 540 1068`. Read the Motorola's again before tapping.
 - **Screenshot:** `adb exec-out screencap -p > "$SCRATCH/name.png"`, then Read it. It is shown at
   923x2000 for a 1080x2340 screen: multiply what you read by 1.17 for tap coordinates.
 - **Catch the running state:** screenshot immediately after the tap; a scan of 300 apps takes about
@@ -123,7 +123,7 @@ line. Delete the old one, scan, wait for the new one, read it:
 
 ```bash
 adb shell run-as net.silentpixel.unhook --user 11 rm -f files/last-scan.txt   # --user 0 on the Motorola
-adb shell input tap 297 804                                                  # Scan (the Motorola: 293 727)
+adb shell input tap 540 1068                                                 # Scan (the Motorola: read its bounds first)
 until adb shell run-as net.silentpixel.unhook --user 11 ls files/last-scan.txt 2>/dev/null | grep -q last; do sleep 1; done
 adb shell run-as net.silentpixel.unhook --user 11 cat files/last-scan.txt | tr -d '\r' > "$SCRATCH/report.txt"
 awk '/^CHECKLIST|^OTHER APPS/{on=1;next} /^[A-Z]/{on=0} on{s+=$1;n++} END{print s" points over "n" items"}' "$SCRATCH/report.txt"
@@ -143,7 +143,9 @@ the screens a change touches are still looked at in both themes.
   reason is a defect to explain.
 - Play services verdicts on 2026-09-30: 10 apps in the section, 1 may not work (Phone Manager,
   the one with `com.android.vending.CHECK_LICENSE`), 6 parts may not work, 1 no sign (Lock
-  Screen Magazine: ads, measurement and the app set ID) and 2 cannot tell. The permissions
+  Screen Magazine: ads, measurement and the app set ID) and 2 cannot tell. On 2026-10-01 the
+  gallery (Photos) moved to parts, by Google Photos' backup kit: 7 parts, 1 cannot tell
+  (OplusExSystemService, renamed code). The permissions
   in the evidence matched each app's `requested permissions` in `dumpsys package <package>`; read
   only that block, because `install permissions` lists the whole shared user's.
 - The score was 148 points on the same day (152 before the four "leave it" apps went from 3 points

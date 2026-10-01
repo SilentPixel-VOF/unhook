@@ -24,7 +24,7 @@ _Last updated: 2026-10-01. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 
 - [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs`, check on the phone.
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
-- [ ] **Play services verdict, open ends**: parts not yet marked because no phone showed them (FIDO, other ML Kit parts). On the two phones nothing is unknown now, apart from the Oppo's renamed code and Photos backup.
+- [ ] **Play services verdict, open ends**: ML Kit translation, entity extraction, digital ink and custom models stay unknown until a phone shows one. The Oppo's OplusExSystemService stays "cannot tell" (renamed code), though its strings name only the advertising ID: judging renamed code by its strings would be a new rule, for the user.
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
 - [ ] **Cards still open** (`docs/cards-draft.md`): a few steps on the Messages, Phone, Contacts, Files, Translate, Docs, Sheets and Remote Desktop cards shipped on acceptance but were not seen on a phone; Android Developer Verifier stays at "No advice yet".
 - [ ] **Disable greyed out on the Oppo**: all 13 "disable it" apps in its Test profile, none of the 25 on the Motorola (2026-10-01). The row and card now say "if this phone allows it"; still open whether ColorOS or the secondary user causes it.
@@ -40,6 +40,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Verdict open ends**: FIDO, the rest of ML Kit and the Oppo gallery's Photos backup kit known; the Oppo's gallery now "parts may not work", score 140, both themes (2026-10-01).
 - **Results in three tabs**: Checklist, Evidence (sections start closed) and Progress; app bars, cards with each app's own icon, a checkbox for the account step; the Oppo at 140, both themes (2026-10-01).
 - **Steps for the seven new swaps**: walked, accepted, shipped; RustDesk's tracking noted, Docs and Sheets about 15 minutes; the Motorola at 395, the Oppo at 140, both themes (2026-09-30).
 - **Advice for 33 more Google apps**: 7 swaps, 18 to disable, 8 to leave; the Oppo at 144 points, the Motorola at 395, both themes (2026-09-30).
@@ -51,9 +52,10 @@ _Nothing yet._
 - **App set ID known to the verdict**: a use the app does not need; Lock Screen Magazine now "no sign", two more apps show it; both themes on the Oppo (2026-09-30).
 - **Renamed Play services code said once**, in its own sentence, and a part with its `internal` package counted as one; on the Oppo only those lines changed, both themes (2026-09-30).
 - **Apps a phone leaves out of its list**: found by app ID and named on the screen and in the export; the Oppo's two, 306 apps, 148 points, both themes (2026-09-30).
-- **Play services verdict per app**: may not work, parts, no sign or cannot tell, each with its permission, manifest entry or class; 132 apps on the Motorola, score unchanged, both themes (2026-09-30).
 
 ## 📝 Notes & Decisions
+
+- **2026-10-01 · The verdict knows FIDO (a part), ML Kit part by part (bundled needs nothing, the Play services form is a part) and Google Photos' backup kit (a part, through the Google Photos app)**; ML Kit translation, entity extraction, digital ink and custom models stay unknown.
 
 - **2026-10-01 · A finished scan is shown in three tabs (Checklist, Evidence, Progress), and its long sections start closed**, each heading saying "Show" or "Hide" in words; still no navigation library, and three icons drawn in `ui/Icons.kt` rather than a new dependency.
 
@@ -76,8 +78,6 @@ _Nothing yet._
 - **2026-09-30 · The Play services verdict is read from what an app contains, so it says "may", never "will break".** Twelve uses from permissions, manifest entries and class names (`GoogleUses.kt`); only a Play Store licence check makes "may not work", Play Integrity is a part, an unknown part means "cannot tell". It moves no points. The user read the wording the same day and accepted it for now.
 
 - **2026-09-30 · Progress is a text list of the scans at which the score changed; the export is plain text with the evidence, out through the share sheet or a file the user places.** No chart, no new permission, no file provider. The export's English wording is its own (`Export.kt`), not the screen's resources.
-
-- **2026-09-30 · The account step is ticked by hand and carries no points.** Android shows an app no accounts without a contacts permission (0 of the Motorola's Google accounts were visible), so a scan cannot check it and the score stays a sum of what scans found. The tick is one value in the app's preferences.
 
 ## 🧹 How to update this board
 

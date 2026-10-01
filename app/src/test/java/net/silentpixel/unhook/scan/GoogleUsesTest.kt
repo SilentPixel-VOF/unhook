@@ -184,6 +184,103 @@ class GoogleUsesTest {
     }
 
     @Test
+    fun `another part of ML Kit from Play services is a part that may not work`() {
+        val names =
+            arrayOf(
+                "com.google.android.gms.internal.mlkit_common.zza",
+                "com.google.android.gms.internal.mlkit_vision_document_scanner.zzb",
+            )
+
+        assertEquals(listOf(GoogleUse.ML_KIT), classes(*names).uses.map { it.use })
+        assertTrue(classes(*names).unknownParts.isEmpty())
+        assertEquals(WithoutGoogle.PARTS_MAY_NOT_WORK, verdict(code(*names)))
+    }
+
+    @Test
+    fun `a part of ML Kit with its model inside the app needs nothing, and hides the download`() {
+        // The bundled face and text libraries bring their Play services form along; text is told
+        // apart by the descriptor of the module it carries.
+        val face =
+            arrayOf(
+                "com.google.android.gms.internal.mlkit_vision_face.zza",
+                "com.google.android.gms.internal.mlkit_vision_face_bundled.zzb",
+            )
+        val text =
+            arrayOf(
+                "com.google.android.gms.internal.mlkit_vision_text_common.zza",
+                "com.google.android.gms.dynamite.descriptors.com.google.mlkit.dynamite.text.latin" +
+                    ".ModuleDescriptor",
+            )
+
+        assertEquals(listOf(GoogleUse.ML_KIT_BUNDLED), classes(*face).uses.map { it.use })
+        assertEquals(WithoutGoogle.NO_SIGN, verdict(code(*face)))
+        assertEquals(listOf(GoogleUse.ML_KIT_BUNDLED), classes(*text).uses.map { it.use })
+        assertEquals(
+            listOf(GoogleUse.ML_KIT),
+            classes("com.google.android.gms.internal.mlkit_vision_text_common.zza").uses.map {
+                it.use
+            },
+        )
+    }
+
+    @Test
+    fun `each part of ML Kit is judged on its own`() {
+        // Faces inside the app, image labels from Play services: the labels may not work.
+        val found =
+            classes(
+                "com.google.android.gms.internal.mlkit_vision_face_bundled.zzb",
+                "com.google.android.gms.internal.mlkit_vision_label.zzc",
+            )
+
+        assertEquals(
+            listOf(GoogleUse.ML_KIT, GoogleUse.ML_KIT_BUNDLED),
+            found.uses.map { it.use },
+        )
+        assertEquals(
+            "com.google.android.gms.internal.mlkit_vision_label.zzc",
+            found.uses.first().name,
+        )
+    }
+
+    @Test
+    fun `ML Kit's translation is not known, so it says cannot tell`() {
+        val names = arrayOf("com.google.android.gms.internal.mlkit_translate.zza")
+
+        assertEquals(listOf(names[0]), classes(*names).unknownParts)
+        assertEquals(WithoutGoogle.CANNOT_TELL, verdict(code(*names)))
+    }
+
+    @Test
+    fun `passkeys and security keys through Play services are a part`() {
+        assertEquals(
+            listOf(GoogleUse.FIDO),
+            classes("com.google.android.gms.fido.fido2.Fido2ApiClient").uses.map { it.use },
+        )
+        assertEquals(
+            listOf(GoogleUse.FIDO),
+            classes("com.google.android.gms.internal.fido.zzd").uses.map { it.use },
+        )
+    }
+
+    @Test
+    fun `Google Photos' backup kit is a part, by either of its packages`() {
+        // What the first test phone's gallery contains.
+        val names =
+            arrayOf(
+                "com.google.android.gms.internal.photos_backup.zza",
+                "com.google.android.libraries.photos.sdk.backup.GooglePhotosBackupApi",
+            )
+
+        assertEquals(listOf(GoogleUse.PHOTOS_BACKUP), classes(*names).uses.map { it.use })
+        assertTrue(classes(*names).unknownParts.isEmpty())
+        assertEquals(
+            listOf(GoogleUse.PHOTOS_BACKUP),
+            classes(names[1]).uses.map { it.use },
+        )
+        assertEquals(WithoutGoogle.PARTS_MAY_NOT_WORK, verdict(code(*names)))
+    }
+
+    @Test
     fun `Cronet from Play services is a part, unless the app has its own to fall back on`() {
         // What the second test phone's Live lock screen showed as unknown.
         val fromPlayServices = arrayOf("com.google.android.gms.net.PlayServicesCronetProvider")
