@@ -102,7 +102,7 @@ Recommended stack: native Android in Kotlin with Jetpack Compose. The scan needs
 | Code scan | Read the class names each APK's DEX files define, with the app's own small reader (no bytecode library) | Same method Exodus-style scanners use to match tracker signatures |
 | Background work | Kotlin coroutines in a ViewModel (WorkManager only if a scan must outlive the screen) | Scans hundreds of apps without freezing the UI |
 | Data | Bundled JSON: packages, Exodus tracker signatures and replacement database, each entry tagged with an owner company (Google at launch; Microsoft, Meta, Amazon later) | Works offline; updated with each release |
-| Local storage | Room (SQLite) | Scan history and checklist progress |
+| Local storage | Room (SQLite), and one JSON file for the last scan | Scan history and checklist progress; the last scan's apps, so the app reopens on its results |
 | Network | None; no INTERNET permission | The privacy claim can be checked; data updates ship as app updates |
 | Distribution | F-Droid and IzzyOnDroid first, Play Store optional | Avoids depending on Play's permission review |
 

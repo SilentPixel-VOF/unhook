@@ -19,6 +19,9 @@ import net.silentpixel.unhook.checklist.ProgressTracker
 import net.silentpixel.unhook.checklist.Replacements
 
 sealed interface ScanState {
+    /** Reading the last scan back when the screen opens: a moment, with nothing to tap. */
+    data object Restoring : ScanState
+
     data object Idle : ScanState
 
     data class Running(val done: Int, val total: Int) : ScanState
@@ -31,6 +34,13 @@ sealed interface ScanState {
          * says rather than showing a first scan that is not one.
          */
         val history: History?,
+        /** When the scan finished, in milliseconds since 1970. */
+        val takenAt: Long = 0,
+        /**
+         * Read back from the last scan rather than run just now: the phone may have changed since,
+         * which the screen says.
+         */
+        val restored: Boolean = false,
     ) : ScanState
 
     data class Failed(val reason: String) : ScanState
@@ -38,8 +48,9 @@ sealed interface ScanState {
 
 /**
  * Runs the scan off the main thread while the screen is open. A coroutine, not WorkManager: the
- * scan reads PackageManager for a few seconds with the user watching, and nothing needs to survive
- * the app closing (PROGRESS.md, 2026-09-30).
+ * scan reads PackageManager with the user watching (PROGRESS.md, 2026-09-30). What it read is saved
+ * when it finishes and read back when the screen opens again, so closing the app, or Android
+ * stopping it in the background, does not cost the user the scan (PROGRESS.md, 2026-10-01).
  */
 class ScanViewModel(
     private val source: PackageSource,
@@ -50,13 +61,14 @@ class ScanViewModel(
     private val progress: ProgressTracker,
     private val accountReviews: AccountReviewStore,
     private val cannotDisableStore: CannotDisableStore,
+    private val lastScan: LastScanStore,
     private val now: () -> Long = System::currentTimeMillis,
     /** Called off the main thread with each finished scan; the debug build writes it to a file. */
     private val onDone: (ScanState.Done) -> Unit = {},
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow<ScanState>(ScanState.Idle)
+    private val _state = MutableStateFlow<ScanState>(ScanState.Restoring)
     val state: StateFlow<ScanState> = _state.asStateFlow()
 
     private val _accountsReviewedAt = MutableStateFlow<Long?>(null)
@@ -73,6 +85,19 @@ class ScanViewModel(
     val cannotDisable: StateFlow<Set<String>> = _cannotDisable.asStateFlow()
 
     init {
+        viewModelScope.launch {
+            // Unreadable, or from a build that kept other fields, is shown as no scan yet: the
+            // start screen offers a new one.
+            val restored =
+                try {
+                    withContext(dispatcher) { restore() }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    null
+                }
+            _state.compareAndSet(ScanState.Restoring, restored ?: ScanState.Idle)
+        }
         viewModelScope.launch {
             // Unreadable is shown as no marks: every app then stays on the list, which is safe.
             _cannotDisable.value =
@@ -128,6 +153,21 @@ class ScanViewModel(
         }
     }
 
+    private suspend fun restore(): ScanState.Done? {
+        val saved = lastScan.load() ?: return null
+        val result = Classifier(loadCertificates(), trackersBundled).classify(saved.apps)
+        val footprint = FootprintScorer(loadReplacements()).score(result)
+        val history =
+            try {
+                progress.read()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                null
+            }
+        return ScanState.Done(result, footprint, history, saved.takenAt, restored = true)
+    }
+
     fun scan() {
         if (_state.value is ScanState.Running) return
         _state.value = ScanState.Running(0, 0)
@@ -140,6 +180,7 @@ class ScanViewModel(
                             source.load(readCode = classifier::shouldReadCode) { done, total ->
                                 _state.value = ScanState.Running(done, total)
                             }
+                        val takenAt = now()
                         val result = classifier.classify(apps)
                         val footprint = FootprintScorer(loadReplacements()).score(result)
                         // The findings stand whether or not they could be saved: a full disk
@@ -152,7 +193,15 @@ class ScanViewModel(
                             } catch (e: Exception) {
                                 null
                             }
-                        ScanState.Done(result, footprint, history).also(onDone)
+                        // Like the history, a scan that could not be kept is still shown.
+                        try {
+                            lastScan.save(SavedScan(takenAt, apps))
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            // Nothing to show: the next time the app opens, it offers a new scan.
+                        }
+                        ScanState.Done(result, footprint, history, takenAt).also(onDone)
                     }
                 } catch (e: CancellationException) {
                     throw e

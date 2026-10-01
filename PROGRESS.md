@@ -40,6 +40,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **The last scan survives closing the app**: reopens on its results with their date; the Oppo after a force-stop, both themes (2026-10-01).
 - **Background parts and apps the phone won't disable**: 17 of the Oppo's 29 Google apps in a closed section, a box for greyed-out Disable; both themes (2026-10-01).
 - **Search and filters on the checklist**: by name (package names with a dot), five filter chips that wrap, matches shown open; the Oppo, both themes (2026-10-01).
 - **Evidence on the cards**: every row opens a card, findings as a sentence with their identifiers apart, the Evidence tab gone; the Oppo in both themes, the Motorola's replacements (2026-10-01).
@@ -51,9 +52,10 @@ _Nothing yet._
 - **Play services open ends**: GmsCore a replacement by its push permission; Cronet, account tokens and clearcut known; the Motorola at 403 points, nothing "cannot tell", both themes (2026-09-30).
 - **Scan report for checks on a phone**: debug builds write the whole result to private files, read with `run-as` in seconds, not ten minutes; none in release (2026-09-30).
 - **ML Kit and Mobile Vision known to the verdict**: on the Motorola 3 apps left "cannot tell" (now 2), no unknown ML Kit parts left, both themes (2026-09-30).
-- **Apps that rely on the Play Store alone**: listed with their verdict and on the checklist at 1 point; the Motorola's one, 133 apps in the section, 407 points, both themes (2026-09-30).
 
 ## 📝 Notes & Decisions
+
+- **2026-10-01 · The last scan's apps are kept in the app's private files and the app reopens on them**, sorted and scored again, with the scan's date on the score card; amends "nothing has to survive the app closing" (2026-09-30).
 
 - **2026-10-01 · Google apps with no drawer icon go to a closed "Background Google parts" section (not core services or default apps), and a ticked box on a card moves an app to "Can't change on this phone"**; every app keeps its points.
 
@@ -76,8 +78,6 @@ _Nothing yet._
 - **2026-09-30 · An app that uses the Play Store without Play services (a licence check, Play Integrity, purchases) is listed with its verdict and weighs 1 point, "relies on the Play Store"**, the same as an app with Play services alone; amends the scoring decision (archive, 2026-09-30). Other uses without Play services list nothing.
 
 - **2026-09-30 · The app set ID is a use of its own that the app does not need to work**, like ads and measurement, so it moves no verdict towards "may not work"; it has its own sentence rather than being called ads.
-
-- **2026-09-30 · In the verdict, renamed Play services code (a package name of one or two letters) is one entry with its own sentence, and a part and its `internal` package are one part.** The verdict itself is unchanged: renamed code still means "cannot tell".
 
 ## 🧹 How to update this board
 

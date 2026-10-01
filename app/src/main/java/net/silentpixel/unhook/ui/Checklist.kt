@@ -91,7 +91,15 @@ internal fun LazyListScope.checklist(
         searchResults(state, search, onSearch, onOpenCard, cannotDisable)
         return
     }
-    item { Score(footprint, state.history, state.result.appCount, groups.cannotChangePoints) }
+    item {
+        Score(
+            footprint,
+            state.history,
+            state.result.appCount,
+            groups.cannotChangePoints,
+            restoredFrom = state.takenAt.takeIf { state.restored },
+        )
+    }
 
     item {
         SectionHeading(
@@ -464,7 +472,14 @@ private enum class Note {
  * sentence.
  */
 @Composable
-private fun Score(footprint: Footprint, history: History?, appCount: Int, cannotChange: Int) {
+private fun Score(
+    footprint: Footprint,
+    history: History?,
+    appCount: Int,
+    cannotChange: Int,
+    /** When the scan shown was taken, if it was read back rather than run just now. */
+    restoredFrom: Long? = null,
+) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors =
@@ -547,6 +562,13 @@ private fun Score(footprint: Footprint, history: History?, appCount: Int, cannot
                 pluralStringResource(R.plurals.scan_checked, appCount, appCount),
                 style = MaterialTheme.typography.bodyMedium,
             )
+            restoredFrom?.let {
+                Text(
+                    stringResource(R.string.scan_restored, dateAndTime(it)),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+            }
         }
     }
 }

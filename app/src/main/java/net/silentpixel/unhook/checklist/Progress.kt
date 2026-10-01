@@ -89,6 +89,22 @@ class ProgressTracker(
         )
     }
 
+    /**
+     * What earlier scans say about the last one recorded, without recording another: for a scan
+     * shown again when the app reopens. Read as [record] answered it then, apart from items done
+     * since.
+     */
+    suspend fun read(): History {
+        val scans = store.scans()
+        val earlier = scans.dropLast(1)
+        return History(
+            previous = earlier.lastOrNull(),
+            first = earlier.firstOrNull(),
+            done = store.items().filter { it.doneAt != null }.sortedByDescending { it.doneAt },
+            changes = scoreChanges(scans),
+        )
+    }
+
     companion object {
         /**
          * The remembered items after a scan at [now] found [footprint]. An item found again keeps

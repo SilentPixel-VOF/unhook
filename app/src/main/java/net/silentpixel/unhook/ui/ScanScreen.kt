@@ -260,6 +260,9 @@ private fun Start(state: ScanState, onScan: () -> Unit, modifier: Modifier) {
                         stringResource(R.string.scan_failed, state.reason),
                         style = MaterialTheme.typography.bodyLarge,
                     )
+                // Reading the last scan back takes a moment: the mark alone, rather than a start
+                // screen that turns into results.
+                ScanState.Restoring,
                 is ScanState.Done -> Unit
             }
         }

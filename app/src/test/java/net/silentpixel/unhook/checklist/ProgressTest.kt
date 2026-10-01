@@ -149,6 +149,30 @@ class ProgressTest {
         )
     }
 
+    @Test
+    fun `reading back gives the last scan the history it was recorded with`() = runTest {
+        val store = FakeProgressStore()
+        var clock = 100L
+        val tracker = ProgressTracker(store) { clock }
+        tracker.record(304, footprint(listOf(chrome, gmail)))
+        clock = 200
+        tracker.record(303, footprint(listOf(gmail)))
+        clock = 300
+        val recorded = tracker.record(303, footprint(listOf(gmail)))
+
+        assertEquals(recorded, tracker.read())
+        assertEquals(3, store.scans.size)
+    }
+
+    @Test
+    fun `reading back the first scan gives no scan before it`() = runTest {
+        val store = FakeProgressStore()
+        val tracker = ProgressTracker(store) { 100 }
+        val recorded = tracker.record(304, footprint(listOf(chrome)))
+
+        assertEquals(recorded, tracker.read())
+    }
+
     // The score over time.
 
     private fun scan(takenAt: Long, score: Int) = ScanSummary(takenAt, score, appCount = 300)

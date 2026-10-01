@@ -11,6 +11,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import net.silentpixel.unhook.checklist.ProgressTracker
 import net.silentpixel.unhook.checklist.Replacements
+import net.silentpixel.unhook.data.FileLastScanStore
 import net.silentpixel.unhook.data.PreferencesAccountReviewStore
 import net.silentpixel.unhook.data.PreferencesCannotDisableStore
 import net.silentpixel.unhook.data.RoomProgressStore
@@ -60,6 +61,7 @@ class MainActivity : ComponentActivity() {
                         ),
                     accountReviews = PreferencesAccountReviewStore(applicationContext),
                     cannotDisableStore = PreferencesCannotDisableStore(applicationContext),
+                    lastScan = FileLastScanStore(applicationContext),
                     onDone = { ScanDump.write(applicationContext, it) },
                 )
             }

@@ -80,6 +80,24 @@ class ScanViewModelTest {
         }
     }
 
+    private val lastScan = FakeLastScanStore()
+
+    private class FakeLastScanStore : LastScanStore {
+        // Kept as text, as the file keeps it, so a test reads back what was encoded.
+        var saved: String? = null
+        var failing = false
+
+        override suspend fun load(): SavedScan? {
+            if (failing) throw IOException("disk full")
+            return saved?.let(SavedScan::decode)
+        }
+
+        override suspend fun save(scan: SavedScan) {
+            if (failing) throw IOException("disk full")
+            saved = scan.encode()
+        }
+    }
+
     private val finished = mutableListOf<ScanState.Done>()
 
     private fun viewModel(source: PackageSource) =
@@ -91,6 +109,7 @@ class ScanViewModelTest {
             progress = ProgressTracker(store) { 100 },
             accountReviews = reviews,
             cannotDisableStore = marks,
+            lastScan = lastScan,
             now = { 250 },
             onDone = { finished += it },
             dispatcher = dispatcher,
@@ -103,6 +122,9 @@ class ScanViewModelTest {
                 onProgress(1, 1)
                 listOf(gmail)
             }
+            assertEquals(ScanState.Restoring, vm.state.value)
+            advanceUntilIdle()
+            // No scan saved yet.
             assertEquals(ScanState.Idle, vm.state.value)
 
             vm.scan()
@@ -342,5 +364,66 @@ class ScanViewModelTest {
             advanceUntilIdle()
 
             assertEquals(emptySet<String>(), vm.cannotDisable.value)
+        }
+
+    @Test
+    fun `a finished scan is saved, and the screen opens on it again`() =
+        runTest(dispatcher) {
+            val first = viewModel { _, _ -> listOf(gmail) }
+            first.scan()
+            advanceUntilIdle()
+            val scanned = first.state.value as ScanState.Done
+            assertEquals(250L, scanned.takenAt)
+            assertEquals(false, scanned.restored)
+
+            // Android stopped the app; the scan is not run again.
+            val reopened = viewModel { _, _ -> error("not scanned again") }
+            advanceUntilIdle()
+
+            val restored = reopened.state.value as ScanState.Done
+            assertEquals(true, restored.restored)
+            assertEquals(250L, restored.takenAt)
+            assertEquals(scanned.result, restored.result)
+            assertEquals(scanned.footprint, restored.footprint)
+            assertEquals(scanned.history, restored.history)
+            // Opening again records no scan of its own.
+            assertEquals(1, store.scans.size)
+            assertEquals(listOf(scanned), finished)
+        }
+
+    @Test
+    fun `a saved scan that cannot be read opens on the start screen`() =
+        runTest(dispatcher) {
+            lastScan.saved = "{ not a scan"
+            val vm = viewModel { _, _ -> listOf(gmail) }
+            advanceUntilIdle()
+
+            assertEquals(ScanState.Idle, vm.state.value)
+        }
+
+    @Test
+    fun `a scan that cannot be saved is still shown`() =
+        runTest(dispatcher) {
+            lastScan.failing = true
+            val vm = viewModel { _, _ -> listOf(gmail) }
+            vm.scan()
+            advanceUntilIdle()
+
+            assertEquals(6, (vm.state.value as ScanState.Done).footprint.score)
+        }
+
+    @Test
+    fun `a scan started while the last one is read back is not replaced by it`() =
+        runTest(dispatcher) {
+            viewModel { _, _ -> listOf(gmail) }.apply { scan() }
+            advanceUntilIdle()
+
+            val vm = viewModel { _, _ -> emptyList() }
+            vm.scan()
+            advanceUntilIdle()
+
+            val done = vm.state.value as ScanState.Done
+            assertEquals(false, done.restored)
+            assertEquals(0, done.footprint.score)
         }
 }

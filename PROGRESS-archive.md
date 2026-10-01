@@ -6,6 +6,20 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-10-01 · The last scan is kept on the phone, and the app reopens on it.** The user found
+  that leaving the app lost the results: the scan lived only in the ViewModel, so Android stopping
+  the app in the background (ColorOS does it quickly) or Back from the results meant a new scan,
+  32 seconds on the Motorola. Of keeping the last result or scanning again on every reopen, the
+  user chose keeping it. What is kept is the list of `InstalledApp` the scan read, with when, as
+  `files/last-scan.json` (`FileLastScanStore`, written beside and renamed over, about 160 KB for
+  313 apps); on opening it is sorted and scored again with the data the build carries, and its
+  history read from the database without recording a scan (`ProgressTracker.read`). The score card
+  then says which scan it is from and to scan again for changes. A file that cannot be read opens
+  on the start screen; one that cannot be saved costs nothing but this. Like the rest of the app's
+  data it never leaves the phone (no network permission, backups off). Amends the scan decision of
+  2026-09-30, "nothing has to survive the app closing". Seen on the Oppo's Test profile: scan,
+  force-stop, reopen in under 2 seconds on the same 140 points, light and dark.
+
 - **2026-10-01 · Google apps without a drawer icon are "Background Google parts", and the user can
   mark an app this phone will not let them disable.** The user asked whether system apps should be
   separated; not by "preinstalled", since nearly every Google app is (Gboard, Chrome, Maps
@@ -584,6 +598,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Apps that rely on the Play Store alone**: listed with their verdict and on the checklist at 1 point; the Motorola's one, 133 apps in the section, 407 points, both themes (2026-09-30).
 - **Today's scan changes on the Motorola**: all 542 packages given, so nothing left out; 406 points over 165 items unchanged; verdicts 13, 100, 14 no sign, 5 cannot tell (2026-09-30).
 - **App set ID known to the verdict**: a use the app does not need; Lock Screen Magazine now "no sign", two more apps show it; both themes on the Oppo (2026-09-30).
 - **Renamed Play services code said once**, in its own sentence, and a part with its `internal` package counted as one; on the Oppo only those lines changed, both themes (2026-09-30).

@@ -1,9 +1,12 @@
 package net.silentpixel.unhook.scan
 
+import kotlinx.serialization.Serializable
+
 /**
  * What the scan records about one installed package: only facts Android itself reports, so every
  * finding can show where it came from (CLAUDE.md, "Show the evidence for every finding").
  */
+@Serializable
 data class InstalledApp(
     val packageName: String,
     val label: String,
@@ -105,6 +108,7 @@ fun requestsInternet(requestedPermissions: List<String>, sharedUserId: String?):
  */
 fun isInsideAndroidModule(apkPath: String?): Boolean = apkPath?.startsWith("/apex/") == true
 
+@Serializable
 data class Signer(
     /** SHA-256 of the certificate, lowercase hex, as `apksigner verify --print-certs` shows it. */
     val sha256: String,

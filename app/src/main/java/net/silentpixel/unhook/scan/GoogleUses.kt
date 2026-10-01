@@ -1,5 +1,7 @@
 package net.silentpixel.unhook.scan
 
+import kotlinx.serialization.Serializable
+
 /** How much of an app stands on one use of Google's services. */
 enum class Reach {
     /** The app can refuse to start or to go on. */
@@ -16,6 +18,7 @@ enum class Reach {
  * that cannot be mistaken (PROGRESS.md, 2026-09-30); anything else is "not known", never guessed.
  * Declared most serious first: a finding lists its evidence in this order.
  */
+@Serializable
 enum class GoogleUse(
     val reach: Reach,
     /**
@@ -96,6 +99,7 @@ enum class GoogleUse(
 }
 
 /** Where a use was seen. Declared in the order a finding lists them: the manifest first. */
+@Serializable
 enum class EvidenceKind {
     PERMISSION,
     META_DATA,
@@ -103,7 +107,7 @@ enum class EvidenceKind {
 }
 
 /** One mark of a [use]: the permission, manifest entry or class that shows it, by [name]. */
-data class UseEvidence(val use: GoogleUse, val kind: EvidenceKind, val name: String)
+@Serializable data class UseEvidence(val use: GoogleUse, val kind: EvidenceKind, val name: String)
 
 /**
  * What may happen to an app when Google Play services and the Play Store are gone or disabled. Read

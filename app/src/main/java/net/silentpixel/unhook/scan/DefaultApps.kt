@@ -8,11 +8,13 @@ import android.provider.Settings
 import android.provider.Telephony
 import android.telecom.TelecomManager
 import androidx.core.net.toUri
+import kotlinx.serialization.Serializable
 
 /**
  * A job on the phone that one app holds at a time. A Google app holding one weighs more in the
  * score than the same app merely installed: everything typed goes through the keyboard.
  */
+@Serializable
 enum class DefaultRole {
     KEYBOARD,
     BROWSER,

@@ -2,10 +2,12 @@ package net.silentpixel.unhook.scan
 
 import java.io.File
 import java.util.zip.ZipFile
+import kotlinx.serialization.Serializable
 
 /**
  * What reading an app's code found. Null on an app means its code was not read (see Classifier).
  */
+@Serializable
 data class CodeEvidence(
     val status: CodeStatus,
     /** One entry per tracker found, with the first class that matched its signature. */
@@ -18,6 +20,7 @@ data class CodeEvidence(
     val unknownParts: List<String> = emptyList(),
 )
 
+@Serializable
 enum class CodeStatus {
     /** Every DEX file in the app was read. */
     READ,
@@ -30,7 +33,7 @@ enum class CodeStatus {
     UNREADABLE,
 }
 
-data class TrackerMatch(val tracker: Tracker, val className: String)
+@Serializable data class TrackerMatch(val tracker: Tracker, val className: String)
 
 /**
  * Matches class names against tracker signatures, the way Exodus defines them: each signature is a
