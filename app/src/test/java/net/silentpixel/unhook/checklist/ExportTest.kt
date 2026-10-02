@@ -329,6 +329,7 @@ class ExportTest {
         val text = export(apps = emptyList())
 
         assertTrue(text, "Exported day 900. 0 apps checked.\n" in text)
+        assertTrue(text, "Unhook 0.1.0 (2) on OPPO CPH1951, Android 11 (API 30).\n" in text)
         assertTrue(text, "Google footprint: 0 points\n" in text)
         assertTrue(text, "CHECKLIST: GOOGLE APPS (0)\nNone found.\n" in text)
         assertTrue(text, "OTHER APPS TO RECONSIDER (0)\nNone found.\n" in text)
@@ -345,5 +346,30 @@ class ExportTest {
             "Unhook 0.1.0 (2) on samsung SM-S911B, Android 15 (API 35).",
             deviceLine(Device("0.1.0", 2, "samsung", "SM-S911B", "15", 35)),
         )
+    }
+
+    @Test
+    fun `every app checked is listed last with its signer, so a missed Google app can be found`() {
+        val text = export()
+        val list = text.substringAfter("ALL APPS CHECKED (4)\n")
+
+        assertTrue(text, text.indexOf("NOTES\n") < text.indexOf("ALL APPS CHECKED (4)\n"))
+        assertTrue(
+            list,
+            "Chrome (com.android.chrome)\n  preinstalled, recognised as Google's\n" +
+                "  Signed by: SHA-256 $digest\n" in list,
+        )
+        assertTrue(
+            list,
+            "Maps (com.google.android.apps.maps)\n  preinstalled, disabled, recognised as " +
+                "Google's\n" in list,
+        )
+        val other = "ab".repeat(32)
+        assertTrue(
+            list,
+            "Game (com.example.game)\n  installed\n  Signed by: SHA-256 $other\n" in list,
+        )
+        // By package name, so two exports of the same phone line up.
+        assertTrue(list, list.indexOf("com.android.chrome") < list.indexOf("com.example.game"))
     }
 }

@@ -33,6 +33,11 @@ data class ScanResult(
      * are counted in [appCount] and sorted into the findings like any other.
      */
     val leftOutOfAppList: List<InstalledApp> = emptyList(),
+    /**
+     * Every app the scan checked, by package name. The export lists them all with their signers, so
+     * a Google app signed with a certificate not yet on the list can be found afterwards.
+     */
+    val apps: List<InstalledApp> = emptyList(),
 )
 
 data class GoogleAppFinding(val app: InstalledApp, val certificate: GoogleCertificate)
@@ -137,6 +142,7 @@ class Classifier(
             trackersChecked = trackersChecked,
             leftOutOfAppList =
                 apps.filter { it.leftOutOfAppList }.sortedBy { it.label.lowercase() },
+            apps = apps.sortedBy { it.packageName },
         )
     }
 

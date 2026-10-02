@@ -187,6 +187,37 @@ fun exportText(
             "Parts of Android that Google builds and updates, not listed as something to " +
                 "replace: ${result.androidModules.size}."
     }
+
+    // Last, as an appendix: every app with what decides whether it is Google's. An app signed with
+    // a Google certificate Unhook does not know yet is missed silently, and only this list shows
+    // it.
+    heading("All apps checked (${result.apps.size})")
+    lines +=
+        "Every app on this phone with the certificate it is signed with, so an app Unhook " +
+            "should have recognised can be found."
+    val google = result.googleApps.mapTo(mutableSetOf()) { it.app.packageName }
+    val modules = result.androidModules.mapTo(mutableSetOf()) { it.packageName }
+    for (app in result.apps) {
+        val marks = buildList {
+            add(if (app.isSystem) "preinstalled" else "installed")
+            if (!app.isEnabled) add("disabled")
+            when (app.packageName) {
+                in modules -> add("part of Android")
+                in google -> add("recognised as Google's")
+            }
+        }
+        val signers =
+            app.signers
+                .joinToString("; ") {
+                    if (it.subject.isBlank()) "SHA-256 ${it.sha256}"
+                    else "${it.subject} (SHA-256 ${it.sha256})"
+                }
+                .ifEmpty { "no certificate reported" }
+        lines += ""
+        lines += appLine(app)
+        lines += "  ${marks.joinToString()}"
+        lines += "  Signed by: $signers"
+    }
     return lines.joinToString("\n", postfix = "\n")
 }
 
