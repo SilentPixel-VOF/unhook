@@ -6,6 +6,7 @@ import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,6 +20,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -738,12 +740,8 @@ private fun SwapRow(
     /** The user marked it as one this phone will not let them disable. */
     marked: Boolean = false,
 ) {
-    // The whole card is the button, with no line of its own saying so (the user's choice).
-    OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
+    OpenableCard(onOpen) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             ItemHeader(item)
             val withoutGoogle = item.withoutGoogle
             when {
@@ -775,14 +773,34 @@ private fun SwapRow(
  */
 @Composable
 private fun DisabledRow(item: ChecklistItem, onOpen: () -> Unit) {
-    OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
+    OpenableCard(onOpen) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             AppHeader(item.app)
             // Only the swap: "Disable it" or "Do this last" no longer applies to it.
             if (item.replacement?.verdict == Verdict.SWAP) AdviceLine(item)
+        }
+    }
+}
+
+/**
+ * A row that opens the app's card. The whole card is the button, with no line of its own saying so
+ * (the user's choice), only an arrow at its end that shows it leads somewhere.
+ */
+@Composable
+private fun OpenableCard(onOpen: () -> Unit, content: @Composable () -> Unit) {
+    OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 16.dp, end = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.weight(1f)) { content() }
+            // Decorative: the card is already announced as a button.
+            Icon(
+                UnhookIcons.Open,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 4.dp),
+            )
         }
     }
 }
