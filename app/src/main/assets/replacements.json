@@ -2,9 +2,9 @@
   "_about": "What Unhook advises for Google apps: a swap with alternatives and the steps to move over, or a verdict for an app with nothing to swap. Our own data (SilentPixel), no third-party licence. Every entry is a published claim: its text was checked against the projects' and Google's own documentation or on a phone, and accepted by a person on the day in 'reviewed'.",
   "_verdict": "SWAP: another app does the job ('alternatives', 'effort', 'why', 'steps'). DISABLE: nothing to move, and 'whenDisabled' says what is lost. LEAVE: better left in place, and 'why' says why; it weighs 1 point. LAST: Play services and what belongs to it. An app with no entry gets no advice.",
   "_holdsData": "Set on a SWAP whose Google app keeps your data (mail, photos, places, history) in your Google account, as its why says. Only those weigh 6 points; any other Google app weighs 3.",
-  "_effort": "One of FIVE_MINUTES, FIFTEEN_MINUTES, ONE_HOUR, HALF_A_DAY: bands, not measurements. The effort is for moving what the Google app holds (bookmarks, mail, photos), not only for installing another app.",
+  "_effort": "One of FIVE_MINUTES, FIFTEEN_MINUTES, ONE_HOUR, HALF_A_DAY: bands, not measurements. The effort is for moving what the Google app holds (bookmarks, mail, photos), not only for installing another app. 'effortNote', when set, says in a sentence what takes longer than the band; the card shows it after the band.",
   "_steps": "An empty 'steps' on a SWAP means the steps have not been walked through on a phone with that app yet. ReplacementsTest names those entries.",
-  "_platforms": "Each alternative lists where else it runs (empty: Android only), and 'missing' says what the Google app does that it does not, when that stood out. Checked 2026-10-01 against each project's own pages and, for permissions, the app's manifest.",
+  "_platforms": "Each alternative lists where else it runs (empty: Android only), and 'missing' says what the Google app does that it does not, when that stood out. Checked 2026-10-01 against each project's own pages and, for permissions, the app's manifest. 'phoneOnly' marks a job that belongs to the phone (a keyboard, an app store), where \"Only on Android\" tells nothing, so the card leaves that line out.",
   "_links": "https only, kind FDROID (the app's page on f-droid.org) or SITE (the project's own site). ReplacementsTest holds the list of hosts.",
   "_reviewed": "Each entry carries the date a person last checked it. Entries older than a year are due for another look.",
   "replacements": [
@@ -43,6 +43,7 @@
     {
       "packageName": "com.google.android.inputmethod.latin",
       "verdict": "SWAP",
+      "phoneOnly": true,
       "effort": "FIVE_MINUTES",
       "why": "A keyboard sees everything you type, in every app. Gboard asks for internet access. HeliBoard and FUTO Keyboard do not.",
       "alternatives": [
@@ -93,7 +94,7 @@
       "alternatives": [
         {
           "name": "NewPipe",
-          "note": "Plays YouTube without a Google account. Your subscriptions and history stay on the phone.",
+          "note": "Plays YouTube without a Google account. Your subscriptions and history stay on the phone. Nothing picks videos for you from what you watch: you see your subscriptions, your searches and the videos YouTube lists beside the one playing.",
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/org.schabi.newpipe/" },
             { "kind": "SITE", "url": "https://newpipe.net/" }
@@ -103,7 +104,7 @@
         },
         {
           "name": "LibreTube",
-          "note": "Plays YouTube without a Google account. It can sync your subscriptions and playlists between devices through a Piped account.",
+          "note": "Plays YouTube without a Google account. It can sync your subscriptions and playlists between devices through a Piped account. Nothing picks videos for you from what you watch: you see your subscriptions, your searches and the videos YouTube lists beside the one playing.",
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/com.github.libretube/" },
             { "kind": "SITE", "url": "https://libretube.dev/" }
@@ -119,11 +120,12 @@
         "Playlists and watch history do not come along."
       ],
       "whenDisabled": "YouTube links open in NewPipe if you allow it, or in your browser.",
-      "reviewed": "2026-10-01"
+      "reviewed": "2026-10-02"
     },
     {
       "packageName": "com.google.android.apps.messaging",
       "verdict": "SWAP",
+      "phoneOnly": true,
       "effort": "FIVE_MINUTES",
       "why": "Text messages do not need an app from Google: SMS works with any messaging app.",
       "alternatives": [
@@ -151,6 +153,7 @@
     {
       "packageName": "com.google.android.dialer",
       "verdict": "SWAP",
+      "phoneOnly": true,
       "effort": "FIVE_MINUTES",
       "why": "Calling does not need an app from Google: any phone app can make and receive calls.",
       "alternatives": [
@@ -239,6 +242,7 @@
     {
       "packageName": "com.google.android.apps.authenticator2",
       "verdict": "SWAP",
+      "phoneOnly": true,
       "holdsData": true,
       "effort": "FIFTEEN_MINUTES",
       "why": "Google Authenticator can sync your codes to your Google account. Aegis keeps them in a vault on the phone, with backups you control.",
@@ -269,6 +273,7 @@
       "verdict": "SWAP",
       "holdsData": true,
       "effort": "ONE_HOUR",
+      "effortNote": "Changing your address at the accounts that use it takes weeks.",
       "why": "Gmail is a Google account with your mail in it. Leaving it means a new address with another provider, not only another app.",
       "alternatives": [
         {
@@ -303,11 +308,11 @@
         "Create the Proton account and install the app.",
         "In a browser, sign in at mail.proton.me and open Settings, All settings, Import via Easy Switch. Choose Google, select Emails, Contacts and Calendars, and grant the access it asks for. The import runs in the background.",
         "On a computer, open Gmail's settings, go to the Forwarding tab, add your new address and confirm it, then choose to forward a copy of incoming mail.",
-        "Change your address at the accounts that matter, starting with banks and government. This is the long part: expect weeks, not an hour.",
+        "Change your address at the accounts that matter, starting with banks and government. This is the long part: expect weeks.",
         "When mail to the old address has dried up, disable the Gmail app."
       ],
       "whenDisabled": "Mail still arrives in the Google account; you no longer see it on the phone. Keep the forwarding on.",
-      "reviewed": "2026-10-01"
+      "reviewed": "2026-10-02"
     },
     {
       "packageName": "com.google.android.calendar",
@@ -455,7 +460,9 @@
     {
       "packageName": "com.android.vending",
       "verdict": "SWAP",
+      "phoneOnly": true,
       "effort": "FIFTEEN_MINUTES",
+      "effortNote": "Checking each app you rely on takes longer: the results list the other apps that use the Play Store.",
       "why": "The Play Store installs and updates apps through your Google account.",
       "alternatives": [
         {
@@ -482,11 +489,12 @@
         "Look up each app you rely on in one of the two before you disable the Play Store."
       ],
       "whenDisabled": "Apps no longer update through Google Play, and purchases through Google Play stop working.",
-      "reviewed": "2026-10-01"
+      "reviewed": "2026-10-02"
     },
     {
       "packageName": "com.google.android.calculator",
       "verdict": "SWAP",
+      "phoneOnly": true,
       "effort": "FIVE_MINUTES",
       "why": "A calculator needs nothing from Google, and one without internet access cannot send anything anywhere.",
       "alternatives": [
@@ -503,6 +511,7 @@
     {
       "packageName": "com.google.android.deskclock",
       "verdict": "SWAP",
+      "phoneOnly": true,
       "effort": "FIVE_MINUTES",
       "why": "Your alarms, timers and world clocks can live in an app that asks for nothing from Google.",
       "alternatives": [
@@ -523,6 +532,7 @@
     {
       "packageName": "com.google.android.apps.nbu.files",
       "verdict": "SWAP",
+      "phoneOnly": true,
       "effort": "FIVE_MINUTES",
       "why": "A file manager needs no internet access, so your files stay on the phone.",
       "alternatives": [
@@ -579,7 +589,7 @@
           "note": "Built on LibreOffice. Opens and edits Word, Excel and PowerPoint files as well as ODF, and works without an account. It is in Collabora's own F-Droid repository, not F-Droid's main one.",
           "links": [{ "kind": "SITE", "url": "https://www.collaboraoffice.com/" }],
           "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE"],
-          "missing": "No editing together with others at the same time, as in Google Docs and Sheets."
+          "missing": "No editing together with others at the same time, as in Google Docs and Sheets. No syncing of its own: to work on the same files on a computer, open them through a storage app such as Nextcloud (the Drive card)."
         }
       ],
       "steps": [
@@ -588,7 +598,7 @@
         "Install Collabora Office from it, not Collabora Office Snapshot. The first time, Android asks whether F-Droid may install apps: tap Settings and allow it.",
         "Open a few of your files with the folder icon to check them."
       ],
-      "reviewed": "2026-10-01"
+      "reviewed": "2026-10-02"
     },
     {
       "packageName": "com.google.android.apps.docs.editors.sheets",
@@ -602,7 +612,7 @@
           "note": "Built on LibreOffice. Opens and edits Word, Excel and PowerPoint files as well as ODF, and works without an account. It is in Collabora's own F-Droid repository, not F-Droid's main one.",
           "links": [{ "kind": "SITE", "url": "https://www.collaboraoffice.com/" }],
           "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE"],
-          "missing": "No editing together with others at the same time, as in Google Docs and Sheets."
+          "missing": "No editing together with others at the same time, as in Google Docs and Sheets. No syncing of its own: to work on the same files on a computer, open them through a storage app such as Nextcloud (the Drive card)."
         }
       ],
       "steps": [
@@ -611,7 +621,7 @@
         "Install Collabora Office from it, not Collabora Office Snapshot. The first time, Android asks whether F-Droid may install apps: tap Settings and allow it.",
         "Open a few of your files with the folder icon to check them."
       ],
-      "reviewed": "2026-10-01"
+      "reviewed": "2026-10-02"
     },
     {
       "packageName": "com.google.chromeremotedesktop",
@@ -754,24 +764,32 @@
     {
       "packageName": "com.google.ar.lens",
       "verdict": "SWAP",
+      "phoneOnly": true,
       "effort": "FIVE_MINUTES",
-      "why": "Lens sends what your camera sees to Google to search for it. No other app searches pictures the same way, but its everyday jobs, reading codes and copying text from paper, work on the phone.",
+      "why": "Lens sends what your camera sees to Google to search for it. Nothing else searches the web with a picture or recognises plants, products and places. Its everyday jobs work on the phone: reading codes, copying text from paper and translating the text in a picture.",
       "alternatives": [
         {
           "name": "Binary Eye",
           "note": "Reads QR codes and barcodes, and makes them. No ads. Asks for internet access only to forward scans to an address you set, which is off until you turn it on.",
           "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/de.markusfisch.android.binaryeye/" }],
-          "platforms": []
+          "platforms": [],
+          "missing": "Reads codes only: no text, objects or places."
         },
         {
           "name": "MakeACopy",
           "note": "Scans documents and recognises their text on the phone, into a searchable PDF. Not a quick way to copy one line. Needs Android 10 or later.",
           "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/de.schliweb.makeacopy/" }],
           "platforms": []
+        },
+        {
+          "name": "Offline Translator",
+          "note": "Translates the text in a picture on the phone, laid over the picture, as well as typed text and documents. Once a language is downloaded, it needs no internet.",
+          "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/dev.davidv.translator/" }],
+          "platforms": []
         }
       ],
       "steps": [
-        "Install Binary Eye for QR codes and barcodes, MakeACopy for text on paper, or both.",
+        "Install Binary Eye for QR codes and barcodes, MakeACopy for text on paper, Offline Translator for translating the text in a picture, or any of them.",
         "Binary Eye reads a code through the camera, or from a picture with \"Pick image file\" in its menu. If a picture says \"No barcode found\", zoom out until the whole code sits inside the frame.",
         "Binary Eye asks for internet access, but uses it only to send your scans to an address you set under \"Forward scans\" in its settings, which is off until you turn it on.",
         "In MakeACopy, scan a page or load a photo of one, adjust the corners, and save it as a PDF. Open the PDF and check that you can search for a word in it.",

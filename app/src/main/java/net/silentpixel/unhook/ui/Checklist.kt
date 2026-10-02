@@ -795,13 +795,8 @@ private fun DisabledRow(item: ChecklistItem, onOpen: () -> Unit) {
 private fun OpenLine(verdict: Verdict?) {
     Text(
         stringResource(
-            when (verdict) {
-                null -> R.string.row_open_details
-                Verdict.SWAP -> R.string.row_open_swap
-                Verdict.DISABLE -> R.string.row_open_lose
-                Verdict.LEAVE,
-                Verdict.LAST -> R.string.row_open_why
-            }
+            // One label for every piece of advice, so no row reads as a different kind of card.
+            if (verdict == null) R.string.row_open_details else R.string.row_open_advice
         ),
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.primary,

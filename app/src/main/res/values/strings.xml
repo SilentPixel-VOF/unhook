@@ -160,10 +160,8 @@
     <string name="effort_one_hour">about an hour</string>
     <string name="effort_half_a_day">about half a day</string>
 
-    <string name="row_open_swap">How to switch</string>
+    <string name="row_open_advice">What to do</string>
     <string name="row_open_details">What was found</string>
-    <string name="row_open_lose">What you lose</string>
-    <string name="row_open_why">Why</string>
 
     <string name="card_back">Back to the checklist</string>
     <string name="card_section_why">Why switch</string>

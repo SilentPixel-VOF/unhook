@@ -43,6 +43,15 @@ data class Replacement(
     val verdict: Verdict,
     /** How long moving over takes. Set for a [Verdict.SWAP], and only for one. */
     val effort: Effort? = null,
+    /**
+     * What takes longer than [effort], in a sentence the card shows after it. Only with [effort].
+     */
+    val effortNote: String? = null,
+    /**
+     * The job belongs to the phone (a keyboard, an app store), so "Only on Android" tells nothing
+     * and the card leaves that line out. Only a [Verdict.SWAP] sets it.
+     */
+    val phoneOnly: Boolean = false,
     /** Why to swap it, to leave it, or to do it last. Not set for a [Verdict.DISABLE]. */
     val why: String? = null,
     /**

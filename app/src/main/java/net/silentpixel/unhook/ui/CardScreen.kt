@@ -181,7 +181,7 @@ private fun CardBody(
                 }
                 SectionHeading(stringResource(R.string.card_section_alternatives))
                 for (alternative in replacement.alternatives) {
-                    AlternativeBlock(alternative, failedLink) { url ->
+                    AlternativeBlock(alternative, replacement.phoneOnly, failedLink) { url ->
                         failedLink = if (openLink(context, url)) null else url
                     }
                 }
@@ -194,6 +194,7 @@ private fun CardBody(
                 replacement.effort?.let {
                     Body(stringResource(R.string.card_effort, stringResource(effortText(it))))
                 }
+                replacement.effortNote?.let { Body(it) }
                 if (replacement.steps.isEmpty()) {
                     Body(stringResource(R.string.card_steps_missing))
                 }
@@ -205,7 +206,8 @@ private fun CardBody(
                 Rescan(disabled)
             }
             Verdict.DISABLE -> {
-                // The checklist row opens this card with "What you lose", so that comes first.
+                // What is lost is the whole advice for an app with nothing to swap, so it comes
+                // first.
                 replacement.whenDisabled?.let {
                     SectionHeading(stringResource(R.string.card_section_lose))
                     Body(it)
@@ -317,17 +319,19 @@ private fun CannotDisableBox(checked: Boolean, onChange: (Boolean) -> Unit) {
 @Composable
 private fun AlternativeBlock(
     alternative: Alternative,
+    phoneOnly: Boolean,
     failedLink: String?,
     onOpen: (String) -> Unit,
 ) {
     OutlinedCard(modifier = Modifier.fillMaxWidth()) {
-        AlternativeContent(alternative, failedLink, onOpen)
+        AlternativeContent(alternative, phoneOnly, failedLink, onOpen)
     }
 }
 
 @Composable
 private fun AlternativeContent(
     alternative: Alternative,
+    phoneOnly: Boolean,
     failedLink: String?,
     onOpen: (String) -> Unit,
 ) {
@@ -342,7 +346,11 @@ private fun AlternativeContent(
         )
         Body(alternative.note)
         alternative.missing?.let { Body(stringResource(R.string.card_alternative_missing, it)) }
-        alternative.platforms?.let { Body(platformsText(it)) }
+        // "Only on Android" tells nothing for a job that belongs to the phone; "Also on" still
+        // does.
+        alternative.platforms
+            ?.takeUnless { phoneOnly && it.isEmpty() }
+            ?.let { Body(platformsText(it)) }
         for (link in alternative.links) {
             OutlinedButton(onClick = { onOpen(link.url) }) {
                 Text(

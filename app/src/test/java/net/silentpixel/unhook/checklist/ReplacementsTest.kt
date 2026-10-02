@@ -51,8 +51,13 @@ class ReplacementsTest {
     fun `only a swap has alternatives, an effort or steps`() {
         assertNone("Not a swap, yet it has alternatives, an effort or steps") {
             it.verdict != Verdict.SWAP &&
-                (it.alternatives.isNotEmpty() || it.effort != null || it.steps.isNotEmpty())
+                (it.alternatives.isNotEmpty() ||
+                    it.effort != null ||
+                    it.effortNote != null ||
+                    it.phoneOnly ||
+                    it.steps.isNotEmpty())
         }
+        assertNone("Blank effort note") { it.effortNote?.isBlank() == true }
     }
 
     @Test

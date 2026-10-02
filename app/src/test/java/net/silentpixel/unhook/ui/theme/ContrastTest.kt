@@ -30,7 +30,7 @@ class ContrastTest {
             ColorPair("button label", s.onPrimary, s.primary, 4.5),
             ColorPair("button against the page", s.primary, s.background, 3.0),
             // OutlinedButton: primary label on the page, outline as its edge. A checklist row's
-            // "How to switch" line is the same pair.
+            // "What to do" line is the same pair.
             ColorPair("outlined button label", s.primary, s.background, 4.5),
             ColorPair("outlined button edge", s.outline, s.background, 3.0),
             // LinearProgressIndicator: the bar against its track and the page.
@@ -56,7 +56,7 @@ class ContrastTest {
             ColorPair("checkbox label on a filled card", s.onSurface, s.surfaceContainer, 4.5),
             ColorPair("checked checkbox tick", s.onPrimary, s.primary, 3.0),
             // Tabs and the app bar: the selected tab in primary, the others in onSurfaceVariant,
-            // and "Show", "Hide" and "How to switch" on the surface.
+            // and "Show", "Hide" and "What to do" on the surface.
             ColorPair("selected tab label", s.primary, s.surface, 4.5),
             ColorPair("other tab label", s.onSurfaceVariant, s.surface, 4.5),
             ColorPair("link text on surface", s.primary, s.surface, 4.5),
