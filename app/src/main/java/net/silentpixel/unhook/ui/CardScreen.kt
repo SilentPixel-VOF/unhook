@@ -185,10 +185,6 @@ private fun CardBody(
                         failedLink = if (openLink(context, url)) null else url
                     }
                 }
-                Text(
-                    stringResource(R.string.card_links_note),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
 
                 SectionHeading(stringResource(R.string.card_section_steps))
                 replacement.effort?.let {

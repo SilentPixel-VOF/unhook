@@ -3,13 +3,13 @@
     <string name="app_name">Unhook</string>
 
     <string name="scan_headline">How much of Google is on this phone?</string>
-    <string name="scan_intro">Unhook finds the Google apps on this phone and the apps that need Google Play services, then turns them into a checklist of what to swap or disable.</string>
-    <string name="scan_promise_offline">The scan runs on the phone. Nothing is sent anywhere: this app cannot use the internet.</string>
-    <string name="scan_promise_changes_nothing">Unhook changes nothing on the phone. You decide, and you do it yourself.</string>
-    <string name="scan_promise_evidence">Every finding comes with what shows it: the certificate, the manifest entry or the class.</string>
+    <string name="scan_intro">Finds the Google apps on this phone and the apps that need Google Play services, and turns them into a checklist of what to swap or disable.</string>
+    <string name="scan_promise_offline">Nothing leaves the phone: Unhook cannot use the internet.</string>
+    <string name="scan_promise_changes_nothing">Unhook changes nothing. You decide, and you do it yourself.</string>
+    <string name="scan_promise_evidence">Every finding shows its evidence.</string>
     <string name="scan_running_headline">Scanning this phone</string>
     <string name="scan_start">Scan this phone</string>
-    <string name="scan_duration">Each app\'s code is read on the phone, so a scan can take up to a minute.</string>
+    <string name="scan_duration">A scan can take up to a minute.</string>
     <string name="scan_listing">Listing installed apps…</string>
     <plurals name="scan_progress">
         <item quantity="one">Checked %1$d of %2$d app</item>
@@ -18,7 +18,7 @@
     <string name="scan_failed">The scan stopped: %1$s</string>
     <string name="scan_retry">Try again</string>
     <string name="scan_again">Scan again</string>
-    <string name="scan_restored">From the scan of %1$s. Scan again to see what you have changed since.</string>
+    <string name="scan_restored">From the scan of %1$s.</string>
     <string name="tab_checklist">Checklist</string>
     <string name="tab_progress">Progress</string>
     <string name="fold_show">Show</string>
@@ -41,7 +41,7 @@
         <item quantity="one">Google footprint: %1$d point</item>
         <item quantity="other">Google footprint: %1$d points</item>
     </plurals>
-    <string name="footprint_explained">Lower is better. Each app on the checklist shows its points, and together they add up to this number. A disabled app counts for nothing.</string>
+    <string name="footprint_explained">Lower is better. Disabled apps count for nothing.</string>
     <plurals name="history_fewer">
         <item quantity="one">%1$d point fewer than at the previous scan (%2$s).</item>
         <item quantity="other">%1$d points fewer than at the previous scan (%2$s).</item>
@@ -55,7 +55,7 @@
         <item quantity="one">First scan (%1$s): %2$d point.</item>
         <item quantity="other">First scan (%1$s): %2$d points.</item>
     </plurals>
-    <string name="history_unavailable">Progress could not be saved on this phone, so this scan is not compared with earlier ones.</string>
+    <string name="history_unavailable">Progress could not be saved, so this scan is not compared with earlier ones.</string>
 
     <string name="progress_heading">Score over time</string>
     <plurals name="progress_fewer">
@@ -67,44 +67,44 @@
         <item quantity="other">%1$s: %2$s (%3$d more)</item>
     </plurals>
     <string name="progress_first">%1$s: %2$s (first scan)</string>
-    <string name="progress_unchanged">The score has not changed since. Swap or disable an app and scan again to see it go down.</string>
-    <string name="progress_only_scan">This is the first scan. Scan again after swapping or disabling an app to see the score change.</string>
+    <string name="progress_unchanged">No change since. Swap or disable an app, then scan again.</string>
+    <string name="progress_only_scan">First scan. Swap or disable an app, then scan again to see the score drop.</string>
     <plurals name="progress_omitted">
-        <item quantity="one">%1$d earlier change is not listed here. The export has them all.</item>
-        <item quantity="other">%1$d earlier changes are not listed here. The export has them all.</item>
+        <item quantity="one">%1$d earlier change is not shown. The export has them all.</item>
+        <item quantity="other">%1$d earlier changes are not shown. The export has them all.</item>
     </plurals>
 
     <string name="section_export">Export</string>
-    <string name="export_note">This scan as text: the score, the checklist and the evidence for each app. It lists the apps on this phone. Unhook sends it nowhere: you choose the app or the folder it goes to, and an app you share it with may send it on.</string>
+    <string name="export_note">The score, the checklist and the evidence as text. It lists the apps on this phone, so choose with care where it goes.</string>
     <string name="export_share">Share as text</string>
     <string name="export_share_title">Unhook scan</string>
     <string name="export_save">Save as a file</string>
-    <string name="export_share_failed">The text could not be handed to another app from here. Save it as a file instead.</string>
+    <string name="export_share_failed">Sharing did not work from here. Save it as a file instead.</string>
     <string name="export_saved">Saved.</string>
     <string name="export_save_failed">The file could not be saved.</string>
 
     <string name="section_checklist">Checklist: Google apps</string>
-    <string name="checklist_intro">Most points for the least effort first. Swap or disable an app and scan again: the scan takes it off the list.</string>
+    <string name="checklist_intro">Most points for the least effort first. Swap or disable an app, then scan again.</string>
     <string name="section_account">Your Google account</string>
-    <string name="account_todo">Review the Google accounts on this phone: open the accounts screen in Settings and decide, for each Google account listed there, whether this phone still needs it. The apps above come first: their cards say how to move your data out.</string>
-    <string name="account_unseen">Unhook cannot see the accounts on this phone: Android shows them only to an app with a permission that Unhook does not ask for. So no scan can tick this step off, and it adds no points. You tick it yourself.</string>
+    <string name="account_todo">In Settings, check which Google accounts this phone still needs. Do the apps above first: their cards say how to move your data out.</string>
+    <string name="account_unseen">Unhook can\'t see your accounts, so you tick this step yourself. It adds no points.</string>
     <string name="account_open_settings">Open accounts in Settings</string>
-    <string name="account_settings_failed">Settings did not open from here. Look for the accounts in the Settings app.</string>
+    <string name="account_settings_failed">Settings did not open. Find the accounts in the Settings app.</string>
     <string name="account_not_reviewed">Not reviewed yet.</string>
     <string name="account_mark_reviewed">I have reviewed my accounts</string>
-    <string name="account_reviewed">Reviewed on %1$s. You ticked this yourself; Unhook did not check it.</string>
+    <string name="account_reviewed">Reviewed on %1$s.</string>
     <string name="section_other_apps">Other apps to reconsider</string>
-    <string name="other_apps_intro">Other companies\' apps with Google trackers, or that use Google Play services or the Play Store. The line under an app\'s reason says what may happen to it without Google; tap an app to see what was found in it.</string>
+    <string name="other_apps_intro">Apps from other companies that contain Google trackers or need Google Play.</string>
     <string name="section_done">Done</string>
     <string name="section_disabled">Disabled Google apps</string>
-    <string name="disabled_intro">Google apps that are disabled on this phone. They count for nothing; enabling one puts it back on the checklist.</string>
-    <string name="replacements_intro">Apps that take the place of Google Play services or the Play Store, such as microG. They are not Google\'s, so they count for nothing.</string>
+    <string name="disabled_intro">Disabled on this phone, so they count for nothing.</string>
+    <string name="replacements_intro">Apps that replace Google Play services or the Play Store, such as microG. They count for nothing.</string>
     <string name="section_about_scan">About this scan</string>
     <string name="section_background">Background Google parts</string>
-    <string name="background_intro">Google parts with no icon in the app drawer: they run in the background, and most people never open one. They count like the apps above; deal with them once those are done.</string>
+    <string name="background_intro">Google parts that run in the background, with no icon. Deal with them after the apps above.</string>
     <string name="section_cannot_change">Can\'t change on this phone</string>
-    <string name="cannot_change_intro">Apps you marked because this phone greys out Disable for them. They still count, because they are still on the phone. If an update lets you disable one, untick it on its card.</string>
-    <string name="checklist_rest_below">Nothing left here: the rest of Google\'s apps are in the sections below.</string>
+    <string name="cannot_change_intro">Apps you marked as impossible to disable on this phone. They still count.</string>
+    <string name="checklist_rest_below">Nothing left here. The rest is in the sections below.</string>
     <string name="card_cannot_disable">This phone won\'t let me disable it</string>
     <string name="row_marked">You marked that this phone won\'t let you disable it.</string>
     <plurals name="footprint_cannot_change">
@@ -123,7 +123,7 @@
         <item quantity="one">%1$d app matches</item>
         <item quantity="other">%1$d apps match</item>
     </plurals>
-    <string name="search_none">No app matches. Try another name, or clear the search and the filter.</string>
+    <string name="search_none">No app matches.</string>
     <string name="search_reset">Clear search and filter</string>
     <plurals name="done_item">
         <item quantity="one">Not found, or disabled, since the scan of %1$s. It was %2$d point.</item>
@@ -175,36 +175,35 @@
     <string name="platform_linux">Linux</string>
     <string name="platform_iphone">iPhone</string>
     <string name="platform_web">the web</string>
-    <string name="card_links_note">A link opens in your browser. Unhook itself cannot use the internet.</string>
     <string name="card_section_steps">Moving over</string>
     <string name="card_effort">Takes %1$s.</string>
     <string name="card_step">%1$d. %2$s</string>
-    <string name="card_steps_missing">Unhook has no checked steps for moving your data out of this app yet.</string>
+    <string name="card_steps_missing">No checked steps for moving your data out yet.</string>
     <string name="card_section_lose">What you lose</string>
     <string name="card_section_disable">How to disable it</string>
     <string name="card_section_last">Do this last</string>
     <string name="card_section_leave">Leave it</string>
-    <string name="card_leave_points">It still counts, because it is Google\'s, but there is nothing to do about it.</string>
+    <string name="card_leave_points">It still counts, but there is nothing to do.</string>
     <string name="card_section_after">When you have switched</string>
     <string name="card_uninstall">Uninstall %1$s from its page in Settings.</string>
-    <string name="card_disable">It came with the phone, so it can only be disabled. Tap Disable on its page in Settings; you can enable it again there.</string>
-    <string name="card_disable_greyed">Some phones grey out Disable for apps like this one. If it is greyed out here, this phone does not allow it: tick the box below, and the checklist moves the app out of the way. It keeps its points, because it is still on the phone.</string>
-    <string name="card_rescan">Unhook changes nothing on the phone itself. Scan again afterwards, and the app leaves the checklist.</string>
+    <string name="card_disable">It came with the phone, so it can only be disabled: tap Disable on its page in Settings. You can undo it there.</string>
+    <string name="card_disable_greyed">If Disable is greyed out, this phone does not allow it: tick the box below. The app keeps its points.</string>
+    <string name="card_rescan">Scan again afterwards to take it off the checklist.</string>
     <string name="card_disabled_points">Disabled, so it counts for nothing.</string>
-    <string name="card_disabled_already">It is disabled on this phone already, so there is nothing to remove. If you enable it again, it goes back on the checklist.</string>
+    <string name="card_disabled_already">Already disabled, so there is nothing to do. Enabling it puts it back on the checklist.</string>
     <string name="card_section_no_advice">No advice yet</string>
-    <string name="card_no_advice">Unhook has not reviewed this app, so it does not say whether to swap it, disable it or leave it alone. Its page in Settings shows what it is and what it is allowed to do.</string>
+    <string name="card_no_advice">Unhook has not reviewed this app yet. Its page in Settings shows what it is and what it may do.</string>
     <string name="card_open_settings">Open %1$s in Settings</string>
-    <string name="card_settings_failed">Settings did not open from here. Look for %1$s under Apps in the Settings app.</string>
+    <string name="card_settings_failed">Settings did not open. Look for %1$s under Apps in Settings.</string>
     <string name="card_section_evidence">Evidence</string>
     <string name="card_section_play_services">Google Play services</string>
     <string name="card_section_trackers">Google trackers</string>
     <string name="card_section_facts">About this app</string>
     <string name="card_section_other">Not Google\'s own app</string>
-    <string name="card_other">This app comes from another company, but Google is inside it: what Unhook found is below. Unhook has no reviewed advice for apps like this, so whether to keep it is up to you.</string>
+    <string name="card_other">From another company, but with Google inside: see below. There is no reviewed advice for apps like this, so keeping it is up to you.</string>
 
     <string name="section_with_count">%1$s (%2$d)</string>
-    <string name="play_services_intro">What may happen to this app when Google Play services and the Play Store are gone or disabled. Unhook reads this from what the app contains and has not run it, so it can do better or worse than this says.</string>
+    <string name="play_services_intro">What may stop working without Google Play services and the Play Store. Based on the app\'s code, not on running it.</string>
     <string name="without_google_may_not_work">May not work without Google</string>
     <string name="without_google_parts">Parts may not work without Google</string>
     <string name="without_google_no_sign">No sign that it needs Google to work</string>
@@ -212,7 +211,7 @@
     <string name="section_replacements">Replacements for Google\'s core apps</string>
     <string name="none_found">None found.</string>
     <string name="trackers_no_data">Not checked: this version of the app has no tracker data yet.</string>
-    <string name="trackers_attribution">Tracker signatures from the Exodus Privacy tracker list (exodus-privacy.eu.org), used under the Open Database License. Finding the code of a tracker in an app shows that the tracker is included, not that it is running.</string>
+    <string name="trackers_attribution">Tracker signatures from Exodus Privacy (exodus-privacy.eu.org), under the Open Database License. Finding a tracker\'s code means it is included, not that it runs.</string>
 
     <string name="fact_preinstalled">Preinstalled</string>
     <string name="fact_disabled">Disabled</string>
@@ -257,19 +256,19 @@
     <string name="evidence_replacement">Uses the package name of a Google app but is signed by someone else</string>
 
     <plurals name="left_out_note">
-        <item quantity="one">This phone hides %1$d app from other apps: %2$s. Unhook found it anyway and checked it like the rest.</item>
-        <item quantity="other">This phone hides %1$d apps from other apps: %2$s. Unhook found them anyway and checked them like the rest.</item>
+        <item quantity="one">This phone hides %1$d app from other apps (%2$s). Unhook checked it anyway.</item>
+        <item quantity="other">This phone hides %1$d apps from other apps (%2$s). Unhook checked them anyway.</item>
     </plurals>
     <plurals name="code_not_in_apk_note">
-        <item quantity="one">The code of %1$d preinstalled app is compiled into the system image rather than kept in the app, so it could not be checked for trackers.</item>
-        <item quantity="other">The code of %1$d preinstalled apps is compiled into the system image rather than kept in the apps, so they could not be checked for trackers.</item>
+        <item quantity="one">%1$d preinstalled app could not be checked for trackers: its code is in the system image.</item>
+        <item quantity="other">%1$d preinstalled apps could not be checked for trackers: their code is in the system image.</item>
     </plurals>
     <plurals name="code_unreadable_note">
         <item quantity="one">%1$d app could not be read completely, so its tracker results may be incomplete.</item>
         <item quantity="other">%1$d apps could not be read completely, so their tracker results may be incomplete.</item>
     </plurals>
     <plurals name="android_modules_note">
-        <item quantity="one">Also found: %1$d part of Android that Google builds and updates. It belongs to the operating system itself, so it is not listed as something to replace.</item>
-        <item quantity="other">Also found: %1$d parts of Android that Google builds and updates, such as the network stack. They belong to the operating system itself, so they are not listed as something to replace.</item>
+        <item quantity="one">Also found: %1$d part of Android that Google builds. It belongs to the system, so it is not listed.</item>
+        <item quantity="other">Also found: %1$d parts of Android that Google builds, such as the network stack. They belong to the system, so they are not listed.</item>
     </plurals>
 </resources>
