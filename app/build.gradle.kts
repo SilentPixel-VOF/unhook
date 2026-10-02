@@ -19,8 +19,23 @@ android {
         versionName = "0.1.0"
     }
 
+    // The release key and its passwords live outside the repository, in the Gradle user home's
+    // gradle.properties (docs/release-signing.md). Every update must be signed with the same key or
+    // it will not install over the last one. Without the properties (CI, another clone) the
+    // release build is simply left unsigned.
+    val releaseStoreFile = providers.gradleProperty("unhook.signing.storeFile").orNull
+    val releaseSigning = releaseStoreFile?.let {
+        signingConfigs.create("release") {
+            storeFile = file(it)
+            storePassword = providers.gradleProperty("unhook.signing.storePassword").get()
+            keyAlias = providers.gradleProperty("unhook.signing.keyAlias").get()
+            keyPassword = providers.gradleProperty("unhook.signing.keyPassword").get()
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = releaseSigning
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
