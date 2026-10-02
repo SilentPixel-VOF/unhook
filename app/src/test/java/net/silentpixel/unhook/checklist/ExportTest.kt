@@ -107,6 +107,7 @@ class ExportTest {
             accountsReviewedAt,
             exportedAt = 900,
             date = { "day $it" },
+            device = Device("0.1.0", 2, "OPPO", "CPH1951", "11", 30),
         )
     }
 
@@ -332,5 +333,17 @@ class ExportTest {
         assertTrue(text, "CHECKLIST: GOOGLE APPS (0)\nNone found.\n" in text)
         assertTrue(text, "OTHER APPS TO RECONSIDER (0)\nNone found.\n" in text)
         assertTrue(text.endsWith("\n"))
+    }
+
+    @Test
+    fun `the device line names the maker once when the model already starts with it`() {
+        assertEquals(
+            "Unhook 0.1.0 (2) on motorola edge 60 fusion, Android 16 (API 36).",
+            deviceLine(Device("0.1.0", 2, "motorola", "motorola edge 60 fusion", "16", 36)),
+        )
+        assertEquals(
+            "Unhook 0.1.0 (2) on samsung SM-S911B, Android 15 (API 35).",
+            deviceLine(Device("0.1.0", 2, "samsung", "SM-S911B", "15", 35)),
+        )
     }
 }

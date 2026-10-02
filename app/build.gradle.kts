@@ -15,7 +15,7 @@ android {
         // so older phones need no extra path in the scan.
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
+        versionCode = 2
         versionName = "0.1.0"
     }
 

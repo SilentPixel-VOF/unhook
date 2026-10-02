@@ -27,6 +27,7 @@ fun exportText(
     accountsReviewedAt: Long?,
     exportedAt: Long,
     date: (Long) -> String,
+    device: Device,
 ): String {
     val lines = mutableListOf<String>()
     fun heading(text: String) {
@@ -36,6 +37,7 @@ fun exportText(
 
     lines += "Unhook: Google apps, Play services and Google trackers on this phone"
     lines += "Exported ${date(exportedAt)}. ${counted(result.appCount, "app")} checked."
+    lines += deviceLine(device)
     lines += ""
     lines += "Google footprint: ${points(footprint.score)}"
     lines +=
@@ -186,6 +188,32 @@ fun exportText(
                 "replace: ${result.androidModules.size}."
     }
     return lines.joinToString("\n", postfix = "\n")
+}
+
+/**
+ * The Unhook build and the phone an export came from. A scan depends on both (which certificates
+ * the build knows, what Android lets an app see), so a report read away from the phone needs them
+ * to be checked.
+ */
+data class Device(
+    val appVersion: String,
+    val appVersionCode: Long,
+    val manufacturer: String,
+    val model: String,
+    val androidVersion: String,
+    val sdk: Int,
+)
+
+/** Many phones repeat the maker in the model ("motorola edge 60 fusion"), so it is said once. */
+internal fun deviceLine(device: Device): String {
+    val phone =
+        if (device.model.startsWith(device.manufacturer, ignoreCase = true)) {
+            device.model
+        } else {
+            "${device.manufacturer} ${device.model}"
+        }
+    return "Unhook ${device.appVersion} (${device.appVersionCode}) on ${phone.trim()}, " +
+        "Android ${device.androidVersion} (API ${device.sdk})."
 }
 
 private fun appLine(app: InstalledApp) = "${app.label} (${app.packageName})"

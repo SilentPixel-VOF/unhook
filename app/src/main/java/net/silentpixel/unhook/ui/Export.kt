@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -22,11 +23,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.content.pm.PackageInfoCompat
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import net.silentpixel.unhook.R
+import net.silentpixel.unhook.checklist.Device
 import net.silentpixel.unhook.checklist.exportText
 import net.silentpixel.unhook.scan.ScanState
 
@@ -58,6 +61,7 @@ internal fun ExportSection(state: ScanState.Done, accountsReviewedAt: Long?) {
             accountsReviewedAt,
             exportedAt = System.currentTimeMillis(),
             date = ::dateAndTime,
+            device = device(context),
         )
 
     val save =
@@ -146,3 +150,16 @@ private suspend fun write(context: Context, uri: Uri, text: String): Boolean =
             false
         }
     }
+
+/** This build and this phone, for the export's first lines. */
+private fun device(context: Context): Device {
+    val info = context.packageManager.getPackageInfo(context.packageName, 0)
+    return Device(
+        appVersion = info.versionName.orEmpty(),
+        appVersionCode = PackageInfoCompat.getLongVersionCode(info),
+        manufacturer = Build.MANUFACTURER,
+        model = Build.MODEL,
+        androidVersion = Build.VERSION.RELEASE,
+        sdk = Build.VERSION.SDK_INT,
+    )
+}
