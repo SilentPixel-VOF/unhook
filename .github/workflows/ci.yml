@@ -1,8 +1,9 @@
 name: CI
 
 # The same gates as the pre-commit hook: no em dash in a tracked file, the board within its limits,
-# the Gradle gates (formatting, Android Lint with warnings as errors, unit tests), and the check that
-# the merged release manifest holds only reviewed permissions and never INTERNET.
+# docs/cards.md matching the card data, the Gradle gates (formatting, Android Lint with warnings as
+# errors, unit tests), and the check that the merged release manifest holds only reviewed
+# permissions and never INTERNET.
 #
 # Minutes are billed, and from the same pool as battery-passport's: the SilentPixel-VOF
 # organization's 2,000 free minutes a month, which the product ran out of once (2026-08-18). So,
@@ -35,6 +36,7 @@ jobs:
           node-version: 24
       - run: node scripts/check-no-em-dash.mjs
       - run: node scripts/check-board.mjs
+      - run: node scripts/build-cards.mjs --check
       - uses: actions/setup-java@v5
         with:
           distribution: temurin

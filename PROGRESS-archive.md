@@ -6,6 +6,8 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-10-02 · The user's review of the cards: one row label, platform lines only where they tell something, the long tail of an effort said, and every card readable in a file.** From the user's notes of 2026-10-02. Every checklist row with advice now says "What to do" (the user chose one label over "How to switch", "What you lose" and "Why", which read as different kinds of card); a row without advice still says "What was found". `phoneOnly` on nine swaps whose job belongs to the phone (Gboard, Messages, Phone, Authenticator, Play Store, Calculator, Clock, Files, Lens) leaves "Only on Android." off their cards; "Also on" still shows. `effortNote` says what takes longer than the band: Gmail ("Changing your address at the accounts that use it takes weeks", and its step no longer says "not an hour") and the Play Store (checking each app you rely on, with the list in the results). Texts changed after checking: NewPipe and LibreTube pick nothing for you from what you watch (no account; YouTube dropped its trending page on 2025-07-21, so the claim names subscriptions, searches and related videos only); Collabora Office has no sync of its own (its page says "no external storage needed"); Lens says what nothing replaces (searching the web with a picture, recognising plants, products and places), Binary Eye reads codes only, and Offline Translator joins as a third alternative for the text in a picture (its F-Droid page lists the image overlay; whether it translates live through the camera was not sourced, so the card does not say). `scripts/build-cards.mjs` writes `docs/cards.md`, every card's text with names, because the app shows only the cards for apps on the phone at hand; `--check` in the hook and CI keeps it from going stale. Google One's card was raised and left for later at the user's word.
+
 - **2026-10-01 · Each alternative carries where else it runs and what it does not do.** The user
   asked whether the alternatives are mobile only and whether they do everything the Google app
   does. `Alternative` gained `platforms` (required in the data file: an empty list is the claim
@@ -613,6 +615,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Advice for 33 more Google apps**: 7 swaps, 18 to disable, 8 to leave; the Oppo at 144 points, the Motorola at 395, both themes (2026-09-30).
 - **Play services open ends**: GmsCore a replacement by its push permission; Cronet, account tokens and clearcut known; the Motorola at 403 points, nothing "cannot tell", both themes (2026-09-30).
 - **Scan report for checks on a phone**: debug builds write the whole result to private files, read with `run-as` in seconds, not ten minutes; none in release (2026-09-30).
 - **ML Kit and Mobile Vision known to the verdict**: on the Motorola 3 apps left "cannot tell" (now 2), no unknown ML Kit parts left, both themes (2026-09-30).

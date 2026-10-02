@@ -40,6 +40,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Card review fixes**: YouTube, Gmail, Play Store, Docs, Sheets and Lens texts, one row label, `docs/cards.md`; the Play Store and YouTube cards on the Oppo, both themes (2026-10-02).
 - **Lens's steps**: walked on the Oppo with Binary Eye and MakeACopy (QR from a picture, a searchable PDF, no internet permission), accepted, shipped; every swap has steps (2026-10-02).
 - **Platforms and gaps on every alternative**: 36 alternatives, 20 with a "what it does not do" line; seen on the Gboard and Chrome cards on the Oppo (2026-10-01).
 - **Cards from the user's list**: FUTO Keyboard for Gboard, Lens a swap, Clock, Messages and Wellbeing warnings checked against UAD-NG, the Verifier "leave it"; no app left without advice (2026-10-01).
@@ -51,9 +52,10 @@ _Nothing yet._
 - **Verdict open ends**: FIDO, the rest of ML Kit and the Oppo gallery's Photos backup kit known; the Oppo's gallery now "parts may not work", score 140, both themes (2026-10-01).
 - **Results in three tabs**: Checklist, Evidence (sections start closed) and Progress; app bars, cards with each app's own icon, a checkbox for the account step; the Oppo at 140, both themes (2026-10-01).
 - **Steps for the seven new swaps**: walked, accepted, shipped; RustDesk's tracking noted, Docs and Sheets about 15 minutes; the Motorola at 395, the Oppo at 140, both themes (2026-09-30).
-- **Advice for 33 more Google apps**: 7 swaps, 18 to disable, 8 to leave; the Oppo at 144 points, the Motorola at 395, both themes (2026-09-30).
 
 ## 📝 Notes & Decisions
+
+- **2026-10-02 · From the user's card review: every row with advice says "What to do", phone-only swaps drop "Only on Android", Gmail and the Play Store say what takes longer than the band, and `docs/cards.md` holds every card's text** (`node scripts/build-cards.mjs`, checked in hook and CI).
 
 - **2026-10-01 · Every alternative says where else it runs (empty: Android only) and, where it stood out, what the Google app does that it does not**, each checked against the project's own pages or the app's manifest; the user asked for both.
 
@@ -76,8 +78,6 @@ _Nothing yet._
 - **2026-09-30 · An app that declares a push service of its own (a permission ending `.c2dm.permission.SEND`) is a replacement for Play services, whatever its name**, as ReVanced's GmsCore; Cronet from Play services is a part unless the app has its own, account tokens are sign-in, clearcut is measurement.
 
 - **2026-09-30 · ML Kit barcode scanning with the model inside the app needs nothing; with the model from Play services, or through Mobile Vision, a part may not work.** Checked against the libraries on Google's Maven: the bundled library always brings the downloading one, so only the bundled package decides.
-
-- **2026-09-30 · An app that uses the Play Store without Play services (a licence check, Play Integrity, purchases) is listed with its verdict and weighs 1 point, "relies on the Play Store"**, the same as an app with Play services alone; amends the scoring decision (archive, 2026-09-30). Other uses without Play services list nothing.
 
 ## 🧹 How to update this board
 

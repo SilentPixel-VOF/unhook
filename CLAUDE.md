@@ -36,6 +36,7 @@ first, Play optional. The app is scaffolded (2026-09-30: AGP 9.4.1 with its buil
 ```bash
 node scripts/check-no-em-dash.mjs   # no em dash in a tracked file (--staged: the hook's form)
 node scripts/check-board.mjs        # PROGRESS.md within its limits, every decision archived
+node scripts/build-cards.mjs        # docs/cards.md: every card's text, for review (--check: hook and CI)
 ./gradlew spotlessCheck lint testDebugUnitTest   # format, Lint (warnings are errors), unit tests
 ./gradlew spotlessApply             # fixes formatting
 ./gradlew :app:processReleaseMainManifest && node scripts/check-manifest.mjs   # reviewed permissions only, no INTERNET

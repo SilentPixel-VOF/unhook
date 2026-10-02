@@ -26,6 +26,13 @@ node scripts/check-board.mjs || {
   exit 1
 }
 
+# docs/cards.md is every card's text for review; it must match the data it is built from.
+echo "pre-commit: card texts"
+node scripts/build-cards.mjs --check || {
+  echo "pre-commit: run node scripts/build-cards.mjs and stage docs/cards.md, commit refused." >&2
+  exit 1
+}
+
 # Formatting, Android Lint (warnings are errors) and the unit tests, in one Gradle run that also
 # merges the release manifest for the permission check. Both read the whole module rather than the
 # staged files, so a half-finished file in the working tree can block a commit: finish it, or stash
