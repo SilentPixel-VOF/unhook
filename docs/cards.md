@@ -462,7 +462,7 @@ Documents written in Docs are stored in your Google account. An office app that 
 
 **Alternatives**
 
-- **Collabora Office**: Built on LibreOffice. Opens and edits Word, Excel and PowerPoint files as well as ODF, and works without an account. It is in Collabora's own F-Droid repository, not F-Droid's main one. What it does not do: No editing together with others at the same time, as in Google Docs and Sheets. No syncing of its own: to work on the same files on a computer, open them through a storage app such as Nextcloud (the Drive card). Also on: Windows, Mac, Linux, iPhone. <https://www.collaboraoffice.com/>
+- **Collabora Office**: Built on LibreOffice. Opens and edits Word, Excel and PowerPoint files as well as ODF, and works without an account. It is in Collabora's own F-Droid repository, not F-Droid's main one. What it does not do: No editing together with others at the same time, as in Google Docs and Sheets. No syncing of its own: to work on the same files on a computer, open them through a storage app such as Nextcloud (the Drive card). Also on: Windows, Mac, Linux, iPhone. <https://www.collaboraonline.com/collabora-office-android-ios/>
 
 **Moving over**
 
@@ -483,7 +483,7 @@ Spreadsheets made in Sheets are stored in your Google account. An office app tha
 
 **Alternatives**
 
-- **Collabora Office**: Built on LibreOffice. Opens and edits Word, Excel and PowerPoint files as well as ODF, and works without an account. It is in Collabora's own F-Droid repository, not F-Droid's main one. What it does not do: No editing together with others at the same time, as in Google Docs and Sheets. No syncing of its own: to work on the same files on a computer, open them through a storage app such as Nextcloud (the Drive card). Also on: Windows, Mac, Linux, iPhone. <https://www.collaboraoffice.com/>
+- **Collabora Office**: Built on LibreOffice. Opens and edits Word, Excel and PowerPoint files as well as ODF, and works without an account. It is in Collabora's own F-Droid repository, not F-Droid's main one. What it does not do: No editing together with others at the same time, as in Google Docs and Sheets. No syncing of its own: to work on the same files on a computer, open them through a storage app such as Nextcloud (the Drive card). Also on: Windows, Mac, Linux, iPhone. <https://www.collaboraonline.com/collabora-office-android-ios/>
 
 **Moving over**
 

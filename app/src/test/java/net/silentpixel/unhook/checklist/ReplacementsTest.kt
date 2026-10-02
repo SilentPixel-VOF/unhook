@@ -199,7 +199,7 @@ class ReplacementsTest {
                 "immich.app",
                 "nextcloud.com",
                 "auroraoss.com",
-                "www.collaboraoffice.com",
+                "www.collaboraonline.com",
                 "rustdesk.com",
                 "keyboard.futo.tech",
             )

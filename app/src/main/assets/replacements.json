@@ -587,7 +587,7 @@
         {
           "name": "Collabora Office",
           "note": "Built on LibreOffice. Opens and edits Word, Excel and PowerPoint files as well as ODF, and works without an account. It is in Collabora's own F-Droid repository, not F-Droid's main one.",
-          "links": [{ "kind": "SITE", "url": "https://www.collaboraoffice.com/" }],
+          "links": [{ "kind": "SITE", "url": "https://www.collaboraonline.com/collabora-office-android-ios/" }],
           "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE"],
           "missing": "No editing together with others at the same time, as in Google Docs and Sheets. No syncing of its own: to work on the same files on a computer, open them through a storage app such as Nextcloud (the Drive card)."
         }
@@ -610,7 +610,7 @@
         {
           "name": "Collabora Office",
           "note": "Built on LibreOffice. Opens and edits Word, Excel and PowerPoint files as well as ODF, and works without an account. It is in Collabora's own F-Droid repository, not F-Droid's main one.",
-          "links": [{ "kind": "SITE", "url": "https://www.collaboraoffice.com/" }],
+          "links": [{ "kind": "SITE", "url": "https://www.collaboraonline.com/collabora-office-android-ios/" }],
           "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE"],
           "missing": "No editing together with others at the same time, as in Google Docs and Sheets. No syncing of its own: to work on the same files on a computer, open them through a storage app such as Nextcloud (the Drive card)."
         }
