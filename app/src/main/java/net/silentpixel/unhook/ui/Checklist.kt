@@ -738,14 +738,13 @@ private fun SwapRow(
     /** The user marked it as one this phone will not let them disable. */
     marked: Boolean = false,
 ) {
-    // The whole card is the button, and its last line says in words what a tap opens.
+    // The whole card is the button, with no line of its own saying so (the user's choice).
     OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             ItemHeader(item)
-            val replacement = item.replacement
             val withoutGoogle = item.withoutGoogle
             when {
                 // Another company's app: what may happen to it without Google, when it uses Play
@@ -766,7 +765,6 @@ private fun SwapRow(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            OpenLine(replacement?.verdict)
         }
     }
 }
@@ -785,23 +783,8 @@ private fun DisabledRow(item: ChecklistItem, onOpen: () -> Unit) {
             AppHeader(item.app)
             // Only the swap: "Disable it" or "Do this last" no longer applies to it.
             if (item.replacement?.verdict == Verdict.SWAP) AdviceLine(item)
-            OpenLine(item.replacement?.verdict)
         }
     }
-}
-
-/** The last line of a row, saying in words what a tap opens. */
-@Composable
-private fun OpenLine(verdict: Verdict?) {
-    Text(
-        stringResource(
-            // One label for every piece of advice, so no row reads as a different kind of card.
-            if (verdict == null) R.string.row_open_details else R.string.row_open_advice
-        ),
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(top = 4.dp),
-    )
 }
 
 /** What to do with a Google app, in one line: the swap and its effort, or disable, or leave. */
