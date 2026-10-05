@@ -12,12 +12,8 @@ Google Play Services, and Google trackers inside third-party apps, then turns th
 checklist of swaps with migration guides. It never removes anything itself. Offline, no account, no
 network.
 
-Planned stack (`Planning.md`, "Tech stack and architecture"): Kotlin + Jetpack Compose, the
-installed-app list through `PackageManager` with `QUERY_ALL_PACKAGES`, DEX class names read with
-dexlib2, coroutines for the scan (in `scan/`), Room for history, bundled JSON for the Google
-package list, the Exodus tracker signatures and the replacement database. F-Droid and IzzyOnDroid
-first, Play optional. The app is scaffolded (2026-09-30: AGP 9.4.1 with its built-in Kotlin 2.4.20, Compose BOM
-2026.09.00, Gradle 9.8.0, SDK 26 to 37); the versions live in `gradle/libs.versions.toml`.
+Distribution: F-Droid and IzzyOnDroid first, Play optional. The stack and its reasons are in
+`Planning.md` ("Tech stack and architecture"); versions in `gradle/libs.versions.toml`.
 
 ## Where things are recorded
 
