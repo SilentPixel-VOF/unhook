@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Fails if an em dash (U+2014) is anywhere in a tracked text file outside ALLOW.
+// Fails if an em dash (U+2014) is anywhere in a tracked text file outside ALLOW, or a control
+// character or U+FFFD anywhere outside CONTROL_ALLOW.
 //
 // WHY THIS EXISTS. The house style (CLAUDE.md, "House style") bans the character in copy, comments,
 // docs and commit messages, and a rule that only lives in prose comes back a few commits later: the
@@ -9,6 +10,12 @@
 // load-bearing (a dash standing for a value never entered).
 //
 // EN DASHES (U+2013) ARE NOT FLAGGED: they are right for ranges.
+//
+// CONTROL CHARACTERS (2026-10-07). A script that set typographic apostrophes in ShapeCut's privacy
+// policy wrote U+0001 and U+0002 where the letters beside each apostrophe belonged, and "camera's"
+// reached the page as two boxes; nothing failed, and the owner saw it in the browser. Text files
+// hold tab, line feed and carriage return and no other C0 control or DEL, and U+FFFD is what a
+// broken decode leaves, so either means a mangled file. A file with a NUL is binary and skipped.
 //
 // Commit messages are not files, so this cannot see them; that part of the rule stays prose.
 //
@@ -22,6 +29,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const EM_DASH = String.fromCharCode(0x2014);
+const CONTROL = /[\u0001-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFD]/g;
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // Every entry is a decision with its reason. Prefer rewording, or the escape (backslash, u, 2014) in
@@ -29,6 +37,9 @@ const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ALLOW = new Map([
   ['docs/log-archive.md', 'old log entries move here unchanged (CLAUDE.md)'],
 ]);
+
+// Files that may hold a control character, each with its reason. Expected to stay empty.
+const CONTROL_ALLOW = new Map([]);
 
 const staged = process.argv.includes('--staged');
 const git = (args) => execFileSync('git', args, { cwd: REPO_ROOT, maxBuffer: 1 << 28 });
@@ -43,11 +54,10 @@ const files = (
   .filter(Boolean);
 
 const hits = [];
+const controls = [];
 let scanned = 0;
 
 for (const file of files) {
-  if (ALLOW.has(file)) continue;
-
   let text;
   try {
     text = staged
@@ -58,7 +68,15 @@ for (const file of files) {
   }
   if (text.includes(String.fromCharCode(0))) continue; // binary
   scanned++;
-  if (!text.includes(EM_DASH)) continue;
+  if (!CONTROL_ALLOW.has(file)) {
+    text.split('\n').forEach((line, n) => {
+      for (const m of line.replace(/\r$/, '').matchAll(CONTROL)) {
+        const code = m[0].charCodeAt(0).toString(16).toUpperCase().padStart(4, '0');
+        controls.push({ file, line: n + 1, col: m.index + 1, code });
+      }
+    });
+  }
+  if (ALLOW.has(file) || !text.includes(EM_DASH)) continue;
 
   text.split(/\r?\n/).forEach((line, n) => {
     let col = line.indexOf(EM_DASH);
@@ -67,6 +85,20 @@ for (const file of files) {
       col = line.indexOf(EM_DASH, col + 1);
     }
   });
+}
+
+if (controls.length > 0) {
+  const where = new Set(controls.map((c) => c.file)).size;
+  console.error(`\nControl character or U+FFFD in ${where} file(s), ${controls.length} place(s):\n`);
+  for (const c of controls.slice(0, 40)) {
+    console.error(`  ${c.file}:${c.line}:${c.col}  U+${c.code}`);
+  }
+  if (controls.length > 40) console.error(`\n  ...and ${controls.length - 40} more.`);
+  console.error(
+    '\nA script or an editor mangled the text: restore it from its source, and read the letters\n' +
+      'around each place, which may be gone. A file that genuinely needs one goes in CONTROL_ALLOW\n' +
+      'at the top of scripts/check-no-em-dash.mjs, with its reason.\n',
+  );
 }
 
 if (hits.length > 0) {
@@ -87,7 +119,9 @@ if (hits.length > 0) {
       'A dash standing for a missing value needs words ("Not recorded"). A path that genuinely needs\n' +
       'the character goes in ALLOW at the top of scripts/check-no-em-dash.mjs, with its reason.\n',
   );
-  process.exit(1);
 }
+if (hits.length > 0 || controls.length > 0) process.exit(1);
 
-console.log(`No em dashes in ${scanned} ${staged ? 'staged' : 'tracked'} text files.`);
+console.log(
+  `No em dashes or control characters in ${scanned} ${staged ? 'staged' : 'tracked'} text files.`,
+);
