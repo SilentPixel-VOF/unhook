@@ -40,6 +40,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **A damaged or crafted app no longer stops the scan**: headers checked, a 64 MB cap per DEX file, a failure costs one app; the Motorola unchanged (2026-10-11).
 - **Why Disable is greyed out on the Oppo**: ColorOS, not the Test profile; greyed for the owner too, on Google's and Oppo's own apps alike, no user restriction or device admin (2026-10-11).
 - **Reproducible release build**: no Google dependency blob in the signing block; two clones built byte-identical signed APKs (`docs/reproducible-builds.md`, 2026-10-11).
 - **Card review fixes**: YouTube, Gmail, Play Store, Docs, Sheets and Lens texts, no row label, `docs/cards.md`; the Play Store and YouTube cards on the Oppo, both themes (2026-10-02).
@@ -51,7 +52,6 @@ _Nothing yet._
 - **Search and filters on the checklist**: by name (package names with a dot), five filter chips that wrap, matches shown open; the Oppo, both themes (2026-10-01).
 - **Evidence on the cards**: every row opens a card, findings as a sentence with their identifiers apart, the Evidence tab gone; the Oppo in both themes, the Motorola's replacements (2026-10-01).
 - **Look and usability pass**: own green palette, a start screen with the promises, points badges on rows, the score's change in words; the Oppo, both themes (2026-10-01).
-- **Verdict open ends**: FIDO, the rest of ML Kit and the Oppo gallery's Photos backup kit known; the Oppo's gallery now "parts may not work", score 140, both themes (2026-10-01).
 
 ## 📝 Notes & Decisions
 

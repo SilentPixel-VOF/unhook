@@ -36,6 +36,13 @@ object DexReader {
         val typeIdsOff = buf.getInt(0x44)
         val classDefsSize = buf.getInt(0x60)
         val classDefsOff = buf.getInt(0x64)
+        // The header is read from the file, so it is checked before it is believed: a count or an
+        // offset that puts a table outside the file (a damaged or crafted app) is refused here,
+        // before anything is allocated from it. A negative count once threw an exception nobody
+        // caught, and stopped the whole scan over one app.
+        checkTable(stringIdsOff, stringIdsSize, 4, dex.size)
+        checkTable(typeIdsOff, typeIdsSize, 4, dex.size)
+        checkTable(classDefsOff, classDefsSize, CLASS_DEF_SIZE, dex.size)
 
         return try {
             List(classDefsSize) { i ->
@@ -49,6 +56,12 @@ object DexReader {
             throw UnreadableDexException("a table points outside the file")
         } catch (e: IllegalStateException) {
             throw UnreadableDexException(e.message ?: "inconsistent tables")
+        }
+    }
+
+    private fun checkTable(offset: Int, count: Int, itemSize: Int, fileSize: Int) {
+        if (count < 0 || offset < 0 || offset.toLong() + count.toLong() * itemSize > fileSize) {
+            throw UnreadableDexException("a table lies outside the file")
         }
     }
 

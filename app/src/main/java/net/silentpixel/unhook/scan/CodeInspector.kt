@@ -164,8 +164,14 @@ class SignatureMatcher(trackers: List<Tracker>) {
     }
 }
 
-/** Reads the DEX files inside an app's APKs (the base and any splits) and matches their classes. */
-class CodeInspector(private val matcher: SignatureMatcher) {
+/**
+ * Reads the DEX files inside an app's APKs (the base and any splits) and matches their classes. A
+ * DEX file that unpacks to more than [maxDexBytes] is unreadable rather than read.
+ */
+class CodeInspector(
+    private val matcher: SignatureMatcher,
+    private val maxDexBytes: Int = MAX_DEX_BYTES,
+) {
 
     fun inspect(apkPaths: List<String>): CodeEvidence {
         // One DEX file in memory at a time (a large app has several of 10 MB and more); only the
@@ -179,10 +185,18 @@ class CodeInspector(private val matcher: SignatureMatcher) {
                     for (entry in
                         zip.entries().asSequence().filter { DEX_ENTRY.matches(it.name) }) {
                         dexCount++
-                        val dex = zip.getInputStream(entry).use { it.readBytes() }
+                        val dex = zip.getInputStream(entry).use { readAtMost(it, maxDexBytes) }
+                        if (dex == null) {
+                            unreadable = true
+                            continue
+                        }
                         try {
                             classNames += DexReader.classNames(dex)
                         } catch (e: DexReader.UnreadableDexException) {
+                            unreadable = true
+                        } catch (e: RuntimeException) {
+                            // The file comes from another app and may be crafted. Whatever the
+                            // reader missed costs this app its reading, never the whole scan.
                             unreadable = true
                         }
                     }
@@ -204,7 +218,24 @@ class CodeInspector(private val matcher: SignatureMatcher) {
         )
     }
 
+    // The size a zip entry declares can be anything, so the bytes are counted as they come.
+    private fun readAtMost(input: java.io.InputStream, max: Int): ByteArray? {
+        val out = java.io.ByteArrayOutputStream()
+        val chunk = ByteArray(64 * 1024)
+        while (true) {
+            val n = input.read(chunk)
+            if (n < 0) return out.toByteArray()
+            if (out.size() + n > max) return null
+            out.write(chunk, 0, n)
+        }
+    }
+
     private companion object {
+        // A DEX file holds at most 65,536 methods, which in practice keeps it under about 20 MB.
+        // An entry that unpacks to more is damaged or a zip bomb, and reading it whole could take
+        // the memory of the scan's other threads with it.
+        const val MAX_DEX_BYTES = 64 * 1024 * 1024
+
         // classes.dex, classes2.dex, ... at the root of the APK; DEX files elsewhere are data.
         val DEX_ENTRY = Regex("""classes\d*\.dex""")
     }

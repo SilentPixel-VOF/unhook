@@ -139,6 +139,39 @@ class CodeInspectorTest {
     }
 
     @Test
+    fun `a DEX file whose header lies makes the app unreadable, never stops the scan`() {
+        val lying =
+            fixtureDex("trackers").copyOf().also { dex ->
+                java.nio.ByteBuffer.wrap(dex)
+                    .order(java.nio.ByteOrder.LITTLE_ENDIAN)
+                    .putInt(0x60, -1)
+            }
+
+        val evidence = inspector.inspect(listOf(apk("lying", "classes.dex" to lying)))
+
+        assertEquals(CodeStatus.UNREADABLE, evidence.status)
+    }
+
+    @Test
+    fun `a DEX entry that unpacks past the limit is unreadable, not read whole`() {
+        // A real DEX file padded past a small limit stands in for a zip bomb; the other APK is
+        // still read.
+        val small = CodeInspector(SignatureMatcher(listOf(analytics, ads)), maxDexBytes = 64 * 1024)
+        val big = fixtureDex("trackers") + ByteArray(128 * 1024)
+
+        val evidence =
+            small.inspect(
+                listOf(
+                    apk("big", "classes.dex" to big),
+                    apk("ok", "classes.dex" to fixtureDex("trackers")),
+                )
+            )
+
+        assertEquals(CodeStatus.UNREADABLE, evidence.status)
+        assertEquals(setOf(1, 2), evidence.trackers.map { it.tracker.id }.toSet())
+    }
+
+    @Test
     fun `a file that is not an APK is unreadable`() {
         val notAnApk = tmp.newFile("x.apk").apply { writeText("not a zip") }.path
 
