@@ -4,7 +4,7 @@ An Android app that shows every Google hook on your phone (Google apps, apps tha
 Play Services, Google trackers inside other apps) and walks you through swapping them out one at a
 time. Offline, no account, no network permission. Working name.
 
-**Status (2026-09-30):** the scan finds Google apps (by signing certificate) and apps that use Google Play services, with evidence, and says for each of those what may stop working without Google. Google trackers inside other apps are found with the Exodus Privacy tracker list.
+**Status (2026-10-11):** every MVP feature is built: the scan with evidence (Google apps by signing certificate, apps that use Google Play services and what may stop working without Google, Google trackers from the Exodus Privacy list), the footprint score and its history, the checklist with migration steps, and a text export. The release build is reproducible (`docs/reproducible-builds.md`); the F-Droid release waits on the items in `PROGRESS.md`.
 
 - [`Planning.md`](Planning.md): what it does and how, the source of truth.
 - [`PROGRESS.md`](PROGRESS.md): what is being worked on, and the decisions.
