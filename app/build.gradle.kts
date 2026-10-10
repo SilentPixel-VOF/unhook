@@ -45,6 +45,14 @@ android {
         }
     }
 
+    // AGP otherwise puts the dependency list, encrypted with a key only Google holds, into the APK
+    // signing block. Nobody can check what it says, F-Droid's scanner rejects it, and its random
+    // encryption made two builds of the same commit differ (docs/reproducible-builds.md).
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

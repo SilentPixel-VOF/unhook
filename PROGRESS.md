@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-10-02. On GitHub as `SilentPixel-VOF/unhook`, private. Every MVP feature is built: the scan with evidence, the score (140 points on the Oppo, 395 on the Motorola) and its history, the checklist with reviewed cards, the account step, a text export, a Play services verdict per app. Next: the release items._
+_Last updated: 2026-10-11. On GitHub as `SilentPixel-VOF/unhook`, private. Every MVP feature is built: the scan with evidence, the score (140 points on the Oppo, 395 on the Motorola) and its history, the checklist with reviewed cards, the account step, a text export, a Play services verdict per app. The release build is reproducible. Next: the release items._
 
 ---
 
@@ -28,7 +28,7 @@ _Last updated: 2026-10-02. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
 - [ ] **Cards still open** (`docs/cards-draft.md`): a few steps on the Messages, Phone, Contacts, Files, Translate, Docs, Sheets and Remote Desktop cards shipped on acceptance but were not seen on a phone.
 - [ ] **Disable greyed out on the Oppo**: all 13 "disable it" apps in its Test profile, none of the 25 on the Motorola (2026-10-01). The row and card now say "if this phone allows it"; still open whether ColorOS or the secondary user causes it.
-- [ ] **F-Droid release** (reproducible build, metadata that matches the app).
+- [ ] **F-Droid release**: metadata that matches the app, and a check that a Linux build matches ours (waits on the open-source decision).
 
 ## 🔨 In Progress
 
@@ -40,6 +40,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Reproducible release build**: no Google dependency blob in the signing block; two clones built byte-identical signed APKs (`docs/reproducible-builds.md`, 2026-10-11).
 - **Card review fixes**: YouTube, Gmail, Play Store, Docs, Sheets and Lens texts, no row label, `docs/cards.md`; the Play Store and YouTube cards on the Oppo, both themes (2026-10-02).
 - **Lens's steps**: walked on the Oppo with Binary Eye and MakeACopy (QR from a picture, a searchable PDF, no internet permission), accepted, shipped; every swap has steps (2026-10-02).
 - **Platforms and gaps on every alternative**: 36 alternatives, 20 with a "what it does not do" line; seen on the Gboard and Chrome cards on the Oppo (2026-10-01).
@@ -51,7 +52,6 @@ _Nothing yet._
 - **Look and usability pass**: own green palette, a start screen with the promises, points badges on rows, the score's change in words; the Oppo, both themes (2026-10-01).
 - **Verdict open ends**: FIDO, the rest of ML Kit and the Oppo gallery's Photos backup kit known; the Oppo's gallery now "parts may not work", score 140, both themes (2026-10-01).
 - **Results in three tabs**: Checklist, Evidence (sections start closed) and Progress; app bars, cards with each app's own icon, a checkbox for the account step; the Oppo at 140, both themes (2026-10-01).
-- **Steps for the seven new swaps**: walked, accepted, shipped; RustDesk's tracking noted, Docs and Sheets about 15 minutes; the Motorola at 395, the Oppo at 140, both themes (2026-09-30).
 
 ## 📝 Notes & Decisions
 
