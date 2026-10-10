@@ -27,6 +27,13 @@ phone.
   `KEYCODE_ENTER`. To put a test file in a profile whose storage adb cannot list, insert a row in
   `content://media/external/downloads` (`_display_name`, `mime_type`, `relative_path`
   `Download/`) and `content write` to it.
+- **Since 2026-10-02 the Oppo's Test profile holds the signed release build** (sent as a tester
+  would get it). A debug build will not install over it (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`), and
+  removing it loses its scan history: ask before uninstalling. On 2026-10-11 the current user was
+  the owner (0), not the Test profile.
+- **ColorOS greys out Disable on every preinstalled app**, Google's and Oppo's own, for the owner
+  too (checked 2026-10-11 on YouTube, Gmail, Chrome, Digital Wellbeing, Oppo's Music). It is not
+  the profile and not a user restriction.
 - **Google's "Location Accuracy" prompt** can come up over any app on the Oppo; "No, thanks".
 - **Every scan result depends on what is installed.** An emulator with a clean image proves little
   (CLAUDE.md, "Checking a change").
@@ -39,6 +46,9 @@ matter:
 - **The app runs as the owner, user 0,** among the user's real apps and data (539 packages). Leave
   everything but Unhook alone: no disabling a package to watch an item tick off, no opening
   Messages or Contacts, no install or default-app change without asking first.
+- **Bedtime mode forces dark at night** (a bed icon in the status bar; `dumpsys uimode` shows
+  `mAttentionModeThemeOverlay=1001`): `night no` then changes nothing. Look at light in the day
+  rather than touching the user's Bedtime setting.
 - **It is normally in dark mode.** Look at light with `adb shell cmd uimode night no`, then put it
   back with `night yes` (the opposite of the Oppo).
 - **Play Protect stops every install** with "Send app for a security check?". `./gradlew

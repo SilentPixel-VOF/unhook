@@ -27,7 +27,7 @@ _Last updated: 2026-10-11. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 - [ ] **Play services verdict, open ends**: ML Kit's speech recognition and Firebase-hosted custom models (`mlkit_linkfirebase`) stay unknown. The Oppo's OplusExSystemService stays "cannot tell" (renamed code), though its strings name only the advertising ID: judging renamed code by its strings would be a new rule, for the user.
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
 - [ ] **Cards still open** (`docs/cards-draft.md`): a few steps on the Messages, Phone, Contacts, Files, Translate, Docs, Sheets and Remote Desktop cards shipped on acceptance but were not seen on a phone.
-- [ ] **Disable greyed out on the Oppo**: all 13 "disable it" apps in its Test profile, none of the 25 on the Motorola (2026-10-01). The row and card now say "if this phone allows it"; still open whether ColorOS or the secondary user causes it.
+- [ ] **Disable on ColorOS, for the user**: ColorOS 11 greys out Disable on every preinstalled app (below). Keep the hedge ("if this phone allows it"), or say on a ColorOS phone that only uninstalling updates or ADB is left?
 - [ ] **F-Droid release**: the listing is drafted in `fastlane/metadata/android/en-US/` for the user's review; no screenshots yet (they show a phone's apps). A Linux build matching ours waits on the open-source decision.
 
 ## 🔨 In Progress
@@ -40,6 +40,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Why Disable is greyed out on the Oppo**: ColorOS, not the Test profile; greyed for the owner too, on Google's and Oppo's own apps alike, no user restriction or device admin (2026-10-11).
 - **Reproducible release build**: no Google dependency blob in the signing block; two clones built byte-identical signed APKs (`docs/reproducible-builds.md`, 2026-10-11).
 - **Card review fixes**: YouTube, Gmail, Play Store, Docs, Sheets and Lens texts, no row label, `docs/cards.md`; the Play Store and YouTube cards on the Oppo, both themes (2026-10-02).
 - **Lens's steps**: walked on the Oppo with Binary Eye and MakeACopy (QR from a picture, a searchable PDF, no internet permission), accepted, shipped; every swap has steps (2026-10-02).
@@ -51,7 +52,6 @@ _Nothing yet._
 - **Evidence on the cards**: every row opens a card, findings as a sentence with their identifiers apart, the Evidence tab gone; the Oppo in both themes, the Motorola's replacements (2026-10-01).
 - **Look and usability pass**: own green palette, a start screen with the promises, points badges on rows, the score's change in words; the Oppo, both themes (2026-10-01).
 - **Verdict open ends**: FIDO, the rest of ML Kit and the Oppo gallery's Photos backup kit known; the Oppo's gallery now "parts may not work", score 140, both themes (2026-10-01).
-- **Results in three tabs**: Checklist, Evidence (sections start closed) and Progress; app bars, cards with each app's own icon, a checkbox for the account step; the Oppo at 140, both themes (2026-10-01).
 
 ## 📝 Notes & Decisions
 
