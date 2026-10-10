@@ -1,0 +1,1 @@
+First release: scan for Google apps, apps that use Google Play services and Google trackers, with a footprint score, a checklist of swaps with steps, and a text export.

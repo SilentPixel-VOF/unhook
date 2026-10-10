@@ -1,0 +1,41 @@
+<p>Unhook scans the apps on your phone for Google and turns what it finds into a checklist of what to swap or disable. You decide, and you do it yourself.</p>
+
+<p><b>What it finds</b></p>
+<ul>
+<li>Google apps, recognised by their signing certificate rather than their name, including the ones without an icon in the app drawer.</li>
+<li>Apps that use Google Play services, and what may stop working in each without Google (push messages, sign-in, location, maps, Play Integrity and more).</li>
+<li>Google trackers inside other apps, found with the Exodus Privacy tracker list.</li>
+<li>Which Google apps are your keyboard, browser, launcher, SMS or phone app.</li>
+</ul>
+
+<p><b>What it gives you</b></p>
+<ul>
+<li>A Google footprint score (lower is better) and how it changed since your last scan.</li>
+<li>A checklist that puts the swaps that gain the most for the least effort first.</li>
+<li>For each Google app: alternatives with where else they run and what they do not do, and the steps to move your data; or how to disable it, and what you lose.</li>
+<li>The evidence for every finding: the certificate, the manifest entry or the class name it rests on.</li>
+<li>A step to review the Google accounts on the phone, with a shortcut to the right Settings screen.</li>
+<li>An export of the results as text.</li>
+</ul>
+
+<p><b>What it does not do</b></p>
+<ul>
+<li>It has no internet permission, so Unhook itself sends nothing anywhere; the export goes only where you share or save it. Anyone can check this in the permission list F-Droid shows, or in the app's manifest.</li>
+<li>It never uninstalls, disables or installs anything.</li>
+<li>No account, no ads, no analytics.</li>
+</ul>
+
+<p><b>Permissions</b></p>
+<ul>
+<li>See all installed apps (QUERY_ALL_PACKAGES): the scan reads the list of installed apps, their signing certificates, manifests and code. That list is what the app is for.</li>
+<li>net.silentpixel.unhook.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: added by an AndroidX library to keep the app's own messages to itself. Only Unhook can hold it.</li>
+</ul>
+
+<p><b>Limits</b></p>
+<ul>
+<li>A Google app signed with a certificate Unhook does not know yet is shown as another company's app.</li>
+<li>Unhook reads what an app contains and never runs it, so it says "may not work", never "will break".</li>
+<li>Unhook cannot see your accounts; you tick the account step yourself.</li>
+</ul>
+
+<p>The tracker list comes from Exodus Privacy (exodus-privacy.eu.org) under the Open Database License (ODbL 1.0), filtered to Google's trackers.</p>

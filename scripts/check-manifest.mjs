@@ -31,7 +31,8 @@ const MERGED_DIR = join(REPO_ROOT, 'app/build/intermediates/merged_manifest/rele
 const INTERNET = 'android.permission.INTERNET';
 
 // Every entry is a decision with its reason. A new entry updates the store listing, the F-Droid
-// metadata and any privacy policy in the same commit (CLAUDE.md, "Nothing published that is not
+// metadata (the permission list in fastlane/metadata/android/en-US/full_description.txt) and any
+// privacy policy in the same commit (CLAUDE.md, "Nothing published that is not
 // true"). INTERNET never goes here without a recorded decision in PROGRESS.md.
 const ALLOW = new Map([
   [
