@@ -53,6 +53,12 @@ enum class GoogleUse(
      */
     PHOTOS_BACKUP(Reach.PART),
     /**
+     * ML Kit's generative AI (prompts, summaries, proofreading, rewriting, image descriptions),
+     * which runs Google's Gemini Nano model through Android AICore, an app of Google's that few
+     * phones have. Every one of these libraries binds to AICore's service; none carries a model.
+     */
+    AI_CORE(Reach.PART),
+    /**
      * Barcode scanning through ML Kit with the model Play services downloads (Google's
      * `play-services-mlkit-barcode-scanning`). Not said when [BARCODES_BUNDLED] is there too.
      */
@@ -96,6 +102,12 @@ enum class GoogleUse(
      * bring the Play services form of the same part along, which then says nothing.
      */
     ML_KIT_BUNDLED(Reach.NOTHING),
+    /**
+     * ML Kit's translation, entity extraction and digital ink, which download their models from
+     * Google's servers themselves (dl.google.com, www.gstatic.com) with their own network code, not
+     * through Play services. Read from the libraries on Google's Maven, 2026-10-11.
+     */
+    ML_KIT_DOWNLOADS(Reach.NOTHING),
 }
 
 /** Where a use was seen. Declared in the order a finding lists them: the manifest first. */
@@ -243,6 +255,22 @@ object GoogleUses {
                 // phone, whose kit names the Google Photos app's backup service.
                 "com.google.android.gms.internal.photos_backup." to GoogleUse.PHOTOS_BACKUP,
                 "com.google.android.libraries.photos.sdk.backup." to GoogleUse.PHOTOS_BACKUP,
+                // ML Kit's parts that fetch their own models, and its generative AI through
+                // AICore. Speech recognition (`mlkit_genai_speech`, an alpha that asks for
+                // Google's text-to-speech app) is left unknown.
+                "com.google.android.gms.internal.mlkit_translate." to GoogleUse.ML_KIT_DOWNLOADS,
+                "com.google.android.gms.internal.mlkit_entity_extraction." to
+                    GoogleUse.ML_KIT_DOWNLOADS,
+                "com.google.android.gms.internal.mlkit_vision_digital_ink." to
+                    GoogleUse.ML_KIT_DOWNLOADS,
+                "com.google.android.gms.internal.mlkit_vision_digital_ink_common." to
+                    GoogleUse.ML_KIT_DOWNLOADS,
+                "com.google.android.gms.internal.mlkit_genai_prompt." to GoogleUse.AI_CORE,
+                "com.google.android.gms.internal.mlkit_genai_summarization." to GoogleUse.AI_CORE,
+                "com.google.android.gms.internal.mlkit_genai_proofreading." to GoogleUse.AI_CORE,
+                "com.google.android.gms.internal.mlkit_genai_rewriting." to GoogleUse.AI_CORE,
+                "com.google.android.gms.internal.mlkit_genai_image_description." to
+                    GoogleUse.AI_CORE,
                 // What the base libraries bring into every app that has any of Play services.
                 "com.google.android.gms.auth.api.signin." to null,
                 "com.google.android.gms.common." to null,
@@ -269,6 +297,7 @@ object GoogleUses {
                 "com.google.android.gms.internal.mlkit_vision_internal_vkp." to null,
                 "com.google.android.gms.internal.mlkit_language_id_common." to null,
                 "com.google.android.gms.internal.mlkit_smart_reply_common." to null,
+                "com.google.android.gms.internal.mlkit_genai_common." to null,
             )
             .plus(ML_KIT_PARTS.flatMap { part -> part.marks.map { it.key to it.value } })
             .sortedByDescending { it.first.length }
@@ -277,8 +306,8 @@ object GoogleUses {
      * The parts of ML Kit other than barcodes, each with the packages of its two forms, checked
      * against the libraries in Google's Maven repository. A part whose model is inside the app
      * needs nothing, even when the Play services form came along with it, as it does for faces and
-     * text. Translation, entity extraction, digital ink and the custom models are left unknown: no
-     * true sentence about them was at hand.
+     * text. AutoML image labels and custom object detection run a model the app gives them; one
+     * fetched from Firebase comes through `mlkit_linkfirebase`, which stays unknown.
      */
     // A getter, as CLASSES above is built from it first.
     private val ML_KIT_PARTS: List<MlKitPart>
@@ -313,6 +342,8 @@ object GoogleUses {
                 MlKitPart(emptyList(), listOf("mlkit_vision_segmentation_bundled.")),
                 MlKitPart(emptyList(), listOf("mlkit_vision_pose_bundled.")),
                 MlKitPart(emptyList(), listOf("mlkit_vision_pose_bundled_accurate.")),
+                MlKitPart(emptyList(), listOf("mlkit_vision_label_automl.")),
+                MlKitPart(emptyList(), listOf("mlkit_vision_object_detection_custom.")),
             )
 
     /** One part of ML Kit: its packages, without `com.google.android.gms.` and `internal.`. */

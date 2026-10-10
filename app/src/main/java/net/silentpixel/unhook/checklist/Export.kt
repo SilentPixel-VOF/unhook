@@ -333,6 +333,8 @@ private fun useText(use: GoogleUse): String =
         GoogleUse.PHOTOS_BACKUP ->
             "can back photos up to Google Photos through the Google Photos app; that backup " +
                 "may not work"
+        GoogleUse.AI_CORE ->
+            "can use Google's on-device AI (Gemini Nano) through Android AICore; that may not work"
         GoogleUse.BARCODES ->
             "scans barcodes with Google's ML Kit, which it gets through Google Play services; " +
                 "scanning may not work"
@@ -358,6 +360,10 @@ private fun useText(use: GoogleUse): String =
                 "own otherwise; works without Google"
         GoogleUse.ML_KIT_BUNDLED ->
             "uses Google's ML Kit, which it carries itself; works without Google"
+        GoogleUse.ML_KIT_DOWNLOADS ->
+            "translates, finds addresses and dates in text, or reads handwriting with Google's " +
+                "ML Kit, which downloads its models from Google's servers itself; works without " +
+                "Google Play services"
         GoogleUse.APP_SET_ID ->
             "can read the app set ID, a number Google uses to link one company's apps on a " +
                 "phone; not something the app needs to work"

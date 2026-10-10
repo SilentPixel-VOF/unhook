@@ -186,6 +186,7 @@ private fun useText(use: GoogleUse): Int =
         GoogleUse.CAST -> R.string.use_cast
         GoogleUse.GAMES -> R.string.use_games
         GoogleUse.PHOTOS_BACKUP -> R.string.use_photos_backup
+        GoogleUse.AI_CORE -> R.string.use_ai_core
         GoogleUse.BARCODES -> R.string.use_barcodes
         GoogleUse.VISION -> R.string.use_vision
         GoogleUse.ML_KIT -> R.string.use_ml_kit
@@ -196,6 +197,7 @@ private fun useText(use: GoogleUse): Int =
         GoogleUse.BARCODES_BUNDLED -> R.string.use_barcodes_bundled
         GoogleUse.NETWORK_OWN -> R.string.use_network_own
         GoogleUse.ML_KIT_BUNDLED -> R.string.use_ml_kit_bundled
+        GoogleUse.ML_KIT_DOWNLOADS -> R.string.use_ml_kit_downloads
     }
 
 private fun markText(kind: EvidenceKind): Int =

@@ -243,11 +243,67 @@ class GoogleUsesTest {
     }
 
     @Test
-    fun `ML Kit's translation is not known, so it says cannot tell`() {
-        val names = arrayOf("com.google.android.gms.internal.mlkit_translate.zza")
+    fun `ML Kit's parts that download their own models need no Play services`() {
+        // Translation, entity extraction and digital ink fetch their models from Google's servers
+        // with their own network code (their libraries on Google's Maven, 2026-10-11).
+        for (name in
+            listOf(
+                "com.google.android.gms.internal.mlkit_translate.zza",
+                "com.google.android.gms.internal.mlkit_entity_extraction.zzb",
+                "com.google.android.gms.internal.mlkit_vision_digital_ink.zzc",
+                "com.google.android.gms.internal.mlkit_vision_digital_ink_common.zzd",
+            )) {
+            val names = arrayOf("com.google.android.gms.internal.mlkit_common.zza", name)
+            assertEquals(
+                name,
+                listOf(GoogleUse.ML_KIT_DOWNLOADS),
+                classes(*names).uses.map { it.use },
+            )
+            assertTrue(name, classes(*names).unknownParts.isEmpty())
+            assertEquals(name, WithoutGoogle.NO_SIGN, verdict(code(*names)))
+        }
+    }
 
-        assertEquals(listOf(names[0]), classes(*names).unknownParts)
-        assertEquals(WithoutGoogle.CANNOT_TELL, verdict(code(*names)))
+    @Test
+    fun `AutoML labels and custom object detection carry their model`() {
+        for (name in
+            listOf(
+                "com.google.android.gms.internal.mlkit_vision_label_automl.zza",
+                "com.google.android.gms.internal.mlkit_vision_object_detection_custom.zzb",
+            )) {
+            assertEquals(name, listOf(GoogleUse.ML_KIT_BUNDLED), classes(name).uses.map { it.use })
+            assertEquals(name, WithoutGoogle.NO_SIGN, verdict(code(name)))
+        }
+        // A custom model fetched from Firebase is not known.
+        assertEquals(
+            WithoutGoogle.CANNOT_TELL,
+            verdict(code("com.google.android.gms.internal.mlkit_linkfirebase.zza")),
+        )
+    }
+
+    @Test
+    fun `ML Kit's generative AI through AICore is a part, its speech recognition unknown`() {
+        val prompt =
+            arrayOf(
+                "com.google.android.gms.internal.mlkit_genai_common.zza",
+                "com.google.android.gms.internal.mlkit_genai_prompt.zzb",
+            )
+
+        assertEquals(listOf(GoogleUse.AI_CORE), classes(*prompt).uses.map { it.use })
+        assertEquals(WithoutGoogle.PARTS_MAY_NOT_WORK, verdict(code(*prompt)))
+        for (part in listOf("summarization", "proofreading", "rewriting", "image_description")) {
+            assertEquals(
+                part,
+                listOf(GoogleUse.AI_CORE),
+                classes("com.google.android.gms.internal.mlkit_genai_$part.zza").uses.map {
+                    it.use
+                },
+            )
+        }
+        assertEquals(
+            WithoutGoogle.CANNOT_TELL,
+            verdict(code("com.google.android.gms.internal.mlkit_genai_speech.zza")),
+        )
     }
 
     @Test

@@ -236,6 +236,7 @@
     <string name="use_cast">Can send video or sound to a Chromecast; that may not work</string>
     <string name="use_games">Contains Google Play Games; signing in there and its achievements may not work</string>
     <string name="use_photos_backup">Can back photos up to Google Photos through the Google Photos app; that backup may not work</string>
+    <string name="use_ai_core">Can use Google\'s on-device AI (Gemini Nano) through Android AICore; that may not work</string>
     <string name="use_barcodes">Scans barcodes with Google\'s ML Kit, which it gets through Google Play services; scanning may not work</string>
     <string name="use_vision">Scans barcodes, text or faces through Google Play services (Mobile Vision); that may not work</string>
     <string name="use_ml_kit">Reads text, faces, image labels or languages, suggests replies or scans documents with Google\'s ML Kit, which it gets through Google Play services; that may not work</string>
@@ -245,6 +246,7 @@
     <string name="use_barcodes_bundled">Scans barcodes with Google\'s ML Kit, which it carries itself; works without Google</string>
     <string name="use_network_own">Uses Google Play services\' internet connection code (Cronet) when it can, and its own otherwise; works without Google</string>
     <string name="use_ml_kit_bundled">Uses Google\'s ML Kit, which it carries itself; works without Google</string>
+    <string name="use_ml_kit_downloads">Translates, finds addresses and dates in text, or reads handwriting with Google\'s ML Kit, which downloads its models from Google\'s servers itself; works without Google Play services</string>
     <string name="use_app_set_id">Can read the app set ID, a number Google uses to link one company\'s apps on a phone; not something the app needs to work</string>
     <string name="mark_permission">permission %1$s</string>
     <string name="mark_meta_data">manifest entry %1$s</string>
