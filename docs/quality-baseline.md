@@ -21,7 +21,7 @@ here rather than adding a "done" paragraph.
 | Bundled third-party data keeps its licence, beside the data | CLAUDE.md, "Hard constraints" | `_licence`, `_attribution` and `_source` inside `google-trackers.json`, checked by `GoogleTrackersTest`; the certificate list is our own (2026-09-30) |
 | LF in the repository, whatever the Windows machine says | all three `.gitattributes` | `.gitattributes` (2026-09-29) |
 | Native config is read back, because templates and libraries add permissions nobody asked for | product `perms:check`, TailMeds `native:check` | `scripts/check-manifest.mjs`, hook and CI (2026-09-30) |
-| Two builds of one commit give the same APK, so F-Droid can ship ours | F-Droid's reproducible builds | `dependenciesInfo` off, checked by two clean builds; `docs/reproducible-builds.md` (2026-10-11) |
+| Two builds of one commit give the same APK, so F-Droid can ship ours | F-Droid's reproducible builds | `dependenciesInfo` off, checked by two clean builds and a Linux build in Docker; `docs/reproducible-builds.md` (2026-10-11) |
 | Green checks are not evidence a screen works on a phone | product `run-mobile`, TailMeds `run-android` | `.claude/skills/run-android` (2026-09-30) |
 | WCAG 2.2 AA with a contrast test over the palette | TailMeds `tests/contrast.test.ts`, product tokens | `ContrastTest` over the real light and dark schemes (2026-09-30) |
 

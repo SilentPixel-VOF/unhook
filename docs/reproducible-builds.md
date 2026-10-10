@@ -22,14 +22,38 @@ Nothing else had to change: the class files, resources, baseline profile
 (`assets/dexopt/baseline.prof`) and the commit recorded in `META-INF/version-control-info.textproto`
 came out the same, and file paths do not leak into the APK.
 
+## On Linux, as F-Droid builds
+
+Checked 2026-10-11 at commit `32f8617`: the release built in Docker (`eclipse-temurin:21-jdk`,
+Temurin 21.0.12.1, a fresh Android SDK with platform 37.0 and build-tools 36.0.0, no signing
+properties, so unsigned) against a signed Windows build of the same commit. With the signing block
+cut out of the Windows APK (and the central directory's offset moved back by its size), the two
+files were byte-identical. That is the comparison F-Droid makes: it builds unsigned, copies the
+developer's signature onto its build, and publishes the developer's APK if the result verifies.
+
+The container's script, with the repository passed in as a git bundle
+(`git bundle create <dir>/unhook.bundle HEAD dev`) and `<dir>` mounted at `/work`:
+
+```sh
+apt-get update -qq && apt-get install -y -qq git unzip curl
+export ANDROID_HOME=/opt/sdk
+mkdir -p $ANDROID_HOME/cmdline-tools && cd /tmp
+curl -sSfo tools.zip https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip
+unzip -q tools.zip -d $ANDROID_HOME/cmdline-tools && mv $ANDROID_HOME/cmdline-tools/cmdline-tools $ANDROID_HOME/cmdline-tools/latest
+yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-37.0" "build-tools;36.0.0"
+git clone -q /work/unhook.bundle /build/unhook && cd /build/unhook && git checkout -q dev
+./gradlew --no-daemon --no-build-cache :app:assembleRelease
+cp app/build/outputs/apk/release/app-release-unsigned.apk /work/
+```
+
+AGP's own download of missing SDK parts failed for want of accepted licences; installing them with
+`sdkmanager` first, as above, accepts them. Docker on this machine keeps its data on G:.
+
 ## Not checked yet
 
-- A build on Linux, which is where F-Droid builds. The JDK can differ there; if the APKs differ,
-  compare them file by file first (`unzip -l`, then the CRCs), since a different JDK usually shows
-  in one place.
-- F-Droid's own builder (`fdroid build` with the metadata's `Binaries:` and
-  `AllowedAPKSigningKeys:`). That needs the repository to be public, which waits on the open-source
-  decision in `PROGRESS.md`.
+F-Droid's own builder (`fdroid build` with the metadata's `Binaries:` and
+`AllowedAPKSigningKeys:`). That needs the repository to be public, which waits on the open-source
+decision in `PROGRESS.md`.
 
 ## Repeating the check
 

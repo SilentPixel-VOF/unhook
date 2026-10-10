@@ -28,7 +28,7 @@ _Last updated: 2026-10-11. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16); a Pixel and a Samsung are still to do. Google apps signed with a certificate not yet listed are missed silently and shown as another company's.
 - [ ] **Cards still open** (`docs/cards-draft.md`): a few steps on the Messages, Phone, Contacts, Files, Translate, Docs, Sheets and Remote Desktop cards shipped on acceptance but were not seen on a phone.
 - [ ] **Disable on ColorOS, for the user**: ColorOS 11 greys out Disable on every preinstalled app (below). Keep the hedge ("if this phone allows it"), or say on a ColorOS phone that only uninstalling updates or ADB is left?
-- [ ] **F-Droid release**: the listing is drafted in `fastlane/metadata/android/en-US/` for the user's review; no screenshots yet (they show a phone's apps). A Linux build matching ours waits on the open-source decision.
+- [ ] **F-Droid release**: the listing is drafted in `fastlane/metadata/android/en-US/` for the user's review; no screenshots yet (they show a phone's apps). A Linux build matches ours (2026-10-11); F-Droid's own build waits on the open-source decision.
 
 ## 🔨 In Progress
 
