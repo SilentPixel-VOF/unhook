@@ -14,6 +14,24 @@
       "read": "2026-10-12"
     },
     {
+      "id": "microg-2495",
+      "title": "microG issue 2495, licence checks and purchases without the Play Store: a microG member (2024-08-18) and a contributor (2024-08-19, 2024-10-23); still open",
+      "url": "https://github.com/microg/GmsCore/issues/2495",
+      "read": "2026-10-12"
+    },
+    {
+      "id": "grapheneos-forum-passkeys",
+      "title": "GrapheneOS forum, a user's guide to passkeys as a second factor (2024-04-11): sign-in works in Vanadium and in apps with sandboxed Google Play; registering on the phone does not, as on stock Pixel OS",
+      "url": "https://discuss.grapheneos.org/d/12019-passkeys-as-mfa-on-grapheneos-a-guide",
+      "read": "2026-10-12"
+    },
+    {
+      "id": "opensong-cast",
+      "title": "OpenSongApp group, a user's report (2026-06-28): YouTube casts with sandboxed Google Play on GrapheneOS, OpenSongApp finds no Cast device",
+      "url": "https://groups.google.com/g/opensongapp/c/4P9BVWlqluk",
+      "read": "2026-10-12"
+    },
+    {
       "id": "none",
       "title": "No source found: neither page names this use",
       "url": "",
@@ -21,7 +39,7 @@
     }
   ],
   "support": [
-    { "use": "LICENCE_CHECK", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "LICENCE_CHECK", "setup": "MICROG", "level": "PARTLY", "note": "microG Companion checks licences once it is turned on in microG's settings, but not for every app", "source": "microg-2495" },
     { "use": "LICENCE_CHECK", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
 
     { "use": "INTEGRITY", "setup": "MICROG", "level": "PARTLY", "note": "microG answers this check only in part; an app that relies on the answer may refuse", "source": "microg-status" },
@@ -37,19 +55,19 @@
     { "use": "SIGN_IN", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
 
     { "use": "FIDO", "setup": "MICROG", "level": "PARTLY", "note": "security keys work only over USB or NFC", "source": "microg-status" },
-    { "use": "FIDO", "setup": "SANDBOXED_PLAY", "level": "UNKNOWN", "source": "none" },
+    { "use": "FIDO", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-forum-passkeys" },
 
     { "use": "LOCATION", "setup": "MICROG", "level": "WORKS", "source": "microg-status" },
     { "use": "LOCATION", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
 
-    { "use": "PURCHASES", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "PURCHASES", "setup": "MICROG", "level": "PARTLY", "note": "a purchase made on another phone may not be found", "source": "microg-2495" },
     { "use": "PURCHASES", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
 
     { "use": "PAY", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
     { "use": "PAY", "setup": "SANDBOXED_PLAY", "level": "UNKNOWN", "source": "none" },
 
     { "use": "CAST", "setup": "MICROG", "level": "PARTLY", "note": "microG supports casting only in part", "source": "microg-status" },
-    { "use": "CAST", "setup": "SANDBOXED_PLAY", "level": "UNKNOWN", "source": "none" },
+    { "use": "CAST", "setup": "SANDBOXED_PLAY", "level": "PARTLY", "note": "casting works in some apps, such as YouTube, but some apps find no Cast device", "source": "opensong-cast" },
 
     { "use": "GAMES", "setup": "MICROG", "level": "PARTLY", "note": "microG supports Google Play Games only in part", "source": "microg-status" },
     { "use": "GAMES", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },

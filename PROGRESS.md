@@ -30,7 +30,7 @@ _Last updated: 2026-10-12. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 
 ### Phase 2: "Ready to switch OS?" (`Planning.md`)
 
-- [ ] **Source the unknown rows** of `assets/setups.json`, by apps affected on the Motorola: FIDO on sandboxed Play (23), Play purchases (18) and licence checks (14) on microG, Pay (9) and Cast (6) on sandboxed Play.
+- [ ] **Google Pay in apps on sandboxed Play** is the last unknown row that costs (7 apps on the Motorola): the sources found are about tap-to-pay with Wallet, not paying inside an app. Rows from community posts (FIDO, Cast) want a project source or a phone.
 - [ ] **Report screen**: counts per setup, apps that may block a switch first, the evidence per part; must-have apps marked by the user.
 - [ ] **This phone and each OS**: GrapheneOS and CalyxOS device lists bundled with source and date; LineageOS by link.
 - [ ] **Report in the export**, and a check on a real microG or sandboxed Play phone where at hand.
@@ -61,6 +61,8 @@ _Nothing yet._
 
 ## 📝 Notes & Decisions
 
+- **2026-10-12 · Licence checks and purchases under microG are partly (microG issue 2495), FIDO on sandboxed Play works and Cast partly (user reports, named as such); Google Pay in apps stays unknown.**
+
 - **2026-10-12 · The phase 2 support table claims only what microG's wiki or GrapheneOS' guide says; every other row is unknown, and an app with an unknown use is "cannot tell" for that setup.**
 
 - **2026-10-12 · Phase 2, "Ready to switch OS?", is specified in `Planning.md`, and roadmap phases are no longer gated on the one before having real users** (the user). Three setups (no Play services, microG, sandboxed Play), predicted from the existing verdict and a sourced support table.
@@ -76,8 +78,6 @@ _Nothing yet._
 - **2026-10-02 · From the user's card review: rows carry no "open" label (the user's choice), phone-only swaps drop "Only on Android", Gmail and the Play Store say what takes longer than the band, and `docs/cards.md` holds every card's text** (`node scripts/build-cards.mjs`, checked in hook and CI).
 
 - **2026-10-01 · Every alternative says where else it runs (empty: Android only) and, where it stood out, what the Google app does that it does not**, each checked against the project's own pages or the app's manifest; the user asked for both.
-
-- **2026-10-01 · The last scan's apps are kept in the app's private files and the app reopens on them**, sorted and scored again, with the scan's date on the score card; amends "nothing has to survive the app closing" (2026-09-30).
 
 - **2026-10-01 · Google apps with no drawer icon go to a closed "Background Google parts" section (not core services or default apps), and a ticked box on a card moves an app to "Can't change on this phone"**; every app keeps its points.
 
