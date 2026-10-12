@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
@@ -12,9 +13,15 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -30,8 +37,10 @@ import net.silentpixel.unhook.checklist.SetupApp
 import net.silentpixel.unhook.checklist.SetupPart
 import net.silentpixel.unhook.checklist.SetupReport
 import net.silentpixel.unhook.scan.GoogleUse
+import net.silentpixel.unhook.scan.PhoneFit
 import net.silentpixel.unhook.scan.Setups
 import net.silentpixel.unhook.scan.Support
+import net.silentpixel.unhook.scan.ThisPhone
 import net.silentpixel.unhook.scan.WithoutGoogle
 
 /** The closed sections of the report, one bit each, shared by the three setups. */
@@ -61,6 +70,8 @@ internal fun LazyListScope.switchReport(
     onOpenCard: (String) -> Unit,
     /** The apps the user cannot do without: they lead, and are not listed again below. */
     mustHave: Set<String> = emptySet(),
+    /** This phone on each system's list; null leaves the section out. */
+    phone: ThisPhone? = null,
 ) {
     val report = reports.first { it.setup == selected }
     val mustHaveApps = report.mustHave(mustHave)
@@ -75,6 +86,7 @@ internal fun LazyListScope.switchReport(
             Text(stringResource(R.string.report_intro), style = MaterialTheme.typography.bodyMedium)
         }
     }
+    if (phone != null) item(key = "report:phone") { PhoneSection(phone, setups) }
     item(key = "report:setups") { SetupChooser(selected, onSelect) }
     item(key = "report:summary") { Summary(report, mustHaveApps) }
 
@@ -313,6 +325,112 @@ private fun partText(part: SetupPart, setup: ReportSetup): String {
         else -> stringResource(R.string.report_part_does_not_work, name)
     }
 }
+
+/**
+ * Whether this phone can run each system, from its model as Android reports it. Above the setups,
+ * since it is the first thing to know, and the same whichever setup is chosen.
+ */
+@Composable
+private fun PhoneSection(phone: ThisPhone, setups: Setups) {
+    val context = LocalContext.current
+    var linkFailed by rememberSaveable { mutableStateOf(false) }
+    FindingCard {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                stringResource(R.string.report_phone_title),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(
+                stringResource(R.string.report_phone_this, phone.name, phone.device),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            for (fit in phone.fits) {
+                Text(fitText(fit, phone), style = MaterialTheme.typography.bodyMedium)
+            }
+            Text(
+                stringResource(R.string.report_phone_lineage, phone.device),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            OutlinedButton(
+                onClick = { linkFailed = !openLink(context, phone.lineageos) },
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.report_phone_lineage_open))
+            }
+            if (linkFailed) {
+                Text(
+                    stringResource(R.string.report_phone_link_failed, phone.lineageos),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            Text(
+                stringResource(
+                    if (phone.fits.any { it is PhoneFit.Listed }) {
+                        R.string.report_phone_listed_caveat
+                    } else {
+                        R.string.report_phone_next
+                    }
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            for (fit in phone.fits) {
+                Text(
+                    stringResource(
+                        R.string.report_phone_source,
+                        fit.list.name,
+                        fit.list.url,
+                        readDate(fit.list.read),
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun fitText(fit: PhoneFit, phone: ThisPhone): String =
+    when (fit) {
+        is PhoneFit.Listed -> {
+            val until = fit.device.until
+            if (until == null) {
+                stringResource(R.string.report_phone_listed, fit.list.name, fit.device.name)
+            } else {
+                stringResource(
+                    R.string.report_phone_listed_until,
+                    fit.list.name,
+                    fit.device.name,
+                    until,
+                )
+            }
+        }
+        is PhoneFit.NotListed ->
+            stringResource(R.string.report_phone_not_listed, fit.list.name, fit.brand.name)
+        is PhoneFit.OtherBrand ->
+            stringResource(
+                R.string.report_phone_other_brand,
+                fit.list.name,
+                orList(fit.list.brands.map { it.name }.distinct()),
+                phone.maker,
+            )
+    }
+
+/** "Pixel", "Pixel or Fairphone", "Pixel, Fairphone or Motorola". */
+@Composable
+private fun orList(names: List<String>): String =
+    if (names.size < 2) {
+        names.joinToString()
+    } else {
+        stringResource(
+            R.string.report_list_or,
+            names.dropLast(1).joinToString(", "),
+            names.last(),
+        )
+    }
 
 /** The setup summed up by the user's must-haves: "2 of your 5 must-have apps may stop you ...". */
 @Composable

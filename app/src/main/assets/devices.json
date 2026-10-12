@@ -1,0 +1,80 @@
+{
+  "_about": "Which phones GrapheneOS and CalyxOS support, for the switch report's \"This phone\" lines. Copied by hand from each project's own page on the day in \"read\": names and codenames as written there. A phone is matched on Build.DEVICE (the codename) with Build.MANUFACTURER as a check on the brand; a phone not listed is \"not on the list\", never \"cannot run it\", except where the brand itself is not supported. LineageOS supports far more phones than fit here, so the report links to its device list instead. Facts read from public pages, cited, no licence attached. Refresh before each release: a project adds and drops phones every few months.",
+  "lists": [
+    {
+      "id": "grapheneos",
+      "name": "GrapheneOS",
+      "url": "https://grapheneos.org/faq#supported-devices",
+      "read": "2026-10-13",
+      "brands": [{ "manufacturer": "Google", "name": "Pixel" }],
+      "devices": [
+        { "name": "Pixel 10a", "codename": "stallion", "manufacturer": "Google" },
+        { "name": "Pixel 10 Pro Fold", "codename": "rango", "manufacturer": "Google" },
+        { "name": "Pixel 10 Pro XL", "codename": "mustang", "manufacturer": "Google" },
+        { "name": "Pixel 10 Pro", "codename": "blazer", "manufacturer": "Google" },
+        { "name": "Pixel 10", "codename": "frankel", "manufacturer": "Google" },
+        { "name": "Pixel 9a", "codename": "tegu", "manufacturer": "Google" },
+        { "name": "Pixel 9 Pro Fold", "codename": "comet", "manufacturer": "Google" },
+        { "name": "Pixel 9 Pro XL", "codename": "komodo", "manufacturer": "Google" },
+        { "name": "Pixel 9 Pro", "codename": "caiman", "manufacturer": "Google" },
+        { "name": "Pixel 9", "codename": "tokay", "manufacturer": "Google" },
+        { "name": "Pixel 8a", "codename": "akita", "manufacturer": "Google" },
+        { "name": "Pixel 8 Pro", "codename": "husky", "manufacturer": "Google" },
+        { "name": "Pixel 8", "codename": "shiba", "manufacturer": "Google" },
+        { "name": "Pixel Fold", "codename": "felix", "manufacturer": "Google" },
+        { "name": "Pixel Tablet", "codename": "tangorpro", "manufacturer": "Google" },
+        { "name": "Pixel 7a", "codename": "lynx", "manufacturer": "Google" },
+        { "name": "Pixel 7 Pro", "codename": "cheetah", "manufacturer": "Google" },
+        { "name": "Pixel 7", "codename": "panther", "manufacturer": "Google" },
+        { "name": "Pixel 6a", "codename": "bluejay", "manufacturer": "Google" },
+        { "name": "Pixel 6 Pro", "codename": "raven", "manufacturer": "Google" },
+        { "name": "Pixel 6", "codename": "oriole", "manufacturer": "Google" }
+      ]
+    },
+    {
+      "id": "calyxos",
+      "name": "CalyxOS",
+      "url": "https://calyxos.org/install/",
+      "read": "2026-10-13",
+      "brands": [
+        { "manufacturer": "Google", "name": "Pixel" },
+        { "manufacturer": "Fairphone", "name": "Fairphone" },
+        { "manufacturer": "motorola", "name": "Motorola" },
+        { "manufacturer": "SHIFT", "name": "SHIFTphone" }
+      ],
+      "_extended": "\"until\" is the end of security updates for a phone under \"Extended support\" on https://calyxos.org/docs/guide/device-support/, read the same day.",
+      "devices": [
+        { "name": "The Fairphone (Gen. 6)", "codename": "FP6", "manufacturer": "Fairphone" },
+        { "name": "Fairphone 5", "codename": "FP5", "manufacturer": "Fairphone" },
+        { "name": "Fairphone 4", "codename": "FP4", "manufacturer": "Fairphone", "until": "December 2026" },
+        { "name": "moto g 5G - 2024", "codename": "fogo", "manufacturer": "motorola" },
+        { "name": "moto g84 5G", "codename": "bangkk", "manufacturer": "motorola" },
+        { "name": "moto g34 5G and g45 5G", "codename": "fogos", "manufacturer": "motorola" },
+        { "name": "moto g52", "codename": "rhode", "manufacturer": "motorola", "until": "December 2026" },
+        { "name": "moto g42", "codename": "hawao", "manufacturer": "motorola", "until": "December 2026" },
+        { "name": "moto g32", "codename": "devon", "manufacturer": "motorola", "until": "December 2026" },
+        { "name": "Pixel 9a", "codename": "tegu", "manufacturer": "Google" },
+        { "name": "Pixel 9 Pro Fold", "codename": "comet", "manufacturer": "Google" },
+        { "name": "Pixel 9 Pro XL", "codename": "komodo", "manufacturer": "Google" },
+        { "name": "Pixel 9 Pro", "codename": "caiman", "manufacturer": "Google" },
+        { "name": "Pixel 9", "codename": "tokay", "manufacturer": "Google" },
+        { "name": "Pixel 8a", "codename": "akita", "manufacturer": "Google" },
+        { "name": "Pixel 8 Pro", "codename": "husky", "manufacturer": "Google" },
+        { "name": "Pixel 8", "codename": "shiba", "manufacturer": "Google" },
+        { "name": "Pixel Fold", "codename": "felix", "manufacturer": "Google" },
+        { "name": "Pixel Tablet", "codename": "tangorpro", "manufacturer": "Google" },
+        { "name": "Pixel 7a", "codename": "lynx", "manufacturer": "Google" },
+        { "name": "Pixel 7 Pro", "codename": "cheetah", "manufacturer": "Google" },
+        { "name": "Pixel 7", "codename": "panther", "manufacturer": "Google" },
+        { "name": "Pixel 6a", "codename": "bluejay", "manufacturer": "Google" },
+        { "name": "Pixel 6 Pro", "codename": "raven", "manufacturer": "Google" },
+        { "name": "Pixel 6", "codename": "oriole", "manufacturer": "Google" },
+        { "name": "SHIFTphone 8", "codename": "otter", "manufacturer": "SHIFT" },
+        { "name": "Pixel 5a (5G)", "codename": "barbet", "manufacturer": "Google", "until": "December 2026" },
+        { "name": "Pixel 4a (5G)", "codename": "bramble", "manufacturer": "Google", "until": "December 2026" },
+        { "name": "Pixel 5", "codename": "redfin", "manufacturer": "Google", "until": "December 2026" }
+      ]
+    }
+  ],
+  "lineageos": "https://wiki.lineageos.org/devices/"
+}

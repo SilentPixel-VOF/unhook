@@ -74,6 +74,7 @@ import net.silentpixel.unhook.scan.ScanResult
 import net.silentpixel.unhook.scan.ScanState
 import net.silentpixel.unhook.scan.Setups
 import net.silentpixel.unhook.scan.Signer
+import net.silentpixel.unhook.scan.ThisPhone
 import net.silentpixel.unhook.ui.theme.UnhookTheme
 
 /**
@@ -115,6 +116,8 @@ fun ScanScreen(
     /** The apps the user cannot do without, which the switch report leads with. */
     mustHave: Set<String> = emptySet(),
     onMustHave: (String, Boolean) -> Unit = { _, _ -> },
+    /** This phone on each system's list, for the switch report. */
+    phone: ThisPhone? = null,
 ) {
     // The second screen, without a navigation library (PROGRESS.md, 2026-09-30): the package whose
     // card is open is saved state, and Back closes it. The tab, the open sections and each tab's
@@ -231,6 +234,7 @@ fun ScanScreen(
                                 reportUnfolded,
                                 toggle = { reportUnfolded = reportUnfolded xor it.bit },
                                 mustHave = mustHave,
+                                phone = phone,
                                 onOpenCard = { openCard = it },
                             )
                         }

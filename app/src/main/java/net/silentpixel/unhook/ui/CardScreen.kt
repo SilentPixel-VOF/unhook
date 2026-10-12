@@ -458,7 +458,7 @@ private fun Step(number: Int, text: String) {
  * Hands a link to whatever app on the phone opens web addresses. That needs no permission: the
  * other app goes online, Unhook does not. False when nothing answers, which the card then says.
  */
-private fun openLink(context: Context, url: String): Boolean =
+internal fun openLink(context: Context, url: String): Boolean =
     try {
         context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
         true

@@ -1,5 +1,6 @@
 package net.silentpixel.unhook
 
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -21,9 +22,11 @@ import net.silentpixel.unhook.scan.AndroidPackageSource
 import net.silentpixel.unhook.scan.CodeInspector
 import net.silentpixel.unhook.scan.GoogleCertificates
 import net.silentpixel.unhook.scan.GoogleTrackers
+import net.silentpixel.unhook.scan.OsDevices
 import net.silentpixel.unhook.scan.ScanViewModel
 import net.silentpixel.unhook.scan.Setups
 import net.silentpixel.unhook.scan.SignatureMatcher
+import net.silentpixel.unhook.scan.ThisPhone
 import net.silentpixel.unhook.ui.ScanScreen
 import net.silentpixel.unhook.ui.theme.UnhookTheme
 
@@ -77,6 +80,14 @@ class MainActivity : ComponentActivity() {
             }
         }
         val setups = Setups.parse(asset(Setups.ASSET))
+        // The phone's maker, model and codename need no permission.
+        val phone =
+            ThisPhone.of(
+                Build.MANUFACTURER,
+                Build.MODEL,
+                Build.DEVICE,
+                OsDevices.parse(asset(OsDevices.ASSET)),
+            )
         setContent {
             UnhookTheme {
                 val scanViewModel: ScanViewModel = viewModel(factory = factory)
@@ -95,6 +106,7 @@ class MainActivity : ComponentActivity() {
                     mustHave = mustHave,
                     onMustHave = scanViewModel::setMustHave,
                     setups = setups,
+                    phone = phone,
                 )
             }
         }
