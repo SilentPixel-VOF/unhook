@@ -34,6 +34,7 @@
 <p><b>Limits</b></p>
 <ul>
 <li>A Google app signed with a certificate Unhook does not know yet is shown as another company's app.</li>
+<li>A few certificates, for apps only Pixel phones carry, were read from APKMirror rather than from a phone; the app says so wherever one is used.</li>
 <li>Unhook reads what an app contains and never runs it, so it says "may not work", never "will break".</li>
 <li>Unhook cannot see your accounts; you tick the account step yourself.</li>
 </ul>
