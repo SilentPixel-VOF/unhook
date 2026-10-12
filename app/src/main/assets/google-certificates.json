@@ -1,6 +1,6 @@
 {
-  "_about": "SHA-256 digests of certificates Google signs Android apps with. A certificate's subject can be written by anyone, so an entry is added only from an app whose origin is known: preinstalled on a stock phone, or installed from Google Play. Our own data (SilentPixel), no third-party licence.",
-  "_source": "Read on 2026-09-30 from a stock Oppo CPH1951 (Android 11): PackageManager's signing history for apps preinstalled or installed from Google Play, and apksigner --print-certs on the same APKs for the certificates key rotation adds on Android 13 and later. Added on 2026-09-30 from a stock Motorola edge 60 fusion (Android 16): PackageManager's signing history, which on that version includes rotated keys, for com.google packages that are preinstalled or were installed from Google Play.",
+  "_about": "SHA-256 digests of certificates Google signs Android apps with. A certificate's subject can be written by anyone, so an entry is added only from an app whose origin is known: preinstalled on a stock phone, or installed from Google Play. An entry with \"mirror\" was read instead from a mirror's page for an app Unhook has not seen on a phone (Pixel-only apps); the app says so on the card and in the export. Our own data (SilentPixel), no third-party licence.",
+  "_source": "Read on 2026-09-30 from a stock Oppo CPH1951 (Android 11): PackageManager's signing history for apps preinstalled or installed from Google Play, and apksigner --print-certs on the same APKs for the certificates key rotation adds on Android 13 and later. Added on 2026-09-30 from a stock Motorola edge 60 fusion (Android 16): PackageManager's signing history, which on that version includes rotated keys, for com.google packages that are preinstalled or were installed from Google Play. Added on 2026-10-12 from APKMirror's \"APK certificate fingerprints\" on the download page of each app named in seenIn (no APK downloaded); APKMirror checks an upload's signature against the developer's earlier releases, and these entries are marked \"mirror\" until read on a Pixel. Left out: Pixel Launcher, whose releases carry two certificates each, which suggests the Pixel's per-device platform key; listing that would mark every system app on a Pixel as Google's.",
   "certificates": [
     {
       "sha256": "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
@@ -692,6 +692,48 @@
       "seenIn": [
         "com.google.android.projection.gearhead"
       ]
+    },
+    {
+      "sha256": "26ec42c1c3f78b73d29042b06c7d9b2349e0911ae510f1adce745f9c699856f9",
+      "seenIn": [
+        "com.google.android.apps.recorder"
+      ],
+      "mirror": "APKMirror"
+    },
+    {
+      "sha256": "f53ab353fb0042ba9905bab50e838a549ba4a8f25df9d56c8a759277a158fd7d",
+      "seenIn": [
+        "com.google.android.apps.pixel.creativeassistant"
+      ],
+      "mirror": "APKMirror"
+    },
+    {
+      "sha256": "d439bedff4c060a637ffc07c33ea9fa04a091165c40ee883717c2a89bd5a908f",
+      "seenIn": [
+        "com.google.android.apps.pixel.psi"
+      ],
+      "mirror": "APKMirror"
+    },
+    {
+      "sha256": "afee62fb653c9d863d1a6d6046b35225bf6380dd4657b105e8331a1de49f9f91",
+      "seenIn": [
+        "com.google.android.apps.pixelmigrate"
+      ],
+      "mirror": "APKMirror"
+    },
+    {
+      "sha256": "7751c458da05ba9100ad73926e3e50aae3ca63183c6aaeb21d225883439f8aa1",
+      "seenIn": [
+        "com.google.android.apps.weather"
+      ],
+      "mirror": "APKMirror"
+    },
+    {
+      "sha256": "2f1d55bbe2c218649ef77e9eac30d86f848b543275da960c898f3941059b5e15",
+      "seenIn": [
+        "com.google.intelligence.sense"
+      ],
+      "mirror": "APKMirror"
     }
   ]
 }

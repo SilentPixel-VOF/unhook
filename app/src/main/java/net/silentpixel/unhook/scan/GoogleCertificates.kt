@@ -25,7 +25,13 @@ data class GoogleCertificates(val certificates: List<GoogleCertificate>) {
 @Serializable
 data class GoogleCertificate(
     val sha256: String,
-    val subject: String,
+    /** Empty where only the digest is known (a mirror's page shows no subject). */
+    val subject: String = "",
     /** The apps this certificate was read from, so an entry can be checked again. */
     val seenIn: List<String>,
+    /**
+     * The mirror whose page the digest was read from, for an app not yet seen on a phone; null when
+     * it was read on a phone. Shown with the evidence, so the weaker source is never hidden.
+     */
+    val mirror: String? = null,
 )

@@ -51,7 +51,9 @@ internal fun Finding(sentence: String, proofs: List<String> = emptyList()) {
 internal fun GoogleAppEvidence(app: InstalledApp, certificate: GoogleCertificate) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Finding(
-            stringResource(R.string.evidence_google_certificate),
+            certificate.mirror?.let {
+                stringResource(R.string.evidence_google_certificate_mirror, it)
+            } ?: stringResource(R.string.evidence_google_certificate),
             listOf(stringResource(R.string.proof_sha256, certificate.sha256)),
         )
         for (role in app.defaultRoles.sorted()) {

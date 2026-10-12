@@ -133,7 +133,7 @@ The biggest risk is distribution: the app needs to see every installed app, whic
 
 **Open questions**
 
-- [ ] Open source from day one? (Recommended for trust in this audience.)
+- [ ] Open source from day one? (Recommended for trust in this audience. The user: "not yet", 2026-10-12.)
 - [ ] Partner with Plexus or Exodus instead of building overlapping data? (Exodus' database and API results are ODbL 1.0 since their v1.32.0, 2025-09-28; their code is AGPL-3.0. The public `/api/trackers` endpoint needs no key.)
 - [ ] Free with donations, or a paid tier for the removal helper?
 - [ ] Final product name

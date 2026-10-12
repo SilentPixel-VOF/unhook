@@ -3,6 +3,7 @@ package net.silentpixel.unhook.checklist
 import net.silentpixel.unhook.scan.Classifier
 import net.silentpixel.unhook.scan.DefaultRole
 import net.silentpixel.unhook.scan.EvidenceKind
+import net.silentpixel.unhook.scan.GoogleCertificate
 import net.silentpixel.unhook.scan.GoogleUse
 import net.silentpixel.unhook.scan.GoogleUses
 import net.silentpixel.unhook.scan.InstalledApp
@@ -52,7 +53,7 @@ fun exportText(
         else -> changes.forEach { lines += changeLine(it, date) }
     }
 
-    val certificates = result.googleApps.associate { it.app.packageName to it.certificate.sha256 }
+    val certificates = result.googleApps.associate { it.app.packageName to it.certificate }
     heading("Checklist: Google apps (${footprint.swaps.size})")
     if (footprint.swaps.isEmpty()) lines += "None found."
     for (item in footprint.swaps) {
@@ -125,7 +126,7 @@ fun exportText(
         for (finding in disabled) {
             lines += ""
             lines += appLine(finding.app)
-            lines += googleEvidence(finding.app, finding.certificate.sha256)
+            lines += googleEvidence(finding.app, finding.certificate)
         }
     }
 
@@ -249,20 +250,25 @@ internal fun deviceLine(device: Device): String {
 
 private fun appLine(app: InstalledApp) = "${app.label} (${app.packageName})"
 
-private fun googleEvidence(app: InstalledApp, certificate: String?): List<String> = buildList {
-    if (app.isSystem) add("  Evidence: preinstalled")
-    if (certificate != null) {
-        add("  Evidence: signed with a Google certificate (SHA-256 $certificate)")
+private fun googleEvidence(app: InstalledApp, certificate: GoogleCertificate?): List<String> =
+    buildList {
+        if (app.isSystem) add("  Evidence: preinstalled")
+        if (certificate != null) {
+            val source =
+                certificate.mirror?.let { ", as $it lists it; not yet read on a phone" }.orEmpty()
+            add(
+                "  Evidence: signed with a Google certificate (SHA-256 ${certificate.sha256})$source"
+            )
+        }
+        for (role in app.defaultRoles.sorted()) {
+            add("  Evidence: Android reports it as ${roleText(role)}")
+        }
+        when (app.requestsInternet) {
+            true -> add("  Evidence: its manifest asks for internet access")
+            false -> add("  Evidence: its manifest does not ask for internet access")
+            null -> Unit
+        }
     }
-    for (role in app.defaultRoles.sorted()) {
-        add("  Evidence: Android reports it as ${roleText(role)}")
-    }
-    when (app.requestsInternet) {
-        true -> add("  Evidence: its manifest asks for internet access")
-        false -> add("  Evidence: its manifest does not ask for internet access")
-        null -> Unit
-    }
-}
 
 private fun changeLine(change: ScoreChange, date: (Long) -> String): String {
     val difference = change.difference

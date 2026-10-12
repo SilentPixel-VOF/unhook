@@ -125,6 +125,35 @@ class ExportTest {
     }
 
     @Test
+    fun `a certificate read from a mirror says so beside the digest`() {
+        val mirrored = "cd".repeat(32)
+        val certificates =
+            GoogleCertificates(
+                listOf(GoogleCertificate(mirrored, seenIn = emptyList(), mirror = "APKMirror"))
+            )
+        val recorder =
+            app("com.google.android.apps.recorder", "Recorder", google = true)
+                .copy(signers = listOf(Signer(mirrored, "")))
+        val result = Classifier(certificates, true).classify(listOf(recorder))
+        val text =
+            exportText(
+                result,
+                scorer.score(result),
+                History(previous = null, first = null, done = emptyList()),
+                null,
+                exportedAt = 900,
+                date = { "day $it" },
+                device = Device("0.1.0", 2, "Google", "Pixel 9", "16", 36),
+            )
+
+        assertTrue(
+            text,
+            "  Evidence: signed with a Google certificate (SHA-256 $mirrored), as APKMirror lists " +
+                "it; not yet read on a phone\n" in text,
+        )
+    }
+
+    @Test
     fun `a Google app is listed with its package, reason, advice and the whole certificate`() {
         val text = export()
 

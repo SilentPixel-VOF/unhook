@@ -217,6 +217,7 @@
     <string name="fact_disabled">Disabled</string>
 
     <string name="evidence_google_certificate">Signed with a certificate Google signs its apps with</string>
+    <string name="evidence_google_certificate_mirror">Signed with a certificate Google signs its apps with, as %1$s lists it for this app; Unhook has not yet read it on a phone</string>
     <string name="proof_sha256">SHA-256 %1$s</string>
     <string name="proof_version">version %1$s</string>
     <string name="evidence_default_role">Android reports it as %1$s</string>
