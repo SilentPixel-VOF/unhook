@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-10-12. On GitHub as `SilentPixel-VOF/unhook`, private. Every MVP feature is built: the scan with evidence, the score (140 points on the Oppo, 378 on the Motorola) and its history, the checklist with reviewed cards, the account step, a text export, a Play services verdict per app. The release build is reproducible. Next: the release items._
+_Last updated: 2026-10-12. On GitHub as `SilentPixel-VOF/unhook`, private. Every MVP feature is built (scan with evidence, score and history, reviewed cards, account step, export, Play services verdict); the release build is reproducible and the listing text approved. Next: the release items, and phase 2 ("Ready to switch OS?"), now specified._
 
 ---
 
@@ -27,6 +27,14 @@ _Last updated: 2026-10-12. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16), six Pixel-only apps from APKMirror marked as such (2026-10-12); a Pixel (to confirm those, and Pixel Launcher) and a Samsung are still to do.
 - [ ] **Cards still open** (`docs/cards-draft.md`): a few steps on the Messages, Phone, Contacts, Files, Translate, Docs, Sheets and Remote Desktop cards shipped on acceptance but were not seen on a phone.
 - [ ] **F-Droid release**: the listing text in `fastlane/metadata/android/en-US/` is approved (2026-10-12); no screenshots yet (they show a phone's apps). A Linux build matches ours (2026-10-11); F-Droid's own build waits on the open-source decision.
+
+### Phase 2: "Ready to switch OS?" (`Planning.md`)
+
+- [ ] **Support data** (`assets/setups.json`): every `GoogleUse` against no Play services, microG and sandboxed Play, each claim sourced and dated; a test that every use has a row.
+- [ ] **Report screen**: counts per setup, apps that may block a switch first, the evidence per part; must-have apps marked by the user.
+- [ ] **This phone and each OS**: GrapheneOS and CalyxOS device lists bundled with source and date; LineageOS by link.
+- [ ] **Report in the export**, and a check on a real microG or sandboxed Play phone where at hand.
+- [ ] **Plexus' licence**: whether its per-app reports may be bundled.
 
 ## 🔨 In Progress
 
@@ -53,6 +61,8 @@ _Nothing yet._
 
 ## 📝 Notes & Decisions
 
+- **2026-10-12 · Phase 2, "Ready to switch OS?", is specified in `Planning.md`, and roadmap phases are no longer gated on the one before having real users** (the user). Three setups (no Play services, microG, sandboxed Play), predicted from the existing verdict and a sourced support table.
+
 - **2026-10-12 · Renamed code is not judged by its strings: OplusExSystemService stays "cannot tell"** (the user). Text in code proves it is there, not that it is used.
 
 - **2026-10-12 · ML Kit's speech recognition is a part through Google's Speech Services app; a custom model from Firebase is a part, since its download needs a token from Play services.** Read from `genai-speech-recognition` 1.0.0-alpha1, `linkfirebase` 17.0.0 and `firebase-iid` 20.1.5 on Google's Maven.
@@ -74,8 +84,6 @@ _Nothing yet._
 - **2026-10-01 · The app draws in a green family around the launcher tile (#1B4332)**, hand-picked and held to AA by `ContrastTest`, still no dynamic colour; the start screen lists the three promises with the button at the bottom.
 
 - **2026-10-01 · The verdict knows FIDO (a part), ML Kit part by part (bundled needs nothing, the Play services form is a part) and Google Photos' backup kit (a part, through the Google Photos app)**; ML Kit translation, entity extraction, digital ink and custom models stay unknown.
-
-- **2026-10-01 · Each app's evidence is on its card, and the Evidence tab is gone (amends the three tabs of the same day)**: every checklist row opens a card, other companies' apps included; disabled Google apps, replacements and the scan's notes close the checklist; two tabs, Checklist and Progress.
 
 ## 🧹 How to update this board
 

@@ -7,7 +7,7 @@ decision log wins, and this file is corrected to match.
 
 ## Coverage markers
 
-Every MVP feature below carries one of three markers. The markers say what exists; they do not
+Every MVP and phase 2 feature below carries one of three markers. The markers say what exists; they do not
 change what this document asks for.
 
 * ⬜ Not built. Each one is on the board in `PROGRESS.md`.
@@ -110,7 +110,7 @@ Scan pipeline (diagram in the [spec doc](https://claude.ai/artifact/Qoj9C8aRt44C
 
 ## Roadmap
 
-Each phase ships only when the one before it has real users.
+Phases are an order of work, not gates: the user dropped "each phase ships only when the one before it has real users" on 2026-10-12, and phase 2 is specified below.
 
 1. **MVP:** offline scan, footprint score, replacement checklist, migration guides, F-Droid release.
 2. **"Ready to switch OS?" report:** predicts which of your apps will work on GrapheneOS, CalyxOS (microG) or LineageOS, using Plexus's community data if its licence and API allow.
@@ -118,6 +118,37 @@ Each phase ships only when the one before it has real users.
 4. **Optional removal helper:** guided ADB commands (or Shizuku) to disable Google system apps safely, with undo.
 5. **Beyond the phone:** checklist for Google web services (Search, Drive, Calendar sharing) and Google account data export via Takeout.
 6. **Desktop companion:** scan browsers for Google defaults, extensions and fonts.
+
+## Phase 2: "Ready to switch OS?"
+
+Specified 2026-10-12. The question after de-Googling the apps is whether the phone itself can go: to GrapheneOS, CalyxOS or LineageOS. Today people guess, or look each app up on Plexus. Unhook already knows, per app, which parts of Google it uses and the evidence for each; this phase turns that into a prediction per kind of setup, with the same promises: offline, no new permission, evidence for every line, and "may not work", never "will break".
+
+**The setups.** Not one per OS, since what decides is how Google is replaced, not the OS's name:
+
+1. **No Google Play services** (LineageOS or any OS without them). The verdict the app already gives.
+2. **microG** (CalyxOS, LineageOS for microG, /e/OS): an open reimplementation of parts of Play services.
+3. **Sandboxed Google Play** (GrapheneOS): Google's own Play services as an ordinary app without special rights.
+
+**What it shows**
+
+- ⬜ A report screen, opened from the results: for each setup, how many apps likely work, how many may lose a part, how many may not work, and how many Unhook cannot tell; each count opens its apps.
+- ⬜ Per app and setup, the parts that may not work there, each with the evidence the card already shows (the same `GoogleUse` and mark). An app's verdict per setup is its worst use there, as today.
+- ⬜ The apps that may block a switch first: an app that may not work in a setup, and any app using Play Integrity, called out by name ("Your bank app checks the phone with Google; on a phone without Google's certification it may refuse to run"). Default apps (SMS, phone, keyboard, browser, launcher) come before the rest.
+- ⬜ The user can mark apps they cannot do without; the report then leads with those, and a setup is summed up by them ("2 of your 5 must-have apps may not work with microG"). Kept on the phone like the account step.
+- ⬜ Whether this phone can run each OS, from its model as Android reports it (`Build.MANUFACTURER`, `Build.DEVICE`, no permission): GrapheneOS and CalyxOS support short lists of phones, bundled with their source and date; LineageOS's list is long, so the report links to its device page instead. A phone that cannot run an OS says so plainly ("GrapheneOS runs only on Pixel phones; this is a Motorola") and the report still shows the prediction, for a next phone.
+- ⬜ Google's own apps per setup: which run under microG or sandboxed Play, and which need the real Play services with special rights; the checklist's swaps stay the advice.
+- ⬜ The report in the text export, under its own heading.
+
+**Support data**
+
+- ⬜ `assets/setups.json`: for every `GoogleUse` and setup, one of works, partly, does not work or unknown, with a sentence for the partly cases, the source it rests on (the GrapheneOS usage guide, the microG wiki's implementation status, an app tested on a phone) and the day a person reviewed it. A use with no sourced claim for a setup is unknown, and an app with an unknown use there is "cannot tell" for that setup, never guessed. A check (unit test) fails when a `GoogleUse` lacks a row, so a new use cannot ship without one.
+- ⬜ Checked on a phone where at hand: at least one setup (microG or sandboxed Play) on a real device, with a few apps the report predicts each way.
+- Plexus (community reports per app and OS) would sharpen the prediction with real results. Only if its licence allows bundling, checked as Exodus' was; the report ships on Unhook's own evidence without it.
+
+**Not in phase 2**
+
+- ➖ Installing an OS, unlocking a bootloader or any step on the phone: the report links to each project's own install guide.
+- ➖ A verdict of "will work": the report reads what apps contain and never runs them.
 
 ## Risks and open questions
 
