@@ -18,7 +18,7 @@ _Last updated: 2026-10-13. On GitHub as `SilentPixel-VOF/unhook`, private. The M
 ### Decisions for the user
 
 - [ ] **Open source from day one, or not.** `Planning.md` recommends it for trust; the user said "not yet" (2026-10-12), so the repository stays private and the F-Droid release waits.
-- [ ] **Partner with Plexus or Exodus**, or build overlapping data. Checked 2026-09-30: Exodus' tracker data is ODbL 1.0 (entries DbCL 1.0), code AGPL-3.0. Bundling a filtered copy needs attribution and that file under ODbL, not an open-source app; their code is not copied.
+- [ ] **Partner with Plexus or Exodus**, or build overlapping data. Exodus' tracker data is ODbL 1.0, code AGPL-3.0 (2026-09-30). Plexus states no licence for its ratings (code GPL-3.0, 2026-10-13): bundling them needs Techlore's permission, which only the user can ask for.
 
 ### MVP (`Planning.md`, "MVP scope")
 
@@ -30,11 +30,11 @@ _Last updated: 2026-10-13. On GitHub as `SilentPixel-VOF/unhook`, private. The M
 
 ### Phase 2: "Ready to switch OS?" (`Planning.md`)
 
-- [ ] **Google Pay in apps on sandboxed Play** is the last unknown row that costs (7 apps on the Motorola): the sources found are about tap-to-pay with Wallet, not paying inside an app. Rows from community posts (FIDO, Cast) want a project source or a phone.
+- [ ] **Google Pay in apps on sandboxed Play** is the last unknown row that costs (7 apps on the Motorola): GrapheneOS' guide is silent on it and what search finds is tap-to-pay (looked again 2026-10-13). Rows from community posts (FIDO, Cast) want a project source or a phone.
 - [ ] **Look at the "Switch OS" tab in light**, must-haves included (dark seen at 100% and 200%, every section open, 2026-10-13; Bedtime mode forces dark at night).
 - [ ] **Refresh `assets/devices.json` before each release**: GrapheneOS' and CalyxOS' lists change every few months (read 2026-10-13).
 - [ ] **A check on a real microG or sandboxed Play phone** where at hand: a few apps the report predicts each way.
-- [ ] **Plexus' licence**: whether its per-app reports may be bundled.
+- [ ] **Google's own apps per setup** (`Planning.md`): which run under microG or sandboxed Play; needs a source per app, none found yet.
 
 ## 🔨 In Progress
 
@@ -61,6 +61,8 @@ _Nothing yet._
 
 ## 📝 Notes & Decisions
 
+- **2026-10-13 · Plexus' ratings carry no stated licence (its code is GPL-3.0), so the report ships without them unless Techlore allows it.**
+
 - **2026-10-13 · Must-have apps lead each setup, counted by "may stop you switching" (not only "may not work", so a bank app that may refuse counts), and are listed once.**
 
 - **2026-10-13 · The switch report is a third tab; a row names its parts and each part is explained once per setup; an app whose known parts all work but whose code is not fully read is "cannot tell", with that reason on the row.**
@@ -82,8 +84,6 @@ _Nothing yet._
 - **2026-10-02 · From the user's card review: rows carry no "open" label (the user's choice), phone-only swaps drop "Only on Android", Gmail and the Play Store say what takes longer than the band, and `docs/cards.md` holds every card's text** (`node scripts/build-cards.mjs`, checked in hook and CI).
 
 - **2026-10-01 · Google apps with no drawer icon go to a closed "Background Google parts" section (not core services or default apps), and a ticked box on a card moves an app to "Can't change on this phone"**; every app keeps its points.
-
-- **2026-10-01 · The app draws in a green family around the launcher tile (#1B4332)**, hand-picked and held to AA by `ContrastTest`, still no dynamic colour; the start screen lists the three promises with the button at the bottom.
 
 ## 🧹 How to update this board
 
