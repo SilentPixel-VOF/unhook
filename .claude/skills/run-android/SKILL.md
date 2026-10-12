@@ -203,6 +203,13 @@ is confirmed. To add some from another phone:
    one of those preinstalled).
 4. Add the digest with `seenIn`, update `_source`, and run `./gradlew testDebugUnitTest`.
 
+For an app no phone at hand carries (Pixel-only apps), the user allowed reading the digest from
+APKMirror's download page ("APK certificate fingerprints", no APK downloaded), with
+`"mirror": "APKMirror"` on the entry so the card and export say so (2026-10-12). Split bundles
+show no fingerprint. Leave out an app whose releases carry several certificates (Pixel Launcher):
+that looks like a platform key, which would mark every system app Google's. When a Pixel is at
+hand, read these on it and drop `mirror` from the ones that match.
+
 ## Clean up
 
 - `adb shell cmd uimode night no` if you switched themes.
