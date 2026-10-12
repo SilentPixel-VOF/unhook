@@ -787,7 +787,7 @@ private fun DisabledRow(item: ChecklistItem, onOpen: () -> Unit) {
  * (the user's choice), only an arrow at its end that shows it leads somewhere.
  */
 @Composable
-private fun OpenableCard(onOpen: () -> Unit, content: @Composable () -> Unit) {
+internal fun OpenableCard(onOpen: () -> Unit, content: @Composable () -> Unit) {
     OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 16.dp, end = 8.dp),

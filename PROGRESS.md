@@ -31,7 +31,7 @@ _Last updated: 2026-10-12. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 ### Phase 2: "Ready to switch OS?" (`Planning.md`)
 
 - [ ] **Google Pay in apps on sandboxed Play** is the last unknown row that costs (7 apps on the Motorola): the sources found are about tap-to-pay with Wallet, not paying inside an app. Rows from community posts (FIDO, Cast) want a project source or a phone.
-- [ ] **Report screen**: counts per setup, apps that may block a switch first, the evidence per part; must-have apps marked by the user.
+- [ ] **Report screen, the rest**: must-have apps marked by the user; look at the "Switch OS" tab in light and at 200% text (only dark at 100% seen, 2026-10-13, Bedtime mode).
 - [ ] **This phone and each OS**: GrapheneOS and CalyxOS device lists bundled with source and date; LineageOS by link.
 - [ ] **Report in the export**, and a check on a real microG or sandboxed Play phone where at hand.
 - [ ] **Plexus' licence**: whether its per-app reports may be bundled.
@@ -46,6 +46,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **"Switch OS" tab**: three setups, counts, apps that may stop a switch first, each part explained once, sources with dates; the Motorola, dark (2026-10-13).
 - **Phase 2 support table**: `assets/setups.json`, 38 rows from microG's wiki and GrapheneOS' guide, unsourced ones unknown, `Setups.predict` with tests (2026-10-12).
 - **A long app name at large text**: the card opens on the whole name when its bar cuts it (200%); WhatsApp's card seen in light; the Motorola, both themes (2026-10-12).
 - **A damaged or crafted app no longer stops the scan**: headers checked, a 64 MB cap per DEX file, a failure costs one app; the Motorola unchanged (2026-10-11).
@@ -57,9 +58,10 @@ _Nothing yet._
 - **Cards from the user's list**: FUTO Keyboard for Gboard, Lens a swap, Clock, Messages and Wellbeing warnings checked against UAD-NG, the Verifier "leave it"; no app left without advice (2026-10-01).
 - **The last scan survives closing the app**: reopens on its results with their date; the Oppo after a force-stop, both themes (2026-10-01).
 - **Background parts and apps the phone won't disable**: 17 of the Oppo's 29 Google apps in a closed section, a box for greyed-out Disable; both themes (2026-10-01).
-- **Search and filters on the checklist**: by name (package names with a dot), five filter chips that wrap, matches shown open; the Oppo, both themes (2026-10-01).
 
 ## 📝 Notes & Decisions
+
+- **2026-10-13 · The switch report is a third tab; a row names its parts and each part is explained once per setup; an app whose known parts all work but whose code is not fully read is "cannot tell", with that reason on the row.**
 
 - **2026-10-12 · Licence checks and purchases under microG are partly (microG issue 2495), FIDO on sandboxed Play works and Cast partly (user reports, named as such); Google Pay in apps stays unknown.**
 
@@ -76,8 +78,6 @@ _Nothing yet._
 - **2026-10-11 · ML Kit's translation, entity extraction and digital ink need no Play services (they download their models from Google's servers themselves); AutoML labels and custom objects carry their model; ML Kit's generative AI is a part, through Google's AICore app.** Read from the libraries on Google's Maven; speech recognition and Firebase-hosted models stay unknown.
 
 - **2026-10-02 · From the user's card review: rows carry no "open" label (the user's choice), phone-only swaps drop "Only on Android", Gmail and the Play Store say what takes longer than the band, and `docs/cards.md` holds every card's text** (`node scripts/build-cards.mjs`, checked in hook and CI).
-
-- **2026-10-01 · Every alternative says where else it runs (empty: Android only) and, where it stood out, what the Google app does that it does not**, each checked against the project's own pages or the app's manifest; the user asked for both.
 
 - **2026-10-01 · Google apps with no drawer icon go to a closed "Background Google parts" section (not core services or default apps), and a ticked box on a card moves an app to "Can't change on this phone"**; every app keeps its points.
 

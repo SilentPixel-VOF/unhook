@@ -22,6 +22,7 @@ import net.silentpixel.unhook.scan.CodeInspector
 import net.silentpixel.unhook.scan.GoogleCertificates
 import net.silentpixel.unhook.scan.GoogleTrackers
 import net.silentpixel.unhook.scan.ScanViewModel
+import net.silentpixel.unhook.scan.Setups
 import net.silentpixel.unhook.scan.SignatureMatcher
 import net.silentpixel.unhook.ui.ScanScreen
 import net.silentpixel.unhook.ui.theme.UnhookTheme
@@ -66,6 +67,7 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
+        val setups = Setups.parse(asset(Setups.ASSET))
         setContent {
             UnhookTheme {
                 val scanViewModel: ScanViewModel = viewModel(factory = factory)
@@ -80,6 +82,7 @@ class MainActivity : ComponentActivity() {
                     onAccountsReviewed = scanViewModel::setAccountsReviewed,
                     cannotDisable = cannotDisable,
                     onCannotDisable = scanViewModel::setCannotDisable,
+                    setups = setups,
                 )
             }
         }

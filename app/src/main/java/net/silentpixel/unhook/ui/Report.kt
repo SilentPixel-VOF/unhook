@@ -1,0 +1,383 @@
+package net.silentpixel.unhook.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import net.silentpixel.unhook.R
+import net.silentpixel.unhook.checklist.ReportSetup
+import net.silentpixel.unhook.checklist.SetupApp
+import net.silentpixel.unhook.checklist.SetupPart
+import net.silentpixel.unhook.checklist.SetupReport
+import net.silentpixel.unhook.scan.GoogleUse
+import net.silentpixel.unhook.scan.Setups
+import net.silentpixel.unhook.scan.Support
+import net.silentpixel.unhook.scan.WithoutGoogle
+
+/** The closed sections of the report, one bit each, shared by the three setups. */
+internal enum class ReportFold(val verdict: WithoutGoogle?) {
+    /** What each part of Google does in the setup, said once rather than on every row. */
+    PARTS_EXPLAINED(null),
+    PARTS(WithoutGoogle.PARTS_MAY_NOT_WORK),
+    CANNOT_TELL(WithoutGoogle.CANNOT_TELL),
+    NO_SIGN(WithoutGoogle.NO_SIGN);
+
+    val bit: Int
+        get() = 1 shl ordinal
+}
+
+/**
+ * "Ready to switch OS?": for one setup at a time, what may happen to the apps that use Play
+ * services. The apps that may stop a switch come first and open; the rest are closed sections by
+ * verdict. Every row opens the app's card, where its evidence is in full.
+ */
+internal fun LazyListScope.switchReport(
+    reports: List<SetupReport>,
+    setups: Setups,
+    selected: ReportSetup,
+    onSelect: (ReportSetup) -> Unit,
+    unfolded: Int,
+    toggle: (ReportFold) -> Unit,
+    onOpenCard: (String) -> Unit,
+) {
+    val report = reports.first { it.setup == selected }
+    item(key = "report:intro") {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                stringResource(R.string.report_title),
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(stringResource(R.string.report_intro), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+    item(key = "report:setups") { SetupChooser(selected, onSelect) }
+    item(key = "report:summary") { Summary(report) }
+
+    val explained = report.apps.flatMap { it.parts }.distinctBy { it.use }.sortedBy { it.use }
+    if (explained.isNotEmpty()) {
+        val fold = ReportFold.PARTS_EXPLAINED
+        val open = unfolded and fold.bit != 0
+        item(key = "report:fold:" + fold.name) {
+            FoldHeading(
+                stringResource(
+                    R.string.section_with_count,
+                    stringResource(R.string.report_parts_explained),
+                    explained.size,
+                ),
+                open,
+                onToggle = { toggle(fold) },
+            )
+        }
+        if (open) {
+            item(key = "report:parts") {
+                FindingCard {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        for (part in explained) {
+                            Text(
+                                partText(part, selected),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    item(key = "report:blocking") {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            SectionHeading(
+                stringResource(
+                    R.string.section_with_count,
+                    stringResource(R.string.report_blocking),
+                    report.blocking.size,
+                )
+            )
+            Text(
+                stringResource(
+                    if (report.blocking.isEmpty()) R.string.report_blocking_none
+                    else R.string.report_blocking_intro
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+    }
+    items(report.blocking, key = { "blocking:" + it.finding.app.packageName }) {
+        ReportRow(it, onOpen = { onOpenCard(it.finding.app.packageName) })
+    }
+
+    for (fold in ReportFold.entries) {
+        val verdict = fold.verdict ?: continue
+        val apps = report.rest(verdict)
+        if (apps.isEmpty()) continue
+        val open = unfolded and fold.bit != 0
+        item(key = "report:fold:" + fold.name) {
+            FoldHeading(
+                stringResource(
+                    R.string.section_with_count,
+                    stringResource(foldTitle(verdict)),
+                    apps.size,
+                ),
+                open,
+                onToggle = { toggle(fold) },
+            )
+        }
+        if (open) {
+            items(apps, key = { fold.name + ":" + it.finding.app.packageName }) {
+                ReportRow(it, onOpen = { onOpenCard(it.finding.app.packageName) })
+            }
+        }
+    }
+
+    item(key = "report:sources") { Sources(selected, setups) }
+}
+
+/** The three setups as chips that wrap, one always chosen. */
+@Composable
+private fun SetupChooser(selected: ReportSetup, onSelect: (ReportSetup) -> Unit) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        for (setup in ReportSetup.entries) {
+            val isSelected = setup == selected
+            FilterChip(
+                selected = isSelected,
+                onClick = { onSelect(setup) },
+                label = { Text(stringResource(setupName(setup))) },
+                leadingIcon =
+                    if (isSelected) {
+                        {
+                            Icon(
+                                UnhookIcons.Check,
+                                contentDescription = null,
+                                modifier = Modifier.size(FilterChipDefaults.IconSize),
+                            )
+                        }
+                    } else {
+                        null
+                    },
+            )
+        }
+    }
+}
+
+/** The setup's name, the systems that use it, and how many apps fall where. */
+@Composable
+private fun Summary(report: SetupReport) {
+    FindingCard {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                stringResource(setupName(report.setup)),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Text(
+                stringResource(setupSystems(report.setup)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                pluralStringResource(
+                    R.plurals.report_apps_counted,
+                    report.apps.size,
+                    report.apps.size,
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            for (verdict in WithoutGoogle.entries) {
+                Text(
+                    stringResource(
+                        R.string.report_count_line,
+                        stringResource(setupVerdictText(verdict)),
+                        report.count(verdict),
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReportRow(app: SetupApp, onOpen: () -> Unit) {
+    OpenableCard(onOpen) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            IconHeader(app.finding.app.packageName) {
+                Text(
+                    app.finding.app.label,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Text(
+                    stringResource(setupVerdictText(app.verdict)),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            for (role in app.finding.app.defaultRoles.sorted()) {
+                Text(
+                    stringResource(R.string.evidence_default_role, stringResource(roleText(role))),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            if (app.codeUnclear) {
+                Text(
+                    stringResource(R.string.report_row_code_unclear),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            // The parts by name only; what each does here is said once, above the lists.
+            if (app.parts.isNotEmpty()) {
+                val names = app.parts.map { stringResource(useName(it.use)) }
+                Text(
+                    stringResource(R.string.report_row_parts, names.joinToString(", ")),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun partText(part: SetupPart, setup: ReportSetup): String {
+    val name = stringResource(useName(part.use))
+    val note = part.row?.note
+    return when {
+        setup == ReportSetup.NONE -> stringResource(R.string.report_part_does_not_work, name)
+        part.level == Support.UNKNOWN -> stringResource(R.string.report_part_unknown, name)
+        note != null -> stringResource(R.string.report_part_note, name, note)
+        else -> stringResource(R.string.report_part_does_not_work, name)
+    }
+}
+
+/** What the predictions for this setup rest on, with each page and the day it was read. */
+@Composable
+private fun Sources(setup: ReportSetup, setups: Setups) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        SectionHeading(stringResource(R.string.report_sources_title))
+        val used =
+            setup.setup?.let { s ->
+                val ids = setups.support.filter { it.setup == s }.map { it.source }.toSet()
+                setups.sources.filter { it.id in ids && it.url.isNotEmpty() }
+            }
+        if (used == null) {
+            Text(
+                stringResource(R.string.report_sources_none),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        } else {
+            Text(
+                stringResource(R.string.report_sources_intro),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            FindingCard {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (source in used) {
+                        Column {
+                            Text(source.title, style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                stringResource(
+                                    R.string.report_source_read,
+                                    source.url,
+                                    readDate(source.read),
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The day a source was read, as the phone writes dates. */
+private fun readDate(isoDate: String): String = runCatching {
+    DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).format(LocalDate.parse(isoDate))
+}
+    .getOrDefault(isoDate)
+
+/** The closed sections hold the apps not already listed under "May stop you switching". */
+private fun foldTitle(verdict: WithoutGoogle): Int =
+    when (verdict) {
+        WithoutGoogle.PARTS_MAY_NOT_WORK -> R.string.report_fold_parts
+        WithoutGoogle.CANNOT_TELL -> R.string.report_fold_cannot_tell
+        WithoutGoogle.NO_SIGN -> R.string.report_fold_likely_works
+        WithoutGoogle.MAY_NOT_WORK -> R.string.setup_verdict_may_not_work
+    }
+
+internal fun setupName(setup: ReportSetup): Int =
+    when (setup) {
+        ReportSetup.NONE -> R.string.setup_none_name
+        ReportSetup.MICROG -> R.string.setup_microg_name
+        ReportSetup.SANDBOXED_PLAY -> R.string.setup_sandboxed_name
+    }
+
+private fun setupSystems(setup: ReportSetup): Int =
+    when (setup) {
+        ReportSetup.NONE -> R.string.setup_none_systems
+        ReportSetup.MICROG -> R.string.setup_microg_systems
+        ReportSetup.SANDBOXED_PLAY -> R.string.setup_sandboxed_systems
+    }
+
+internal fun setupVerdictText(verdict: WithoutGoogle): Int =
+    when (verdict) {
+        WithoutGoogle.MAY_NOT_WORK -> R.string.setup_verdict_may_not_work
+        WithoutGoogle.PARTS_MAY_NOT_WORK -> R.string.setup_verdict_parts
+        WithoutGoogle.NO_SIGN -> R.string.setup_verdict_likely_works
+        WithoutGoogle.CANNOT_TELL -> R.string.setup_verdict_cannot_tell
+    }
+
+/** A short name for each use, for a line in the report; the card has the full sentence. */
+internal fun useName(use: GoogleUse): Int =
+    when (use) {
+        GoogleUse.LICENCE_CHECK -> R.string.use_name_licence_check
+        GoogleUse.INTEGRITY -> R.string.use_name_integrity
+        GoogleUse.PUSH -> R.string.use_name_push
+        GoogleUse.MAPS -> R.string.use_name_maps
+        GoogleUse.SIGN_IN -> R.string.use_name_sign_in
+        GoogleUse.FIDO -> R.string.use_name_fido
+        GoogleUse.LOCATION -> R.string.use_name_location
+        GoogleUse.PURCHASES -> R.string.use_name_purchases
+        GoogleUse.PAY -> R.string.use_name_pay
+        GoogleUse.CAST -> R.string.use_name_cast
+        GoogleUse.GAMES -> R.string.use_name_games
+        GoogleUse.PHOTOS_BACKUP -> R.string.use_name_photos_backup
+        GoogleUse.AI_CORE -> R.string.use_name_ai_core
+        GoogleUse.SPEECH_SERVICES -> R.string.use_name_speech
+        GoogleUse.FIREBASE_MODEL -> R.string.use_name_firebase_model
+        GoogleUse.BARCODES -> R.string.use_name_barcodes
+        GoogleUse.VISION -> R.string.use_name_vision
+        GoogleUse.ML_KIT -> R.string.use_name_ml_kit
+        GoogleUse.NETWORK -> R.string.use_name_network
+        GoogleUse.ADS -> R.string.use_name_ads
+        GoogleUse.MEASUREMENT -> R.string.use_name_measurement
+        GoogleUse.APP_SET_ID -> R.string.use_name_app_set_id
+        GoogleUse.BARCODES_BUNDLED,
+        GoogleUse.ML_KIT_BUNDLED,
+        GoogleUse.ML_KIT_DOWNLOADS -> R.string.use_name_ml_kit
+        GoogleUse.NETWORK_OWN -> R.string.use_name_network
+    }

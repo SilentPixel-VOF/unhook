@@ -60,12 +60,15 @@ import net.silentpixel.unhook.checklist.ChecklistItem
 import net.silentpixel.unhook.checklist.ChecklistSearch
 import net.silentpixel.unhook.checklist.Footprint
 import net.silentpixel.unhook.checklist.Reason
+import net.silentpixel.unhook.checklist.ReportSetup
 import net.silentpixel.unhook.checklist.cardFor
+import net.silentpixel.unhook.checklist.switchReport
 import net.silentpixel.unhook.scan.GoogleAppFinding
 import net.silentpixel.unhook.scan.GoogleCertificate
 import net.silentpixel.unhook.scan.InstalledApp
 import net.silentpixel.unhook.scan.ScanResult
 import net.silentpixel.unhook.scan.ScanState
+import net.silentpixel.unhook.scan.Setups
 import net.silentpixel.unhook.scan.Signer
 import net.silentpixel.unhook.ui.theme.UnhookTheme
 
@@ -78,6 +81,8 @@ import net.silentpixel.unhook.ui.theme.UnhookTheme
 private enum class ResultsTab(val label: Int) {
     CHECKLIST(R.string.tab_checklist),
     PROGRESS(R.string.tab_progress),
+    /** "Ready to switch OS?" (phase 2): what may happen to the apps on another setup. */
+    SWITCH(R.string.tab_switch),
 }
 
 /** The sections that open and close, each one bit of saved state. All start closed. */
@@ -101,6 +106,8 @@ fun ScanScreen(
     onAccountsReviewed: (Boolean) -> Unit,
     cannotDisable: Set<String> = emptySet(),
     onCannotDisable: (String, Boolean) -> Unit = { _, _ -> },
+    /** The support table behind the switch report; without it the tab is left out. */
+    setups: Setups? = null,
 ) {
     // The second screen, without a navigation library (PROGRESS.md, 2026-09-30): the package whose
     // card is open is saved state, and Back closes it. The tab, the open sections and each tab's
@@ -114,6 +121,9 @@ fun ScanScreen(
     var filter by rememberSaveable { mutableStateOf(ChecklistFilter.ALL) }
     val checklistList = rememberLazyListState()
     val progressList = rememberLazyListState()
+    val switchList = rememberLazyListState()
+    var reportSetup by rememberSaveable { mutableStateOf(ReportSetup.MICROG) }
+    var reportUnfolded by rememberSaveable { mutableIntStateOf(0) }
 
     val card =
         if (state is ScanState.Done) {
@@ -159,7 +169,10 @@ fun ScanScreen(
                 )
                 if (state is ScanState.Done) {
                     PrimaryTabRow(selectedTabIndex = tab.ordinal) {
-                        for (entry in ResultsTab.entries) {
+                        for (entry in
+                            ResultsTab.entries.filter {
+                                it != ResultsTab.SWITCH || setups != null
+                            }) {
                             Tab(
                                 selected = tab == entry,
                                 onClick = { tab = entry },
@@ -198,6 +211,21 @@ fun ScanScreen(
                             item { SectionHeading(stringResource(R.string.section_export)) }
                             item { ExportSection(state, accountsReviewedAt) }
                         }
+                    ResultsTab.SWITCH -> {
+                        val table = setups ?: return@Scaffold
+                        val reports = remember(state, table) { switchReport(state.result, table) }
+                        TabList(switchList, modifier) {
+                            switchReport(
+                                reports,
+                                table,
+                                reportSetup,
+                                onSelect = { reportSetup = it },
+                                reportUnfolded,
+                                toggle = { reportUnfolded = reportUnfolded xor it.bit },
+                                onOpenCard = { openCard = it },
+                            )
+                        }
+                    }
                 }
             else -> Start(state, scan, modifier)
         }
