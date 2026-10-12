@@ -141,7 +141,7 @@ Specified 2026-10-12. The question after de-Googling the apps is whether the pho
 
 **Support data**
 
-- ⬜ `assets/setups.json`: for every `GoogleUse` and setup, one of works, partly, does not work or unknown, with a sentence for the partly cases, the source it rests on (the GrapheneOS usage guide, the microG wiki's implementation status, an app tested on a phone) and the day a person reviewed it. A use with no sourced claim for a setup is unknown, and an app with an unknown use there is "cannot tell" for that setup, never guessed. A check (unit test) fails when a `GoogleUse` lacks a row, so a new use cannot ship without one.
+- ✅ `assets/setups.json`: for every `GoogleUse` that can fail and for microG and sandboxed Play (without Play services the verdict itself answers), one of works, partly, does not work or unknown, with a sentence for the partly cases, the source it rests on (the GrapheneOS usage guide, the microG wiki's implementation status, an app tested on a phone) and the day a person reviewed it. A use with no sourced claim for a setup is unknown, and an app with an unknown use there is "cannot tell" for that setup, never guessed. A check (unit test) fails when a `GoogleUse` lacks a row, so a new use cannot ship without one.
 - ⬜ Checked on a phone where at hand: at least one setup (microG or sandboxed Play) on a real device, with a few apps the report predicts each way.
 - Plexus (community reports per app and OS) would sharpen the prediction with real results. Only if its licence allows bundling, checked as Exodus' was; the report ships on Unhook's own evidence without it.
 

@@ -30,7 +30,7 @@ _Last updated: 2026-10-12. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 
 ### Phase 2: "Ready to switch OS?" (`Planning.md`)
 
-- [ ] **Support data** (`assets/setups.json`): every `GoogleUse` against no Play services, microG and sandboxed Play, each claim sourced and dated; a test that every use has a row.
+- [ ] **Source the unknown rows** of `assets/setups.json`, by apps affected on the Motorola: FIDO on sandboxed Play (23), Play purchases (18) and licence checks (14) on microG, Pay (9) and Cast (6) on sandboxed Play.
 - [ ] **Report screen**: counts per setup, apps that may block a switch first, the evidence per part; must-have apps marked by the user.
 - [ ] **This phone and each OS**: GrapheneOS and CalyxOS device lists bundled with source and date; LineageOS by link.
 - [ ] **Report in the export**, and a check on a real microG or sandboxed Play phone where at hand.
@@ -46,6 +46,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Phase 2 support table**: `assets/setups.json`, 38 rows from microG's wiki and GrapheneOS' guide, unsourced ones unknown, `Setups.predict` with tests (2026-10-12).
 - **A long app name at large text**: the card opens on the whole name when its bar cuts it (200%); WhatsApp's card seen in light; the Motorola, both themes (2026-10-12).
 - **A damaged or crafted app no longer stops the scan**: headers checked, a 64 MB cap per DEX file, a failure costs one app; the Motorola unchanged (2026-10-11).
 - **Why Disable is greyed out on the Oppo**: ColorOS, not the Test profile; greyed for the owner too, on Google's and Oppo's own apps alike, no user restriction or device admin (2026-10-11).
@@ -57,9 +58,10 @@ _Nothing yet._
 - **The last scan survives closing the app**: reopens on its results with their date; the Oppo after a force-stop, both themes (2026-10-01).
 - **Background parts and apps the phone won't disable**: 17 of the Oppo's 29 Google apps in a closed section, a box for greyed-out Disable; both themes (2026-10-01).
 - **Search and filters on the checklist**: by name (package names with a dot), five filter chips that wrap, matches shown open; the Oppo, both themes (2026-10-01).
-- **Evidence on the cards**: every row opens a card, findings as a sentence with their identifiers apart, the Evidence tab gone; the Oppo in both themes, the Motorola's replacements (2026-10-01).
 
 ## 📝 Notes & Decisions
+
+- **2026-10-12 · The phase 2 support table claims only what microG's wiki or GrapheneOS' guide says; every other row is unknown, and an app with an unknown use is "cannot tell" for that setup.**
 
 - **2026-10-12 · Phase 2, "Ready to switch OS?", is specified in `Planning.md`, and roadmap phases are no longer gated on the one before having real users** (the user). Three setups (no Play services, microG, sandboxed Play), predicted from the existing verdict and a sourced support table.
 
@@ -78,8 +80,6 @@ _Nothing yet._
 - **2026-10-01 · The last scan's apps are kept in the app's private files and the app reopens on them**, sorted and scored again, with the scan's date on the score card; amends "nothing has to survive the app closing" (2026-09-30).
 
 - **2026-10-01 · Google apps with no drawer icon go to a closed "Background Google parts" section (not core services or default apps), and a ticked box on a card moves an app to "Can't change on this phone"**; every app keeps its points.
-
-- **2026-10-01 · The checklist has a search by name and six filters (All, Swap, Disable, Trackers, Needs Google Play, and Uses the internet, added the same day on the user's request)**, one at a time; a package name is searched only when what is typed has a dot.
 
 - **2026-10-01 · The app draws in a green family around the launcher tile (#1B4332)**, hand-picked and held to AA by `ContrastTest`, still no dynamic colour; the start screen lists the three promises with the button at the bottom.
 

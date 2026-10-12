@@ -1,0 +1,81 @@
+{
+  "_about": "What each use of Google that the verdict knows (GoogleUse) does on a phone without Google's own Play services, per setup. Without any Play services the verdict itself answers; this file covers microG and GrapheneOS' sandboxed Google Play. Every row rests on a source below and carries the day a person read it. A use with no sourced claim is UNKNOWN: an app with such a use is \"cannot tell\" for that setup, never guessed. Uses that reach nothing (ads, measurement, bundled ML Kit) need no row. Our own data (SilentPixel), no third-party licence; the sources are cited, not copied.",
+  "sources": [
+    {
+      "id": "microg-status",
+      "title": "microG wiki: Implementation status",
+      "url": "https://github.com/microg/GmsCore/wiki/Implementation-Status",
+      "read": "2026-10-12"
+    },
+    {
+      "id": "grapheneos-usage",
+      "title": "GrapheneOS usage guide: Sandboxed Google Play, Limitations, Banking apps",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play",
+      "read": "2026-10-12"
+    },
+    {
+      "id": "none",
+      "title": "No source found: neither page names this use",
+      "url": "",
+      "read": "2026-10-12"
+    }
+  ],
+  "support": [
+    { "use": "LICENCE_CHECK", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "LICENCE_CHECK", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
+
+    { "use": "INTEGRITY", "setup": "MICROG", "level": "PARTLY", "note": "microG answers this check only in part; an app that relies on the answer may refuse", "source": "microg-status" },
+    { "use": "INTEGRITY", "setup": "SANDBOXED_PLAY", "level": "PARTLY", "note": "the check runs, but GrapheneOS is not certified by Google; an app that insists on a certified phone may refuse", "source": "grapheneos-usage" },
+
+    { "use": "PUSH", "setup": "MICROG", "level": "WORKS", "source": "microg-status" },
+    { "use": "PUSH", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
+
+    { "use": "MAPS", "setup": "MICROG", "level": "PARTLY", "note": "maps come from microG's own map engine, with minor glitches", "source": "microg-status" },
+    { "use": "MAPS", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
+
+    { "use": "SIGN_IN", "setup": "MICROG", "level": "PARTLY", "note": "microG supports signing in with a Google account only in part", "source": "microg-status" },
+    { "use": "SIGN_IN", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
+
+    { "use": "FIDO", "setup": "MICROG", "level": "PARTLY", "note": "security keys work only over USB or NFC", "source": "microg-status" },
+    { "use": "FIDO", "setup": "SANDBOXED_PLAY", "level": "UNKNOWN", "source": "none" },
+
+    { "use": "LOCATION", "setup": "MICROG", "level": "WORKS", "source": "microg-status" },
+    { "use": "LOCATION", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
+
+    { "use": "PURCHASES", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "PURCHASES", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
+
+    { "use": "PAY", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "PAY", "setup": "SANDBOXED_PLAY", "level": "UNKNOWN", "source": "none" },
+
+    { "use": "CAST", "setup": "MICROG", "level": "PARTLY", "note": "microG supports casting only in part", "source": "microg-status" },
+    { "use": "CAST", "setup": "SANDBOXED_PLAY", "level": "UNKNOWN", "source": "none" },
+
+    { "use": "GAMES", "setup": "MICROG", "level": "PARTLY", "note": "microG supports Google Play Games only in part", "source": "microg-status" },
+    { "use": "GAMES", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
+
+    { "use": "PHOTOS_BACKUP", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "PHOTOS_BACKUP", "setup": "SANDBOXED_PLAY", "level": "UNKNOWN", "source": "none" },
+
+    { "use": "AI_CORE", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "AI_CORE", "setup": "SANDBOXED_PLAY", "level": "UNKNOWN", "source": "none" },
+
+    { "use": "SPEECH_SERVICES", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "SPEECH_SERVICES", "setup": "SANDBOXED_PLAY", "level": "UNKNOWN", "source": "none" },
+
+    { "use": "FIREBASE_MODEL", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "FIREBASE_MODEL", "setup": "SANDBOXED_PLAY", "level": "UNKNOWN", "source": "none" },
+
+    { "use": "BARCODES", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "BARCODES", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
+
+    { "use": "VISION", "setup": "MICROG", "level": "PARTLY", "note": "microG scans barcodes, but not text or faces", "source": "microg-status" },
+    { "use": "VISION", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
+
+    { "use": "ML_KIT", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "ML_KIT", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
+
+    { "use": "NETWORK", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "NETWORK", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" }
+  ]
+}
