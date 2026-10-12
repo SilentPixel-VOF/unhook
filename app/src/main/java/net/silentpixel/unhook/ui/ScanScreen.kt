@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -27,6 +28,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
@@ -44,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -52,6 +55,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.silentpixel.unhook.R
@@ -140,6 +144,8 @@ fun ScanScreen(
             Modifier.fillMaxSize(),
             cannotDisable = packageName in cannotDisable,
             onCannotDisable = { onCannotDisable(packageName, it) },
+            backLabel =
+                if (tab == ResultsTab.SWITCH) R.string.card_back_report else R.string.card_back,
         )
         return
     }
@@ -168,18 +174,11 @@ fun ScanScreen(
                     },
                 )
                 if (state is ScanState.Done) {
-                    PrimaryTabRow(selectedTabIndex = tab.ordinal) {
-                        for (entry in
-                            ResultsTab.entries.filter {
-                                it != ResultsTab.SWITCH || setups != null
-                            }) {
-                            Tab(
-                                selected = tab == entry,
-                                onClick = { tab = entry },
-                                text = { Text(stringResource(entry.label), maxLines = 1) },
-                            )
-                        }
-                    }
+                    ResultsTabs(
+                        ResultsTab.entries.filter { it != ResultsTab.SWITCH || setups != null },
+                        tab,
+                        onSelect = { tab = it },
+                    )
                 }
             }
         },
@@ -228,6 +227,41 @@ fun ScanScreen(
                     }
                 }
             else -> Start(state, scan, modifier)
+        }
+    }
+}
+
+/**
+ * The tabs share the width while their names fit. At large text (200%) three names do not, and a
+ * cut-off "Checklis" was seen on the Motorola: then the row scrolls and every name stays whole.
+ */
+@Composable
+private fun ResultsTabs(
+    tabs: List<ResultsTab>,
+    selected: ResultsTab,
+    onSelect: (ResultsTab) -> Unit,
+) {
+    val labels = tabs.map { stringResource(it.label) }
+    val measurer = rememberTextMeasurer()
+    val style = MaterialTheme.typography.titleSmall
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val widest = labels.maxOf { measurer.measure(it, style, maxLines = 1).size.width }
+        // A tab pads its text by 16 dp on each side.
+        val fits = with(LocalDensity.current) { widest.toDp() + 32.dp } <= maxWidth / tabs.size
+        val index = tabs.indexOf(selected).coerceAtLeast(0)
+        val content: @Composable () -> Unit = {
+            tabs.forEachIndexed { i, entry ->
+                Tab(
+                    selected = entry == selected,
+                    onClick = { onSelect(entry) },
+                    text = { Text(labels[i], maxLines = 1) },
+                )
+            }
+        }
+        if (fits) {
+            PrimaryTabRow(selectedTabIndex = index) { content() }
+        } else {
+            PrimaryScrollableTabRow(selectedTabIndex = index, edgePadding = 0.dp) { content() }
         }
     }
 }

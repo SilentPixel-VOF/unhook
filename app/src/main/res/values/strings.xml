@@ -218,6 +218,7 @@
 
 
     <string name="card_back">Back to the checklist</string>
+    <string name="card_back_report">Back to the report</string>
     <string name="card_section_why">Why switch</string>
     <string name="card_section_alternatives">Alternatives</string>
     <string name="card_link_fdroid">%1$s on F-Droid</string>

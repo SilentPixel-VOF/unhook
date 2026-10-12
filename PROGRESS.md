@@ -31,7 +31,7 @@ _Last updated: 2026-10-12. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 ### Phase 2: "Ready to switch OS?" (`Planning.md`)
 
 - [ ] **Google Pay in apps on sandboxed Play** is the last unknown row that costs (7 apps on the Motorola): the sources found are about tap-to-pay with Wallet, not paying inside an app. Rows from community posts (FIDO, Cast) want a project source or a phone.
-- [ ] **Report screen, the rest**: must-have apps marked by the user; look at the "Switch OS" tab in light and at 200% text (only dark at 100% seen, 2026-10-13, Bedtime mode).
+- [ ] **Report screen, the rest**: must-have apps marked by the user; look at the "Switch OS" tab in light (dark seen at 100% and 200%, every section open, 2026-10-13; Bedtime mode forces dark at night).
 - [ ] **This phone and each OS**: GrapheneOS and CalyxOS device lists bundled with source and date; LineageOS by link.
 - [ ] **Report in the export**, and a check on a real microG or sandboxed Play phone where at hand.
 - [ ] **Plexus' licence**: whether its per-app reports may be bundled.
@@ -46,6 +46,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **The tabs at 200% text**: the row scrolls when the names do not fit ("Checklis"); a card from the report says "Back to the report"; the Motorola, dark (2026-10-13).
 - **"Switch OS" tab**: three setups, counts, apps that may stop a switch first, each part explained once, sources with dates; the Motorola, dark (2026-10-13).
 - **Phase 2 support table**: `assets/setups.json`, 38 rows from microG's wiki and GrapheneOS' guide, unsourced ones unknown, `Setups.predict` with tests (2026-10-12).
 - **A long app name at large text**: the card opens on the whole name when its bar cuts it (200%); WhatsApp's card seen in light; the Motorola, both themes (2026-10-12).
@@ -57,7 +58,6 @@ _Nothing yet._
 - **Platforms and gaps on every alternative**: 36 alternatives, 20 with a "what it does not do" line; seen on the Gboard and Chrome cards on the Oppo (2026-10-01).
 - **Cards from the user's list**: FUTO Keyboard for Gboard, Lens a swap, Clock, Messages and Wellbeing warnings checked against UAD-NG, the Verifier "leave it"; no app left without advice (2026-10-01).
 - **The last scan survives closing the app**: reopens on its results with their date; the Oppo after a force-stop, both themes (2026-10-01).
-- **Background parts and apps the phone won't disable**: 17 of the Oppo's 29 Google apps in a closed section, a box for greyed-out Disable; both themes (2026-10-01).
 
 ## 📝 Notes & Decisions
 

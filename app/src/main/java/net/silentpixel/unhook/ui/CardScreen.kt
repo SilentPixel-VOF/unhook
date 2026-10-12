@@ -84,6 +84,8 @@ internal fun CardScreen(
     /** The user marked this app as one the phone will not let them disable. */
     cannotDisable: Boolean = false,
     onCannotDisable: (Boolean) -> Unit = {},
+    /** What Back returns to, for the button's label: the checklist or the switch report. */
+    backLabel: Int = R.string.card_back,
 ) {
     // At large text sizes a long name (Android System Key Verifier) no longer fits the bar; the
     // card then opens on the whole name, so it is never only "Android System ...".
@@ -96,7 +98,7 @@ internal fun CardScreen(
                     IconButton(onClick = onBack) {
                         Icon(
                             UnhookIcons.Back,
-                            contentDescription = stringResource(R.string.card_back),
+                            contentDescription = stringResource(backLabel),
                         )
                     }
                 },
