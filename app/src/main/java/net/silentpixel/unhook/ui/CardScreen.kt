@@ -86,6 +86,11 @@ internal fun CardScreen(
     onCannotDisable: (Boolean) -> Unit = {},
     /** What Back returns to, for the button's label: the checklist or the switch report. */
     backLabel: Int = R.string.card_back,
+    /**
+     * Whether the user cannot do without this app; null where the switch report does not list it.
+     */
+    mustHave: Boolean? = null,
+    onMustHave: (Boolean) -> Unit = {},
 ) {
     // At large text sizes a long name (Android System Key Verifier) no longer fits the bar; the
     // card then opens on the whole name, so it is never only "Android System ...".
@@ -120,7 +125,15 @@ internal fun CardScreen(
         // Selectable, so a package name, a class, a digest or an address can be copied to check
         // it elsewhere; Compose text is not selectable unless it sits in a SelectionContainer.
         SelectionContainer {
-            CardBody(card, Modifier.padding(innerPadding), titleCut, cannotDisable, onCannotDisable)
+            CardBody(
+                card,
+                Modifier.padding(innerPadding),
+                titleCut,
+                cannotDisable,
+                onCannotDisable,
+                mustHave,
+                onMustHave,
+            )
         }
     }
 }
@@ -132,6 +145,8 @@ private fun CardBody(
     titleCut: Boolean,
     cannotDisable: Boolean,
     onCannotDisable: (Boolean) -> Unit,
+    mustHave: Boolean?,
+    onMustHave: (Boolean) -> Unit,
 ) {
     val context = LocalContext.current
     val app = card.item.app
@@ -258,6 +273,11 @@ private fun CardBody(
         card.playServices?.let {
             SectionHeading(stringResource(R.string.card_section_play_services))
             PlayServicesEvidence(it)
+            // Here, beside what the app uses, since that is what the report predicts from.
+            if (mustHave != null) {
+                Body(stringResource(R.string.card_must_have_intro))
+                MarkBox(R.string.card_must_have, mustHave, onMustHave)
+            }
         }
         if (card.trackers.isNotEmpty()) {
             SectionHeading(stringResource(R.string.card_section_trackers))
@@ -295,7 +315,7 @@ private fun WayOutText(
             // Disable for every app like this, and the scan cannot tell beforehand. So the user
             // says so here, and the checklist moves the app out of the way.
             Body(stringResource(R.string.card_disable_greyed))
-            CannotDisableBox(cannotDisable, onCannotDisable)
+            MarkBox(R.string.card_cannot_disable, cannotDisable, onCannotDisable)
         }
         WayOut.UNINSTALL -> Body(stringResource(R.string.card_uninstall, label))
         null -> Unit
@@ -304,7 +324,7 @@ private fun WayOutText(
 
 /** A checkbox with its words: the whole line toggles it, at least 48 dp high. */
 @Composable
-private fun CannotDisableBox(checked: Boolean, onChange: (Boolean) -> Unit) {
+private fun MarkBox(label: Int, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         modifier =
             Modifier.fillMaxWidth()
@@ -314,7 +334,7 @@ private fun CannotDisableBox(checked: Boolean, onChange: (Boolean) -> Unit) {
     ) {
         Checkbox(checked = checked, onCheckedChange = null)
         Text(
-            stringResource(R.string.card_cannot_disable),
+            stringResource(label),
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.padding(start = 12.dp),
         )

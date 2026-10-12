@@ -13,7 +13,7 @@ import net.silentpixel.unhook.checklist.ProgressTracker
 import net.silentpixel.unhook.checklist.Replacements
 import net.silentpixel.unhook.data.FileLastScanStore
 import net.silentpixel.unhook.data.PreferencesAccountReviewStore
-import net.silentpixel.unhook.data.PreferencesCannotDisableStore
+import net.silentpixel.unhook.data.PreferencesPackageMarks
 import net.silentpixel.unhook.data.RoomProgressStore
 import net.silentpixel.unhook.data.UnhookDatabase
 import net.silentpixel.unhook.scan.AndroidDefaultApps
@@ -61,7 +61,16 @@ class MainActivity : ComponentActivity() {
                             RoomProgressStore(UnhookDatabase.get(applicationContext).progress())
                         ),
                     accountReviews = PreferencesAccountReviewStore(applicationContext),
-                    cannotDisableStore = PreferencesCannotDisableStore(applicationContext),
+                    cannotDisableStore =
+                        PreferencesPackageMarks(
+                            applicationContext,
+                            PreferencesPackageMarks.CANNOT_DISABLE,
+                        ),
+                    mustHaveStore =
+                        PreferencesPackageMarks(
+                            applicationContext,
+                            PreferencesPackageMarks.MUST_HAVE,
+                        ),
                     lastScan = FileLastScanStore(applicationContext),
                     onDone = { ScanDump.write(applicationContext, it) },
                 )
@@ -75,6 +84,7 @@ class MainActivity : ComponentActivity() {
                 val accountsReviewedAt by
                     scanViewModel.accountsReviewedAt.collectAsStateWithLifecycle()
                 val cannotDisable by scanViewModel.cannotDisable.collectAsStateWithLifecycle()
+                val mustHave by scanViewModel.mustHave.collectAsStateWithLifecycle()
                 ScanScreen(
                     state,
                     accountsReviewedAt,
@@ -82,6 +92,8 @@ class MainActivity : ComponentActivity() {
                     onAccountsReviewed = scanViewModel::setAccountsReviewed,
                     cannotDisable = cannotDisable,
                     onCannotDisable = scanViewModel::setCannotDisable,
+                    mustHave = mustHave,
+                    onMustHave = scanViewModel::setMustHave,
                     setups = setups,
                 )
             }

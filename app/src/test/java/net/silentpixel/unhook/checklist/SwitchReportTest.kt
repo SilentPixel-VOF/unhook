@@ -97,7 +97,7 @@ class SwitchReportTest {
 
         assertEquals(
             listOf("com.example.sms", "com.example.abank", "com.example.zbank"),
-            microg.blocking.map { it.finding.app.packageName },
+            microg.blocking().map { it.finding.app.packageName },
         )
         assertEquals(
             listOf("com.example.chat"),
@@ -106,6 +106,33 @@ class SwitchReportTest {
             },
         )
         assertEquals(0, microg.rest(WithoutGoogle.PARTS_MAY_NOT_WORK).size)
+    }
+
+    @Test
+    fun `must-have apps lead, and are not listed again below`() {
+        val microg =
+            report(
+                    app("com.example.zbank", GoogleUse.INTEGRITY),
+                    app("com.example.abank", GoogleUse.INTEGRITY),
+                    app("com.example.chat", GoogleUse.PUSH),
+                    app("com.example.taxi", GoogleUse.MAPS),
+                )
+                .first { it.setup == ReportSetup.MICROG }
+        // A mark on an app the report does not list (uninstalled since) is ignored.
+        val marked = setOf("com.example.zbank", "com.example.chat", "com.example.gone")
+
+        assertEquals(
+            listOf("com.example.zbank", "com.example.chat"),
+            microg.mustHave(marked).map { it.packageName },
+        )
+        assertEquals(listOf("com.example.abank"), microg.blocking(marked).map { it.packageName })
+        assertEquals(0, microg.rest(WithoutGoogle.NO_SIGN, marked).size)
+        assertEquals(
+            listOf("com.example.taxi"),
+            microg.rest(WithoutGoogle.PARTS_MAY_NOT_WORK, marked).map { it.packageName },
+        )
+        // The counts at the top stay over every app.
+        assertEquals(1, microg.count(WithoutGoogle.NO_SIGN))
     }
 
     @Test

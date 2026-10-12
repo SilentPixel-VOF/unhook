@@ -36,17 +36,3 @@ val ChecklistItem.isBackgroundPart: Boolean
         app.hasLauncherIcon == false &&
             reason != Reason.CORE_SERVICE &&
             reason != Reason.DEFAULT_ROLE
-
-/**
- * Where the apps the user marked as "this phone won't let me disable it" are kept. Android does not
- * tell another app whether Settings will grey out Disable (it did for every such app in the Oppo's
- * Test profile, for none on the Motorola), so only the user can say, by hand, as with the account
- * step. An interface so the rules can be tested.
- */
-interface CannotDisableStore {
-    /** The package names the user marked. */
-    suspend fun all(): Set<String>
-
-    /** Marks an app, or clears the mark. Throws when it could not be saved. */
-    suspend fun set(packageName: String, cannotDisable: Boolean)
-}

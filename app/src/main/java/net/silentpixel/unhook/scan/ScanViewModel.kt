@@ -11,10 +11,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import net.silentpixel.unhook.checklist.AccountReviewStore
-import net.silentpixel.unhook.checklist.CannotDisableStore
 import net.silentpixel.unhook.checklist.Footprint
 import net.silentpixel.unhook.checklist.FootprintScorer
 import net.silentpixel.unhook.checklist.History
+import net.silentpixel.unhook.checklist.PackageMarks
 import net.silentpixel.unhook.checklist.ProgressTracker
 import net.silentpixel.unhook.checklist.Replacements
 
@@ -60,7 +60,8 @@ class ScanViewModel(
     private val loadReplacements: () -> Replacements,
     private val progress: ProgressTracker,
     private val accountReviews: AccountReviewStore,
-    private val cannotDisableStore: CannotDisableStore,
+    private val cannotDisableStore: PackageMarks,
+    private val mustHaveStore: PackageMarks,
     private val lastScan: LastScanStore,
     private val now: () -> Long = System::currentTimeMillis,
     /** Called off the main thread with each finished scan; the debug build writes it to a file. */
@@ -84,6 +85,14 @@ class ScanViewModel(
      */
     val cannotDisable: StateFlow<Set<String>> = _cannotDisable.asStateFlow()
 
+    private val _mustHave = MutableStateFlow<Set<String>>(emptySet())
+
+    /**
+     * The apps the user cannot do without, which the switch report leads with. Not part of a scan:
+     * a mark outlives the next scan, and an app no longer in the report is simply not shown.
+     */
+    val mustHave: StateFlow<Set<String>> = _mustHave.asStateFlow()
+
     init {
         viewModelScope.launch {
             // Unreadable, or from a build that kept other fields, is shown as no scan yet: the
@@ -98,17 +107,10 @@ class ScanViewModel(
                 }
             _state.compareAndSet(ScanState.Restoring, restored ?: ScanState.Idle)
         }
-        viewModelScope.launch {
-            // Unreadable is shown as no marks: every app then stays on the list, which is safe.
-            _cannotDisable.value =
-                try {
-                    withContext(dispatcher) { cannotDisableStore.all() }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    emptySet()
-                }
-        }
+        // Unreadable is shown as no marks: every app then stays on the checklist, and the report
+        // lists every app in its own section, which is safe.
+        loadMarks(cannotDisableStore, _cannotDisable)
+        loadMarks(mustHaveStore, _mustHave)
         viewModelScope.launch {
             // Unreadable is shown as open: the step then asks again rather than claiming a review.
             _accountsReviewedAt.value =
@@ -138,13 +140,36 @@ class ScanViewModel(
     }
 
     /** Marks an app as one this phone will not let the user disable, or clears the mark. */
-    fun setCannotDisable(packageName: String, cannotDisable: Boolean) {
+    fun setCannotDisable(packageName: String, cannotDisable: Boolean) =
+        setMark(cannotDisableStore, _cannotDisable, packageName, cannotDisable)
+
+    /** Marks an app as one the user cannot do without, or clears the mark. */
+    fun setMustHave(packageName: String, mustHave: Boolean) =
+        setMark(mustHaveStore, _mustHave, packageName, mustHave)
+
+    private fun loadMarks(store: PackageMarks, into: MutableStateFlow<Set<String>>) {
+        viewModelScope.launch {
+            into.value =
+                try {
+                    withContext(dispatcher) { store.all() }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    emptySet()
+                }
+        }
+    }
+
+    private fun setMark(
+        store: PackageMarks,
+        into: MutableStateFlow<Set<String>>,
+        packageName: String,
+        marked: Boolean,
+    ) {
         viewModelScope.launch {
             try {
-                withContext(dispatcher) { cannotDisableStore.set(packageName, cannotDisable) }
-                _cannotDisable.value =
-                    if (cannotDisable) _cannotDisable.value + packageName
-                    else _cannotDisable.value - packageName
+                withContext(dispatcher) { store.set(packageName, marked) }
+                into.value = if (marked) into.value + packageName else into.value - packageName
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

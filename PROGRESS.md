@@ -31,7 +31,7 @@ _Last updated: 2026-10-12. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 ### Phase 2: "Ready to switch OS?" (`Planning.md`)
 
 - [ ] **Google Pay in apps on sandboxed Play** is the last unknown row that costs (7 apps on the Motorola): the sources found are about tap-to-pay with Wallet, not paying inside an app. Rows from community posts (FIDO, Cast) want a project source or a phone.
-- [ ] **Report screen, the rest**: must-have apps marked by the user; look at the "Switch OS" tab in light (dark seen at 100% and 200%, every section open, 2026-10-13; Bedtime mode forces dark at night).
+- [ ] **Look at the "Switch OS" tab in light**, must-haves included (dark seen at 100% and 200%, every section open, 2026-10-13; Bedtime mode forces dark at night).
 - [ ] **This phone and each OS**: GrapheneOS and CalyxOS device lists bundled with source and date; LineageOS by link.
 - [ ] **Report in the export**, and a check on a real microG or sandboxed Play phone where at hand.
 - [ ] **Plexus' licence**: whether its per-app reports may be bundled.
@@ -46,6 +46,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Must-have apps**: a box on the card, kept on the phone; each setup leads with "1 of your 2 must-have apps may stop you switching"; the Motorola, dark (2026-10-13).
 - **The tabs at 200% text**: the row scrolls when the names do not fit ("Checklis"); a card from the report says "Back to the report"; the Motorola, dark (2026-10-13).
 - **"Switch OS" tab**: three setups, counts, apps that may stop a switch first, each part explained once, sources with dates; the Motorola, dark (2026-10-13).
 - **Phase 2 support table**: `assets/setups.json`, 38 rows from microG's wiki and GrapheneOS' guide, unsourced ones unknown, `Setups.predict` with tests (2026-10-12).
@@ -57,9 +58,10 @@ _Nothing yet._
 - **Lens's steps**: walked on the Oppo with Binary Eye and MakeACopy (QR from a picture, a searchable PDF, no internet permission), accepted, shipped; every swap has steps (2026-10-02).
 - **Platforms and gaps on every alternative**: 36 alternatives, 20 with a "what it does not do" line; seen on the Gboard and Chrome cards on the Oppo (2026-10-01).
 - **Cards from the user's list**: FUTO Keyboard for Gboard, Lens a swap, Clock, Messages and Wellbeing warnings checked against UAD-NG, the Verifier "leave it"; no app left without advice (2026-10-01).
-- **The last scan survives closing the app**: reopens on its results with their date; the Oppo after a force-stop, both themes (2026-10-01).
 
 ## 📝 Notes & Decisions
+
+- **2026-10-13 · Must-have apps lead each setup, counted by "may stop you switching" (not only "may not work", so a bank app that may refuse counts), and are listed once.**
 
 - **2026-10-13 · The switch report is a third tab; a row names its parts and each part is explained once per setup; an app whose known parts all work but whose code is not fully read is "cannot tell", with that reason on the row.**
 
@@ -82,8 +84,6 @@ _Nothing yet._
 - **2026-10-01 · Google apps with no drawer icon go to a closed "Background Google parts" section (not core services or default apps), and a ticked box on a card moves an app to "Can't change on this phone"**; every app keeps its points.
 
 - **2026-10-01 · The app draws in a green family around the launcher tile (#1B4332)**, hand-picked and held to AA by `ContrastTest`, still no dynamic colour; the start screen lists the three promises with the button at the bottom.
-
-- **2026-10-01 · The verdict knows FIDO (a part), ML Kit part by part (bundled needs nothing, the Play services form is a part) and Google Photos' backup kit (a part, through the Google Photos app)**; ML Kit translation, entity extraction, digital ink and custom models stay unknown.
 
 ## 🧹 How to update this board
 

@@ -8,9 +8,9 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import net.silentpixel.unhook.checklist.AccountReviewStore
-import net.silentpixel.unhook.checklist.CannotDisableStore
 import net.silentpixel.unhook.checklist.FakeProgressStore
 import net.silentpixel.unhook.checklist.History
+import net.silentpixel.unhook.checklist.PackageMarks
 import net.silentpixel.unhook.checklist.ProgressTracker
 import net.silentpixel.unhook.checklist.ScanSummary
 import net.silentpixel.unhook.checklist.ScoreChange
@@ -63,9 +63,10 @@ class ScanViewModelTest {
         }
     }
 
-    private val marks = FakeCannotDisableStore()
+    private val marks = FakeMarks()
+    private val mustHaves = FakeMarks()
 
-    private class FakeCannotDisableStore : CannotDisableStore {
+    private class FakeMarks : PackageMarks {
         val saved = mutableSetOf<String>()
         var failing = false
 
@@ -74,9 +75,9 @@ class ScanViewModelTest {
             return saved.toSet()
         }
 
-        override suspend fun set(packageName: String, cannotDisable: Boolean) {
+        override suspend fun set(packageName: String, marked: Boolean) {
             if (failing) throw IOException("disk full")
-            if (cannotDisable) saved += packageName else saved -= packageName
+            if (marked) saved += packageName else saved -= packageName
         }
     }
 
@@ -109,6 +110,7 @@ class ScanViewModelTest {
             progress = ProgressTracker(store) { 100 },
             accountReviews = reviews,
             cannotDisableStore = marks,
+            mustHaveStore = mustHaves,
             lastScan = lastScan,
             now = { 250 },
             onDone = { finished += it },
@@ -364,6 +366,29 @@ class ScanViewModelTest {
             advanceUntilIdle()
 
             assertEquals(emptySet<String>(), vm.cannotDisable.value)
+        }
+
+    @Test
+    fun `a must-have mark is kept apart from the cannot-disable mark, and read back`() =
+        runTest(dispatcher) {
+            val vm = viewModel { _, _ -> listOf(gmail) }
+            advanceUntilIdle()
+
+            vm.setMustHave("com.example.bank", true)
+            advanceUntilIdle()
+            assertEquals(setOf("com.example.bank"), vm.mustHave.value)
+            assertEquals(setOf("com.example.bank"), mustHaves.saved)
+            assertEquals(emptySet<String>(), vm.cannotDisable.value)
+            assertEquals(emptySet<String>(), marks.saved)
+
+            val reopened = viewModel { _, _ -> listOf(gmail) }
+            advanceUntilIdle()
+            assertEquals(setOf("com.example.bank"), reopened.mustHave.value)
+
+            reopened.setMustHave("com.example.bank", false)
+            advanceUntilIdle()
+            assertEquals(emptySet<String>(), reopened.mustHave.value)
+            assertEquals(emptySet<String>(), mustHaves.saved)
         }
 
     @Test

@@ -38,6 +38,9 @@ data class SetupApp(
     val verdict: WithoutGoogle,
     val parts: List<SetupPart>,
 ) {
+    val packageName: String
+        get() = finding.app.packageName
+
     /** Play Integrity: the app checks the phone with Google, as banks do. */
     val checksPhone: Boolean
         get() = finding.uses.any { it.use == GoogleUse.INTEGRITY }
@@ -57,15 +60,21 @@ data class SetupApp(
 }
 
 data class SetupReport(val setup: ReportSetup, val apps: List<SetupApp>) {
-    val blocking: List<SetupApp>
-        get() = apps.filter { it.mayBlock }
+    /** The apps the user cannot do without, which the report leads with, in the list's order. */
+    fun mustHave(marked: Set<String>): List<SetupApp> = apps.filter { it.packageName in marked }
+
+    /** The apps that may stop a switch, but for the must-haves, which are listed above them. */
+    fun blocking(marked: Set<String> = emptySet()): List<SetupApp> = apps.filter {
+        it.mayBlock && it.packageName !in marked
+    }
 
     fun count(verdict: WithoutGoogle): Int = apps.count { it.verdict == verdict }
 
-    /** Everything but [blocking], by verdict, for the closed sections under it. */
-    fun rest(verdict: WithoutGoogle): List<SetupApp> = apps.filter {
-        !it.mayBlock && it.verdict == verdict
-    }
+    /** Everything but [blocking] and the must-haves, by verdict, for the closed sections. */
+    fun rest(verdict: WithoutGoogle, marked: Set<String> = emptySet()): List<SetupApp> =
+        apps.filter {
+            !it.mayBlock && it.verdict == verdict && it.packageName !in marked
+        }
 }
 
 /**

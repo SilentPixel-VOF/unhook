@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
@@ -58,8 +59,12 @@ internal fun LazyListScope.switchReport(
     unfolded: Int,
     toggle: (ReportFold) -> Unit,
     onOpenCard: (String) -> Unit,
+    /** The apps the user cannot do without: they lead, and are not listed again below. */
+    mustHave: Set<String> = emptySet(),
 ) {
     val report = reports.first { it.setup == selected }
+    val mustHaveApps = report.mustHave(mustHave)
+    val blocking = report.blocking(mustHave)
     item(key = "report:intro") {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
@@ -71,7 +76,33 @@ internal fun LazyListScope.switchReport(
         }
     }
     item(key = "report:setups") { SetupChooser(selected, onSelect) }
-    item(key = "report:summary") { Summary(report) }
+    item(key = "report:summary") { Summary(report, mustHaveApps) }
+
+    item(key = "report:must-have") {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            SectionHeading(
+                if (mustHaveApps.isEmpty()) {
+                    stringResource(R.string.report_must_have)
+                } else {
+                    stringResource(
+                        R.string.section_with_count,
+                        stringResource(R.string.report_must_have),
+                        mustHaveApps.size,
+                    )
+                }
+            )
+            Text(
+                stringResource(
+                    if (mustHaveApps.isEmpty()) R.string.report_must_have_none
+                    else R.string.report_must_have_intro
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+    }
+    items(mustHaveApps, key = { "must-have:" + it.packageName }) {
+        ReportRow(it, onOpen = { onOpenCard(it.packageName) })
+    }
 
     val explained = report.apps.flatMap { it.parts }.distinctBy { it.use }.sortedBy { it.use }
     if (explained.isNotEmpty()) {
@@ -110,25 +141,25 @@ internal fun LazyListScope.switchReport(
                 stringResource(
                     R.string.section_with_count,
                     stringResource(R.string.report_blocking),
-                    report.blocking.size,
+                    blocking.size,
                 )
             )
             Text(
                 stringResource(
-                    if (report.blocking.isEmpty()) R.string.report_blocking_none
+                    if (blocking.isEmpty()) R.string.report_blocking_none
                     else R.string.report_blocking_intro
                 ),
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
     }
-    items(report.blocking, key = { "blocking:" + it.finding.app.packageName }) {
+    items(blocking, key = { "blocking:" + it.finding.app.packageName }) {
         ReportRow(it, onOpen = { onOpenCard(it.finding.app.packageName) })
     }
 
     for (fold in ReportFold.entries) {
         val verdict = fold.verdict ?: continue
-        val apps = report.rest(verdict)
+        val apps = report.rest(verdict, mustHave)
         if (apps.isEmpty()) continue
         val open = unfolded and fold.bit != 0
         item(key = "report:fold:" + fold.name) {
@@ -182,9 +213,12 @@ private fun SetupChooser(selected: ReportSetup, onSelect: (ReportSetup) -> Unit)
     }
 }
 
-/** The setup's name, the systems that use it, and how many apps fall where. */
+/**
+ * The setup's name, the systems that use it, what it means for the user's must-have apps, and how
+ * many apps fall where.
+ */
 @Composable
-private fun Summary(report: SetupReport) {
+private fun Summary(report: SetupReport, mustHave: List<SetupApp>) {
     FindingCard {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
@@ -197,6 +231,14 @@ private fun Summary(report: SetupReport) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (mustHave.isNotEmpty()) {
+                Text(
+                    mustHaveLead(mustHave.count { it.mayBlock }, mustHave.size),
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(vertical = 4.dp),
+                )
+            }
             Text(
                 pluralStringResource(
                     R.plurals.report_apps_counted,
@@ -271,6 +313,16 @@ private fun partText(part: SetupPart, setup: ReportSetup): String {
         else -> stringResource(R.string.report_part_does_not_work, name)
     }
 }
+
+/** The setup summed up by the user's must-haves: "2 of your 5 must-have apps may stop you ...". */
+@Composable
+private fun mustHaveLead(blocking: Int, total: Int): String =
+    when {
+        total == 1 && blocking == 1 -> stringResource(R.string.report_must_have_lead_one_blocks)
+        total == 1 -> stringResource(R.string.report_must_have_lead_one_clear)
+        blocking == 0 -> pluralStringResource(R.plurals.report_must_have_lead_none, total, total)
+        else -> pluralStringResource(R.plurals.report_must_have_lead, total, blocking, total)
+    }
 
 /** What the predictions for this setup rest on, with each page and the day it was read. */
 @Composable

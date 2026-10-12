@@ -36,6 +36,9 @@
     <string name="setup_verdict_likely_works">Likely works</string>
     <string name="setup_verdict_cannot_tell">Unhook cannot tell</string>
     <string name="report_blocking">May stop you switching</string>
+    <string name="report_must_have">Your must-have apps</string>
+    <string name="report_must_have_none">None marked yet. Open an app below and tick \"I can\'t do without this app\" on its card: the report then leads with the apps you mark.</string>
+    <string name="report_must_have_intro">The apps you marked, whatever the prediction; they are not listed again below.</string>
     <string name="report_blocking_intro">Apps that may not work at all, and apps that check the phone with Google (Play Integrity), as banking apps often do. Your default apps come first.</string>
     <string name="report_blocking_none">Nothing found that may stop this switch.</string>
     <string name="report_parts_explained">What each part does here</string>
@@ -80,6 +83,17 @@
         <item quantity="other">%1$d apps checked</item>
     </plurals>
 
+    <string name="report_must_have_lead_one_blocks">Your must-have app may stop you switching.</string>
+    <string name="report_must_have_lead_one_clear">Your must-have app is not among the apps that may stop you switching.</string>
+    <!-- Used from two must-have apps up; one has sentences of its own. Plurals for other languages. -->
+    <plurals name="report_must_have_lead">
+        <item quantity="one">%1$d of your %2$d must-have apps may stop you switching.</item>
+        <item quantity="other">%1$d of your %2$d must-have apps may stop you switching.</item>
+    </plurals>
+    <plurals name="report_must_have_lead_none">
+        <item quantity="one">None of your %1$d must-have apps may stop you switching.</item>
+        <item quantity="other">None of your %1$d must-have apps may stop you switching.</item>
+    </plurals>
     <plurals name="report_apps_counted">
         <item quantity="one">%1$d app uses Google Play services:</item>
         <item quantity="other">%1$d apps use Google Play services:</item>
@@ -162,6 +176,8 @@
     <string name="cannot_change_intro">Apps you marked as impossible to disable on this phone. They still count.</string>
     <string name="checklist_rest_below">Nothing left here. The rest is in the sections below.</string>
     <string name="card_cannot_disable">This phone won\'t let me disable it</string>
+    <string name="card_must_have">I can\'t do without this app</string>
+    <string name="card_must_have_intro">Thinking of moving to another OS? Tick this and the Switch OS report leads with this app.</string>
     <string name="row_marked">You marked that this phone won\'t let you disable it.</string>
     <plurals name="footprint_cannot_change">
         <item quantity="one">%1$d of these points is in apps this phone won\'t let you disable.</item>

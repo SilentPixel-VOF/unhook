@@ -112,6 +112,9 @@ fun ScanScreen(
     onCannotDisable: (String, Boolean) -> Unit = { _, _ -> },
     /** The support table behind the switch report; without it the tab is left out. */
     setups: Setups? = null,
+    /** The apps the user cannot do without, which the switch report leads with. */
+    mustHave: Set<String> = emptySet(),
+    onMustHave: (String, Boolean) -> Unit = { _, _ -> },
 ) {
     // The second screen, without a navigation library (PROGRESS.md, 2026-09-30): the package whose
     // card is open is saved state, and Back closes it. The tab, the open sections and each tab's
@@ -146,6 +149,12 @@ fun ScanScreen(
             onCannotDisable = { onCannotDisable(packageName, it) },
             backLabel =
                 if (tab == ResultsTab.SWITCH) R.string.card_back_report else R.string.card_back,
+            // Only an app the report lists can lead it: one that uses Play services and is on.
+            mustHave =
+                (packageName in mustHave).takeIf {
+                    setups != null && card.playServices != null && card.item.app.isEnabled
+                },
+            onMustHave = { onMustHave(packageName, it) },
         )
         return
     }
@@ -221,6 +230,7 @@ fun ScanScreen(
                                 onSelect = { reportSetup = it },
                                 reportUnfolded,
                                 toggle = { reportUnfolded = reportUnfolded xor it.bit },
+                                mustHave = mustHave,
                                 onOpenCard = { openCard = it },
                             )
                         }
