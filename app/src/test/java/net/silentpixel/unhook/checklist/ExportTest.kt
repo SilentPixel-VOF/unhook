@@ -1,5 +1,6 @@
 package net.silentpixel.unhook.checklist
 
+import java.io.File
 import net.silentpixel.unhook.scan.Classifier
 import net.silentpixel.unhook.scan.CodeEvidence
 import net.silentpixel.unhook.scan.CodeStatus
@@ -9,7 +10,10 @@ import net.silentpixel.unhook.scan.GoogleCertificate
 import net.silentpixel.unhook.scan.GoogleCertificates
 import net.silentpixel.unhook.scan.GoogleUse
 import net.silentpixel.unhook.scan.InstalledApp
+import net.silentpixel.unhook.scan.OsDevices
+import net.silentpixel.unhook.scan.Setups
 import net.silentpixel.unhook.scan.Signer
+import net.silentpixel.unhook.scan.ThisPhone
 import net.silentpixel.unhook.scan.Tracker
 import net.silentpixel.unhook.scan.TrackerMatch
 import net.silentpixel.unhook.scan.UseEvidence
@@ -109,6 +113,75 @@ class ExportTest {
             date = { "day $it" },
             device = Device("0.1.0", 2, "OPPO", "CPH1951", "11", 30),
         )
+    }
+
+    @Test
+    fun `the switch report is exported under its own heading, must-haves first and once`() {
+        val bank =
+            app(
+                "com.example.bank",
+                "Bank",
+                playServicesVersion = "12451000",
+                code =
+                    CodeEvidence(
+                        CodeStatus.READ,
+                        emptyList(),
+                        "com.google.android.gms.common.Bar",
+                        uses =
+                            listOf(
+                                UseEvidence(
+                                    GoogleUse.LICENCE_CHECK,
+                                    EvidenceKind.CLASS,
+                                    "com.google.android.vending.licensing.LicenseChecker",
+                                )
+                            ),
+                    ),
+            )
+        val setups = Setups.parse(File("src/main/assets/${Setups.ASSET}").readText())
+        val devices = OsDevices.parse(File("src/main/assets/${OsDevices.ASSET}").readText())
+        val result = classifier.classify(listOf(chrome, game, bank))
+        val text =
+            exportText(
+                result,
+                scorer.score(result),
+                History(previous = null, first = null, done = emptyList()),
+                accountsReviewedAt = null,
+                exportedAt = 900,
+                date = { "day $it" },
+                device = Device("0.1.0", 2, "motorola", "motorola edge 60 fusion", "16", 36),
+                switchOs =
+                    SwitchExport(
+                        switchReport(result, setups),
+                        setups,
+                        mustHave = setOf("com.example.bank", "com.example.game"),
+                        phone =
+                            ThisPhone.of("motorola", "motorola edge 60 fusion", "scout", devices),
+                    ),
+            )
+        val section = text.substringAfter("\nREADY TO SWITCH OS?\n").substringBefore("\nNOTES\n")
+        val microg =
+            section.substringAfter("\nmicroG (").substringBefore("\nSandboxed Google Play (")
+
+        assertTrue(text, "\nREADY TO SWITCH OS?\n" in text)
+        assertTrue(section, "This phone: Motorola edge 60 fusion (codename scout).\n" in section)
+        assertTrue(section, "GrapheneOS runs only on Pixel phones; this is a Motorola." in section)
+        assertTrue(section, "look for scout on https://wiki.lineageos.org/devices/" in section)
+        assertTrue(microg, "  1 of your 2 must-have apps may stop you switching.\n" in microg)
+        assertTrue(
+            microg,
+            "  2 apps use Google Play services. May not work: 1. Parts may not work: 0. " +
+                "Likely works: 0. Unhook cannot tell: 1.\n" in microg,
+        )
+        assertTrue(
+            microg,
+            "    Bank (com.example.bank): may not work. Parts to check: Play Store licence " +
+                "check.\n" in microg,
+        )
+        // Listed under the must-haves only, not again under "May stop you switching".
+        assertEquals(microg, 1, Regex("""\(com\.example\.bank\)""").findAll(microg).count())
+        assertTrue(microg, "  May stop you switching (0):\n    None.\n" in microg)
+        assertTrue(microg, "microG issue 2495" in microg)
+        assertFalse(export(), "READY TO SWITCH OS?" in export())
     }
 
     @Test

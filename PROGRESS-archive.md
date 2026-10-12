@@ -633,6 +633,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Why Disable is greyed out on the Oppo**: ColorOS, not the Test profile; greyed for the owner too, on Google's and Oppo's own apps alike, no user restriction or device admin (2026-10-11).
 - **A damaged or crafted app no longer stops the scan**: headers checked, a 64 MB cap per DEX file, a failure costs one app; the Motorola unchanged (2026-10-11).
 - **The last scan survives closing the app**: reopens on its results with their date; the Oppo after a force-stop, both themes (2026-10-01).
 - **Background parts and apps the phone won't disable**: 17 of the Oppo's 29 Google apps in a closed section, a box for greyed-out Disable; both themes (2026-10-01).

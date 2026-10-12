@@ -137,7 +137,7 @@ Specified 2026-10-12. The question after de-Googling the apps is whether the pho
 - ✅ The user can mark apps they cannot do without; the report then leads with those, and a setup is summed up by them ("2 of your 5 must-have apps may not work with microG"). Kept on the phone like the account step.
 - ✅ Whether this phone can run each OS, from its model as Android reports it (`Build.MANUFACTURER`, `Build.DEVICE`, no permission): GrapheneOS and CalyxOS support short lists of phones, bundled with their source and date; LineageOS's list is long, so the report links to its device page instead. A phone that cannot run an OS says so plainly ("GrapheneOS runs only on Pixel phones; this is a Motorola") and the report still shows the prediction, for a next phone.
 - ⬜ Google's own apps per setup: which run under microG or sandboxed Play, and which need the real Play services with special rights; the checklist's swaps stay the advice.
-- ⬜ The report in the text export, under its own heading.
+- ✅ The report in the text export, under its own heading.
 
 **Support data**
 

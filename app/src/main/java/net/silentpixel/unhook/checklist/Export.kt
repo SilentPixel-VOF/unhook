@@ -29,6 +29,8 @@ fun exportText(
     exportedAt: Long,
     date: (Long) -> String,
     device: Device,
+    /** The "Switch OS" tab, under a heading of its own; null leaves it out. */
+    switchOs: SwitchExport? = null,
 ): String {
     val lines = mutableListOf<String>()
     fun heading(text: String) {
@@ -107,6 +109,11 @@ fun exportText(
                     }
             }
         }
+    }
+
+    if (switchOs != null) {
+        heading("Ready to switch OS?")
+        lines += switchReportLines(switchOs)
     }
 
     val done = history?.done.orEmpty()

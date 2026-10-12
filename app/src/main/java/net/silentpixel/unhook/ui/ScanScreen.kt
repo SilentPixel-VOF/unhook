@@ -65,6 +65,7 @@ import net.silentpixel.unhook.checklist.ChecklistSearch
 import net.silentpixel.unhook.checklist.Footprint
 import net.silentpixel.unhook.checklist.Reason
 import net.silentpixel.unhook.checklist.ReportSetup
+import net.silentpixel.unhook.checklist.SwitchExport
 import net.silentpixel.unhook.checklist.cardFor
 import net.silentpixel.unhook.checklist.switchReport
 import net.silentpixel.unhook.scan.GoogleAppFinding
@@ -220,7 +221,14 @@ fun ScanScreen(
                         TabList(progressList, modifier) {
                             progress(state.history)
                             item { SectionHeading(stringResource(R.string.section_export)) }
-                            item { ExportSection(state, accountsReviewedAt) }
+                            item {
+                                val switchOs = setups?.let {
+                                    val reports =
+                                        remember(state, it) { switchReport(state.result, it) }
+                                    SwitchExport(reports, it, mustHave, phone)
+                                }
+                                ExportSection(state, accountsReviewedAt, switchOs)
+                            }
                         }
                     ResultsTab.SWITCH -> {
                         val table = setups ?: return@Scaffold

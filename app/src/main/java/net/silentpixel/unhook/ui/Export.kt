@@ -30,6 +30,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import net.silentpixel.unhook.R
 import net.silentpixel.unhook.checklist.Device
+import net.silentpixel.unhook.checklist.SwitchExport
 import net.silentpixel.unhook.checklist.exportText
 import net.silentpixel.unhook.scan.ScanState
 
@@ -47,7 +48,12 @@ private enum class ExportOutcome {
  * the text lists the apps on the phone and that another app may send it on.
  */
 @Composable
-internal fun ExportSection(state: ScanState.Done, accountsReviewedAt: Long?) {
+internal fun ExportSection(
+    state: ScanState.Done,
+    accountsReviewedAt: Long?,
+    /** The switch report, written under its own heading; null leaves it out. */
+    switchOs: SwitchExport? = null,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var outcome by rememberSaveable { mutableStateOf<ExportOutcome?>(null) }
@@ -62,6 +68,7 @@ internal fun ExportSection(state: ScanState.Done, accountsReviewedAt: Long?) {
             exportedAt = System.currentTimeMillis(),
             date = ::dateAndTime,
             device = device(context),
+            switchOs = switchOs,
         )
 
     val save =
