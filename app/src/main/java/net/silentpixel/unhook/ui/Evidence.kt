@@ -189,6 +189,8 @@ private fun useText(use: GoogleUse): Int =
         GoogleUse.GAMES -> R.string.use_games
         GoogleUse.PHOTOS_BACKUP -> R.string.use_photos_backup
         GoogleUse.AI_CORE -> R.string.use_ai_core
+        GoogleUse.SPEECH_SERVICES -> R.string.use_speech_services
+        GoogleUse.FIREBASE_MODEL -> R.string.use_firebase_model
         GoogleUse.BARCODES -> R.string.use_barcodes
         GoogleUse.VISION -> R.string.use_vision
         GoogleUse.ML_KIT -> R.string.use_ml_kit

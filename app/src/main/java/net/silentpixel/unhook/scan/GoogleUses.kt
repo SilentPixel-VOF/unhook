@@ -59,6 +59,18 @@ enum class GoogleUse(
      */
     AI_CORE(Reach.PART),
     /**
+     * ML Kit's speech recognition (`genai-speech-recognition`, an alpha), which binds to a service
+     * in Google's Speech Services app (`com.google.android.tts`) and checks its signature; it has
+     * no network code of its own. Read from the library on Google's Maven, 2026-10-12.
+     */
+    SPEECH_SERVICES(Reach.PART),
+    /**
+     * A custom ML Kit model hosted on Firebase (`linkfirebase`). The library downloads it from
+     * mlkit.googleapis.com itself, but refuses without a Firebase instance token, which
+     * `firebase-iid` gets only from Play services. Read from both libraries, 2026-10-12.
+     */
+    FIREBASE_MODEL(Reach.PART),
+    /**
      * Barcode scanning through ML Kit with the model Play services downloads (Google's
      * `play-services-mlkit-barcode-scanning`). Not said when [BARCODES_BUNDLED] is there too.
      */
@@ -255,9 +267,9 @@ object GoogleUses {
                 // phone, whose kit names the Google Photos app's backup service.
                 "com.google.android.gms.internal.photos_backup." to GoogleUse.PHOTOS_BACKUP,
                 "com.google.android.libraries.photos.sdk.backup." to GoogleUse.PHOTOS_BACKUP,
-                // ML Kit's parts that fetch their own models, and its generative AI through
-                // AICore. Speech recognition (`mlkit_genai_speech`, an alpha that asks for
-                // Google's text-to-speech app) is left unknown.
+                // ML Kit's parts that fetch their own models, its generative AI through AICore,
+                // its speech recognition through Google's Speech Services app, and custom models
+                // from Firebase, which need a token from Play services.
                 "com.google.android.gms.internal.mlkit_translate." to GoogleUse.ML_KIT_DOWNLOADS,
                 "com.google.android.gms.internal.mlkit_entity_extraction." to
                     GoogleUse.ML_KIT_DOWNLOADS,
@@ -271,6 +283,8 @@ object GoogleUses {
                 "com.google.android.gms.internal.mlkit_genai_rewriting." to GoogleUse.AI_CORE,
                 "com.google.android.gms.internal.mlkit_genai_image_description." to
                     GoogleUse.AI_CORE,
+                "com.google.android.gms.internal.mlkit_genai_speech." to GoogleUse.SPEECH_SERVICES,
+                "com.google.android.gms.internal.mlkit_linkfirebase." to GoogleUse.FIREBASE_MODEL,
                 // What the base libraries bring into every app that has any of Play services.
                 "com.google.android.gms.auth.api.signin." to null,
                 "com.google.android.gms.common." to null,
@@ -307,7 +321,7 @@ object GoogleUses {
      * against the libraries in Google's Maven repository. A part whose model is inside the app
      * needs nothing, even when the Play services form came along with it, as it does for faces and
      * text. AutoML image labels and custom object detection run a model the app gives them; one
-     * fetched from Firebase comes through `mlkit_linkfirebase`, which stays unknown.
+     * fetched from Firebase comes through `mlkit_linkfirebase`, [GoogleUse.FIREBASE_MODEL].
      */
     // A getter, as CLASSES above is built from it first.
     private val ML_KIT_PARTS: List<MlKitPart>

@@ -24,7 +24,7 @@ _Last updated: 2026-10-12. On GitHub as `SilentPixel-VOF/unhook`, private. Every
 
 - [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs`, check on the phone.
 - [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
-- [ ] **Play services verdict, open ends**: ML Kit's speech recognition and Firebase-hosted custom models (`mlkit_linkfirebase`) stay unknown. The Oppo's OplusExSystemService stays "cannot tell" (renamed code), though its strings name only the advertising ID: judging renamed code by its strings would be a new rule, for the user.
+- [ ] **Play services verdict, open end**: the Oppo's OplusExSystemService stays "cannot tell" (renamed code), though its strings name only the advertising ID: judging renamed code by its strings would be a new rule, for the user.
 - [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16), six Pixel-only apps from APKMirror marked as such (2026-10-12); a Pixel (to confirm those, and Pixel Launcher) and a Samsung are still to do.
 - [ ] **Cards still open** (`docs/cards-draft.md`): a few steps on the Messages, Phone, Contacts, Files, Translate, Docs, Sheets and Remote Desktop cards shipped on acceptance but were not seen on a phone.
 - [ ] **F-Droid release**: the listing is drafted in `fastlane/metadata/android/en-US/` for the user's review; no screenshots yet (they show a phone's apps). A Linux build matches ours (2026-10-11); F-Droid's own build waits on the open-source decision.
@@ -54,6 +54,8 @@ _Nothing yet._
 
 ## 📝 Notes & Decisions
 
+- **2026-10-12 · ML Kit's speech recognition is a part through Google's Speech Services app; a custom model from Firebase is a part, since its download needs a token from Play services.** Read from `genai-speech-recognition` 1.0.0-alpha1, `linkfirebase` 17.0.0 and `firebase-iid` 20.1.5 on Google's Maven.
+
 - **2026-10-12 · The user's answers: not open source yet, the two ML Kit sentences kept, the ColorOS hedge kept, Pixel-only certificates from APKMirror marked "mirror"** (six apps; Pixel Launcher left out, its two certificates look like platform keys). The card and export say a mirror digest was not read on a phone.
 
 - **2026-10-11 · ML Kit's translation, entity extraction and digital ink need no Play services (they download their models from Google's servers themselves); AutoML labels and custom objects carry their model; ML Kit's generative AI is a part, through Google's AICore app.** Read from the libraries on Google's Maven; speech recognition and Firebase-hosted models stay unknown.
@@ -75,8 +77,6 @@ _Nothing yet._
 - **2026-10-01 · Each app's evidence is on its card, and the Evidence tab is gone (amends the three tabs of the same day)**: every checklist row opens a card, other companies' apps included; disabled Google apps, replacements and the scan's notes close the checklist; two tabs, Checklist and Progress.
 
 - **2026-09-30 · A Google app weighs 6 points for what it holds, not for having a swap**: `holdsData` on the 12 swaps whose why says the data is in the Google account; any other swap weighs 3. Amends the scoring decision (archive).
-
-- **2026-09-30 · The user chose plainer wording for three verdict sentences**: Play Integrity, Google sign-in, and "Uses Google Play services for something Unhook does not recognise" in place of "Unhook cannot tell what it needs Google for".
 
 ## 🧹 How to update this board
 

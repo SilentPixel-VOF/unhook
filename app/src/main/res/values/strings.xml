@@ -238,6 +238,8 @@
     <string name="use_games">Contains Google Play Games; signing in there and its achievements may not work</string>
     <string name="use_photos_backup">Can back photos up to Google Photos through the Google Photos app; that backup may not work</string>
     <string name="use_ai_core">Can use Google\'s on-device AI (Gemini Nano) through Android AICore; that may not work</string>
+    <string name="use_speech_services">Can recognise speech with Google\'s ML Kit through Google\'s Speech Services app; that may not work</string>
+    <string name="use_firebase_model">Can download a model from Google\'s Firebase with Google\'s ML Kit, which needs Google Play services for that; the download may not work</string>
     <string name="use_barcodes">Scans barcodes with Google\'s ML Kit, which it gets through Google Play services; scanning may not work</string>
     <string name="use_vision">Scans barcodes, text or faces through Google Play services (Mobile Vision); that may not work</string>
     <string name="use_ml_kit">Reads text, faces, image labels or languages, suggests replies or scans documents with Google\'s ML Kit, which it gets through Google Play services; that may not work</string>

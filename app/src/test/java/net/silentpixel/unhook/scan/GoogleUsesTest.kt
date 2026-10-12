@@ -274,15 +274,14 @@ class GoogleUsesTest {
             assertEquals(name, listOf(GoogleUse.ML_KIT_BUNDLED), classes(name).uses.map { it.use })
             assertEquals(name, WithoutGoogle.NO_SIGN, verdict(code(name)))
         }
-        // A custom model fetched from Firebase is not known.
-        assertEquals(
-            WithoutGoogle.CANNOT_TELL,
-            verdict(code("com.google.android.gms.internal.mlkit_linkfirebase.zza")),
-        )
+        // A custom model fetched from Firebase needs a token from Play services.
+        val firebase = "com.google.android.gms.internal.mlkit_linkfirebase.zza"
+        assertEquals(listOf(GoogleUse.FIREBASE_MODEL), classes(firebase).uses.map { it.use })
+        assertEquals(WithoutGoogle.PARTS_MAY_NOT_WORK, verdict(code(firebase)))
     }
 
     @Test
-    fun `ML Kit's generative AI through AICore is a part, its speech recognition unknown`() {
+    fun `ML Kit's generative AI through AICore and its speech recognition are parts`() {
         val prompt =
             arrayOf(
                 "com.google.android.gms.internal.mlkit_genai_common.zza",
@@ -300,10 +299,9 @@ class GoogleUsesTest {
                 },
             )
         }
-        assertEquals(
-            WithoutGoogle.CANNOT_TELL,
-            verdict(code("com.google.android.gms.internal.mlkit_genai_speech.zza")),
-        )
+        val speech = "com.google.android.gms.internal.mlkit_genai_speech.zza"
+        assertEquals(listOf(GoogleUse.SPEECH_SERVICES), classes(speech).uses.map { it.use })
+        assertEquals(WithoutGoogle.PARTS_MAY_NOT_WORK, verdict(code(speech)))
     }
 
     @Test

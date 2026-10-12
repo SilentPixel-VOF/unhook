@@ -341,6 +341,12 @@ private fun useText(use: GoogleUse): String =
                 "may not work"
         GoogleUse.AI_CORE ->
             "can use Google's on-device AI (Gemini Nano) through Android AICore; that may not work"
+        GoogleUse.SPEECH_SERVICES ->
+            "can recognise speech with Google's ML Kit through Google's Speech Services app; " +
+                "that may not work"
+        GoogleUse.FIREBASE_MODEL ->
+            "can download a model from Google's Firebase with Google's ML Kit, which needs " +
+                "Google Play services for that; the download may not work"
         GoogleUse.BARCODES ->
             "scans barcodes with Google's ML Kit, which it gets through Google Play services; " +
                 "scanning may not work"
