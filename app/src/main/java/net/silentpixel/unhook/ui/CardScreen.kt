@@ -33,6 +33,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -84,6 +85,9 @@ internal fun CardScreen(
     cannotDisable: Boolean = false,
     onCannotDisable: (Boolean) -> Unit = {},
 ) {
+    // At large text sizes a long name (Android System Key Verifier) no longer fits the bar; the
+    // card then opens on the whole name, so it is never only "Android System ...".
+    var titleCut by remember { mutableStateOf(false) }
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -103,6 +107,7 @@ internal fun CardScreen(
                             card.item.app.label,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
+                            onTextLayout = { titleCut = it.hasVisualOverflow },
                             modifier = Modifier.padding(start = 12.dp).semantics { heading() },
                         )
                     }
@@ -113,7 +118,7 @@ internal fun CardScreen(
         // Selectable, so a package name, a class, a digest or an address can be copied to check
         // it elsewhere; Compose text is not selectable unless it sits in a SelectionContainer.
         SelectionContainer {
-            CardBody(card, Modifier.padding(innerPadding), cannotDisable, onCannotDisable)
+            CardBody(card, Modifier.padding(innerPadding), titleCut, cannotDisable, onCannotDisable)
         }
     }
 }
@@ -122,6 +127,7 @@ internal fun CardScreen(
 private fun CardBody(
     card: Card,
     modifier: Modifier,
+    titleCut: Boolean,
     cannotDisable: Boolean,
     onCannotDisable: (Boolean) -> Unit,
 ) {
@@ -143,6 +149,7 @@ private fun CardBody(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            if (titleCut) Text(app.label, style = MaterialTheme.typography.titleLarge)
             Text(
                 app.packageName,
                 style = MaterialTheme.typography.bodySmall,

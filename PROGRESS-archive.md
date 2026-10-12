@@ -619,6 +619,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Look and usability pass**: own green palette, a start screen with the promises, points badges on rows, the score's change in words; the Oppo, both themes (2026-10-01).
 - **Verdict open ends**: FIDO, the rest of ML Kit and the Oppo gallery's Photos backup kit known; the Oppo's gallery now "parts may not work", score 140, both themes (2026-10-01).
 - **Results in three tabs**: Checklist, Evidence (sections start closed) and Progress; app bars, cards with each app's own icon, a checkbox for the account step; the Oppo at 140, both themes (2026-10-01).
 - **Steps for the seven new swaps**: walked, accepted, shipped; RustDesk's tracking noted, Docs and Sheets about 15 minutes; the Motorola at 395, the Oppo at 140, both themes (2026-09-30).
