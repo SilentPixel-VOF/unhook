@@ -22,6 +22,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -168,6 +169,30 @@ fun ScanScreen(
         tab = ResultsTab.CHECKLIST
         onScan()
     }
+    // A tap on "Scan again" replaces the results on screen, so it asks first.
+    var confirmScan by rememberSaveable { mutableStateOf(false) }
+    if (confirmScan && state is ScanState.Done) {
+        AlertDialog(
+            onDismissRequest = { confirmScan = false },
+            title = { Text(stringResource(R.string.scan_again_title)) },
+            text = { Text(stringResource(R.string.scan_again_body)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        confirmScan = false
+                        scan()
+                    }
+                ) {
+                    Text(stringResource(R.string.scan_again))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmScan = false }) {
+                    Text(stringResource(R.string.scan_again_cancel))
+                }
+            },
+        )
+    }
     val toggle = { fold: Fold -> unfolded = unfolded xor fold.bit }
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -182,7 +207,9 @@ fun ScanScreen(
                     },
                     actions = {
                         if (state is ScanState.Done) {
-                            TextButton(onClick = scan) { Text(stringResource(R.string.scan_again)) }
+                            TextButton(onClick = { confirmScan = true }) {
+                                Text(stringResource(R.string.scan_again))
+                            }
                         }
                     },
                 )

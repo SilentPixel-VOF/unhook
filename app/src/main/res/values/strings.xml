@@ -18,6 +18,9 @@
     <string name="scan_failed">The scan stopped: %1$s</string>
     <string name="scan_retry">Try again</string>
     <string name="scan_again">Scan again</string>
+    <string name="scan_again_title">Scan this phone again?</string>
+    <string name="scan_again_body">The new scan replaces the results shown now. Your progress, and the apps you marked, are kept.</string>
+    <string name="scan_again_cancel">Cancel</string>
     <string name="scan_restored">From the scan of %1$s.</string>
     <string name="tab_checklist">Checklist</string>
     <string name="tab_progress">Progress</string>
