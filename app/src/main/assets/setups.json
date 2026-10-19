@@ -56,9 +56,27 @@
       "read": "2026-10-19"
     },
     {
-      "id": "microg-helpful",
-      "title": "microG wiki: Helpful Information (apps that use Google's push messages)",
-      "url": "https://github.com/microg/GmsCore/wiki/Helpful-Information",
+      "id": "microg-pay",
+      "title": "microG issue 1245, Google Pay in apps: microG's maintainer (2020-11-27) says isReadyToPay always answers that Google Pay is not available; still so in OwServiceImpl.java on master (last changed 2025-07-11), and TapAndPayService.kt answers that there is no Google Wallet (last changed 2026-02-11)",
+      "url": "https://github.com/microg/GmsCore/issues/1245",
+      "read": "2026-10-19"
+    },
+    {
+      "id": "microg-rcs",
+      "title": "microG issue 2994, RCS support: microG's maintainer plans to test and merge a contribution (2026-08-01); still open, and no release up to v0.3.17 (2026-09-29) mentions RCS",
+      "url": "https://github.com/microg/GmsCore/issues/2994",
+      "read": "2026-10-19"
+    },
+    {
+      "id": "eos-android-auto",
+      "title": "/e/OS documentation: How to setup Android Auto with /e/OS?",
+      "url": "https://doc.e.foundation/os/how-to/android-auto/",
+      "read": "2026-10-19"
+    },
+    {
+      "id": "eos-youtube",
+      "title": "/e/OS documentation: Resolve YouTube Loading Problems with Third-Party Apps",
+      "url": "https://doc.e.foundation/os/troubleshooting/youtube-alternatives/",
       "read": "2026-10-19"
     },
     {
@@ -93,7 +111,7 @@
     { "use": "PURCHASES", "setup": "MICROG", "level": "PARTLY", "note": "a purchase made on another phone may not be found", "source": "microg-2495" },
     { "use": "PURCHASES", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
 
-    { "use": "PAY", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "PAY", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "microG answers that Google Pay is not available and that there is no Google Wallet, so paying or adding a card that way does not work", "source": "microg-pay" },
     { "use": "PAY", "setup": "SANDBOXED_PLAY", "level": "UNKNOWN", "source": "none" },
 
     { "use": "CAST", "setup": "MICROG", "level": "PARTLY", "note": "microG supports casting only in part", "source": "microg-status" },
@@ -136,16 +154,18 @@
     { "app": "com.google.android.dialer", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "GrapheneOS suggests it for visual voicemail where its own Phone app cannot get it working", "source": "grapheneos-usage-apps" },
     { "app": "com.google.android.GoogleCamera", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "On Pixel phones it has features GrapheneOS' own camera app lacks", "source": "grapheneos-usage-apps" },
 
-    { "app": "com.google.android.projection.gearhead", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "microG lists no support; it may run only when installed as a privileged system app", "source": "microg-status" },
+    { "app": "com.google.android.projection.gearhead", "setup": "MICROG", "level": "PARTLY", "note": "It runs on /e/OS 2.0 or later with Android 13, after installing Google, Maps and Speech Recognition & Synthesis; elsewhere it needs rights a microG system does not give it", "source": "eos-android-auto" },
     { "app": "com.google.android.apps.walletnfcrel", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "Calyx names Google Pay, Google Wallet's earlier name, among the apps that need Google's full Play services", "source": "calyx-banking" },
     { "app": "com.google.android.apps.tycho", "setup": "MICROG", "level": "WORKS", "note": "It needs a Google account set up in microG", "source": "calyxos-microg" },
     { "app": "com.google.android.apps.maps", "setup": "MICROG", "level": "WORKS", "source": "calyxos-getting-started" },
     { "app": "com.google.android.apps.googlevoice", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "CalyxOS lists Google Voice among the apps that stop working without Google's Play services", "source": "calyxos-getting-started" },
     { "app": "com.google.android.apps.photos", "setup": "MICROG", "level": "WORKS", "note": "CalyxOS' guide sets it up beside Google Camera, with all its network access turned off in CalyxOS' Firewall app before it first opens", "source": "calyxos-getting-started" },
     { "app": "com.google.android.GoogleCamera", "setup": "MICROG", "level": "WORKS", "note": "CalyxOS' guide sets it up beside Google Photos, with all its network access turned off in CalyxOS' Firewall app before it first opens", "source": "calyxos-getting-started" },
-    { "app": "com.google.android.youtube", "setup": "MICROG", "level": "WORKS", "note": "Install it after microG, or its notifications will not arrive", "source": "microg-helpful" },
+    { "app": "com.google.android.youtube", "setup": "MICROG", "level": "PARTLY", "note": "On /e/OS it stops loading videos after about a minute, /e/OS reports, with no fix yet", "source": "eos-youtube" },
     { "app": "com.google.android.googlequicksearchbox", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "GrapheneOS runs it as an ordinary sandboxed app", "source": "grapheneos-releases" },
     { "app": "com.android.chrome", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "It installs from the Play Store", "source": "grapheneos-releases" },
-    { "app": "com.google.android.wearable.app", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "Connecting a watch needs the Nearby devices permission for Play services", "source": "grapheneos-releases" }
+    { "app": "com.google.android.wearable.app", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "Connecting a watch needs the Nearby devices permission for Play services", "source": "grapheneos-releases" },
+    { "app": "com.google.android.apps.messaging", "setup": "MICROG", "level": "PARTLY", "note": "RCS chat does not work yet: microG has not released the support its maintainer plans to merge", "source": "microg-rcs" },
+    { "app": "com.google.android.wearable.app", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "microG lists the Wearable connection between phone and watch as not built", "source": "microg-status" }
   ]
 }
