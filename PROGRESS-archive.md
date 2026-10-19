@@ -635,6 +635,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Cards from the user's list**: FUTO Keyboard for Gboard, Lens a swap, Clock, Messages and Wellbeing warnings checked against UAD-NG, the Verifier "leave it"; no app left without advice (2026-10-01).
 - **Why Disable is greyed out on the Oppo**: ColorOS, not the Test profile; greyed for the owner too, on Google's and Oppo's own apps alike, no user restriction or device admin (2026-10-11).
 - **A damaged or crafted app no longer stops the scan**: headers checked, a 64 MB cap per DEX file, a failure costs one app; the Motorola unchanged (2026-10-11).
 - **The last scan survives closing the app**: reopens on its results with their date; the Oppo after a force-stop, both themes (2026-10-01).

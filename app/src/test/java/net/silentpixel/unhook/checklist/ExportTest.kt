@@ -164,7 +164,10 @@ class ExportTest {
 
         assertTrue(text, "\nREADY TO SWITCH OS?\n" in text)
         assertTrue(section, "This phone: Motorola edge 60 fusion (codename scout).\n" in section)
-        assertTrue(section, "GrapheneOS runs only on Pixel phones; this is a Motorola." in section)
+        assertTrue(
+            section,
+            "GrapheneOS runs only on Pixel phones; this phone is made by Motorola." in section,
+        )
         assertTrue(section, "look for scout on https://wiki.lineageos.org/devices/" in section)
         assertTrue(microg, "  1 of your 2 must-have apps may stop you switching.\n" in microg)
         assertTrue(

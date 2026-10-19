@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-10-13. On GitHub as `SilentPixel-VOF/unhook`, private. The MVP is built, the release build reproducible, the listing text approved. Phase 2 ("Ready to switch OS?") is built but for Google's own apps per setup and a de-Googled phone check; the tab is not yet seen in light. Next: those, then the release items._
+_Last updated: 2026-10-19. On GitHub as `SilentPixel-VOF/unhook`, private. The MVP is built, the release build reproducible, the listing text approved. Phase 2 ("Ready to switch OS?") is built and seen in both themes, but for Google's own apps per setup and a de-Googled phone check. Next: those, then the release items._
 
 ---
 
@@ -31,7 +31,6 @@ _Last updated: 2026-10-13. On GitHub as `SilentPixel-VOF/unhook`, private. The M
 ### Phase 2: "Ready to switch OS?" (`Planning.md`)
 
 - [ ] **Google Pay in apps on sandboxed Play** is the last unknown row that costs (7 apps on the Motorola): GrapheneOS' guide is silent on it and what search finds is tap-to-pay (looked again 2026-10-13). Rows from community posts (FIDO, Cast) want a project source or a phone.
-- [ ] **Look at the "Switch OS" tab in light**, must-haves included (dark seen at 100% and 200%, every section open, 2026-10-13; Bedtime mode forces dark at night).
 - [ ] **Refresh `assets/devices.json` before each release**: GrapheneOS' and CalyxOS' lists change every few months (read 2026-10-13).
 - [ ] **A check on a real microG or sandboxed Play phone** where at hand: a few apps the report predicts each way.
 - [ ] **Google's own apps per setup** (`Planning.md`): which run under microG or sandboxed Play; needs a source per app, none found yet.
@@ -46,6 +45,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **"Switch OS" in light**: every section, a must-have and two setups on the Oppo; "this is a OPPO" now reads "this phone is made by OPPO" (2026-10-19).
 - **The switch report in the export**: "Ready to switch OS?" after the other apps: this phone, then per setup counts, must-haves, every app with its parts, sources; the Motorola (2026-10-13).
 - **This phone and each system**: GrapheneOS and CalyxOS lists bundled with page and date, matched on maker and codename; LineageOS by link; the Motorola, dark (2026-10-13).
 - **Must-have apps**: a box on the card, kept on the phone; each setup leads with "1 of your 2 must-have apps may stop you switching"; the Motorola, dark (2026-10-13).
@@ -57,7 +57,6 @@ _Nothing yet._
 - **Card review fixes**: YouTube, Gmail, Play Store, Docs, Sheets and Lens texts, no row label, `docs/cards.md`; the Play Store and YouTube cards on the Oppo, both themes (2026-10-02).
 - **Lens's steps**: walked on the Oppo with Binary Eye and MakeACopy (QR from a picture, a searchable PDF, no internet permission), accepted, shipped; every swap has steps (2026-10-02).
 - **Platforms and gaps on every alternative**: 36 alternatives, 20 with a "what it does not do" line; seen on the Gboard and Chrome cards on the Oppo (2026-10-01).
-- **Cards from the user's list**: FUTO Keyboard for Gboard, Lens a swap, Clock, Messages and Wellbeing warnings checked against UAD-NG, the Verifier "leave it"; no app left without advice (2026-10-01).
 
 ## 📝 Notes & Decisions
 

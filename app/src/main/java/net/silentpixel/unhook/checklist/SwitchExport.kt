@@ -140,7 +140,7 @@ private fun fitLine(fit: PhoneFit, phone: ThisPhone): String =
             val listed =
                 if (names.size < 2) names.joinToString()
                 else names.dropLast(1).joinToString() + " or " + names.last()
-            "${fit.list.name} runs only on $listed phones; this is a ${phone.maker}."
+            "${fit.list.name} runs only on $listed phones; this phone is made by ${phone.maker}."
         }
     }
 
