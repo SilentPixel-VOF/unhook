@@ -2,28 +2,29 @@ package net.silentpixel.unhook.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -273,32 +274,48 @@ private fun supportText(level: Support): Int =
         Support.UNKNOWN -> R.string.support_unknown
     }
 
-/** The three setups as chips that wrap, one always chosen. */
+/**
+ * The three setups as radio rows, one always chosen. Each row names the systems that use it, since
+ * the user thinks in systems (GrapheneOS, CalyxOS) and the report is by setup.
+ */
 @Composable
 private fun SetupChooser(selected: ReportSetup, onSelect: (ReportSetup) -> Unit) {
-    FlowRow(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        for (setup in ReportSetup.entries) {
-            val isSelected = setup == selected
-            FilterChip(
-                selected = isSelected,
-                onClick = { onSelect(setup) },
-                label = { Text(stringResource(setupName(setup))) },
-                leadingIcon =
-                    if (isSelected) {
-                        {
-                            Icon(
-                                UnhookIcons.Check,
-                                contentDescription = null,
-                                modifier = Modifier.size(FilterChipDefaults.IconSize),
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        SectionHeading(stringResource(R.string.report_setups_title))
+        Text(
+            stringResource(R.string.report_setups_intro),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        Column(Modifier.selectableGroup()) {
+            for (setup in ReportSetup.entries) {
+                val isSelected = setup == selected
+                Row(
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(
+                                selected = isSelected,
+                                onClick = { onSelect(setup) },
+                                role = Role.RadioButton,
                             )
-                        }
-                    } else {
-                        null
-                    },
-            )
+                            .padding(vertical = 8.dp),
+                    verticalAlignment = Alignment.Top,
+                ) {
+                    RadioButton(selected = isSelected, onClick = null)
+                    Column(Modifier.padding(start = 12.dp).weight(1f)) {
+                        Text(
+                            stringResource(setupName(setup)),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Text(
+                            stringResource(setupSystems(setup)),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -315,11 +332,6 @@ private fun Summary(report: SetupReport, mustHave: List<SetupApp>) {
                 stringResource(setupName(report.setup)),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
-            )
-            Text(
-                stringResource(setupSystems(report.setup)),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (mustHave.isNotEmpty()) {
                 Text(

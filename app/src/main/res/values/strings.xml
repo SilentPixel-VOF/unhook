@@ -27,6 +27,8 @@
     <string name="tab_switch">Switch OS</string>
     <string name="report_title">Ready to switch OS?</string>
     <string name="report_intro">What may happen to the apps that use Google Play services on a phone without Google\'s own setup. Read from what each app contains, never from running it, so this is a prediction: \"likely works\" is the most Unhook will say.</string>
+    <string name="report_setups_title">Which system?</string>
+    <string name="report_setups_intro">Each system puts something different in Google\'s place. Pick the one you would switch to; everything below is for that choice.</string>
     <string name="setup_none_name">No Google Play services</string>
     <string name="setup_none_systems">LineageOS and other systems with nothing in Google\'s place</string>
     <string name="setup_microg_name">microG</string>
