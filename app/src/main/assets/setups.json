@@ -21,7 +21,7 @@
     },
     {
       "id": "grapheneos-releases",
-      "title": "GrapheneOS changelog, sandboxed Google Play compatibility layer: FIDO2 service (2022041900), Google's credential service for passkeys (2025020200), the Google Search app as a regular sandboxed app (2022052500), Google Chrome from the Play Store (2022080900), Nearby devices for Wear OS (2023071100)",
+      "title": "GrapheneOS changelog, sandboxed Google Play compatibility layer: FIDO2 service (2022041900), Google's credential service for passkeys (2025020200), the Google Search app as a regular sandboxed app (2022052500), Google Chrome from the Play Store (2022080900), Nearby devices for Wear OS (2023071100), Google's Speech Services app asked for when an app needs it (2022101200), made usable by other apps (2024070201, 2024112700)",
       "url": "https://grapheneos.org/releases",
       "read": "2026-10-19"
     },
@@ -59,6 +59,24 @@
       "id": "microg-pay",
       "title": "microG issue 1245, Google Pay in apps: microG's maintainer (2020-11-27) says isReadyToPay always answers that Google Pay is not available; still so in OwServiceImpl.java on master (last changed 2025-07-11), and TapAndPayService.kt answers that there is no Google Wallet (last changed 2026-02-11)",
       "url": "https://github.com/microg/GmsCore/issues/1245",
+      "read": "2026-10-19"
+    },
+    {
+      "id": "microg-code",
+      "title": "microG source code on master (2026-09-29, the commit of v0.3.17): built into microG's app are ML Kit barcode scanning (added 2023-12-24) and face detection (2025-04-16), Mobile Vision's barcode and face detectors, and Cronet (2023-01-05); there is no ML Kit text, image label, language, smart reply, document scanner or subject segmentation module",
+      "url": "https://github.com/microg/GmsCore/tree/master/play-services-vision/core",
+      "read": "2026-10-19"
+    },
+    {
+      "id": "google-wallet-help",
+      "title": "Google Wallet Help (UK), Fix problems with contactless transactions: Wallet does not run on a phone with a custom ROM, and contactless payments need the phone's original operating system",
+      "url": "https://support.google.com/wallet/answer/12200245?hl=en-GB",
+      "read": "2026-10-19"
+    },
+    {
+      "id": "grapheneos-forum-pay",
+      "title": "GrapheneOS forum, users' reports (2026-04-18 to 2026-04-21): Google Pay inside Revolut asks for the card's security code, then fails to verify it; Google Pay worked in the browser",
+      "url": "https://discuss.grapheneos.org/d/34246-can-i-use-google-pay-for-in-app-payments",
       "read": "2026-10-19"
     },
     {
@@ -112,7 +130,7 @@
     { "use": "PURCHASES", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
 
     { "use": "PAY", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "microG answers that Google Pay is not available and that there is no Google Wallet, so paying or adding a card that way does not work", "source": "microg-pay" },
-    { "use": "PAY", "setup": "SANDBOXED_PLAY", "level": "UNKNOWN", "source": "none" },
+    { "use": "PAY", "setup": "SANDBOXED_PLAY", "level": "DOES_NOT_WORK", "note": "users report that paying with Google Pay inside an app fails when the card is checked; in the browser it worked", "source": "grapheneos-forum-pay" },
 
     { "use": "CAST", "setup": "MICROG", "level": "PARTLY", "note": "microG supports casting only in part", "source": "microg-status" },
     { "use": "CAST", "setup": "SANDBOXED_PLAY", "level": "PARTLY", "note": "casting works in some apps, such as YouTube, but some apps find no Cast device", "source": "opensong-cast" },
@@ -127,21 +145,21 @@
     { "use": "AI_CORE", "setup": "SANDBOXED_PLAY", "level": "UNKNOWN", "source": "none" },
 
     { "use": "SPEECH_SERVICES", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
-    { "use": "SPEECH_SERVICES", "setup": "SANDBOXED_PLAY", "level": "UNKNOWN", "source": "none" },
+    { "use": "SPEECH_SERVICES", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "it needs Google's Speech Services app, which GrapheneOS asks for when an app needs it", "source": "grapheneos-releases" },
 
     { "use": "FIREBASE_MODEL", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
     { "use": "FIREBASE_MODEL", "setup": "SANDBOXED_PLAY", "level": "UNKNOWN", "source": "none" },
 
-    { "use": "BARCODES", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "BARCODES", "setup": "MICROG", "level": "WORKS", "source": "microg-code" },
     { "use": "BARCODES", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
 
-    { "use": "VISION", "setup": "MICROG", "level": "PARTLY", "note": "microG scans barcodes, but not text or faces", "source": "microg-status" },
+    { "use": "VISION", "setup": "MICROG", "level": "PARTLY", "note": "microG scans barcodes and finds faces, but does not read text", "source": "microg-code" },
     { "use": "VISION", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
 
-    { "use": "ML_KIT", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "ML_KIT", "setup": "MICROG", "level": "PARTLY", "note": "microG finds faces, but has no text recognition, image labels, language identification, smart replies, document scanner or subject segmentation", "source": "microg-code" },
     { "use": "ML_KIT", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
 
-    { "use": "NETWORK", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
+    { "use": "NETWORK", "setup": "MICROG", "level": "WORKS", "source": "microg-code" },
     { "use": "NETWORK", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" }
   ],
   "_apps": "Google's own apps, by package, where a source names one in a setup. An app no source names is not listed, and the report says how many it could not look up; the checklist's swaps stay the advice either way. A note is a step the app needs, or what does not work, as a sentence of its own.",
@@ -166,6 +184,7 @@
     { "app": "com.android.chrome", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "It installs from the Play Store", "source": "grapheneos-releases" },
     { "app": "com.google.android.wearable.app", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "Connecting a watch needs the Nearby devices permission for Play services", "source": "grapheneos-releases" },
     { "app": "com.google.android.apps.messaging", "setup": "MICROG", "level": "PARTLY", "note": "RCS chat does not work yet: microG has not released the support its maintainer plans to merge", "source": "microg-rcs" },
+    { "app": "com.google.android.apps.walletnfcrel", "setup": "SANDBOXED_PLAY", "level": "DOES_NOT_WORK", "note": "Google says Wallet does not run on a phone with a system other than its original one, and paying by tapping the phone needs the original system", "source": "google-wallet-help" },
     { "app": "com.google.android.wearable.app", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "microG lists the Wearable connection between phone and watch as not built", "source": "microg-status" }
   ]
 }

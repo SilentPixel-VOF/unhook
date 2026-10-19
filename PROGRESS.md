@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-10-19. On GitHub as `SilentPixel-VOF/unhook`, private. MVP built, release build reproducible, listing approved. Phase 2 is built and seen in both themes (15 of Google's apps sourced); five new microG rows pass the gates but are not yet seen on a phone, and a de-Googled phone check is still to do. Next: more sources, then the release items._
+_Last updated: 2026-10-19. On GitHub as `SilentPixel-VOF/unhook`, private. MVP built, release build reproducible, listing approved. Phase 2 is built and seen in both themes; every source is searched (six rows stay unknown). The microG and sandboxed Play rows of 2026-10-19 pass the gates but are not yet seen on a phone. Next: a phone walk, then the release items._
 
 ---
 
@@ -30,10 +30,11 @@ _Last updated: 2026-10-19. On GitHub as `SilentPixel-VOF/unhook`, private. MVP b
 
 ### Phase 2: "Ready to switch OS?" (`Planning.md`)
 
-- [ ] **Google Pay in apps on sandboxed Play** is the last unknown row that costs (7 apps on the Motorola; microG's half answered from its code, 2026-10-19): GrapheneOS' guide and changelog are silent on it, and search finds only tap-to-pay.
+- [ ] **Two sandboxed Play rows rest on users' reports**: Google Pay in apps (GrapheneOS forum, 2026-04) and Cast (OpenSongApp); GrapheneOS' pages are silent on both. A project source or a phone would settle them.
+- [ ] **Unknown after every source was searched (2026-10-19)**: Photos backup, AICore and Firebase-hosted models in both setups, Speech Services under microG. Only a phone answers these.
 - [ ] **Refresh `assets/devices.json` before each release**: GrapheneOS' and CalyxOS' lists change every few months (read 2026-10-13).
 - [ ] **A check on a real microG or sandboxed Play phone** where at hand: a few apps the report predicts each way.
-- [ ] **More of Google's own apps per setup**: 15 apps have a source (GrapheneOS' guide and changelog, microG's wiki, Calyx's pages, 2026-10-19); Gmail, Drive, Chrome and the rest want one. Searched without result: /e/OS' microG page, CalyxOS' apps page.
+- [ ] **More of Google's own apps per setup**: 15 apps have a source (2026-10-19); Gmail, Drive and the rest have none in any project's pages, issues or code, nor in Google's help.
 
 ## 🔨 In Progress
 
@@ -60,6 +61,8 @@ _Nothing yet._
 
 ## 📝 Notes & Decisions
 
+- **2026-10-19 · Every source exhausted: microG's code settles barcodes, ML Kit (faces only), Vision and Cronet; GrapheneOS' changelog Speech Services; Google's help Wallet; a forum report Google Pay in apps on sandboxed Play.**
+
 - **2026-10-19 · /e/OS' documentation and microG's maintainers and code count as sources: under microG, Google Pay in apps does not work, Android Auto and YouTube work in part, Messages lacks RCS, Wear OS does not work.**
 
 - **2026-10-19 · GrapheneOS' changelog counts as a source: FIDO on sandboxed Play now rests on it rather than a forum post, and it names the Google app, Chrome and Wear OS.**
@@ -81,8 +84,6 @@ _Nothing yet._
 - **2026-10-12 · Renamed code is not judged by its strings: OplusExSystemService stays "cannot tell"** (the user). Text in code proves it is there, not that it is used.
 
 - **2026-10-12 · ML Kit's speech recognition is a part through Google's Speech Services app; a custom model from Firebase is a part, since its download needs a token from Play services.** Read from `genai-speech-recognition` 1.0.0-alpha1, `linkfirebase` 17.0.0 and `firebase-iid` 20.1.5 on Google's Maven.
-
-- **2026-10-12 · The user's answers: not open source yet, the two ML Kit sentences kept, the ColorOS hedge kept, Pixel-only certificates from APKMirror marked "mirror"** (six apps; Pixel Launcher left out, its two certificates look like platform keys). The card and export say a mirror digest was not read on a phone.
 
 ## 🧹 How to update this board
 
