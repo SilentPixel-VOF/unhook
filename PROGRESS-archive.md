@@ -637,6 +637,7 @@ on the board has no write-up here.
 
 ## ✅ Done (archived)
 
+- **Lens's steps**: walked on the Oppo with Binary Eye and MakeACopy (QR from a picture, a searchable PDF, no internet permission), accepted, shipped; every swap has steps (2026-10-02).
 - **Platforms and gaps on every alternative**: 36 alternatives, 20 with a "what it does not do" line; seen on the Gboard and Chrome cards on the Oppo (2026-10-01).
 - **Cards from the user's list**: FUTO Keyboard for Gboard, Lens a swap, Clock, Messages and Wellbeing warnings checked against UAD-NG, the Verifier "leave it"; no app left without advice (2026-10-01).
 - **Why Disable is greyed out on the Oppo**: ColorOS, not the Test profile; greyed for the owner too, on Google's and Oppo's own apps alike, no user restriction or device admin (2026-10-11).

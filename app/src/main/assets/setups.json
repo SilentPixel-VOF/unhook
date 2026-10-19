@@ -50,6 +50,18 @@
       "read": "2026-10-19"
     },
     {
+      "id": "calyxos-getting-started",
+      "title": "CalyxOS user guide: Google Camera, CalyxOS Limitations",
+      "url": "https://calyxos.org/docs/guide/getting-started/",
+      "read": "2026-10-19"
+    },
+    {
+      "id": "microg-helpful",
+      "title": "microG wiki: Helpful Information (apps that use Google's push messages)",
+      "url": "https://github.com/microg/GmsCore/wiki/Helpful-Information",
+      "read": "2026-10-19"
+    },
+    {
       "id": "none",
       "title": "No source found: neither page names this use",
       "url": "",
@@ -126,6 +138,11 @@
 
     { "app": "com.google.android.projection.gearhead", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "microG lists no support; it may run only when installed as a privileged system app", "source": "microg-status" },
     { "app": "com.google.android.apps.walletnfcrel", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "Calyx names Google Pay, Google Wallet's earlier name, among the apps that need Google's full Play services", "source": "calyx-banking" },
-    { "app": "com.google.android.apps.tycho", "setup": "MICROG", "level": "WORKS", "note": "It needs a Google account set up in microG", "source": "calyxos-microg" }
+    { "app": "com.google.android.apps.tycho", "setup": "MICROG", "level": "WORKS", "note": "It needs a Google account set up in microG", "source": "calyxos-microg" },
+    { "app": "com.google.android.apps.maps", "setup": "MICROG", "level": "WORKS", "source": "calyxos-getting-started" },
+    { "app": "com.google.android.apps.googlevoice", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "CalyxOS lists Google Voice among the apps that stop working without Google's Play services", "source": "calyxos-getting-started" },
+    { "app": "com.google.android.apps.photos", "setup": "MICROG", "level": "WORKS", "note": "CalyxOS' guide sets it up beside Google Camera, with all its network access turned off in CalyxOS' Firewall app before it first opens", "source": "calyxos-getting-started" },
+    { "app": "com.google.android.GoogleCamera", "setup": "MICROG", "level": "WORKS", "note": "CalyxOS' guide sets it up beside Google Photos, with all its network access turned off in CalyxOS' Firewall app before it first opens", "source": "calyxos-getting-started" },
+    { "app": "com.google.android.youtube", "setup": "MICROG", "level": "WORKS", "note": "Install it after microG, or its notifications will not arrive", "source": "microg-helpful" }
   ]
 }
