@@ -31,6 +31,12 @@ phone.
   would get it). A debug build will not install over it (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`), and
   removing it loses its scan history: ask before uninstalling. On 2026-10-11 the current user was
   the owner (0), not the Test profile.
+- **To try a change over that release build without losing its history** (2026-10-19): the
+  signing key is set up on this machine (`docs/release-signing.md`), so `./gradlew -q
+  assembleRelease` then `adb install -r app/build/outputs/apk/release/app-release.apk` updates it
+  in place. A release build has no `ScanDump`, so read the numbers from the screen.
+- **ColorOS refuses `settings put system font_scale`** from adb (no WRITE_SETTINGS for the shell,
+  2026-10-19). Look at 200% text by asking the user to set the font size on the phone.
 - **ColorOS greys out Disable on every preinstalled app**, Google's and Oppo's own, for the owner
   too (checked 2026-10-11 on YouTube, Gmail, Chrome, Digital Wellbeing, Oppo's Music). It is not
   the profile and not a user restriction.
