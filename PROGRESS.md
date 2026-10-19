@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-10-19. On GitHub as `SilentPixel-VOF/unhook`, private. MVP built, release build reproducible, listing approved. Phase 2 is built and seen in both themes; every source is searched (six rows stay unknown). The microG and sandboxed Play rows of 2026-10-19 pass the gates but are not yet seen on a phone. Next: a phone walk, then the release items._
+_Last updated: 2026-10-19. On GitHub as `SilentPixel-VOF/unhook`, private. MVP built, release build reproducible, listing approved. Phase 2 is built and seen in both themes on the Oppo, every source searched (six rows stay unknown); a de-Googled phone check is still to do. Next: the release items._
 
 ---
 
@@ -46,7 +46,7 @@ _Nothing yet._
 
 ## ✅ Done
 
-- **Eight more of Google's apps sourced**: Maps, Photos, Camera, Voice and YouTube under microG; Google, Chrome and Wear OS on sandboxed Play; the Oppo, both themes (2026-10-19).
+- **The support table from every source**: microG's code, GrapheneOS' changelog, /e/OS, Google's Wallet help; both setups on the Oppo, screen and export, light and dark (2026-10-19).
 - **Google's own apps per setup**: a closed section per setup, 9 sourced apps (Android Auto, Wallet, Play Store, Maps and more), the rest counted; the Oppo, both themes (2026-10-19).
 - **"Switch OS" in light**: every section, a must-have and two setups on the Oppo; "this is a OPPO" now reads "this phone is made by OPPO" (2026-10-19).
 - **The switch report in the export**: "Ready to switch OS?" after the other apps: this phone, then per setup counts, must-haves, every app with its parts, sources; the Motorola (2026-10-13).
