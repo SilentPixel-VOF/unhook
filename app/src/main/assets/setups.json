@@ -20,10 +20,10 @@
       "read": "2026-10-12"
     },
     {
-      "id": "grapheneos-forum-passkeys",
-      "title": "GrapheneOS forum, a user's guide to passkeys as a second factor (2024-04-11): sign-in works in Vanadium and in apps with sandboxed Google Play; registering on the phone does not, as on stock Pixel OS",
-      "url": "https://discuss.grapheneos.org/d/12019-passkeys-as-mfa-on-grapheneos-a-guide",
-      "read": "2026-10-12"
+      "id": "grapheneos-releases",
+      "title": "GrapheneOS changelog, sandboxed Google Play compatibility layer: FIDO2 service (2022041900), Google's credential service for passkeys (2025020200), the Google Search app as a regular sandboxed app (2022052500), Google Chrome from the Play Store (2022080900), Nearby devices for Wear OS (2023071100)",
+      "url": "https://grapheneos.org/releases",
+      "read": "2026-10-19"
     },
     {
       "id": "opensong-cast",
@@ -85,7 +85,7 @@
     { "use": "SIGN_IN", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
 
     { "use": "FIDO", "setup": "MICROG", "level": "PARTLY", "note": "security keys work only over USB or NFC", "source": "microg-status" },
-    { "use": "FIDO", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-forum-passkeys" },
+    { "use": "FIDO", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-releases" },
 
     { "use": "LOCATION", "setup": "MICROG", "level": "WORKS", "source": "microg-status" },
     { "use": "LOCATION", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
@@ -143,6 +143,9 @@
     { "app": "com.google.android.apps.googlevoice", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "CalyxOS lists Google Voice among the apps that stop working without Google's Play services", "source": "calyxos-getting-started" },
     { "app": "com.google.android.apps.photos", "setup": "MICROG", "level": "WORKS", "note": "CalyxOS' guide sets it up beside Google Camera, with all its network access turned off in CalyxOS' Firewall app before it first opens", "source": "calyxos-getting-started" },
     { "app": "com.google.android.GoogleCamera", "setup": "MICROG", "level": "WORKS", "note": "CalyxOS' guide sets it up beside Google Photos, with all its network access turned off in CalyxOS' Firewall app before it first opens", "source": "calyxos-getting-started" },
-    { "app": "com.google.android.youtube", "setup": "MICROG", "level": "WORKS", "note": "Install it after microG, or its notifications will not arrive", "source": "microg-helpful" }
+    { "app": "com.google.android.youtube", "setup": "MICROG", "level": "WORKS", "note": "Install it after microG, or its notifications will not arrive", "source": "microg-helpful" },
+    { "app": "com.google.android.googlequicksearchbox", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "GrapheneOS runs it as an ordinary sandboxed app", "source": "grapheneos-releases" },
+    { "app": "com.android.chrome", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "It installs from the Play Store", "source": "grapheneos-releases" },
+    { "app": "com.google.android.wearable.app", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "Connecting a watch needs the Nearby devices permission for Play services", "source": "grapheneos-releases" }
   ]
 }
