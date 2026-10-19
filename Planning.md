@@ -131,7 +131,7 @@ Specified 2026-10-12. The question after de-Googling the apps is whether the pho
 
 **What it shows**
 
-- ✅ A report screen, opened from the results (a third tab, "Switch OS"): for each setup, how many apps likely work, how many may lose a part, how many may not work, and how many Unhook cannot tell; each count opens its apps.
+- ✅ A report screen, opened from the results ("Switch OS" in the bar at the bottom): for each setup, how many apps likely work, how many may lose a part, how many may not work, and how many Unhook cannot tell; each count opens its apps.
 - ✅ Per app and setup, the parts that may not work there, each with the evidence the card already shows (the same `GoogleUse` and mark). An app's verdict per setup is its worst use there, as today.
 - ✅ The apps that may block a switch first: an app that may not work in a setup ("May stop you switching"), then, in their own open section, the apps whose Play Integrity check may fail there ("Checks the phone with Google"): a bank may refuse to run, but the library alone cannot tell a bank from an app that guards one feature with it, so the section says so rather than calling them blockers. Default apps (SMS, phone, keyboard, browser, launcher) come before the rest in each. A setup's systems are named beside its choice ("Sandboxed Google Play: GrapheneOS").
 - ✅ The user can mark apps they cannot do without; the report then leads with those, and a setup is summed up by them ("2 of your 5 must-have apps may not work with microG"). Kept on the phone like the account step.

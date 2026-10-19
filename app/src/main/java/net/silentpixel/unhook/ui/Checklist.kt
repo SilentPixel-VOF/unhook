@@ -6,24 +6,20 @@ import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.Icon
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,6 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
@@ -43,7 +40,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import java.text.NumberFormat
@@ -65,13 +62,14 @@ import net.silentpixel.unhook.checklist.StoredItem
 import net.silentpixel.unhook.checklist.Verdict
 import net.silentpixel.unhook.checklist.groups
 import net.silentpixel.unhook.scan.DefaultRole
+import net.silentpixel.unhook.scan.InstalledApp
 import net.silentpixel.unhook.scan.ScanResult
 import net.silentpixel.unhook.scan.ScanState
 
 /**
- * The first tab: the search field and filters, the score, then the checklist. Every item says its
- * points and what they come from in words, so the number at the top can be added up from the list.
- * While a search or filter is on, only the apps that match are shown.
+ * The first tab: the score, the search, then the checklist. Every item says its points and what
+ * they come from in words, so the number at the top can be added up from the list. While a search
+ * or filter is on, only the apps that match are shown.
  */
 internal fun LazyListScope.checklist(
     state: ScanState.Done,
@@ -83,64 +81,67 @@ internal fun LazyListScope.checklist(
     search: ChecklistSearch,
     onSearch: (ChecklistSearch) -> Unit,
     cannotDisable: Set<String>,
+    filtersOpen: Boolean,
+    onFiltersOpen: (Boolean) -> Unit,
 ) {
     val result = state.result
     val footprint = state.footprint
     val groups = footprint.groups(cannotDisable)
+    // The score first: it is what a scan is read for. It steps aside while a search is on, so the
+    // results come straight under the field.
+    if (!search.active) {
+        item(key = "score") {
+            Score(
+                footprint,
+                state.history,
+                result.appCount,
+                toDo = groups.toDo.size,
+                cannotChange = groups.cannotChangePoints,
+                restoredFrom = state.takenAt.takeIf { state.restored },
+            )
+        }
+    }
     // One key, so the field keeps its focus and the keyboard stays up while the list below changes.
-    item(key = "search") { SearchControls(search, onSearch) }
+    item(key = "search") { SearchControls(search, onSearch, filtersOpen, onFiltersOpen) }
     if (search.active) {
         searchResults(state, search, onSearch, onOpenCard, cannotDisable)
         return
     }
-    item {
-        Score(
-            footprint,
-            state.history,
-            state.result.appCount,
-            groups.cannotChangePoints,
-            restoredFrom = state.takenAt.takeIf { state.restored },
-        )
-    }
 
-    item {
-        SectionHeading(
-            stringResource(
-                R.string.section_with_count,
-                stringResource(R.string.section_checklist),
-                groups.toDo.size,
-            )
+    item(key = "head:todo") {
+        SectionHeader(
+            stringResource(R.string.section_checklist),
+            count = groups.toDo.size,
+            intro =
+                stringResource(
+                    when {
+                        groups.toDo.isNotEmpty() -> R.string.checklist_intro
+                        footprint.swaps.isEmpty() -> R.string.none_found
+                        else -> R.string.checklist_rest_below
+                    }
+                ),
         )
     }
-    if (groups.toDo.isEmpty()) {
-        item {
-            Text(
-                stringResource(
-                    if (footprint.swaps.isEmpty()) R.string.none_found
-                    else R.string.checklist_rest_below
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
-    } else {
-        item {
-            Text(
-                stringResource(R.string.checklist_intro),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
-        items(groups.toDo, key = { "c:" + it.app.packageName }) { item ->
-            SwapRow(item, onOpen = { onOpenCard(item.app.packageName) })
-        }
+    group(groups.toDo, key = { "c:" + it.app.packageName }) { item, position ->
+        SwapRow(item, position, onOpen = { onOpenCard(item.app.packageName) })
     }
 
     // After the apps, whose cards say how to move data out of the account first, and shown even
     // when no Google app was found: an account can be on the phone without one.
-    item { SectionHeading(stringResource(R.string.section_account)) }
-    item { AccountStep(accountsReviewedAt, onAccountsReviewed) }
+    item(key = "head:account") { SectionHeader(stringResource(R.string.section_account)) }
+    item(key = "account") { AccountStep(accountsReviewedAt, onAccountsReviewed) }
 
-    // Google apps too, so straight after the account step, but closed: the parts nobody opens,
-    // and the apps this phone will not let the user disable.
+    // The rest of the list under one heading, every part closed: the parts nobody opens, the apps
+    // this phone will not let the user disable, other companies' apps, and what is done.
+    val hasMore =
+        groups.background.isNotEmpty() ||
+            groups.cannotChange.isNotEmpty() ||
+            footprint.otherApps.isNotEmpty() ||
+            footprint.disabled.isNotEmpty() ||
+            result.googleReplacements.isNotEmpty()
+    if (hasMore) {
+        item(key = "head:more") { SectionHeader(stringResource(R.string.section_more)) }
+    }
     appsFold(
         Fold.BACKGROUND,
         R.string.section_background,
@@ -176,34 +177,22 @@ internal fun LazyListScope.checklist(
             )
         }
         if (open) {
-            item {
-                Text(
-                    stringResource(R.string.other_apps_intro),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+            item(key = "intro:" + Fold.OTHER_APPS.name) {
+                FoldIntro(stringResource(R.string.other_apps_intro))
             }
             // The rows name the trackers found, so the tracker list's notice goes with them.
             if (footprint.otherApps.any { it.trackers.isNotEmpty() }) {
-                item { TrackerAttribution() }
+                item(key = "attribution") { FoldIntro { TrackerAttribution() } }
             }
-            items(footprint.otherApps, key = { "o:" + it.app.packageName }) { item ->
-                SwapRow(item, onOpen = { onOpenCard(item.app.packageName) }, otherApp = true)
-            }
-        }
-    }
-
-    val done = state.history?.done.orEmpty()
-    if (done.isNotEmpty()) {
-        item {
-            SectionHeading(
-                stringResource(
-                    R.string.section_with_count,
-                    stringResource(R.string.section_done),
-                    done.size,
+            group(footprint.otherApps, key = { "o:" + it.app.packageName }) { item, position ->
+                SwapRow(
+                    item,
+                    position,
+                    onOpen = { onOpenCard(item.app.packageName) },
+                    otherApp = true,
                 )
-            )
+            }
         }
-        items(done, key = { "d:" + it.packageName }) { FindingCard { DoneRow(it) } }
     }
 
     // Google apps that are disabled count for nothing and are on no list above; shown so it is
@@ -223,14 +212,13 @@ internal fun LazyListScope.checklist(
             )
         }
         if (open) {
-            item {
-                Text(
-                    stringResource(R.string.disabled_intro),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+            item(key = "intro:" + Fold.DISABLED.name) {
+                FoldIntro(stringResource(R.string.disabled_intro))
             }
-            items(disabled, key = { Fold.DISABLED.name + ":" + it.app.packageName }) { item ->
-                DisabledRow(item, onOpen = { onOpenCard(item.app.packageName) })
+            group(disabled, key = { Fold.DISABLED.name + ":" + it.app.packageName }) {
+                item,
+                position ->
+                DisabledRow(item, position, onOpen = { onOpenCard(item.app.packageName) })
             }
         }
     }
@@ -242,9 +230,17 @@ internal fun LazyListScope.checklist(
         unfolded,
         toggle,
         intro = R.string.replacements_intro,
-    ) {
-        AppHeader(it)
-        ReplacementEvidence(it)
+    ) { app, position ->
+        ReplacementRow(app, position)
+    }
+
+    // What is done, open: the user's own progress is worth seeing without a tap.
+    val done = state.history?.done.orEmpty()
+    if (done.isNotEmpty()) {
+        item(key = "head:done") {
+            SectionHeader(stringResource(R.string.section_done), count = done.size)
+        }
+        group(done, key = { "d:" + it.packageName }) { item, position -> DoneRow(item, position) }
     }
 
     aboutThisScan(result)
@@ -292,28 +288,32 @@ private fun LazyListScope.searchResults(
             style =
                 if (total == 0) MaterialTheme.typography.bodyMedium
                 else MaterialTheme.typography.titleMedium,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            modifier =
+                Modifier.padding(top = 16.dp, start = 4.dp).semantics {
+                    liveRegion = LiveRegionMode.Polite
+                },
         )
     }
     if (total == 0) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { onSearch(ChecklistSearch()) }) {
-                    Text(stringResource(R.string.search_reset))
-                }
+        item(key = "search:reset") {
+            OutlinedButton(
+                onClick = { onSearch(ChecklistSearch()) },
+                modifier = Modifier.padding(top = 12.dp),
+            ) {
+                Text(stringResource(R.string.search_reset))
             }
         }
         return
     }
 
-    fun heading(title: Int, count: Int) = item {
-        SectionHeading(stringResource(R.string.section_with_count, stringResource(title), count))
-    }
+    fun heading(title: Int, count: Int) =
+        item(key = "search:head:$title") { SectionHeader(stringResource(title), count = count) }
     if (found.swaps.isNotEmpty()) {
         heading(R.string.section_checklist, found.swaps.size)
-        items(found.swaps, key = { "c:" + it.app.packageName }) { item ->
+        group(found.swaps, key = { "c:" + it.app.packageName }) { item, position ->
             SwapRow(
                 item,
+                position,
                 onOpen = { onOpenCard(item.app.packageName) },
                 marked = item.app.packageName in cannotDisable,
             )
@@ -322,33 +322,45 @@ private fun LazyListScope.searchResults(
     if (found.otherApps.isNotEmpty()) {
         heading(R.string.section_other_apps, found.otherApps.size)
         if (found.otherApps.any { it.trackers.isNotEmpty() }) {
-            item { TrackerAttribution() }
+            item(key = "search:attribution") { FoldIntro { TrackerAttribution() } }
         }
-        items(found.otherApps, key = { "o:" + it.app.packageName }) { item ->
-            SwapRow(item, onOpen = { onOpenCard(item.app.packageName) }, otherApp = true)
+        group(found.otherApps, key = { "o:" + it.app.packageName }) { item, position ->
+            SwapRow(item, position, onOpen = { onOpenCard(item.app.packageName) }, otherApp = true)
         }
     }
     if (done.isNotEmpty()) {
         heading(R.string.section_done, done.size)
-        items(done, key = { "d:" + it.packageName }) { FindingCard { DoneRow(it) } }
+        group(done, key = { "d:" + it.packageName }) { item, position -> DoneRow(item, position) }
     }
     if (disabled.isNotEmpty()) {
         heading(R.string.section_disabled, disabled.size)
-        items(disabled, key = { "x:" + it.app.packageName }) { item ->
-            DisabledRow(item, onOpen = { onOpenCard(item.app.packageName) })
+        group(disabled, key = { "x:" + it.app.packageName }) { item, position ->
+            DisabledRow(item, position, onOpen = { onOpenCard(item.app.packageName) })
         }
     }
     if (replacements.isNotEmpty()) {
         heading(R.string.section_replacements, replacements.size)
-        items(replacements, key = { "r:" + it.packageName }) {
-            FindingCard {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    AppHeader(it)
-                    ReplacementEvidence(it)
-                }
-            }
+        group(replacements, key = { "r:" + it.packageName }) { app, position ->
+            ReplacementRow(app, position)
         }
     }
+}
+
+/** The line under an open section's heading that says what is in it. */
+@Composable
+private fun FoldIntro(text: String) {
+    FoldIntro {
+        Text(
+            text,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun FoldIntro(content: @Composable () -> Unit) {
+    Column(Modifier.padding(start = 4.dp, end = 4.dp, bottom = 10.dp)) { content() }
 }
 
 /**
@@ -375,16 +387,16 @@ private fun LazyListScope.appsFold(
         )
     }
     if (open) {
-        item { Text(stringResource(intro), style = MaterialTheme.typography.bodyMedium) }
-        items(items, key = { fold.name + ":" + it.app.packageName }) { item ->
-            SwapRow(item, onOpen = { onOpenCard(item.app.packageName) }, marked = marked)
+        item(key = "intro:" + fold.name) { FoldIntro(stringResource(intro)) }
+        group(items, key = { fold.name + ":" + it.app.packageName }) { item, position ->
+            SwapRow(item, position, onOpen = { onOpenCard(item.app.packageName) }, marked = marked)
         }
     }
 }
 
 /**
- * A closed section at the end of the checklist: its heading with the count, then, when open, an
- * intro and one card per app. A section with nothing in it is left out.
+ * A closed section of rows that open nothing: its heading with the count, then, when open, an intro
+ * and one row per app. A section with nothing in it is left out.
  */
 private fun <T> LazyListScope.fold(
     fold: Fold,
@@ -394,7 +406,7 @@ private fun <T> LazyListScope.fold(
     unfolded: Int,
     toggle: (Fold) -> Unit,
     intro: Int,
-    row: @Composable (T) -> Unit,
+    row: @Composable (T, GroupPosition) -> Unit,
 ) {
     if (apps.isEmpty()) return
     val open = unfolded and fold.bit != 0
@@ -406,10 +418,8 @@ private fun <T> LazyListScope.fold(
         )
     }
     if (open) {
-        item { Text(stringResource(intro), style = MaterialTheme.typography.bodyMedium) }
-        items(apps, key = { fold.name + ":" + packageName(it) }) {
-            FindingCard { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { row(it) } }
-        }
+        item(key = "intro:" + fold.name) { FoldIntro(stringResource(intro)) }
+        group(apps, key = { fold.name + ":" + packageName(it) }, row = row)
     }
 }
 
@@ -423,40 +433,44 @@ private fun LazyListScope.aboutThisScan(result: ScanResult) {
         if (result.androidModules.isNotEmpty()) add(Note.AndroidModules)
     }
     if (notes.isEmpty()) return
-    item { SectionHeading(stringResource(R.string.section_about_scan)) }
-    items(notes) { note ->
-        Text(
-            when (note) {
-                Note.NoTrackerData -> stringResource(R.string.trackers_no_data)
-                Note.LeftOut ->
-                    pluralStringResource(
-                        R.plurals.left_out_note,
-                        result.leftOutOfAppList.size,
-                        result.leftOutOfAppList.size,
-                        result.leftOutOfAppList.joinToString { it.label },
-                    )
-                Note.CodeNotInApk ->
-                    pluralStringResource(
-                        R.plurals.code_not_in_apk_note,
-                        result.codeNotInApk,
-                        result.codeNotInApk,
-                    )
-                Note.CodeUnreadable ->
-                    pluralStringResource(
-                        R.plurals.code_unreadable_note,
-                        result.codeUnreadable,
-                        result.codeUnreadable,
-                    )
-                Note.AndroidModules ->
-                    pluralStringResource(
-                        R.plurals.android_modules_note,
-                        result.androidModules.size,
-                        result.androidModules.size,
-                    )
-            },
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+    item(key = "head:about") { SectionHeader(stringResource(R.string.section_about_scan)) }
+    item(key = "about") {
+        Panel {
+            for (note in notes) {
+                Text(
+                    when (note) {
+                        Note.NoTrackerData -> stringResource(R.string.trackers_no_data)
+                        Note.LeftOut ->
+                            pluralStringResource(
+                                R.plurals.left_out_note,
+                                result.leftOutOfAppList.size,
+                                result.leftOutOfAppList.size,
+                                result.leftOutOfAppList.joinToString { it.label },
+                            )
+                        Note.CodeNotInApk ->
+                            pluralStringResource(
+                                R.plurals.code_not_in_apk_note,
+                                result.codeNotInApk,
+                                result.codeNotInApk,
+                            )
+                        Note.CodeUnreadable ->
+                            pluralStringResource(
+                                R.plurals.code_unreadable_note,
+                                result.codeUnreadable,
+                                result.codeUnreadable,
+                            )
+                        Note.AndroidModules ->
+                            pluralStringResource(
+                                R.plurals.android_modules_note,
+                                result.androidModules.size,
+                                result.androidModules.size,
+                            )
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
     }
 }
 
@@ -470,29 +484,29 @@ private enum class Note {
 
 /**
  * The score as the first thing on the screen, on the brand's own tile colour: the number large,
- * what it means, and how it compares with the scan before. A screen reader hears the number as one
- * sentence.
+ * what it means, how it compares with the scan before, then three counts that say what it is made
+ * of. A screen reader hears the number as one sentence.
  */
 @Composable
 private fun Score(
     footprint: Footprint,
     history: History?,
     appCount: Int,
+    toDo: Int,
     cannotChange: Int,
     /** When the scan shown was taken, if it was read back rather than run just now. */
     restoredFrom: Long? = null,
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors =
-            CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            ),
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        shape = RoundedCornerShape(28.dp),
+        color = colors.primaryContainer,
+        contentColor = colors.onPrimaryContainer,
     ) {
         Column(
             modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             val spoken =
                 pluralStringResource(R.plurals.footprint_score, footprint.score, footprint.score)
@@ -506,11 +520,12 @@ private fun Score(
                 Text(
                     stringResource(R.string.footprint_label),
                     style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
                 )
                 Row(verticalAlignment = Alignment.Bottom) {
                     Text(
                         NumberFormat.getIntegerInstance().format(footprint.score),
-                        style = MaterialTheme.typography.displayMedium,
+                        style = MaterialTheme.typography.displayLarge,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.alignByBaseline(),
                     )
@@ -525,16 +540,6 @@ private fun Score(
                 stringResource(R.string.footprint_explained),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            if (cannotChange > 0) {
-                Text(
-                    pluralStringResource(
-                        R.plurals.footprint_cannot_change,
-                        cannotChange,
-                        cannotChange,
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
             val comparison =
                 when {
                     history == null -> stringResource(R.string.history_unavailable)
@@ -552,22 +557,51 @@ private fun Score(
                     }
                     else -> null
                 }
+            // On its own light fill, so the change since the last scan is the second thing read.
             comparison?.let {
                 Text(
                     it,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(top = 4.dp),
+                    color = colors.onSurface,
+                    modifier =
+                        Modifier.background(
+                                colors.surfaceContainerLowest,
+                                RoundedCornerShape(12.dp),
+                            )
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
                 )
             }
-            Text(
-                pluralStringResource(R.plurals.scan_checked, appCount, appCount),
-                style = MaterialTheme.typography.bodyMedium,
+            if (cannotChange > 0) {
+                Text(
+                    pluralStringResource(
+                        R.plurals.footprint_cannot_change,
+                        cannotChange,
+                        cannotChange,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            HorizontalDivider(
+                color = colors.onPrimaryContainer.copy(alpha = 0.2f),
+                modifier = Modifier.padding(vertical = 4.dp),
             )
+            val format = NumberFormat.getIntegerInstance()
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Stat(format.format(toDo), pluralStringResource(R.plurals.stat_to_do, toDo))
+                Stat(
+                    format.format(footprint.otherApps.size),
+                    pluralStringResource(R.plurals.stat_other_apps, footprint.otherApps.size),
+                )
+                Stat(
+                    format.format(appCount),
+                    pluralStringResource(R.plurals.stat_checked, appCount),
+                )
+            }
             restoredFrom?.let {
                 Text(
                     stringResource(R.string.scan_restored, dateAndTime(it)),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(top = 4.dp),
                 )
             }
@@ -577,57 +611,59 @@ private fun Score(
 
 /** The third tab's first part: the score over time, or why there is none. */
 internal fun LazyListScope.progress(history: History?) {
-    item { SectionHeading(stringResource(R.string.progress_heading)) }
-    item {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    item(key = "head:progress") { SectionHeader(stringResource(R.string.progress_heading)) }
+    item(key = "progress") {
+        Panel {
             when {
-                history == null ->
-                    Text(
-                        stringResource(R.string.history_unavailable),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
+                history == null -> ProgressLine(stringResource(R.string.history_unavailable))
                 history.changes.size > 1 -> ScoreOverTime(history.changes)
-                history.first == null ->
-                    Text(
-                        stringResource(R.string.progress_only_scan),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
+                history.first == null -> ProgressLine(stringResource(R.string.progress_only_scan))
                 else -> {
                     // The score never changed, so there is no list: the first scan on its own.
                     history.first.let {
-                        Text(
+                        ProgressLine(
                             pluralStringResource(
                                 R.plurals.history_first,
                                 it.score,
                                 dateAndTime(it.takenAt),
                                 it.score,
                             ),
-                            style = MaterialTheme.typography.bodyMedium,
+                            strong = true,
                         )
                     }
-                    Text(
-                        stringResource(R.string.progress_unchanged),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
+                    ProgressLine(stringResource(R.string.progress_unchanged))
                 }
             }
         }
     }
 }
 
+@Composable
+private fun ProgressLine(text: String, strong: Boolean = false) {
+    Text(
+        text,
+        style =
+            if (strong) MaterialTheme.typography.titleSmall
+            else MaterialTheme.typography.bodyMedium,
+        fontWeight = if (strong) FontWeight.SemiBold else null,
+    )
+}
+
 /**
- * The score over time, newest first: each scan at which it changed, then the first scan. Whether it
- * went down or up is said in words. Only the newest changes are listed; the export has all.
+ * The score over time, newest first: each scan at which it changed, then the first scan, a line
+ * between each. Whether it went down or up is said in words. Only the newest changes are listed;
+ * the export has all.
  */
 @Composable
 private fun ScoreOverTime(changes: List<ScoreChange>) {
     val first = changes.last()
     val later = changes.dropLast(1)
     val omitted = later.size - CHANGES_SHOWN
-    for (change in later.take(CHANGES_SHOWN)) {
+    for ((index, change) in later.take(CHANGES_SHOWN).withIndex()) {
         val difference = change.difference ?: 0
         val size = kotlin.math.abs(difference)
-        Text(
+        if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        ProgressLine(
             pluralStringResource(
                 if (difference < 0) R.plurals.progress_fewer else R.plurals.progress_more,
                 size,
@@ -635,22 +671,20 @@ private fun ScoreOverTime(changes: List<ScoreChange>) {
                 pluralStringResource(R.plurals.points, change.score, change.score),
                 size,
             ),
-            style = MaterialTheme.typography.bodyMedium,
+            strong = index == 0,
         )
     }
     if (omitted > 0) {
-        Text(
-            pluralStringResource(R.plurals.progress_omitted, omitted, omitted),
-            style = MaterialTheme.typography.bodyMedium,
-        )
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        ProgressLine(pluralStringResource(R.plurals.progress_omitted, omitted, omitted))
     }
-    Text(
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    ProgressLine(
         stringResource(
             R.string.progress_first,
             dateAndTime(first.takenAt),
             pluralStringResource(R.plurals.points, first.score, first.score),
-        ),
-        style = MaterialTheme.typography.bodyMedium,
+        )
     )
 }
 
@@ -666,59 +700,51 @@ private const val CHANGES_SHOWN = 10
 private fun AccountStep(reviewedAt: Long?, onReviewed: (Boolean) -> Unit) {
     val context = LocalContext.current
     var settingsFailed by rememberSaveable { mutableStateOf(false) }
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors =
-            CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+    Panel {
+        Text(stringResource(R.string.account_todo), style = MaterialTheme.typography.bodyLarge)
+        Text(
+            stringResource(R.string.account_unseen),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        FilledTonalButton(
+            onClick = { settingsFailed = !openAccountSettings(context) },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) {
-            Text(stringResource(R.string.account_todo), style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.account_open_settings))
+        }
+        if (settingsFailed) {
             Text(
-                stringResource(R.string.account_unseen),
+                stringResource(R.string.account_settings_failed),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Button(
-                onClick = { settingsFailed = !openAccountSettings(context) },
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(stringResource(R.string.account_open_settings))
-            }
-            if (settingsFailed) {
-                Text(
-                    stringResource(R.string.account_settings_failed),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-            // A checkbox with its words: the whole line toggles it, and the line under it says
-            // the state in words, with the day it was ticked.
-            Row(
-                modifier =
-                    Modifier.fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .toggleable(
-                            value = reviewedAt != null,
-                            role = Role.Checkbox,
-                            onValueChange = onReviewed,
-                        ),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Checkbox(checked = reviewedAt != null, onCheckedChange = null)
+        }
+        // A checkbox with its words: the whole line toggles it, and the line under it says the
+        // state in words, with the day it was ticked.
+        Row(
+            modifier =
+                Modifier.fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .toggleable(
+                        value = reviewedAt != null,
+                        role = Role.Checkbox,
+                        onValueChange = onReviewed,
+                    ),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Checkbox(checked = reviewedAt != null, onCheckedChange = null)
+            Column(Modifier.padding(start = 12.dp)) {
                 Text(
                     stringResource(R.string.account_mark_reviewed),
                     style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.padding(start = 12.dp),
+                )
+                Text(
+                    if (reviewedAt == null) stringResource(R.string.account_not_reviewed)
+                    else stringResource(R.string.account_reviewed, dateAndTime(reviewedAt)),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Text(
-                if (reviewedAt == null) stringResource(R.string.account_not_reviewed)
-                else stringResource(R.string.account_reviewed, dateAndTime(reviewedAt)),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
     }
 }
@@ -732,82 +758,78 @@ private fun openAccountSettings(context: Context): Boolean =
         false
     }
 
+/**
+ * One checklist item: its icon, name and points, what the points are for, then the advice. The
+ * advice is in the brand colour, as the line to act on; under the name, not the icon, so the words
+ * line up down the list.
+ */
 @Composable
 private fun SwapRow(
     item: ChecklistItem,
+    position: GroupPosition,
     onOpen: () -> Unit,
     otherApp: Boolean = false,
     /** The user marked it as one this phone will not let them disable. */
     marked: Boolean = false,
 ) {
-    OpenableCard(onOpen) {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            ItemHeader(item)
-            val withoutGoogle = item.withoutGoogle
+    GroupRow(position, onClick = onOpen) {
+        ItemHeader(item)
+        val lines = Modifier.padding(start = TEXT_INSET)
+        Column(modifier = lines, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             when {
                 // Another company's app: what may happen to it without Google, when it uses Play
                 // services; an app with trackers alone has nothing to add under its reason.
                 otherApp ->
-                    withoutGoogle?.let {
+                    item.withoutGoogle?.let {
                         Text(
                             stringResource(withoutGoogleText(it)),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     }
-                else -> AdviceLine(item)
+                else -> AdviceLine(item, emphasised = true)
             }
-            if (marked) {
-                Text(
-                    stringResource(R.string.row_marked),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            if (marked) Supporting(stringResource(R.string.row_marked))
         }
+    }
+}
+
+/** Where a row's lines start: past the 40 dp icon and the 14 dp gap beside it. */
+private val TEXT_INSET = 54.dp
+
+/**
+ * A disabled Google app: no points and nothing to do, so no tag, but its alternatives and a tap to
+ * its card, where they are in full.
+ */
+@Composable
+private fun DisabledRow(item: ChecklistItem, position: GroupPosition, onOpen: () -> Unit) {
+    GroupRow(position, onClick = onOpen) {
+        AppHeader(item.app)
+        // Only the swap: "Disable it" or "Do this last" no longer applies to it.
+        if (item.replacement?.verdict == Verdict.SWAP) {
+            Column(Modifier.padding(start = TEXT_INSET)) { AdviceLine(item, emphasised = true) }
+        }
+    }
+}
+
+/** An app that stands in for one of Google's, with what shows it. */
+@Composable
+private fun ReplacementRow(app: InstalledApp, position: GroupPosition) {
+    GroupRow(position) {
+        AppHeader(app)
+        ReplacementEvidence(app)
     }
 }
 
 /**
- * A disabled Google app: no points and nothing to do, so no badge, but its alternatives and a tap
- * to its card, where they are in full.
+ * What to do with a Google app, in one line: the swap and its effort, or disable, or leave. On a
+ * row it is [emphasised], as the line to act on.
  */
 @Composable
-private fun DisabledRow(item: ChecklistItem, onOpen: () -> Unit) {
-    OpenableCard(onOpen) {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            AppHeader(item.app)
-            // Only the swap: "Disable it" or "Do this last" no longer applies to it.
-            if (item.replacement?.verdict == Verdict.SWAP) AdviceLine(item)
-        }
-    }
-}
-
-/**
- * A row that opens the app's card. The whole card is the button, with no line of its own saying so
- * (the user's choice), only an arrow at its end that shows it leads somewhere.
- */
-@Composable
-internal fun OpenableCard(onOpen: () -> Unit, content: @Composable () -> Unit) {
-    OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 16.dp, end = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(Modifier.weight(1f)) { content() }
-            // Decorative: the card is already announced as a button.
-            Icon(
-                UnhookIcons.Open,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 4.dp),
-            )
-        }
-    }
-}
-
-/** What to do with a Google app, in one line: the swap and its effort, or disable, or leave. */
-@Composable
-private fun AdviceLine(item: ChecklistItem) {
+internal fun AdviceLine(
+    item: ChecklistItem,
+    emphasised: Boolean = false,
+    style: TextStyle = MaterialTheme.typography.bodyMedium,
+) {
     val replacement = item.replacement
     val effort = replacement?.effort
     Text(
@@ -827,87 +849,56 @@ private fun AdviceLine(item: ChecklistItem) {
             Verdict.LEAVE -> stringResource(R.string.row_leave)
             Verdict.LAST -> stringResource(R.string.row_last)
         },
-        style = MaterialTheme.typography.bodyMedium,
+        style = style,
+        color = if (emphasised) MaterialTheme.colorScheme.primary else Color.Unspecified,
     )
 }
 
 /**
- * An item's name with its points beside it, as a badge that is easy to find down the list, and
- * under the name what the points are for. Read aloud as one line: name, points, reason.
+ * An item's name with its points beside it, as a tag that is easy to find down the list, and under
+ * the name what the points are for. Read aloud as one line: name, points, reason.
  */
 @Composable
 private fun ItemHeader(item: ChecklistItem) {
     val points = pluralStringResource(R.plurals.points, item.points, item.points)
     val locale = LocalConfiguration.current.locales[0]
     val reason = reasonText(item).replaceFirstChar { it.titlecase(locale) }
-    Row(
+    IconHeader(
+        item.app.packageName,
         modifier =
             Modifier.clearAndSetSemantics {
                 contentDescription = "${item.app.label}, $points. $reason"
             },
-        verticalAlignment = Alignment.Top,
     ) {
-        AppIcon(item.app.packageName)
-        Column(
-            modifier = Modifier.weight(1f).padding(start = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            Row(verticalAlignment = Alignment.Top) {
-                Text(
-                    item.app.label,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.weight(1f),
-                )
-                PointsBadge(points, Modifier.padding(start = 8.dp))
-            }
-            Text(
-                reason,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        Row(verticalAlignment = Alignment.Top) {
+            AppName(item.app.label, Modifier.weight(1f))
+            PointsTag(points, strong = item.points >= STRONG_POINTS, Modifier.padding(start = 8.dp))
         }
+        Supporting(reason)
     }
 }
 
-@Composable
-private fun PointsBadge(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.onPrimaryContainer,
-        maxLines = 1,
-        modifier =
-            modifier
-                .background(MaterialTheme.colorScheme.primaryContainer, CircleShape)
-                .padding(horizontal = 10.dp, vertical = 4.dp),
-    )
-}
+/** The points from which an item's tag is filled: a default app or a core service. */
+private const val STRONG_POINTS = 8
 
 @Composable
-private fun DoneRow(item: StoredItem) {
-    IconHeader(item.packageName) {
+private fun DoneRow(item: StoredItem, position: GroupPosition) {
+    GroupRow(position) {
+        IconHeader(item.packageName) {
+            AppName(item.label)
+            PackageName(item.packageName)
+        }
         Text(
-            item.label,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-        )
-        Text(
-            item.packageName,
-            style = MaterialTheme.typography.bodySmall,
-            fontFamily = FontFamily.Monospace,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            pluralStringResource(
+                R.plurals.done_item,
+                item.points,
+                dateAndTime(item.doneAt ?: item.firstSeenAt),
+                item.points,
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(start = TEXT_INSET),
         )
     }
-    Text(
-        pluralStringResource(
-            R.plurals.done_item,
-            item.points,
-            dateAndTime(item.doneAt ?: item.firstSeenAt),
-            item.points,
-        ),
-        style = MaterialTheme.typography.bodyMedium,
-    )
 }
 
 @Composable

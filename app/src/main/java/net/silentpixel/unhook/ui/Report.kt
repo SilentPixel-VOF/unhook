@@ -1,5 +1,6 @@
 package net.silentpixel.unhook.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -7,12 +8,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,6 +24,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -29,6 +34,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -81,43 +87,41 @@ internal fun LazyListScope.switchReport(
     val mustHaveApps = report.mustHave(mustHave)
     val blocking = report.blocking(mustHave)
     item(key = "report:intro") {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(
+            modifier = Modifier.padding(top = 8.dp, start = 4.dp, end = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             Text(
                 stringResource(R.string.report_title),
                 style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.semantics { heading() },
             )
-            Text(stringResource(R.string.report_intro), style = MaterialTheme.typography.bodyMedium)
+            Text(
+                stringResource(R.string.report_intro),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
-    if (phone != null) item(key = "report:phone") { PhoneSection(phone, setups) }
-    item(key = "report:setups") { SetupChooser(selected, onSelect) }
+    // The choice first, and what it means straight under it: the rest of the tab follows from it.
+    item(key = "report:setups") { Column { SetupChooser(selected, onSelect) } }
     item(key = "report:summary") { Summary(report, mustHaveApps) }
+    if (phone != null) item(key = "report:phone") { Column { PhoneSection(phone, setups) } }
 
     item(key = "report:must-have") {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            SectionHeading(
-                if (mustHaveApps.isEmpty()) {
-                    stringResource(R.string.report_must_have)
-                } else {
-                    stringResource(
-                        R.string.section_with_count,
-                        stringResource(R.string.report_must_have),
-                        mustHaveApps.size,
-                    )
-                }
-            )
-            Text(
+        SectionHeader(
+            stringResource(R.string.report_must_have),
+            count = mustHaveApps.size.takeIf { it > 0 },
+            intro =
                 stringResource(
                     if (mustHaveApps.isEmpty()) R.string.report_must_have_none
                     else R.string.report_must_have_intro
                 ),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
+        )
     }
-    items(mustHaveApps, key = { "must-have:" + it.packageName }) {
-        ReportRow(it, onOpen = { onOpenCard(it.packageName) })
+    group(mustHaveApps, key = { "must-have:" + it.packageName }) { app, position ->
+        ReportRow(app, position, onOpen = { onOpenCard(app.packageName) })
     }
 
     val explained = report.apps.flatMap { it.parts }.distinctBy { it.use }.sortedBy { it.use }
@@ -137,13 +141,15 @@ internal fun LazyListScope.switchReport(
         }
         if (open) {
             item(key = "report:parts") {
-                FindingCard {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        for (part in explained) {
-                            Text(
-                                partText(part, selected),
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
+                Panel {
+                    SelectionContainer {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            for (part in explained) {
+                                Text(
+                                    partText(part, selected),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                            }
                         }
                     }
                 }
@@ -152,50 +158,43 @@ internal fun LazyListScope.switchReport(
     }
 
     item(key = "report:blocking") {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            SectionHeading(
-                stringResource(
-                    R.string.section_with_count,
-                    stringResource(R.string.report_blocking),
-                    blocking.size,
-                )
-            )
-            Text(
+        SectionHeader(
+            stringResource(R.string.report_blocking),
+            count = blocking.size,
+            intro =
                 stringResource(
                     if (blocking.isEmpty()) R.string.report_blocking_none
                     else R.string.report_blocking_intro
                 ),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
+        )
     }
-    items(blocking, key = { "blocking:" + it.finding.app.packageName }) {
-        ReportRow(it, onOpen = { onOpenCard(it.finding.app.packageName) })
+    group(blocking, key = { "blocking:" + it.finding.app.packageName }) { app, position ->
+        ReportRow(app, position, onOpen = { onOpenCard(app.finding.app.packageName) })
     }
 
     // Open like the section above: a bank among these is as serious, but Unhook cannot tell which.
     val checking = report.checking(mustHave)
     if (checking.isNotEmpty()) {
         item(key = "report:checking") {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                SectionHeading(
-                    stringResource(
-                        R.string.section_with_count,
-                        stringResource(R.string.report_checks_phone),
-                        checking.size,
-                    )
-                )
-                Text(
-                    stringResource(R.string.report_checks_phone_intro),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
+            SectionHeader(
+                stringResource(R.string.report_checks_phone),
+                count = checking.size,
+                intro = stringResource(R.string.report_checks_phone_intro),
+            )
         }
-        items(checking, key = { "checking:" + it.finding.app.packageName }) {
-            ReportRow(it, onOpen = { onOpenCard(it.finding.app.packageName) })
+        group(checking, key = { "checking:" + it.finding.app.packageName }) { app, position ->
+            ReportRow(app, position, onOpen = { onOpenCard(app.finding.app.packageName) })
         }
     }
 
+    val hasMore =
+        report.googleAppCount > 0 ||
+            ReportFold.entries.any { fold ->
+                fold.verdict?.let { report.rest(it, mustHave).isNotEmpty() } == true
+            }
+    if (hasMore) {
+        item(key = "report:more") { SectionHeader(stringResource(R.string.report_more)) }
+    }
     for (fold in ReportFold.entries) {
         val verdict = fold.verdict ?: continue
         val apps = report.rest(verdict, mustHave)
@@ -213,8 +212,8 @@ internal fun LazyListScope.switchReport(
             )
         }
         if (open) {
-            items(apps, key = { fold.name + ":" + it.finding.app.packageName }) {
-                ReportRow(it, onOpen = { onOpenCard(it.finding.app.packageName) })
+            group(apps, key = { fold.name + ":" + it.finding.app.packageName }) { app, position ->
+                ReportRow(app, position, onOpen = { onOpenCard(app.finding.app.packageName) })
             }
         }
     }
@@ -238,10 +237,14 @@ internal fun LazyListScope.switchReport(
                 Text(
                     stringResource(R.string.report_google_apps_intro),
                     style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 10.dp),
                 )
             }
-            items(report.googleApps, key = { "google:" + it.finding.app.packageName }) {
-                GoogleAppRow(it, onOpen = { onOpenCard(it.finding.app.packageName) })
+            group(report.googleApps, key = { "google:" + it.finding.app.packageName }) {
+                app,
+                position ->
+                GoogleAppRow(app, position, onOpen = { onOpenCard(app.finding.app.packageName) })
             }
             if (report.googleAppsUnsourced > 0) {
                 item(key = "report:google-apps:unsourced") {
@@ -253,6 +256,7 @@ internal fun LazyListScope.switchReport(
                             report.googleAppsUnsourced,
                         ),
                         style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(start = 4.dp, top = 10.dp),
                     )
                 }
             }
@@ -264,28 +268,18 @@ internal fun LazyListScope.switchReport(
 
 /** One of Google's own apps and what a source says it does here, with any step it needs. */
 @Composable
-private fun GoogleAppRow(app: GoogleAppSetup, onOpen: () -> Unit) {
-    OpenableCard(onOpen) {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            IconHeader(app.finding.app.packageName) {
-                Text(
-                    app.finding.app.label,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                Text(
-                    stringResource(supportText(app.row.level)),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-            app.row.note?.let {
-                Text(
-                    it,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+private fun GoogleAppRow(app: GoogleAppSetup, position: GroupPosition, onOpen: () -> Unit) {
+    GroupRow(position, onClick = onOpen) {
+        IconHeader(app.finding.app.packageName) {
+            AppName(app.finding.app.label)
+            Text(
+                stringResource(supportText(app.row.level)),
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.primary,
+            )
         }
+        app.row.note?.let { Supporting(it) }
     }
 }
 
@@ -303,12 +297,11 @@ private fun supportText(level: Support): Int =
  */
 @Composable
 private fun SetupChooser(selected: ReportSetup, onSelect: (ReportSetup) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        SectionHeading(stringResource(R.string.report_setups_title))
-        Text(
-            stringResource(R.string.report_setups_intro),
-            style = MaterialTheme.typography.bodyMedium,
-        )
+    SectionHeader(
+        stringResource(R.string.report_setups_title),
+        intro = stringResource(R.string.report_setups_intro),
+    )
+    Panel {
         Column(Modifier.selectableGroup()) {
             for (setup in ReportSetup.entries) {
                 val isSelected = setup == selected
@@ -316,12 +309,17 @@ private fun SetupChooser(selected: ReportSetup, onSelect: (ReportSetup) -> Unit)
                     modifier =
                         Modifier.fillMaxWidth()
                             .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(
+                                if (isSelected) MaterialTheme.colorScheme.surfaceContainerLowest
+                                else Color.Transparent
+                            )
                             .selectable(
                                 selected = isSelected,
                                 onClick = { onSelect(setup) },
                                 role = Role.RadioButton,
                             )
-                            .padding(vertical = 8.dp),
+                            .padding(8.dp),
                     verticalAlignment = Alignment.Top,
                 ) {
                     RadioButton(selected = isSelected, onClick = null)
@@ -349,19 +347,28 @@ private fun SetupChooser(selected: ReportSetup, onSelect: (ReportSetup) -> Unit)
  */
 @Composable
 private fun Summary(report: SetupReport, mustHave: List<SetupApp>) {
-    FindingCard {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+        shape = RoundedCornerShape(28.dp),
+        color = colors.primaryContainer,
+        contentColor = colors.onPrimaryContainer,
+    ) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             Text(
                 stringResource(setupName(report.setup)),
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.semantics { heading() },
             )
             if (mustHave.isNotEmpty()) {
                 Text(
                     mustHaveLead(mustHave.count { it.atRisk }, mustHave.size),
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(vertical = 4.dp),
                 )
             }
             Text(
@@ -372,35 +379,57 @@ private fun Summary(report: SetupReport, mustHave: List<SetupApp>) {
                 ),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            for (verdict in WithoutGoogle.entries) {
-                Text(
-                    stringResource(
-                        R.string.report_count_line,
-                        stringResource(setupVerdictText(verdict)),
-                        report.count(verdict),
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+            // Each count on a tile of its own, the number large and the verdict in words beside
+            // it; two to a row, so they fit at large text.
+            val format = NumberFormat.getIntegerInstance()
+            for (pair in WithoutGoogle.entries.chunked(2)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (verdict in pair) {
+                        Column(
+                            modifier =
+                                Modifier.weight(1f)
+                                    .background(
+                                        colors.surfaceContainerLowest,
+                                        RoundedCornerShape(16.dp),
+                                    )
+                                    .padding(12.dp)
+                                    .semantics(mergeDescendants = true) {}
+                        ) {
+                            Text(
+                                format.format(report.count(verdict)),
+                                style = MaterialTheme.typography.headlineSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.onSurface,
+                            )
+                            Text(
+                                stringResource(setupVerdictText(verdict)),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = colors.onSurface,
+                            )
+                        }
+                    }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun ReportRow(app: SetupApp, onOpen: () -> Unit) {
-    OpenableCard(onOpen) {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            IconHeader(app.finding.app.packageName) {
-                Text(
-                    app.finding.app.label,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                Text(
-                    stringResource(setupVerdictText(app.verdict)),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
+private fun ReportRow(app: SetupApp, position: GroupPosition, onOpen: () -> Unit) {
+    GroupRow(position, onClick = onOpen) {
+        IconHeader(app.finding.app.packageName) {
+            AppName(app.finding.app.label)
+            Text(
+                stringResource(setupVerdictText(app.verdict)),
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Column(
+            modifier = Modifier.padding(start = 54.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
             for (role in app.finding.app.defaultRoles.sorted()) {
                 Text(
                     stringResource(R.string.evidence_default_role, stringResource(roleText(role))),
@@ -447,59 +476,56 @@ private fun partText(part: SetupPart, setup: ReportSetup): String {
 private fun PhoneSection(phone: ThisPhone, setups: Setups) {
     val context = LocalContext.current
     var linkFailed by rememberSaveable { mutableStateOf(false) }
-    FindingCard {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                stringResource(R.string.report_phone_title),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.semantics { heading() },
-            )
-            Text(
-                stringResource(R.string.report_phone_this, phone.name, phone.device),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            for (fit in phone.fits) {
-                Text(fitText(fit, phone), style = MaterialTheme.typography.bodyMedium)
-            }
-            Text(
-                stringResource(R.string.report_phone_lineage, phone.device),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            OutlinedButton(
-                onClick = { linkFailed = !openLink(context, phone.lineageos) },
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) {
-                Text(stringResource(R.string.report_phone_lineage_open))
-            }
-            if (linkFailed) {
+    SectionHeader(stringResource(R.string.report_phone_title))
+    Panel {
+        SelectionContainer {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    stringResource(R.string.report_phone_link_failed, phone.lineageos),
+                    stringResource(R.string.report_phone_this, phone.name, phone.device),
                     style = MaterialTheme.typography.bodyMedium,
                 )
-            }
-            Text(
-                stringResource(
-                    if (phone.fits.any { it is PhoneFit.Listed }) {
-                        R.string.report_phone_listed_caveat
-                    } else {
-                        R.string.report_phone_next
-                    }
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            for (fit in phone.fits) {
+                for (fit in phone.fits) {
+                    Text(fitText(fit, phone), style = MaterialTheme.typography.bodyMedium)
+                }
+                Text(
+                    stringResource(R.string.report_phone_lineage, phone.device),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                OutlinedButton(
+                    onClick = { linkFailed = !openLink(context, phone.lineageos) },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.report_phone_lineage_open))
+                }
+                if (linkFailed) {
+                    Text(
+                        stringResource(R.string.report_phone_link_failed, phone.lineageos),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
                 Text(
                     stringResource(
-                        R.string.report_phone_source,
-                        fit.list.name,
-                        fit.list.url,
-                        readDate(fit.list.read),
+                        if (phone.fits.any { it is PhoneFit.Listed }) {
+                            R.string.report_phone_listed_caveat
+                        } else {
+                            R.string.report_phone_next
+                        }
                     ),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                for (fit in phone.fits) {
+                    Text(
+                        stringResource(
+                            R.string.report_phone_source,
+                            fit.list.name,
+                            fit.list.url,
+                            readDate(fit.list.read),
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }
@@ -558,33 +584,33 @@ private fun mustHaveLead(blocking: Int, total: Int): String =
 /** What the predictions for this setup rest on, with each page and the day it was read. */
 @Composable
 private fun Sources(setup: ReportSetup, setups: Setups) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        SectionHeading(stringResource(R.string.report_sources_title))
+    Column {
         val used = setup.setup?.let { setups.sourcesFor(it) }
-        if (used == null) {
-            Text(
-                stringResource(R.string.report_sources_none),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        } else {
-            Text(
-                stringResource(R.string.report_sources_intro),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            FindingCard {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (source in used) {
-                        Column {
-                            Text(source.title, style = MaterialTheme.typography.bodyMedium)
-                            Text(
-                                stringResource(
-                                    R.string.report_source_read,
-                                    source.url,
-                                    readDate(source.read),
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
+        SectionHeader(
+            stringResource(R.string.report_sources_title),
+            intro =
+                stringResource(
+                    if (used == null) R.string.report_sources_none
+                    else R.string.report_sources_intro
+                ),
+        )
+        if (used != null) {
+            Panel {
+                SelectionContainer {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        for (source in used) {
+                            Column {
+                                Text(source.title, style = MaterialTheme.typography.bodyMedium)
+                                Text(
+                                    stringResource(
+                                        R.string.report_source_read,
+                                        source.url,
+                                        readDate(source.read),
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
                     }
                 }

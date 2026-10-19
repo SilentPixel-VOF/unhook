@@ -35,7 +35,6 @@
     <string name="setup_microg_systems">CalyxOS, /e/OS and LineageOS for microG, with microG in Google\'s place</string>
     <string name="setup_sandboxed_name">Sandboxed Google Play</string>
     <string name="setup_sandboxed_systems">GrapheneOS, with Google Play installed as an ordinary app</string>
-    <string name="report_count_line">%1$s: %2$d</string>
     <string name="setup_verdict_may_not_work">May not work</string>
     <string name="setup_verdict_parts">Parts may not work</string>
     <string name="setup_verdict_likely_works">Likely works</string>
@@ -76,6 +75,7 @@
     <string name="support_partly">Works in part</string>
     <string name="support_does_not_work">Does not work</string>
     <string name="support_unknown">No source says</string>
+    <string name="report_more">The other apps</string>
     <string name="report_sources_title">Where this comes from</string>
     <string name="report_sources_none">Read from what each app contains, as the checklist\'s verdicts are.</string>
     <string name="report_sources_intro">What each part of Google, and each of Google\'s apps, does here comes from these pages. A part none of them names counts as unknown, never as working.</string>
@@ -104,9 +104,17 @@
     <string name="use_name_app_set_id">App set ID</string>
     <string name="fold_show">Show</string>
     <string name="fold_hide">Hide</string>
-    <plurals name="scan_checked">
-        <item quantity="one">%1$d app checked</item>
-        <item quantity="other">%1$d apps checked</item>
+    <plurals name="stat_checked">
+        <item quantity="one">app checked</item>
+        <item quantity="other">apps checked</item>
+    </plurals>
+    <plurals name="stat_to_do">
+        <item quantity="one">Google app to deal with</item>
+        <item quantity="other">Google apps to deal with</item>
+    </plurals>
+    <plurals name="stat_other_apps">
+        <item quantity="one">other app to reconsider</item>
+        <item quantity="other">other apps to reconsider</item>
     </plurals>
 
     <string name="report_must_have_lead_one_blocks">Your must-have app may stop you switching.</string>
@@ -187,9 +195,10 @@
     <string name="export_saved">Saved.</string>
     <string name="export_save_failed">The file could not be saved.</string>
 
-    <string name="section_checklist">Checklist: Google apps</string>
+    <string name="section_checklist">Google apps to deal with</string>
     <string name="checklist_intro">Most points for the least effort first. Swap or disable an app, then scan again.</string>
     <string name="section_account">Your Google account</string>
+    <string name="section_more">Everything else the scan found</string>
     <string name="account_todo">In Settings, check which Google accounts this phone still needs. Do the apps above first: their cards say how to move your data out.</string>
     <string name="account_unseen">Unhook can\'t see your accounts, so you tick this step yourself. It adds no points.</string>
     <string name="account_open_settings">Open accounts in Settings</string>
@@ -219,6 +228,8 @@
     </plurals>
     <string name="search_label">Search apps by name</string>
     <string name="search_clear">Clear the search</string>
+    <string name="filter_button">Filter</string>
+    <string name="filter_button_on">Filter: %1$s</string>
     <string name="filter_all">All</string>
     <string name="filter_swap">Swap</string>
     <string name="filter_disable">Disable</string>

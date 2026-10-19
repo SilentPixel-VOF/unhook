@@ -10,6 +10,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -85,14 +87,17 @@ internal fun ExportSection(
         }
 
     val shareTitle = stringResource(R.string.export_share_title)
+    SectionHeader(
+        stringResource(R.string.section_export),
+        intro = stringResource(R.string.export_note),
+    )
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.export_note), style = MaterialTheme.typography.bodyMedium)
-        OutlinedButton(
+        Button(
             onClick = {
                 outcome =
                     if (share(context, shareTitle, text())) null else ExportOutcome.SHARE_FAILED
             },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) {
             Text(stringResource(R.string.export_share))
         }
@@ -101,7 +106,7 @@ internal fun ExportSection(
                 outcome = null
                 save.launch("unhook-scan-${LocalDate.now()}.txt")
             },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) {
             Text(stringResource(R.string.export_save))
         }

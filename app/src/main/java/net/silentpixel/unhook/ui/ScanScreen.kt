@@ -2,16 +2,15 @@ package net.silentpixel.unhook.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -19,24 +18,26 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.PrimaryScrollableTabRow
-import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Tab
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -46,17 +47,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.silentpixel.unhook.R
@@ -80,16 +81,16 @@ import net.silentpixel.unhook.scan.ThisPhone
 import net.silentpixel.unhook.ui.theme.UnhookTheme
 
 /**
- * A finished scan in two tabs: what to do (the score and the checklist, each app's evidence on its
- * card) and how it went (the score over time, and the export). One list of everything was about 105
- * screens long on a phone with 540 apps; a tab of evidence by section came apart from the apps it
- * was about, so it went (PROGRESS.md, 2026-10-01).
+ * A finished scan in three places, chosen from a bar at the bottom where a thumb reaches it: what
+ * to do (the score and the checklist, each app's evidence on its card), what a switch of system
+ * would do, and how it went (the score over time, and the export). One list of everything was about
+ * 105 screens long on a phone with 540 apps (PROGRESS.md, 2026-10-01).
  */
-private enum class ResultsTab(val label: Int) {
-    CHECKLIST(R.string.tab_checklist),
-    PROGRESS(R.string.tab_progress),
+private enum class ResultsTab(val label: Int, val icon: ImageVector) {
+    CHECKLIST(R.string.tab_checklist, UnhookIcons.Checklist),
     /** "Ready to switch OS?" (phase 2): what may happen to the apps on another setup. */
-    SWITCH(R.string.tab_switch),
+    SWITCH(R.string.tab_switch, UnhookIcons.Phone),
+    PROGRESS(R.string.tab_progress, UnhookIcons.History),
 }
 
 /** The sections that open and close, each one bit of saved state. All start closed. */
@@ -131,6 +132,7 @@ fun ScanScreen(
     // The search and the filter, kept while a card is open so Back returns to the same results.
     var query by rememberSaveable { mutableStateOf("") }
     var filter by rememberSaveable { mutableStateOf(ChecklistFilter.ALL) }
+    var filtersOpen by rememberSaveable { mutableStateOf(false) }
     val checklistList = rememberLazyListState()
     val progressList = rememberLazyListState()
     val switchList = rememberLazyListState()
@@ -194,33 +196,43 @@ fun ScanScreen(
         )
     }
     val toggle = { fold: Fold -> unfolded = unfolded xor fold.bit }
+    // The bar slides away while the list scrolls down and comes back on the way up: on a small
+    // phone at large text it otherwise held a fifth of the screen.
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
+    // Each place opens with its name showing, whatever the last one scrolled the bar to.
+    LaunchedEffect(tab) { scrollBehavior.state.heightOffset = 0f }
+    val tabs = ResultsTab.entries.filter { it != ResultsTab.SWITCH || setups != null }
     Scaffold(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            Column {
+            if (state is ScanState.Done) {
                 TopAppBar(
                     title = {
                         Text(
-                            stringResource(R.string.app_name),
+                            stringResource(tab.label),
+                            fontWeight = FontWeight.SemiBold,
                             modifier = Modifier.semantics { heading() },
                         )
                     },
                     actions = {
-                        if (state is ScanState.Done) {
-                            TextButton(onClick = { confirmScan = true }) {
-                                Text(stringResource(R.string.scan_again))
-                            }
+                        TextButton(onClick = { confirmScan = true }) {
+                            Icon(
+                                UnhookIcons.Refresh,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Text(
+                                stringResource(R.string.scan_again),
+                                modifier = Modifier.padding(start = 8.dp),
+                            )
                         }
                     },
+                    scrollBehavior = scrollBehavior,
                 )
-                if (state is ScanState.Done) {
-                    ResultsTabs(
-                        ResultsTab.entries.filter { it != ResultsTab.SWITCH || setups != null },
-                        tab,
-                        onSelect = { tab = it },
-                    )
-                }
             }
+        },
+        bottomBar = {
+            if (state is ScanState.Done) BottomBar(tabs, tab, onSelect = { tab = it })
         },
     ) { innerPadding ->
         val modifier = Modifier.padding(innerPadding).fillMaxSize()
@@ -242,19 +254,20 @@ fun ScanScreen(
                                     query = it.query
                                     filter = it.filter
                                 },
+                                filtersOpen = filtersOpen,
+                                onFiltersOpen = { filtersOpen = it },
                             )
                         }
                     ResultsTab.PROGRESS ->
                         TabList(progressList, modifier) {
                             progress(state.history)
-                            item { SectionHeading(stringResource(R.string.section_export)) }
-                            item {
+                            item(key = "export") {
                                 val switchOs = setups?.let {
                                     val reports =
                                         remember(state, it) { switchReport(state.result, it) }
                                     SwitchExport(reports, it, mustHave, phone)
                                 }
-                                ExportSection(state, accountsReviewedAt, switchOs)
+                                Column { ExportSection(state, accountsReviewedAt, switchOs) }
                             }
                         }
                     ResultsTab.SWITCH -> {
@@ -281,36 +294,69 @@ fun ScanScreen(
 }
 
 /**
- * The tabs share the width while their names fit. At large text (200%) three names do not, and a
- * cut-off "Checklis" was seen on the Motorola: then the row scrolls and every name stays whole.
+ * The three places as a bar at the bottom. Built here rather than with Material's navigation bar,
+ * whose fixed height cut the names at 200% text: each place is as tall as its name needs, and a
+ * long name wraps instead of losing letters. The chosen place is shown three ways, never by colour
+ * alone: a filled pill behind its icon, its name in bold, and "selected" for a screen reader.
  */
 @Composable
-private fun ResultsTabs(
+private fun BottomBar(
     tabs: List<ResultsTab>,
     selected: ResultsTab,
     onSelect: (ResultsTab) -> Unit,
 ) {
-    val labels = tabs.map { stringResource(it.label) }
-    val measurer = rememberTextMeasurer()
-    val style = MaterialTheme.typography.titleSmall
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val widest = labels.maxOf { measurer.measure(it, style, maxLines = 1).size.width }
-        // A tab pads its text by 16 dp on each side.
-        val fits = with(LocalDensity.current) { widest.toDp() + 32.dp } <= maxWidth / tabs.size
-        val index = tabs.indexOf(selected).coerceAtLeast(0)
-        val content: @Composable () -> Unit = {
-            tabs.forEachIndexed { i, entry ->
-                Tab(
-                    selected = entry == selected,
-                    onClick = { onSelect(entry) },
-                    text = { Text(labels[i], maxLines = 1) },
-                )
+    val colors = MaterialTheme.colorScheme
+    Surface(color = colors.surfaceContainer) {
+        Column {
+            HorizontalDivider(color = colors.outlineVariant)
+            Row(
+                Modifier.fillMaxWidth()
+                    .navigationBarsPadding()
+                    .selectableGroup()
+                    .padding(horizontal = 8.dp, vertical = 6.dp)
+            ) {
+                for (entry in tabs) {
+                    val isSelected = entry == selected
+                    Column(
+                        modifier =
+                            Modifier.weight(1f)
+                                .heightIn(min = 64.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .selectable(
+                                    selected = isSelected,
+                                    role = Role.Tab,
+                                    onClick = { onSelect(entry) },
+                                )
+                                .padding(vertical = 6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Box(
+                            Modifier.clip(CircleShape)
+                                .background(
+                                    if (isSelected) colors.secondaryContainer else Color.Transparent
+                                )
+                                .padding(horizontal = 20.dp, vertical = 4.dp)
+                        ) {
+                            Icon(
+                                entry.icon,
+                                contentDescription = null,
+                                tint =
+                                    if (isSelected) colors.onSecondaryContainer
+                                    else colors.onSurfaceVariant,
+                            )
+                        }
+                        Text(
+                            stringResource(entry.label),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            color = if (isSelected) colors.onSurface else colors.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp),
+                        )
+                    }
+                }
             }
-        }
-        if (fits) {
-            PrimaryTabRow(selectedTabIndex = index) { content() }
-        } else {
-            PrimaryScrollableTabRow(selectedTabIndex = index, edgePadding = 0.dp) { content() }
         }
     }
 }
@@ -321,11 +367,11 @@ private fun TabList(
     modifier: Modifier,
     content: LazyListScope.() -> Unit,
 ) {
+    // No spacing of its own: a group's rows sit 2 dp apart, and each heading brings its own room.
     LazyColumn(
         modifier = modifier,
         state = listState,
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 32.dp),
         content = content,
     )
 }
@@ -341,25 +387,31 @@ private fun Start(state: ScanState, onScan: () -> Unit, modifier: Modifier) {
             modifier =
                 Modifier.weight(1f)
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 24.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+                    .padding(horizontal = 24.dp)
+                    .padding(top = 48.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Mark()
             when (state) {
                 ScanState.Idle -> {
                     Text(
+                        stringResource(R.string.app_name),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(
                         stringResource(R.string.scan_headline),
-                        style = MaterialTheme.typography.headlineSmall,
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.semantics { heading() },
                     )
                     Text(
                         stringResource(R.string.scan_intro),
                         style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Column(
-                        modifier = Modifier.padding(top = 8.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
+                    Panel {
                         Promise(stringResource(R.string.scan_promise_offline))
                         Promise(stringResource(R.string.scan_promise_changes_nothing))
                         Promise(stringResource(R.string.scan_promise_evidence))
@@ -370,6 +422,7 @@ private fun Start(state: ScanState, onScan: () -> Unit, modifier: Modifier) {
                     Text(
                         stringResource(R.string.scan_failed, state.reason),
                         style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.semantics { heading() },
                     )
                 // Reading the last scan back takes a moment: the mark alone, rather than a start
                 // screen that turns into results.
@@ -388,6 +441,7 @@ private fun Start(state: ScanState, onScan: () -> Unit, modifier: Modifier) {
                 onClick = onScan,
                 modifier =
                     Modifier.fillMaxWidth()
+                        .navigationBarsPadding()
                         .padding(horizontal = 24.dp, vertical = 16.dp)
                         .heightIn(min = 56.dp),
             ) {
@@ -397,12 +451,12 @@ private fun Start(state: ScanState, onScan: () -> Unit, modifier: Modifier) {
     }
 }
 
-/** The app's mark on its tile, as on the launcher. Decorative: the app bar names the app. */
+/** The app's mark on its tile, as on the launcher. Decorative: the words name the app. */
 @Composable
 private fun Mark() {
     Box(
-        Modifier.size(72.dp)
-            .clip(RoundedCornerShape(20.dp))
+        Modifier.size(80.dp)
+            .clip(RoundedCornerShape(24.dp))
             .background(MaterialTheme.colorScheme.primaryContainer)
     ) {
         Icon(
@@ -427,7 +481,6 @@ private fun Promise(text: String) {
         Text(
             text,
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(start = 12.dp),
         )
     }
@@ -437,127 +490,29 @@ private fun Promise(text: String) {
 private fun Progress(state: ScanState.Running) {
     Text(
         stringResource(R.string.scan_running_headline),
-        style = MaterialTheme.typography.headlineSmall,
+        style = MaterialTheme.typography.headlineMedium,
+        fontWeight = FontWeight.SemiBold,
         modifier = Modifier.semantics { heading() },
     )
-    if (state.total == 0) {
-        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-        Text(stringResource(R.string.scan_listing), style = MaterialTheme.typography.bodyLarge)
-    } else {
-        LinearProgressIndicator(
-            progress = { state.done.toFloat() / state.total },
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Text(
-            pluralStringResource(R.plurals.scan_progress, state.total, state.done, state.total),
-            style = MaterialTheme.typography.bodyLarge,
-        )
-    }
-    Text(
-        stringResource(R.string.scan_duration),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-}
-
-/**
- * The heading of a section that opens and closes. The whole line is the button, at least 48 dp
- * high, and it says in words what a tap does ("Show", "Hide"); the arrow only repeats it.
- */
-@Composable
-internal fun FoldHeading(text: String, open: Boolean, onToggle: () -> Unit) {
-    Row(
-        modifier =
-            Modifier.fillMaxWidth()
-                .padding(top = 8.dp)
-                .clip(MaterialTheme.shapes.small)
-                .clickable(role = Role.Button, onClick = onToggle)
-                .heightIn(min = 48.dp)
-                .semantics(mergeDescendants = true) { heading() },
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(text, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-        Text(
-            stringResource(if (open) R.string.fold_hide else R.string.fold_show),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 8.dp),
-        )
-        Icon(
-            UnhookIcons.Expand,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.rotate(if (open) 180f else 0f),
-        )
-    }
-}
-
-/**
- * One finding, in a card of its own so where one app ends and the next begins is clear. Its text
- * can be selected and copied, as on an app's card: these rows open nothing, so a long press is free
- * for it.
- */
-@Composable
-internal fun FindingCard(content: @Composable () -> Unit) {
-    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
-        SelectionContainer {
-            Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                content()
-            }
+    Panel {
+        if (state.total == 0) {
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth().heightIn(min = 6.dp))
+            Text(stringResource(R.string.scan_listing), style = MaterialTheme.typography.bodyLarge)
+        } else {
+            LinearProgressIndicator(
+                progress = { state.done.toFloat() / state.total },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 6.dp),
+            )
+            Text(
+                pluralStringResource(R.plurals.scan_progress, state.total, state.done, state.total),
+                style = MaterialTheme.typography.bodyLarge,
+            )
         }
-    }
-}
-
-/**
- * The first lines of a row, beside the app's icon: its name and what identifies it. What follows
- * (the evidence) goes under both, at the full width of the card.
- */
-@Composable
-internal fun IconHeader(packageName: String, lines: @Composable () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        AppIcon(packageName)
-        Column(
-            modifier = Modifier.weight(1f).padding(start = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            lines()
-        }
-    }
-}
-
-@Composable
-internal fun SectionHeading(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.titleLarge,
-        modifier = Modifier.padding(top = 8.dp).semantics { heading() },
-    )
-}
-
-@Composable
-internal fun AppHeader(app: InstalledApp) {
-    IconHeader(app.packageName) {
         Text(
-            app.label,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-        )
-        Text(
-            app.packageName,
-            style = MaterialTheme.typography.bodySmall,
-            fontFamily = FontFamily.Monospace,
+            stringResource(R.string.scan_duration),
+            style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-    }
-    val facts = buildList {
-        if (app.isSystem) add(stringResource(R.string.fact_preinstalled))
-        if (!app.isEnabled) add(stringResource(R.string.fact_disabled))
-    }
-    if (facts.isNotEmpty()) {
-        Text(facts.joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
     }
 }
 

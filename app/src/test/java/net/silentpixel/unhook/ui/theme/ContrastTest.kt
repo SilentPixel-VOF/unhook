@@ -72,6 +72,18 @@ class ContrastTest {
             ),
             // A step's number in its circle, the score card's text and a row's points badge.
             ColorPair("step number", s.onPrimaryContainer, s.primaryContainer, 4.5),
+            // A row's advice and a report row's verdict, in the brand colour on the row's fill.
+            ColorPair("advice on a row", s.primary, s.surfaceContainer, 4.5),
+            // The score's comparison, the switch report's count tiles and the chosen setup: text
+            // and the radio button on the lightest fill.
+            ColorPair("text on a tile", s.onSurface, s.surfaceContainerLowest, 4.5),
+            ColorPair(
+                "secondary text on a tile",
+                s.onSurfaceVariant,
+                s.surfaceContainerLowest,
+                4.5,
+            ),
+            ColorPair("radio button on a tile", s.primary, s.surfaceContainerLowest, 3.0),
         )
 
     private fun ratio(a: Color, b: Color): Double {

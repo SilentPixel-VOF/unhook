@@ -12,11 +12,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -26,11 +28,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -92,9 +96,12 @@ internal fun CardScreen(
     mustHave: Boolean? = null,
     onMustHave: (Boolean) -> Unit = {},
 ) {
-    // At large text sizes a long name (Android System Key Verifier) no longer fits the bar; the
-    // card then opens on the whole name, so it is never only "Android System ...".
-    var titleCut by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val scroll = rememberScrollState()
+    val showTitle by remember { derivedStateOf { scroll.value > HEADER_SCROLLED } }
+    val scrolled by remember { derivedStateOf { scroll.value > 0 } }
+    var settingsFailed by rememberSaveable { mutableStateOf(false) }
+    val app = card.item.app
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -107,19 +114,46 @@ internal fun CardScreen(
                         )
                     }
                 },
+                // The name is in full under the bar; the bar takes it up once that has scrolled
+                // away, cut short if it must, so the page always says whose card it is.
                 title = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        AppIcon(card.item.app.packageName, size = 32.dp)
-                        Text(
-                            card.item.app.label,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            onTextLayout = { titleCut = it.hasVisualOverflow },
-                            modifier = Modifier.padding(start = 12.dp).semantics { heading() },
-                        )
+                    if (showTitle) {
+                        Text(app.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 },
+                colors =
+                    TopAppBarDefaults.topAppBarColors(
+                        containerColor =
+                            if (scrolled) MaterialTheme.colorScheme.surfaceContainer
+                            else MaterialTheme.colorScheme.surface
+                    ),
             )
+        },
+        // The one thing every card hands over to, at the bottom where it is always in reach, not
+        // under every section and the evidence.
+        bottomBar = {
+            Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
+                Column(
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .navigationBarsPadding()
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    if (settingsFailed) {
+                        Text(
+                            stringResource(R.string.card_settings_failed, app.label),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                    Button(
+                        onClick = { settingsFailed = !openAppSettings(context, app.packageName) },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                    ) {
+                        Text(stringResource(R.string.card_open_settings, app.label))
+                    }
+                }
+            }
         },
     ) { innerPadding ->
         // Selectable, so a package name, a class, a digest or an address can be copied to check
@@ -127,8 +161,7 @@ internal fun CardScreen(
         SelectionContainer {
             CardBody(
                 card,
-                Modifier.padding(innerPadding),
-                titleCut,
+                Modifier.padding(innerPadding).verticalScroll(scroll),
                 cannotDisable,
                 onCannotDisable,
                 mustHave,
@@ -138,11 +171,13 @@ internal fun CardScreen(
     }
 }
 
+/** How far the page scrolls, in pixels, before the bar shows the app's name: past the header. */
+private const val HEADER_SCROLLED = 160
+
 @Composable
 private fun CardBody(
     card: Card,
     modifier: Modifier,
-    titleCut: Boolean,
     cannotDisable: Boolean,
     onCannotDisable: (Boolean) -> Unit,
     mustHave: Boolean?,
@@ -154,38 +189,14 @@ private fun CardBody(
     // A disabled Google app: the advice still stands (its data may still be in the account), but
     // there is no way out left to take.
     val disabled = !app.isEnabled
-    var settingsFailed by rememberSaveable { mutableStateOf(false) }
     // The address of the link that nothing on the phone could open, so the note sits under it.
     var failedLink by rememberSaveable { mutableStateOf<String?>(null) }
 
     Column(
-        modifier =
-            modifier
-                .verticalScroll(rememberScrollState())
-                .padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 24.dp),
+        modifier = modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            if (titleCut) Text(app.label, style = MaterialTheme.typography.titleLarge)
-            Text(
-                app.packageName,
-                style = MaterialTheme.typography.bodySmall,
-                fontFamily = FontFamily.Monospace,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                if (disabled) {
-                    stringResource(R.string.card_disabled_points)
-                } else {
-                    stringResource(
-                        R.string.points_because,
-                        pluralStringResource(R.plurals.points, card.item.points, card.item.points),
-                        reasonText(card.item),
-                    )
-                },
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
+        Header(card, disabled)
 
         when (replacement?.verdict) {
             // Another company's app: no reviewed advice, so the card says what was found and
@@ -253,40 +264,99 @@ private fun CardBody(
             }
         }
 
-        Button(
-            onClick = { settingsFailed = !openAppSettings(context, app.packageName) },
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-        ) {
-            Text(stringResource(R.string.card_open_settings, app.label))
-        }
-        if (settingsFailed) {
-            Body(stringResource(R.string.card_settings_failed, app.label))
-        }
-
         // Everything the scan has on this app, here rather than on a tab of its own: the place a
-        // user asks "why is this on the list?" is the app.
+        // user asks why it is on the list is the app. Each part on its own fill, set apart from
+        // the advice above as the part for checking.
         val certificate = card.certificate
         if (certificate != null) {
-            SectionHeading(stringResource(R.string.card_section_evidence))
-            GoogleAppEvidence(app, certificate)
+            EvidencePanel(stringResource(R.string.card_section_evidence)) {
+                GoogleAppEvidence(app, certificate)
+            }
         }
         card.playServices?.let {
-            SectionHeading(stringResource(R.string.card_section_play_services))
-            PlayServicesEvidence(it)
-            // Here, beside what the app uses, since that is what the report predicts from.
-            if (mustHave != null) {
-                Body(stringResource(R.string.card_must_have_intro))
-                MarkBox(R.string.card_must_have, mustHave, onMustHave)
+            EvidencePanel(stringResource(R.string.card_section_play_services)) {
+                PlayServicesEvidence(it)
+                // Here, beside what the app uses, since that is what the report predicts from.
+                if (mustHave != null) {
+                    Text(
+                        stringResource(R.string.card_must_have_intro),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    MarkBox(R.string.card_must_have, mustHave, onMustHave)
+                }
             }
         }
         if (card.trackers.isNotEmpty()) {
-            SectionHeading(stringResource(R.string.card_section_trackers))
-            TrackerEvidence(card.trackers)
+            EvidencePanel(stringResource(R.string.card_section_trackers)) {
+                TrackerEvidence(card.trackers)
+            }
         }
         if (certificate == null && (app.isSystem || app.requestsInternet != null)) {
-            SectionHeading(stringResource(R.string.card_section_facts))
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { AppFacts(app) }
+            EvidencePanel(stringResource(R.string.card_section_facts)) { AppFacts(app) }
         }
+    }
+}
+
+/**
+ * The top of the card: the app's icon and whole name, its package name, then its points and why,
+ * and the advice in one line on a tile of its own, so the card's answer is read before its detail.
+ */
+@Composable
+private fun Header(card: Card, disabled: Boolean) {
+    val app = card.item.app
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        AppIcon(app.packageName, size = 56.dp)
+        Column(
+            modifier = Modifier.weight(1f).padding(start = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Text(
+                app.label,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.semantics { heading() },
+            )
+            PackageName(app.packageName)
+        }
+    }
+    Text(
+        if (disabled) {
+            stringResource(R.string.card_disabled_points)
+        } else {
+            stringResource(
+                R.string.points_because,
+                pluralStringResource(R.plurals.points, card.item.points, card.item.points),
+                reasonText(card.item),
+            )
+        },
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    if (card.item.replacement != null) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        ) {
+            Box(Modifier.padding(16.dp)) {
+                AdviceLine(card.item, style = MaterialTheme.typography.titleMedium)
+            }
+        }
+    }
+}
+
+/** A part of the evidence: its heading and findings on a filled panel. */
+@Composable
+private fun EvidencePanel(title: String, content: @Composable () -> Unit) {
+    Panel(Modifier.padding(top = 8.dp)) {
+        Text(
+            title,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.semantics { heading() },
+        )
+        content()
     }
 }
 
@@ -348,7 +418,11 @@ private fun AlternativeBlock(
     failedLink: String?,
     onOpen: (String) -> Unit,
 ) {
-    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
         AlternativeContent(alternative, phoneOnly, failedLink, onOpen)
     }
 }
