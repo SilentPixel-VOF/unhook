@@ -184,6 +184,13 @@ class ExportTest {
         assertEquals(microg, 1, Regex("""\(com\.example\.bank\)""").findAll(microg).count())
         assertTrue(microg, "  May stop you switching (0):\n    None.\n" in microg)
         assertTrue(microg, "microG issue 2495" in microg)
+        // Chrome is Google's, and no source names it for microG.
+        assertTrue(
+            microg,
+            "  Google's own apps (1), as the sources say; the checklist's swaps stay the " +
+                "advice:\n    No source says how any of them do here.\n" in microg,
+        )
+        assertTrue(microg, "Calyx help: banking or payment app compatibility" in microg)
         assertFalse(export(), "READY TO SWITCH OS?" in export())
     }
 

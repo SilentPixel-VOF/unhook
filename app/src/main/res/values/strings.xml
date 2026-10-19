@@ -66,9 +66,15 @@
     <string name="report_part_unknown">%1$s: no source says how this works here</string>
     <string name="report_part_note">%1$s: %2$s</string>
     <string name="report_part_does_not_work">%1$s: does not work here</string>
+    <string name="report_google_apps">Google\'s own apps</string>
+    <string name="report_google_apps_intro">What the pages below say about Google\'s apps on this phone in this setup. Whatever they say, the checklist\'s swaps stay the advice.</string>
+    <string name="support_works">Works</string>
+    <string name="support_partly">Works in part</string>
+    <string name="support_does_not_work">Does not work</string>
+    <string name="support_unknown">No source says</string>
     <string name="report_sources_title">Where this comes from</string>
     <string name="report_sources_none">Read from what each app contains, as the checklist\'s verdicts are.</string>
-    <string name="report_sources_intro">What each part of Google does here comes from these pages. A part none of them names counts as unknown, never as working.</string>
+    <string name="report_sources_intro">What each part of Google, and each of Google\'s apps, does here comes from these pages. A part none of them names counts as unknown, never as working.</string>
     <string name="report_source_read">%1$s, read %2$s</string>
     <string name="use_name_licence_check">Play Store licence check</string>
     <string name="use_name_integrity">Play Integrity</string>
@@ -109,6 +115,14 @@
     <plurals name="report_must_have_lead_none">
         <item quantity="one">None of your %1$d must-have apps may stop you switching.</item>
         <item quantity="other">None of your %1$d must-have apps may stop you switching.</item>
+    </plurals>
+    <plurals name="report_google_apps_unsourced">
+        <item quantity="one">%1$d more of Google\'s apps: no source says how it does here.</item>
+        <item quantity="other">%1$d more of Google\'s apps: no source says how they do here.</item>
+    </plurals>
+    <plurals name="report_google_apps_none">
+        <item quantity="one">No source says how Google\'s app on this phone does here.</item>
+        <item quantity="other">No source says how any of Google\'s %1$d apps on this phone do here.</item>
     </plurals>
     <plurals name="report_apps_counted">
         <item quantity="one">%1$d app uses Google Play services:</item>

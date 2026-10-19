@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-10-19. On GitHub as `SilentPixel-VOF/unhook`, private. The MVP is built, the release build reproducible, the listing text approved. Phase 2 ("Ready to switch OS?") is built and seen in both themes, but for Google's own apps per setup and a de-Googled phone check. Next: those, then the release items._
+_Last updated: 2026-10-19. On GitHub as `SilentPixel-VOF/unhook`, private. The MVP is built, the release build reproducible, the listing text approved. Phase 2 ("Ready to switch OS?") is built and seen in both themes, Google's own apps included where a source names them; a de-Googled phone check is still to do. Next: more sources, then the release items._
 
 ---
 
@@ -30,10 +30,10 @@ _Last updated: 2026-10-19. On GitHub as `SilentPixel-VOF/unhook`, private. The M
 
 ### Phase 2: "Ready to switch OS?" (`Planning.md`)
 
-- [ ] **Google Pay in apps on sandboxed Play** is the last unknown row that costs (7 apps on the Motorola): GrapheneOS' guide is silent on it and what search finds is tap-to-pay (looked again 2026-10-13). Rows from community posts (FIDO, Cast) want a project source or a phone.
+- [ ] **Google Pay in apps on sandboxed Play** is the last unknown row that costs (7 apps on the Motorola): GrapheneOS' guide is silent on it and what search finds is tap-to-pay (looked again 2026-10-19: Calyx says the Google Pay app needs full Play services, not what Pay inside an app does). Rows from community posts (FIDO, Cast) want a project source or a phone.
 - [ ] **Refresh `assets/devices.json` before each release**: GrapheneOS' and CalyxOS' lists change every few months (read 2026-10-13).
 - [ ] **A check on a real microG or sandboxed Play phone** where at hand: a few apps the report predicts each way.
-- [ ] **Google's own apps per setup** (`Planning.md`): which run under microG or sandboxed Play; needs a source per app, none found yet.
+- [ ] **More of Google's own apps per setup**: 9 apps have a source (GrapheneOS' guide, microG's status page, Calyx's pages, 2026-10-19); Gmail, YouTube, Photos and the rest want one.
 
 ## 🔨 In Progress
 
@@ -45,6 +45,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Google's own apps per setup**: a closed section per setup, 9 sourced apps (Android Auto, Wallet, Play Store, Maps and more), the rest counted; the Oppo, both themes (2026-10-19).
 - **"Switch OS" in light**: every section, a must-have and two setups on the Oppo; "this is a OPPO" now reads "this phone is made by OPPO" (2026-10-19).
 - **The switch report in the export**: "Ready to switch OS?" after the other apps: this phone, then per setup counts, must-haves, every app with its parts, sources; the Motorola (2026-10-13).
 - **This phone and each system**: GrapheneOS and CalyxOS lists bundled with page and date, matched on maker and codename; LineageOS by link; the Motorola, dark (2026-10-13).
@@ -56,9 +57,10 @@ _Nothing yet._
 - **Reproducible release build**: no Google dependency blob in the signing block; two clones built byte-identical signed APKs (`docs/reproducible-builds.md`, 2026-10-11).
 - **Card review fixes**: YouTube, Gmail, Play Store, Docs, Sheets and Lens texts, no row label, `docs/cards.md`; the Play Store and YouTube cards on the Oppo, both themes (2026-10-02).
 - **Lens's steps**: walked on the Oppo with Binary Eye and MakeACopy (QR from a picture, a searchable PDF, no internet permission), accepted, shipped; every swap has steps (2026-10-02).
-- **Platforms and gaps on every alternative**: 36 alternatives, 20 with a "what it does not do" line; seen on the Gboard and Chrome cards on the Oppo (2026-10-01).
 
 ## 📝 Notes & Decisions
+
+- **2026-10-19 · Google's own apps are listed per setup only where a source names them; Play services, the Services Framework and drawer-less parts are not counted, and Calyx's "Google Pay" is read as Google Wallet.**
 
 - **2026-10-13 · Plexus' ratings carry no stated licence (its code is GPL-3.0), so the report ships without them unless Techlore allows it.**
 
@@ -81,8 +83,6 @@ _Nothing yet._
 - **2026-10-11 · ML Kit's translation, entity extraction and digital ink need no Play services (they download their models from Google's servers themselves); AutoML labels and custom objects carry their model; ML Kit's generative AI is a part, through Google's AICore app.** Read from the libraries on Google's Maven; speech recognition and Firebase-hosted models stay unknown.
 
 - **2026-10-02 · From the user's card review: rows carry no "open" label (the user's choice), phone-only swaps drop "Only on Android", Gmail and the Play Store say what takes longer than the band, and `docs/cards.md` holds every card's text** (`node scripts/build-cards.mjs`, checked in hook and CI).
-
-- **2026-10-01 · Google apps with no drawer icon go to a closed "Background Google parts" section (not core services or default apps), and a ticked box on a card moves an app to "Can't change on this phone"**; every app keeps its points.
 
 ## 🧹 How to update this board
 

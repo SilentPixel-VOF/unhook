@@ -32,6 +32,24 @@
       "read": "2026-10-12"
     },
     {
+      "id": "grapheneos-usage-apps",
+      "title": "GrapheneOS usage guide: Sandboxed Google Play, Android Auto, Carrier functionality (RCS, Visual Voicemail), Camera",
+      "url": "https://grapheneos.org/usage",
+      "read": "2026-10-19"
+    },
+    {
+      "id": "calyxos-microg",
+      "title": "CalyxOS guide: microG",
+      "url": "https://calyxos.org/docs/guide/microg/",
+      "read": "2026-10-19"
+    },
+    {
+      "id": "calyx-banking",
+      "title": "Calyx help: banking or payment app compatibility on CalyxOS",
+      "url": "https://calyx.org/help/phones/calyxos-banking-app-compatibility",
+      "read": "2026-10-19"
+    },
+    {
       "id": "none",
       "title": "No source found: neither page names this use",
       "url": "",
@@ -95,5 +113,19 @@
 
     { "use": "NETWORK", "setup": "MICROG", "level": "UNKNOWN", "source": "none" },
     { "use": "NETWORK", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" }
+  ],
+  "_apps": "Google's own apps, by package, where a source names one in a setup. An app no source names is not listed, and the report says how many it could not look up; the checklist's swaps stay the advice either way. A note is a step the app needs, or what does not work, as a sentence of its own.",
+  "apps": [
+    { "app": "com.android.vending", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "Installing apps and buying in apps need a signed-in Google account", "source": "grapheneos-usage-apps" },
+    { "app": "com.google.android.play.games", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage-apps" },
+    { "app": "com.google.android.apps.maps", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "Sharing your location needs Play services to have the Location permission \"Allow all the time\" and Physical activity", "source": "grapheneos-usage-apps" },
+    { "app": "com.google.android.projection.gearhead", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "Install it from GrapheneOS' own App Store, not the Play Store, then turn on its permissions for wired or wireless Android Auto", "source": "grapheneos-usage-apps" },
+    { "app": "com.google.android.apps.messaging", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "RCS chat is known to work only in the phone's main profile, after the steps in GrapheneOS' guide", "source": "grapheneos-usage-apps" },
+    { "app": "com.google.android.dialer", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "GrapheneOS suggests it for visual voicemail where its own Phone app cannot get it working", "source": "grapheneos-usage-apps" },
+    { "app": "com.google.android.GoogleCamera", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "On Pixel phones it has features GrapheneOS' own camera app lacks", "source": "grapheneos-usage-apps" },
+
+    { "app": "com.google.android.projection.gearhead", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "microG lists no support; it may run only when installed as a privileged system app", "source": "microg-status" },
+    { "app": "com.google.android.apps.walletnfcrel", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "Calyx names Google Pay, Google Wallet's earlier name, among the apps that need Google's full Play services", "source": "calyx-banking" },
+    { "app": "com.google.android.apps.tycho", "setup": "MICROG", "level": "WORKS", "note": "It needs a Google account set up in microG", "source": "calyxos-microg" }
   ]
 }

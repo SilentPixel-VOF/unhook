@@ -1,5 +1,7 @@
 package net.silentpixel.unhook.checklist
 
+import net.silentpixel.unhook.scan.AppSupport
+import net.silentpixel.unhook.scan.GoogleAppFinding
 import net.silentpixel.unhook.scan.GoogleUse
 import net.silentpixel.unhook.scan.GoogleUses
 import net.silentpixel.unhook.scan.PlayServicesFinding
@@ -59,7 +61,21 @@ data class SetupApp(
                 (checksPhone && parts.any { it.use == GoogleUse.INTEGRITY })
 }
 
-data class SetupReport(val setup: ReportSetup, val apps: List<SetupApp>) {
+/** One of Google's own apps on this phone, and what a source says it does in a setup. */
+data class GoogleAppSetup(val finding: GoogleAppFinding, val row: AppSupport)
+
+data class SetupReport(
+    val setup: ReportSetup,
+    val apps: List<SetupApp>,
+    /** Google's own enabled apps that a source names for this setup, by name. */
+    val googleApps: List<GoogleAppSetup> = emptyList(),
+    /** Google's own enabled apps no source names for this setup. */
+    val googleAppsUnsourced: Int = 0,
+) {
+    /** Every one of Google's enabled apps, sourced or not; none without Play services. */
+    val googleAppCount: Int
+        get() = googleApps.size + googleAppsUnsourced
+
     /** The apps the user cannot do without, which the report leads with, in the list's order. */
     fun mustHave(marked: Set<String>): List<SetupApp> = apps.filter { it.packageName in marked }
 
@@ -78,9 +94,10 @@ data class SetupReport(val setup: ReportSetup, val apps: List<SetupApp>) {
 }
 
 /**
- * The report for every setup, over the apps that use Play services (Google's own apps have their
- * swaps on the checklist). Within a list, the phone's default apps come first, as the ones a switch
- * cannot do without, then by name.
+ * The report for every setup, over the apps that use Play services, and for the two replacements
+ * also over Google's own apps where a source names them (their swaps stay on the checklist, and
+ * without Play services there is nothing to look up). Within a list, the phone's default apps come
+ * first, as the ones a switch cannot do without, then by name.
  */
 fun switchReport(result: ScanResult, setups: Setups): List<SetupReport> =
     ReportSetup.entries.map { reportSetup ->
@@ -93,8 +110,24 @@ fun switchReport(result: ScanResult, setups: Setups): List<SetupReport> =
                         .thenBy { it.finding.app.defaultRoles.isEmpty() }
                         .thenBy { it.finding.app.label.lowercase() }
                 )
-        SetupReport(reportSetup, apps)
+        val setup = reportSetup.setup ?: return@map SetupReport(reportSetup, apps)
+        val google = result.googleApps.filter { it.app.isEnabled }
+        val sourced = google.mapNotNull { finding ->
+            setups.app(finding.app.packageName, setup)?.let { GoogleAppSetup(finding, it) }
+        }
+        // Counted as unlooked-up: apps a person opens. Not Play services or the Services
+        // Framework, which the setup replaces, nor background parts without a drawer icon.
+        val unsourced = google.count { finding ->
+            val app = finding.app
+            app.packageName !in sourced.map { it.finding.app.packageName } &&
+                app.packageName !in UNCOUNTED &&
+                app.hasLauncherIcon != false
+        }
+        SetupReport(reportSetup, apps, sourced, unsourced)
     }
+
+/** What a setup puts in Google's place, so never one of "Google's own apps" to look up. */
+private val UNCOUNTED = setOf("com.google.android.gms", "com.google.android.gsf")
 
 private fun setupApp(
     finding: PlayServicesFinding,

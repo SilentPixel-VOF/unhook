@@ -85,14 +85,34 @@ internal fun switchReportLines(switch: SwitchExport): List<String> = buildList {
             add("  What each part does here:")
             parts.forEach { add("    ${partLine(it, report.setup)}") }
         }
+        if (report.googleAppCount > 0) {
+            add(
+                "  Google's own apps (${report.googleAppCount}), as the sources say; the " +
+                    "checklist's swaps stay the advice:"
+            )
+            for (google in report.googleApps) {
+                val app = google.finding.app
+                val note = google.row.note?.let { ". $it" }.orEmpty()
+                add(
+                    "    ${app.label} (${app.packageName}): ${supportInLine(google.row.level)}$note."
+                )
+            }
+            val more = report.googleAppsUnsourced
+            if (more > 0) {
+                add(
+                    if (report.googleApps.isEmpty()) "    No source says how any of them do here."
+                    else "    $more more: no source says how they do here."
+                )
+            }
+        }
         val setup = report.setup.setup
         if (setup == null) {
             add("  Read from what each app contains, as the checklist's verdicts are.")
         } else {
-            val ids = switch.setups.support.filter { it.setup == setup }.map { it.source }.toSet()
-            val sources = switch.setups.sources.filter { it.id in ids && it.url.isNotEmpty() }
             add("  Sources (a part none of them names counts as unknown, never as working):")
-            sources.forEach { add("    ${it.title}: ${it.url}, read ${it.read}") }
+            switch.setups.sourcesFor(setup).forEach {
+                add("    ${it.title}: ${it.url}, read ${it.read}")
+            }
         }
     }
 }
@@ -165,6 +185,14 @@ private fun setupSystems(setup: ReportSetup): String =
         ReportSetup.MICROG ->
             "CalyxOS, /e/OS and LineageOS for microG, with microG in Google's place"
         ReportSetup.SANDBOXED_PLAY -> "GrapheneOS, with Google Play installed as an ordinary app"
+    }
+
+private fun supportInLine(level: Support): String =
+    when (level) {
+        Support.WORKS -> "works"
+        Support.PARTLY -> "works in part"
+        Support.DOES_NOT_WORK -> "does not work"
+        Support.UNKNOWN -> "no source says"
     }
 
 /** The prediction inside a sentence: lower case, but for Unhook's own name. */

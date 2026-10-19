@@ -39,12 +39,44 @@ data class SetupSupport(
 )
 
 /**
+ * What a source says about one of Google's own apps in a [Setup]. Apps no source names are left
+ * out, and the report says so rather than guessing; the checklist's swaps stay the advice.
+ */
+@Serializable
+data class AppSupport(
+    /** The package name. */
+    val app: String,
+    val setup: Setup,
+    val level: Support,
+    /** A step it needs, or what does not work; shown after the level. */
+    val note: String? = null,
+    /** The id of a [SetupSource]. */
+    val source: String,
+)
+
+/**
  * The support table in `assets/setups.json`, and the rule that turns an app's uses into a
  * prediction per setup. Pure, so every rule has a test (SetupsTest).
  */
 @Serializable
-data class Setups(val sources: List<SetupSource>, val support: List<SetupSupport>) {
+data class Setups(
+    val sources: List<SetupSource>,
+    val support: List<SetupSupport>,
+    /** Google's own apps, by package, where a source names them. */
+    val apps: List<AppSupport> = emptyList(),
+) {
     private val byKey by lazy { support.associateBy { it.use to it.setup } }
+    private val appsByKey by lazy { apps.associateBy { it.app to it.setup } }
+
+    fun app(packageName: String, setup: Setup): AppSupport? = appsByKey[packageName to setup]
+
+    /** The sources a setup's rows rest on, for "Where this comes from"; none without a URL. */
+    fun sourcesFor(setup: Setup): List<SetupSource> {
+        val ids =
+            support.filter { it.setup == setup }.map { it.source }.toSet() +
+                apps.filter { it.setup == setup }.map { it.source }
+        return sources.filter { it.id in ids && it.url.isNotEmpty() }
+    }
 
     /** A use that reaches nothing works everywhere; one without a row is unknown. */
     fun support(use: GoogleUse, setup: Setup): Support =

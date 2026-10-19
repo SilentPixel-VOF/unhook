@@ -32,6 +32,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import net.silentpixel.unhook.R
+import net.silentpixel.unhook.checklist.GoogleAppSetup
 import net.silentpixel.unhook.checklist.ReportSetup
 import net.silentpixel.unhook.checklist.SetupApp
 import net.silentpixel.unhook.checklist.SetupPart
@@ -49,7 +50,9 @@ internal enum class ReportFold(val verdict: WithoutGoogle?) {
     PARTS_EXPLAINED(null),
     PARTS(WithoutGoogle.PARTS_MAY_NOT_WORK),
     CANNOT_TELL(WithoutGoogle.CANNOT_TELL),
-    NO_SIGN(WithoutGoogle.NO_SIGN);
+    NO_SIGN(WithoutGoogle.NO_SIGN),
+    /** Google's own apps where a source names them in the setup. */
+    GOOGLE_APPS(null);
 
     val bit: Int
         get() = 1 shl ordinal
@@ -192,8 +195,83 @@ internal fun LazyListScope.switchReport(
         }
     }
 
+    if (report.googleAppCount > 0) {
+        val fold = ReportFold.GOOGLE_APPS
+        val open = unfolded and fold.bit != 0
+        item(key = "report:fold:" + fold.name) {
+            FoldHeading(
+                stringResource(
+                    R.string.section_with_count,
+                    stringResource(R.string.report_google_apps),
+                    report.googleAppCount,
+                ),
+                open,
+                onToggle = { toggle(fold) },
+            )
+        }
+        if (open) {
+            item(key = "report:google-apps:intro") {
+                Text(
+                    stringResource(R.string.report_google_apps_intro),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            items(report.googleApps, key = { "google:" + it.finding.app.packageName }) {
+                GoogleAppRow(it, onOpen = { onOpenCard(it.finding.app.packageName) })
+            }
+            if (report.googleAppsUnsourced > 0) {
+                item(key = "report:google-apps:unsourced") {
+                    Text(
+                        pluralStringResource(
+                            if (report.googleApps.isEmpty()) R.plurals.report_google_apps_none
+                            else R.plurals.report_google_apps_unsourced,
+                            report.googleAppsUnsourced,
+                            report.googleAppsUnsourced,
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+        }
+    }
+
     item(key = "report:sources") { Sources(selected, setups) }
 }
+
+/** One of Google's own apps and what a source says it does here, with any step it needs. */
+@Composable
+private fun GoogleAppRow(app: GoogleAppSetup, onOpen: () -> Unit) {
+    OpenableCard(onOpen) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            IconHeader(app.finding.app.packageName) {
+                Text(
+                    app.finding.app.label,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Text(
+                    stringResource(supportText(app.row.level)),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            app.row.note?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+private fun supportText(level: Support): Int =
+    when (level) {
+        Support.WORKS -> R.string.support_works
+        Support.PARTLY -> R.string.support_partly
+        Support.DOES_NOT_WORK -> R.string.support_does_not_work
+        Support.UNKNOWN -> R.string.support_unknown
+    }
 
 /** The three setups as chips that wrap, one always chosen. */
 @Composable
@@ -447,11 +525,7 @@ private fun mustHaveLead(blocking: Int, total: Int): String =
 private fun Sources(setup: ReportSetup, setups: Setups) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         SectionHeading(stringResource(R.string.report_sources_title))
-        val used =
-            setup.setup?.let { s ->
-                val ids = setups.support.filter { it.setup == s }.map { it.source }.toSet()
-                setups.sources.filter { it.id in ids && it.url.isNotEmpty() }
-            }
+        val used = setup.setup?.let { setups.sourcesFor(it) }
         if (used == null) {
             Text(
                 stringResource(R.string.report_sources_none),

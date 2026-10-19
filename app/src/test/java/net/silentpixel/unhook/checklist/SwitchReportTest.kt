@@ -1,10 +1,12 @@
 package net.silentpixel.unhook.checklist
 
+import net.silentpixel.unhook.scan.AppSupport
 import net.silentpixel.unhook.scan.Classifier
 import net.silentpixel.unhook.scan.CodeEvidence
 import net.silentpixel.unhook.scan.CodeStatus
 import net.silentpixel.unhook.scan.DefaultRole
 import net.silentpixel.unhook.scan.EvidenceKind
+import net.silentpixel.unhook.scan.GoogleCertificate
 import net.silentpixel.unhook.scan.GoogleCertificates
 import net.silentpixel.unhook.scan.GoogleUse
 import net.silentpixel.unhook.scan.InstalledApp
@@ -159,5 +161,67 @@ class SwitchReportTest {
 
         assertEquals(WithoutGoogle.CANNOT_TELL, microg.apps.single().verdict)
         assertEquals(true, microg.apps.single().codeUnclear)
+    }
+
+    @Test
+    fun `Google's own apps show what a source says, count the rest, and skip disabled ones`() {
+        val digest = "f0".repeat(32)
+        fun google(packageName: String, enabled: Boolean = true) =
+            app(packageName, enabled = enabled).copy(signers = listOf(Signer(digest, "")))
+        val table =
+            setups.copy(
+                apps =
+                    listOf(
+                        AppSupport(
+                            "com.google.auto",
+                            Setup.MICROG,
+                            Support.DOES_NOT_WORK,
+                            "no",
+                            "s",
+                        ),
+                        AppSupport(
+                            "com.google.maps",
+                            Setup.SANDBOXED_PLAY,
+                            Support.WORKS,
+                            source = "s",
+                        ),
+                    )
+            )
+        val reports =
+            switchReport(
+                Classifier(
+                        GoogleCertificates(listOf(GoogleCertificate(digest, "", emptyList()))),
+                        true,
+                    )
+                    .classify(
+                        listOf(
+                            google("com.google.auto"),
+                            google("com.google.maps"),
+                            google("com.google.keep"),
+                            google("com.google.off", enabled = false),
+                            // What the setup replaces, and a part without a drawer icon.
+                            google("com.google.android.gms"),
+                            google("com.google.part").copy(hasLauncherIcon = false),
+                        )
+                    ),
+                table,
+            )
+        val microg = reports.first { it.setup == ReportSetup.MICROG }
+        val sandboxed = reports.first { it.setup == ReportSetup.SANDBOXED_PLAY }
+        val none = reports.first { it.setup == ReportSetup.NONE }
+
+        assertEquals(
+            listOf("com.google.auto"),
+            microg.googleApps.map { it.finding.app.packageName },
+        )
+        assertEquals(Support.DOES_NOT_WORK, microg.googleApps.single().row.level)
+        assertEquals(2, microg.googleAppsUnsourced)
+        assertEquals(
+            listOf("com.google.maps"),
+            sandboxed.googleApps.map { it.finding.app.packageName },
+        )
+        assertEquals(3, sandboxed.googleAppCount)
+        // Without Play services there is nothing to look up.
+        assertEquals(0, none.googleAppCount)
     }
 }

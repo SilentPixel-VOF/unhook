@@ -55,6 +55,34 @@ class SetupsTest {
         assertTrue("No note: $silent", silent.isEmpty())
     }
 
+    @Test
+    fun `every row on one of Google's apps is a sourced claim, once per app and setup`() {
+        val ids = setups.sources.associateBy { it.id }
+        for (row in setups.apps) {
+            val url = ids[row.source]?.url.orEmpty()
+            assertTrue("A claim needs a page: $row", url.startsWith("https://"))
+            // An app no source names is left out, so the report can count it as unsourced.
+            assertTrue("Leave an unsourced app out: $row", row.level != Support.UNKNOWN)
+            if (row.level != Support.WORKS) {
+                assertTrue("No note: $row", !row.note.isNullOrBlank())
+            }
+            // Shown as a sentence of its own: a capital (or microG's own name), no full stop.
+            row.note?.let {
+                assertTrue("Not a sentence: $row", it[0].isUpperCase() || it.startsWith("microG"))
+                assertTrue("The screen adds no stop, the export adds one: $row", !it.endsWith("."))
+            }
+        }
+        val keys = setups.apps.map { it.app to it.setup }
+        assertEquals(keys.size, keys.toSet().size)
+    }
+
+    @Test
+    fun `a setup's sources include the ones its app rows rest on`() {
+        val ids = setups.sourcesFor(Setup.MICROG).map { it.id }
+        assertTrue(ids.toString(), "calyx-banking" in ids && "microg-status" in ids)
+        assertTrue(ids.toString(), "grapheneos-usage-apps" !in ids && "none" !in ids)
+    }
+
     // The rule.
 
     private fun use(use: GoogleUse) = UseEvidence(use, EvidenceKind.CLASS, "com.example.Use")
