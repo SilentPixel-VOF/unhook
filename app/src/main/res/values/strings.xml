@@ -57,8 +57,10 @@
     <string name="report_must_have">Your must-have apps</string>
     <string name="report_must_have_none">None marked yet. Open an app below and tick \"I can\'t do without this app\" on its card: the report then leads with the apps you mark.</string>
     <string name="report_must_have_intro">The apps you marked, whatever the prediction; they are not listed again below.</string>
-    <string name="report_blocking_intro">Apps that may not work at all, and apps that check the phone with Google (Play Integrity), as banking apps often do. Your default apps come first.</string>
-    <string name="report_blocking_none">Nothing found that may stop this switch.</string>
+    <string name="report_blocking_intro">Apps that may not work at all here. Your default apps come first.</string>
+    <string name="report_blocking_none">No app found that may not work at all here.</string>
+    <string name="report_checks_phone">Checks the phone with Google</string>
+    <string name="report_checks_phone_intro">These apps ask Google whether the phone has been changed (Play Integrity), and here the answer may be no. Banking apps and some games then refuse to run; in other apps it guards one feature. Unhook cannot tell which from the app\'s code, so look up the ones you rely on. Your default apps come first.</string>
     <string name="report_parts_explained">What each part does here</string>
     <string name="report_row_parts">Parts to check: %1$s</string>
     <string name="report_fold_parts">Other apps where parts may not work</string>

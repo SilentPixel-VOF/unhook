@@ -43,10 +43,6 @@ data class SetupApp(
     val packageName: String
         get() = finding.app.packageName
 
-    /** Play Integrity: the app checks the phone with Google, as banks do. */
-    val checksPhone: Boolean
-        get() = finding.uses.any { it.use == GoogleUse.INTEGRITY }
-
     /**
      * "Cannot tell" with no unsourced part behind it: then the app's own code is why, renamed or
      * not fully read, as for the verdict's "cannot tell".
@@ -54,11 +50,22 @@ data class SetupApp(
     val codeUnclear: Boolean
         get() = verdict == WithoutGoogle.CANNOT_TELL && parts.none { it.level == Support.UNKNOWN }
 
-    /** Not running at all, or a bank-style check, is what can stop someone switching. */
+    /** Not running at all is what can stop someone switching. */
     val mayBlock: Boolean
-        get() =
-            verdict == WithoutGoogle.MAY_NOT_WORK ||
-                (checksPhone && parts.any { it.use == GoogleUse.INTEGRITY })
+        get() = verdict == WithoutGoogle.MAY_NOT_WORK
+
+    /**
+     * Play Integrity may fail here, and nothing worse was found. The library alone cannot tell a
+     * bank that refuses to start from a browser that guards one feature with it (a third of the
+     * apps on the second test phone carry it), so these get their own open section rather than "May
+     * stop you switching".
+     */
+    val checksPhoneHere: Boolean
+        get() = !mayBlock && parts.any { it.use == GoogleUse.INTEGRITY }
+
+    /** What a must-have app is counted by: either may stand between the user and a switch. */
+    val atRisk: Boolean
+        get() = mayBlock || checksPhoneHere
 }
 
 /** One of Google's own apps on this phone, and what a source says it does in a setup. */
@@ -84,12 +91,20 @@ data class SetupReport(
         it.mayBlock && it.packageName !in marked
     }
 
+    /** The apps that check the phone with Google here, but for the must-haves. */
+    fun checking(marked: Set<String> = emptySet()): List<SetupApp> = apps.filter {
+        it.checksPhoneHere && it.packageName !in marked
+    }
+
     fun count(verdict: WithoutGoogle): Int = apps.count { it.verdict == verdict }
 
-    /** Everything but [blocking] and the must-haves, by verdict, for the closed sections. */
+    /**
+     * Everything but [blocking], [checking] and the must-haves, by verdict, for the closed
+     * sections.
+     */
     fun rest(verdict: WithoutGoogle, marked: Set<String> = emptySet()): List<SetupApp> =
         apps.filter {
-            !it.mayBlock && it.verdict == verdict && it.packageName !in marked
+            !it.atRisk && it.verdict == verdict && it.packageName !in marked
         }
 }
 

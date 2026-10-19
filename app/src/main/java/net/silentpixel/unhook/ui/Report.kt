@@ -173,6 +173,29 @@ internal fun LazyListScope.switchReport(
         ReportRow(it, onOpen = { onOpenCard(it.finding.app.packageName) })
     }
 
+    // Open like the section above: a bank among these is as serious, but Unhook cannot tell which.
+    val checking = report.checking(mustHave)
+    if (checking.isNotEmpty()) {
+        item(key = "report:checking") {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                SectionHeading(
+                    stringResource(
+                        R.string.section_with_count,
+                        stringResource(R.string.report_checks_phone),
+                        checking.size,
+                    )
+                )
+                Text(
+                    stringResource(R.string.report_checks_phone_intro),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
+        items(checking, key = { "checking:" + it.finding.app.packageName }) {
+            ReportRow(it, onOpen = { onOpenCard(it.finding.app.packageName) })
+        }
+    }
+
     for (fold in ReportFold.entries) {
         val verdict = fold.verdict ?: continue
         val apps = report.rest(verdict, mustHave)
@@ -335,7 +358,7 @@ private fun Summary(report: SetupReport, mustHave: List<SetupApp>) {
             )
             if (mustHave.isNotEmpty()) {
                 Text(
-                    mustHaveLead(mustHave.count { it.mayBlock }, mustHave.size),
+                    mustHaveLead(mustHave.count { it.atRisk }, mustHave.size),
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(vertical = 4.dp),
@@ -576,7 +599,7 @@ private fun readDate(isoDate: String): String = runCatching {
 }
     .getOrDefault(isoDate)
 
-/** The closed sections hold the apps not already listed under "May stop you switching". */
+/** The closed sections hold the apps not already listed in the two open sections above them. */
 private fun foldTitle(verdict: WithoutGoogle): Int =
     when (verdict) {
         WithoutGoogle.PARTS_MAY_NOT_WORK -> R.string.report_fold_parts

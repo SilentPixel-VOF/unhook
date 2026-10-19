@@ -137,9 +137,29 @@ class ExportTest {
                             ),
                     ),
             )
+        val browser =
+            app(
+                "com.example.browser",
+                "Browser",
+                playServicesVersion = "12451000",
+                code =
+                    CodeEvidence(
+                        CodeStatus.READ,
+                        emptyList(),
+                        "com.google.android.gms.common.Bar",
+                        uses =
+                            listOf(
+                                UseEvidence(
+                                    GoogleUse.INTEGRITY,
+                                    EvidenceKind.CLASS,
+                                    "com.google.android.play.core.integrity.IntegrityManager",
+                                )
+                            ),
+                    ),
+            )
         val setups = Setups.parse(File("src/main/assets/${Setups.ASSET}").readText())
         val devices = OsDevices.parse(File("src/main/assets/${OsDevices.ASSET}").readText())
-        val result = classifier.classify(listOf(chrome, game, bank))
+        val result = classifier.classify(listOf(chrome, game, bank, browser))
         val text =
             exportText(
                 result,
@@ -172,7 +192,7 @@ class ExportTest {
         assertTrue(microg, "  1 of your 2 must-have apps may stop you switching.\n" in microg)
         assertTrue(
             microg,
-            "  2 apps use Google Play services. May not work: 1. Parts may not work: 0. " +
+            "  3 apps use Google Play services. May not work: 1. Parts may not work: 1. " +
                 "Likely works: 0. Unhook cannot tell: 1.\n" in microg,
         )
         assertTrue(
@@ -183,6 +203,14 @@ class ExportTest {
         // Listed under the must-haves only, not again under "May stop you switching".
         assertEquals(microg, 1, Regex("""\(com\.example\.bank\)""").findAll(microg).count())
         assertTrue(microg, "  May stop you switching (0):\n    None.\n" in microg)
+        // Play Integrity alone has its own section, and is not listed again among the parts.
+        assertTrue(microg, "  Checks the phone with Google (1): banking apps" in microg)
+        assertTrue(
+            microg,
+            "    Browser (com.example.browser): parts may not work. Parts to check: Play " +
+                "Integrity.\n" in microg,
+        )
+        assertEquals(microg, 1, Regex("""\(com\.example\.browser\)""").findAll(microg).count())
         assertTrue(microg, "microG issue 2495" in microg)
         // Chrome is Google's, and no source names it for microG.
         assertTrue(

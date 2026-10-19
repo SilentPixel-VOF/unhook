@@ -87,7 +87,7 @@ class SwitchReportTest {
     }
 
     @Test
-    fun `an app that checks the phone with Google may block the switch, default apps first`() {
+    fun `an app that checks the phone with Google has its own section, default apps first`() {
         val microg =
             report(
                     app("com.example.zbank", GoogleUse.INTEGRITY),
@@ -97,9 +97,11 @@ class SwitchReportTest {
                 )
                 .first { it.setup == ReportSetup.MICROG }
 
+        // Play Integrity alone cannot tell a bank from a browser: not "May stop you switching".
+        assertEquals(0, microg.blocking().size)
         assertEquals(
             listOf("com.example.sms", "com.example.abank", "com.example.zbank"),
-            microg.blocking().map { it.finding.app.packageName },
+            microg.checking().map { it.packageName },
         )
         assertEquals(
             listOf("com.example.chat"),
@@ -108,6 +110,44 @@ class SwitchReportTest {
             },
         )
         assertEquals(0, microg.rest(WithoutGoogle.PARTS_MAY_NOT_WORK).size)
+    }
+
+    @Test
+    fun `a licence check may stop the switch, and is listed there only`() {
+        val none =
+            report(
+                    app("com.example.paid", GoogleUse.LICENCE_CHECK, GoogleUse.INTEGRITY),
+                    app("com.example.browser", GoogleUse.INTEGRITY),
+                )
+                .first { it.setup == ReportSetup.NONE }
+
+        assertEquals(listOf("com.example.paid"), none.blocking().map { it.packageName })
+        assertEquals(listOf("com.example.browser"), none.checking().map { it.packageName })
+        assertEquals(0, none.rest(WithoutGoogle.MAY_NOT_WORK).size)
+    }
+
+    @Test
+    fun `where Play Integrity works, the app is not in the section`() {
+        val microg =
+            switchReport(
+                    Classifier(GoogleCertificates(emptyList()), true)
+                        .classify(listOf(app("com.example.browser", GoogleUse.INTEGRITY))),
+                    setups.copy(
+                        support =
+                            listOf(
+                                SetupSupport(
+                                    GoogleUse.INTEGRITY,
+                                    Setup.MICROG,
+                                    Support.WORKS,
+                                    source = "s",
+                                )
+                            )
+                    ),
+                )
+                .first { it.setup == ReportSetup.MICROG }
+
+        assertEquals(0, microg.checking().size)
+        assertEquals(1, microg.rest(WithoutGoogle.NO_SIGN).size)
     }
 
     @Test
@@ -127,7 +167,9 @@ class SwitchReportTest {
             listOf("com.example.zbank", "com.example.chat"),
             microg.mustHave(marked).map { it.packageName },
         )
-        assertEquals(listOf("com.example.abank"), microg.blocking(marked).map { it.packageName })
+        assertEquals(listOf("com.example.abank"), microg.checking(marked).map { it.packageName })
+        // A must-have that checks the phone counts towards "may stop you switching" at the top.
+        assertEquals(1, microg.mustHave(marked).count { it.atRisk })
         assertEquals(0, microg.rest(WithoutGoogle.NO_SIGN, marked).size)
         assertEquals(
             listOf("com.example.taxi"),

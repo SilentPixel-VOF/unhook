@@ -59,7 +59,7 @@ internal fun switchReportLines(switch: SwitchExport): List<String> = buildList {
         if (mustHave.isEmpty()) {
             add("  Must-have apps: none marked.")
         } else {
-            add("  ${mustHaveLead(mustHave.count { it.mayBlock }, mustHave.size)}")
+            add("  ${mustHaveLead(mustHave.count { it.atRisk }, mustHave.size)}")
             add("  Your must-have apps (${mustHave.size}):")
             mustHave.forEach { add(appLine(it)) }
         }
@@ -68,6 +68,15 @@ internal fun switchReportLines(switch: SwitchExport): List<String> = buildList {
         add("  May stop you switching (${blocking.size}):")
         if (blocking.isEmpty()) add("    None.")
         blocking.forEach { add(appLine(it)) }
+        val checking = report.checking(switch.mustHave)
+        if (checking.isNotEmpty()) {
+            add(
+                "  Checks the phone with Google (${checking.size}): banking apps and some games " +
+                    "refuse to run when this check fails; in other apps it guards one feature. " +
+                    "Unhook cannot tell which from the app's code."
+            )
+            checking.forEach { add(appLine(it)) }
+        }
         for (verdict in
             listOf(
                 WithoutGoogle.PARTS_MAY_NOT_WORK,
