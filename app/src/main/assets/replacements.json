@@ -539,6 +539,17 @@
           "platforms": ["IPHONE", "WEB"],
           "missing": "Needs a server of your own: Immich is the software, not the storage.",
           "covers": "MOST"
+        },
+        {
+          "name": "Fossify Gallery",
+          "note": "A gallery for the pictures and videos on the phone, with simple editing. On a phone where Google Photos is the gallery, it takes that job. Asks for no internet access.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.gallery/" },
+            { "kind": "SITE", "url": "https://www.fossify.org/" }
+          ],
+          "platforms": [],
+          "missing": "No backup: it shows only what is on this phone.",
+          "covers": "PART"
         }
       ],
       "steps": [
@@ -546,10 +557,11 @@
         "Unpack all parts into one folder.",
         "In the Ente desktop app, click Upload, choose Google takeout and pick the folder.",
         "Install Ente on the phone and check that albums and dates are right.",
+        "On some phones, Pixels among them, Google Photos is also the gallery. Install Fossify Gallery there too, so the pictures on the phone still open in an app of their own.",
         "In Google Photos, tap your profile picture, then Photos settings, then Backup, and turn it off. Your pictures stay in the Google account until you delete them there; do that only when you trust the copy."
       ],
-      "whenDisabled": "New pictures are no longer uploaded to Google.",
-      "reviewed": "2026-10-01"
+      "whenDisabled": "New pictures are no longer uploaded to Google. Where Google Photos was the gallery, your pictures open in Fossify Gallery or Ente instead.",
+      "reviewed": "2026-10-20"
     },
     {
       "packageName": "com.google.android.apps.docs",
@@ -687,7 +699,7 @@
           "note": "Asks for no internet access, and can lock hidden files.",
           "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/org.fossify.filemanager/" }],
           "platforms": [],
-          "missing": "Cannot send files to nearby phones, as Files by Google does with Quick Share.",
+          "missing": "Cannot send files to nearby phones, as Files by Google does with Quick Share. LocalSend, on F-Droid, does that over your own Wi-Fi.",
           "covers": "MOST"
         },
         {
@@ -695,7 +707,7 @@
           "note": "Open source, and can also reach files on FTP, SFTP, SMB and WebDAV servers.",
           "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/me.zhanghai.android.files/" }],
           "platforms": [],
-          "missing": "Cannot send files to nearby phones, as Files by Google does with Quick Share.",
+          "missing": "Cannot send files to nearby phones, as Files by Google does with Quick Share. LocalSend, on F-Droid, does that over your own Wi-Fi.",
           "covers": "MOST"
         }
       ],
@@ -703,7 +715,7 @@
         "If you keep files in Files by Google's Safe folder, move them out first: uninstalling Files by Google deletes what is in it. Open Safe folder, enter your PIN, press and hold the files, then tap \"More options\" and \"Move out of safe folder\". Stay in Safe folder until it finishes.",
         "Install Fossify File Manager. When it asks, allow it access to all files: a file manager needs that to show them."
       ],
-      "reviewed": "2026-10-01"
+      "reviewed": "2026-10-20"
     },
     {
       "packageName": "com.google.android.apps.translate",
