@@ -51,6 +51,14 @@ these steps has been done on a phone yet, and none of the apps was on the Oppo:
 - Photos: the gallery step, on a phone where Google Photos is the gallery (none at hand).
 - Google Home: Home Assistant's steps, and whether its F-Droid build finds devices on the network.
 - The coverage of every alternative is Claude's reading of the card's own claims.
+- Recorder: Diktafon's model download and its transcripts (added later on 2026-10-20).
+- Digital Wellbeing: Curbox's accessibility setup, and the "allow restricted settings" path on
+  Android 13 and later as Curbox's own page describes it.
+- Speech Services: on the Oppo (owner, 2026-10-20) the screen is "Text to speech (TTS) settings"
+  with "Preferred engine" and "Play", as step 3 says; stock Android calls it "Text-to-speech
+  output", so the step searches for "text to speech". Not seen: Settings' search finding it, and
+  SherpaTTS or RHVoice listed as engines (neither was installed).
+- Supervision: TimeLimit's parent and child setup; no supervised phone is at hand.
 
 ## 3. What each alternative needs from Google: not settled by any source
 

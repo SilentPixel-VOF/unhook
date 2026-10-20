@@ -5,7 +5,7 @@
   "_effort": "One of FIVE_MINUTES, FIFTEEN_MINUTES, ONE_HOUR, HALF_A_DAY: bands, not measurements. The effort is for moving what the Google app holds (bookmarks, mail, photos), not only for installing another app. 'effortNote', when set, says in a sentence what takes longer than the band; the card shows it after the band.",
   "_steps": "An empty 'steps' on a SWAP means the steps have not been walked through on a phone with that app yet. ReplacementsTest names those entries.",
   "_platforms": "Each alternative lists where else it runs (empty: Android only), and 'missing' says what the Google app does that it does not, when that stood out. Checked 2026-10-01 against each project's own pages and, for permissions, the app's manifest. 'phoneOnly' marks a job that belongs to the phone (a keyboard, an app store), where \"Only on Android\" tells nothing, so the card leaves that line out.",
-  "_google": "Checked 2026-10-20 for what each alternative still needs from Google: F-Droid's own builds carry none of Google's libraries by F-Droid's rules, and each one's anti-features were read; the apps from elsewhere were checked against their makers' pages. Where an alternative needs Google for something, its note or 'missing' says so. docs/cards-draft.md lists what no source settled. Settled on 2026-10-20 by installing the app on the Oppo and reading Unhook's own scan of its code: Brave (installed from Google Play, which Brave says is identical to its F-Droid build), Cromite v153, FUTO Keyboard 0.1.30, Proton Calendar and Proton Drive 3.2.0.",
+  "_google": "Checked 2026-10-20 for what each alternative still needs from Google: F-Droid's own builds carry none of Google's libraries by F-Droid's rules, and each one's anti-features were read; the apps from elsewhere were checked against their makers' pages. Where an alternative needs Google for something, its note or 'missing' says so. docs/cards-draft.md lists what no source settled. Settled on 2026-10-20 by installing the app on the Oppo and reading Unhook's own scan of its code: Brave (installed from Google Play, which Brave says is identical to its F-Droid build), Cromite v153, FUTO Keyboard 0.1.30, Proton Calendar and Proton Drive 3.2.0. Added later the same day from their F-Droid pages, anti-features read: Diktafon, Curbox, Screen Time, SherpaTTS, RHVoice and TimeLimit.",
   "_loses": "On a LAST entry, what is built into the service and goes with it, each with what replaces it (no 'instead': nothing does). Sources, read 2026-10-20: Quick Share needs Google Play services (Google's 2020 launch, as reported by Android Authority and 9to5Google); Fast Pair runs in Play services (Pocket-lint, Esper); Play Protect is Play services' former Verify Apps (Android Central, 9to5Google); Backup by Google One replaced Play services' backup (XDA); the Emergency Location Service is delivered through Play services (Google's blog, 2016, GSMArena); earthquake alerts are a Play services feature (9to5Google, XDA); Firebase push, Google's location accuracy and Autofill with Google run in Play services (Unhook's own scan reads them as Play services uses). The replacements are on F-Droid (LocalSend, KeePassDX, Proton Pass, ntfy, FMD), in Bitwarden's own F-Droid repository (bitwarden.com/download, read 2026-10-20) or part of the systems named (Seedvault). A loss that names an app to install lists it under alternatives, in the same form as a swap, so its row opens a page of its own: ntfy, Bitwarden, Proton Pass, KeePassDX (its F-Droid page calls it a passkey and password vault), LocalSend, FMD.",
   "_links": "https only, kind FDROID (the app's page on f-droid.org), SITE (the project's own site) or GITHUB (its page on github.com, so a site and a GitHub page get different buttons). ReplacementsTest holds the list of hosts.",
   "_reviewed": "Each entry carries the date a person last checked it. Entries older than a year are due for another look.",
@@ -962,9 +962,39 @@
     },
     {
       "packageName": "com.google.android.apps.wellbeing",
-      "verdict": "DISABLE",
+      "verdict": "SWAP",
+      "effort": "FIFTEEN_MINUTES",
+      "why": "Digital Wellbeing is Google's app for screen time figures and app timers. Open source apps from F-Droid do the same on the phone, and neither of the two below asks for internet access.",
+      "alternatives": [
+        {
+          "name": "Curbox",
+          "note": "Open source, formerly DigiPaws. Blocks apps, websites, reels and shorts, sets usage limits and schedules, and shows how long you use each app. It needs an accessibility service to block apps, and asks for no internet access.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/neth.iecal.curbox/" },
+            { "kind": "GITHUB", "url": "https://github.com/nethical6/curbox" }
+          ],
+          "platforms": [],
+          "missing": "No bedtime mode by that name: its scheduled Do Not Disturb and grayscale for chosen apps come closest.",
+          "covers": "MOST"
+        },
+        {
+          "name": "Screen Time",
+          "note": "Open source, from Atharok. Shows your screen time per day and per app, with graphs and a home screen widget. Asks for no internet access.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/com.atharok.screentime/" }
+          ],
+          "platforms": [],
+          "missing": "No app timers and no bedtime mode: it only shows the figures.",
+          "covers": "PART"
+        }
+      ],
+      "steps": [
+        "Install Curbox, or Screen Time if you only want the figures.",
+        "Open it and allow the access it asks for. To block apps, Curbox needs its accessibility service: on Android 13 and later, first open its App info, tap the three dots and allow restricted settings.",
+        "Set up your timers and schedules again in the new app: they do not move over from Digital Wellbeing."
+      ],
       "whenDisabled": "You lose Digital Wellbeing's screen time figures, app timers and bedtime mode. On a Pixel, Settings may show an empty Digital Wellbeing entry until the phone restarts.",
-      "reviewed": "2026-10-01"
+      "reviewed": "2026-10-20"
     },
     {
       "packageName": "com.google.ar.core",
@@ -998,9 +1028,41 @@
     },
     {
       "packageName": "com.google.android.tts",
-      "verdict": "DISABLE",
-      "whenDisabled": "You lose Google's voice for reading text aloud and its speech recognition. Keep it if anything on the phone speaks to you or listens to you.",
-      "reviewed": "2026-09-30"
+      "verdict": "SWAP",
+      "effort": "FIVE_MINUTES",
+      "phoneOnly": true,
+      "why": "Speech Services is Google's engine for reading text aloud and recognising speech for the other apps on the phone. An open source voice engine reads text aloud on the phone instead, once its voice is downloaded.",
+      "alternatives": [
+        {
+          "name": "SherpaTTS",
+          "note": "Open source, from woheller69. A text-to-speech engine for the whole phone with natural-sounding Piper and Coqui voices. It downloads the voice you choose once, from Hugging Face, which F-Droid flags as a non-free network service; after that it works offline.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/org.woheller69.ttsengine/" },
+            { "kind": "GITHUB", "url": "https://github.com/woheller69/ttsengine" }
+          ],
+          "platforms": [],
+          "missing": "No speech recognition: voice typing and voice commands that rely on Google's stop.",
+          "covers": "PART"
+        },
+        {
+          "name": "RHVoice",
+          "note": "Open source. A small text-to-speech engine in 23 languages, among them English, Polish, Ukrainian and Brazilian Portuguese. Its voices are clear but sound less natural. F-Droid notes that it promotes non-free voices and a non-free network service.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/com.github.olga_yakovleva.rhvoice.android/" },
+            { "kind": "GITHUB", "url": "https://github.com/RHVoice/RHVoice" }
+          ],
+          "platforms": [],
+          "missing": "No speech recognition, fewer languages than Google's, and no Dutch, German or French.",
+          "covers": "PART"
+        }
+      ],
+      "steps": [
+        "Install SherpaTTS, or RHVoice if it speaks your language.",
+        "Open it and download a voice for your language, on Wi-Fi.",
+        "In the phone's Settings, search for \"text to speech\", open its settings, choose the new engine under Preferred engine, and tap Play to hear it."
+      ],
+      "whenDisabled": "You lose Google's voice for reading text aloud and its speech recognition. Keep it if anything on the phone listens to you, such as voice typing.",
+      "reviewed": "2026-10-20"
     },
     {
       "packageName": "com.google.android.as",
@@ -1254,6 +1316,17 @@
       "why": "Recorder can back up your recordings to your Google account. A recorder that keeps them on the phone keeps them out of it.",
       "alternatives": [
         {
+          "name": "Diktafon",
+          "note": "Open source. Records voice memos and writes out what was said, on the phone, in 20 languages, with a summary of each; tapping a word in a transcript plays the recording from there. It downloads its models once from Hugging Face, about 2 GB (0.2 GB without summaries), which F-Droid flags as a non-free network service. Your voice stays on the phone.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/cz.mod42.diktafon/" },
+            { "kind": "GITHUB", "url": "https://github.com/jaromiru/diktafon" }
+          ],
+          "platforms": [],
+          "missing": "No backup of its own, and its page does not say you can search through what was said.",
+          "covers": "MOST"
+        },
+        {
           "name": "Fossify Voice Recorder",
           "note": "Records sound on the phone, from Fossify. Asks for no internet access.",
           "links": [
@@ -1266,7 +1339,7 @@
         }
       ],
       "steps": [
-        "Install Fossify Voice Recorder.",
+        "Install Diktafon for transcripts, or Fossify Voice Recorder for recording only. Diktafon's models are large: download them on Wi-Fi.",
         "Before you disable Recorder, share or save each recording you want to keep."
       ],
       "whenDisabled": "Recordings backed up to your Google account stay there until you delete them there.",
@@ -1413,8 +1486,29 @@
     },
     {
       "packageName": "com.google.android.gms.supervision",
-      "verdict": "DISABLE",
-      "whenDisabled": "Parental controls set up with Family Link stop working on this phone. Keep it if this phone is supervised.",
+      "verdict": "SWAP",
+      "effort": "ONE_HOUR",
+      "effortNote": "Setting up the categories, times and limits again takes the longest.",
+      "why": "Family Link supervises a child's phone through Google accounts. TimeLimit sets the limits on the phone itself, with no Google account.",
+      "alternatives": [
+        {
+          "name": "TimeLimit",
+          "note": "Open source, from TimeLimit.io. Groups apps into categories, each with the times it is allowed and a daily limit, with parent and child users; a parent can grant extra time. It needs usage access, an accessibility service and device admin. Its page says it works poorly on some makers' phones, mostly Huawei and Wiko, whose battery savers stop it.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/io.timelimit.android.aosp.direct/" }
+          ],
+          "platforms": [],
+          "missing": "Does not show where the child's phone is. Changing the limits from a parent's own phone costs 1 euro a month or 10 a year, unless you run its server yourself.",
+          "covers": "MOST"
+        }
+      ],
+      "steps": [
+        "On the child's phone, install TimeLimit.",
+        "Open it, set up a parent user with a password and a child user, and allow the access it asks for.",
+        "Put the child's apps into categories, and set the times and the daily limit for each.",
+        "Check that the limits work before you remove Family Link supervision, which a parent does from their own Family Link app."
+      ],
+      "whenDisabled": "Parental controls set up with Family Link stop working on this phone. Keep it if this phone is supervised and you have not moved to another app.",
       "reviewed": "2026-10-20"
     },
     {

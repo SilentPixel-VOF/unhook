@@ -61,6 +61,8 @@ _Nothing yet._
 
 ## 📝 Notes & Decisions
 
+- **2026-10-20 · Recorder gains Diktafon; Digital Wellbeing (Curbox, Screen Time), Speech Services (SherpaTTS, RHVoice) and supervision (TimeLimit) become swaps** (the user, after a wider search). From F-Droid pages only; OpenHearing, RTranslator and others left out with reasons in the archive. Steps not walked on a phone.
+
 - **2026-10-20 · Each alternative says how much it replaces (fully, most, part), a swap names up to five, and 17 Google apps gain advice** (the user's list). Anything short of fully says what it lacks; rated by Claude for review. Later: GitHub links get their own button, Google Home is a swap to Home Assistant (6 points), and every alternative was checked for what it needs from Google. New steps not walked on a phone.
 
 - **2026-10-19 · The interface redone: three places in a bar at the bottom, the score before the search, lists as grouped rows, the card's Settings button fixed at the bottom** (the user). UI only; the eight problems it answers are in the archive.
@@ -82,8 +84,6 @@ _Nothing yet._
 - **2026-10-13 · The switch report is a third tab; a row names its parts and each part is explained once per setup; an app whose known parts all work but whose code is not fully read is "cannot tell", with that reason on the row.**
 
 - **2026-10-12 · Licence checks and purchases under microG are partly (microG issue 2495), FIDO on sandboxed Play works and Cast partly (user reports, named as such); Google Pay in apps stays unknown.**
-
-- **2026-10-12 · The phase 2 support table claims only what microG's wiki or GrapheneOS' guide says; every other row is unknown, and an app with an unknown use is "cannot tell" for that setup.**
 
 ## 🧹 How to update this board
 
