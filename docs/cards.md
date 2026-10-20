@@ -1040,7 +1040,7 @@ Many apps from other companies lean on Google Play services, for example for not
 
 - **Notifications from other apps**: Many apps send their notifications through Google. Instead: Some apps keep a connection of their own, and some can use UnifiedPush through ntfy, on F-Droid. The list of apps that use Google Play services shows which of yours rely on Google for this.
 - **Quick location**: Finding where you are in seconds from Wi-Fi and phone masts (Google's location accuracy). Instead: The phone's own GPS, which takes longer to find you, above all indoors.
-- **Passwords and passkeys**: Saving them to your Google account and filling them in (Autofill with Google). Instead: A password manager such as KeePassDX or Proton Pass, both on F-Droid.
+- **Passwords and passkeys**: Saving them to your Google account and filling them in (Autofill with Google). Instead: A password manager such as KeePassDX or Proton Pass, both on F-Droid, or Bitwarden, which runs an F-Droid repository of its own.
 - **Quick Share**: Sending files to phones nearby. Instead: LocalSend, on F-Droid, over your own Wi-Fi.
 - **Find Hub**: Finding, ringing or wiping a lost phone. Instead: FMD, on F-Droid: it locates, rings, locks or wipes the phone by text message, or through a server you run.
 - **Backup**: Your apps' data, texts, call history and settings, kept in your Google account. Instead: Seedvault, on systems that include it, such as GrapheneOS, CalyxOS and LineageOS. On a stock phone, the phone maker's own backup, where it has one.
