@@ -79,7 +79,7 @@ data class Replacement(
      * most first, in the data file's order within a rating, so the best fit is read first.
      */
     val ranked: List<Alternative>
-        get() = alternatives.sortedBy { it.covers?.ordinal ?: Coverage.entries.size }
+        get() = alternatives.byCoverage()
 
     /** The alternatives by name, in [ranked] order, as the checklist row lists them. */
     val swaps: List<String>
@@ -123,9 +123,25 @@ enum class Coverage {
 
 /**
  * A feature built into a core Google service: its [name] as a row's title, [what] it does in a
- * sentence, and what takes its place; null when nothing does.
+ * sentence, and what takes its place; null when nothing does. Where an app to install takes its
+ * place, [alternatives] names it in the same form as a swap, and the row opens a page of its own.
  */
-@Serializable data class Loss(val name: String, val what: String, val instead: String? = null)
+@Serializable
+data class Loss(
+    val name: String,
+    val what: String,
+    val instead: String? = null,
+    val alternatives: List<Alternative> = emptyList(),
+) {
+    /** As a card lists alternatives: see [Replacement.ranked]. */
+    val ranked: List<Alternative>
+        get() = alternatives.byCoverage()
+}
+
+/** The ones that replace the most first, in the given order within a rating. */
+internal fun List<Alternative>.byCoverage(): List<Alternative> = sortedBy {
+    it.covers?.ordinal ?: Coverage.entries.size
+}
 
 /** Somewhere an alternative runs besides Android, in the order the card lists them. */
 @Serializable

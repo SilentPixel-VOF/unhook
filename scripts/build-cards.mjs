@@ -205,6 +205,18 @@ function build() {
             for (const l of group) {
               const instead = l.instead ? ` ${s('card_loss_instead')} ${l.instead}` : '';
               lines.push(`- **${l.name}**: ${l.what}${instead}`);
+              // The apps its own page lists, in the card's order.
+              const RANK = ['FULL', 'MOST', 'PART'];
+              const ranked = (l.alternatives ?? [])
+                .map((a, i) => [a, i])
+                .sort(([a, i], [b, j]) => RANK.indexOf(a.covers) - RANK.indexOf(b.covers) || i - j)
+                .map(([a]) => a);
+              for (const a of ranked) {
+                const parts = [`${s(`card_covers_${a.covers.toLowerCase()}`)}.`, a.note];
+                if (a.missing) parts.push(s('card_alternative_missing', a.missing));
+                parts.push(a.links.map((k) => `<${k.url}>`).join(', '));
+                lines.push(`  - **${a.name}**: ${parts.join(' ')}`);
+              }
             }
           }
         }

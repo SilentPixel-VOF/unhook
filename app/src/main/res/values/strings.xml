@@ -316,6 +316,8 @@
     <string name="card_loss_replaced">Something replaces these (%1$d)</string>
     <string name="card_loss_gone">Nothing replaces these (%1$d)</string>
     <string name="card_loss_instead">Instead:</string>
+    <string name="card_back_to">Back to %1$s</string>
+    <string name="card_loss_page_intro">Built into %1$s, and lost with it.</string>
     <string name="card_leave_points">It still counts, but there is nothing to do.</string>
     <string name="card_section_after">When you have switched</string>
     <string name="card_uninstall">Uninstall %1$s from its page in Settings.</string>

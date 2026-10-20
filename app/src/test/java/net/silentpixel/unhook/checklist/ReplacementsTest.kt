@@ -96,6 +96,24 @@ class ReplacementsTest {
     }
 
     @Test
+    fun `a feature's alternatives follow a swap's rules, and only a replaced feature has them`() {
+        val losses = entries.flatMap { it.loses }
+        assertTrue("No feature names an app", losses.any { it.alternatives.isNotEmpty() })
+        val wrong = losses.filter { loss ->
+            (loss.alternatives.isNotEmpty() && loss.instead == null) ||
+                loss.alternatives.any {
+                    it.name.isBlank() ||
+                        it.note.isBlank() ||
+                        it.links.isEmpty() ||
+                        it.platforms == null ||
+                        it.covers == null ||
+                        (it.covers == Coverage.FULL) != (it.missing == null)
+                }
+        }
+        assertTrue("$wrong", wrong.isEmpty())
+    }
+
+    @Test
     fun `an app to leave in place is not told what disabling it costs`() {
         // The card of such an app has no "disable it" section to put that under.
         assertNone("Leave with a whenDisabled") {
@@ -158,7 +176,9 @@ class ReplacementsTest {
 
     @Test
     fun `every link is https on a reviewed host, and an F-Droid link is an app's page`() {
-        val links = entries.flatMap { e -> e.alternatives.flatMap { it.links } }
+        val links = entries.flatMap { e ->
+            (e.alternatives + e.loses.flatMap { it.alternatives }).flatMap { it.links }
+        }
         val wrong = links.filterNot { link ->
             val uri = URI(link.url)
             uri.scheme == "https" &&
@@ -262,6 +282,10 @@ class ReplacementsTest {
                 "jitsi.org",
                 "signal.org",
                 "www.home-assistant.io",
+                "ntfy.sh",
+                "bitwarden.com",
+                "www.keepassdx.com",
+                "localsend.org",
             )
     }
 }

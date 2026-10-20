@@ -6,7 +6,7 @@
   "_steps": "An empty 'steps' on a SWAP means the steps have not been walked through on a phone with that app yet. ReplacementsTest names those entries.",
   "_platforms": "Each alternative lists where else it runs (empty: Android only), and 'missing' says what the Google app does that it does not, when that stood out. Checked 2026-10-01 against each project's own pages and, for permissions, the app's manifest. 'phoneOnly' marks a job that belongs to the phone (a keyboard, an app store), where \"Only on Android\" tells nothing, so the card leaves that line out.",
   "_google": "Checked 2026-10-20 for what each alternative still needs from Google: F-Droid's own builds carry none of Google's libraries by F-Droid's rules, and each one's anti-features were read; the apps from elsewhere were checked against their makers' pages. Where an alternative needs Google for something, its note or 'missing' says so. docs/cards-draft.md lists what no source settled. Settled on 2026-10-20 by installing the app on the Oppo and reading Unhook's own scan of its code: Brave (installed from Google Play, which Brave says is identical to its F-Droid build), Cromite v153, FUTO Keyboard 0.1.30, Proton Calendar and Proton Drive 3.2.0.",
-  "_loses": "On a LAST entry, what is built into the service and goes with it, each with what replaces it (no 'instead': nothing does). Sources, read 2026-10-20: Quick Share needs Google Play services (Google's 2020 launch, as reported by Android Authority and 9to5Google); Fast Pair runs in Play services (Pocket-lint, Esper); Play Protect is Play services' former Verify Apps (Android Central, 9to5Google); Backup by Google One replaced Play services' backup (XDA); the Emergency Location Service is delivered through Play services (Google's blog, 2016, GSMArena); earthquake alerts are a Play services feature (9to5Google, XDA); Firebase push, Google's location accuracy and Autofill with Google run in Play services (Unhook's own scan reads them as Play services uses). The replacements are on F-Droid (LocalSend, KeePassDX, Proton Pass, ntfy, FMD), in Bitwarden's own F-Droid repository (bitwarden.com/download, read 2026-10-20) or part of the systems named (Seedvault).",
+  "_loses": "On a LAST entry, what is built into the service and goes with it, each with what replaces it (no 'instead': nothing does). Sources, read 2026-10-20: Quick Share needs Google Play services (Google's 2020 launch, as reported by Android Authority and 9to5Google); Fast Pair runs in Play services (Pocket-lint, Esper); Play Protect is Play services' former Verify Apps (Android Central, 9to5Google); Backup by Google One replaced Play services' backup (XDA); the Emergency Location Service is delivered through Play services (Google's blog, 2016, GSMArena); earthquake alerts are a Play services feature (9to5Google, XDA); Firebase push, Google's location accuracy and Autofill with Google run in Play services (Unhook's own scan reads them as Play services uses). The replacements are on F-Droid (LocalSend, KeePassDX, Proton Pass, ntfy, FMD), in Bitwarden's own F-Droid repository (bitwarden.com/download, read 2026-10-20) or part of the systems named (Seedvault). A loss that names an app to install lists it under alternatives, in the same form as a swap, so its row opens a page of its own: ntfy, Bitwarden, Proton Pass, KeePassDX (its F-Droid page calls it a passkey and password vault), LocalSend, FMD.",
   "_links": "https only, kind FDROID (the app's page on f-droid.org), SITE (the project's own site) or GITHUB (its page on github.com, so a site and a GitHub page get different buttons). ReplacementsTest holds the list of hosts.",
   "_reviewed": "Each entry carries the date a person last checked it. Entries older than a year are due for another look.",
   "replacements": [
@@ -839,7 +839,20 @@
         {
           "name": "Notifications from other apps",
           "what": "Many apps send their notifications through Google.",
-          "instead": "Some apps keep a connection of their own, and some can use UnifiedPush through ntfy, on F-Droid. The list of apps that use Google Play services shows which of yours rely on Google for this."
+          "instead": "Some apps keep a connection of their own, and some can use UnifiedPush through ntfy, on F-Droid. The list of apps that use Google Play services shows which of yours rely on Google for this.",
+          "alternatives": [
+            {
+              "name": "ntfy",
+              "note": "Open source. Delivers notifications to apps that support UnifiedPush, through ntfy's own server or one you run, without Google.",
+              "links": [
+                { "kind": "FDROID", "url": "https://f-droid.org/packages/io.heckel.ntfy/" },
+                { "kind": "SITE", "url": "https://ntfy.sh/" }
+              ],
+              "platforms": ["IPHONE", "WEB"],
+              "missing": "Only apps that support UnifiedPush can use it: the others keep a connection of their own, or send no notifications.",
+              "covers": "PART"
+            }
+          ]
         },
         {
           "name": "Quick location",
@@ -849,17 +862,70 @@
         {
           "name": "Passwords and passkeys",
           "what": "Saving them to your Google account and filling them in (Autofill with Google).",
-          "instead": "A password manager such as KeePassDX or Proton Pass, both on F-Droid, or Bitwarden, which runs an F-Droid repository of its own."
+          "instead": "A password manager such as KeePassDX or Proton Pass, both on F-Droid, or Bitwarden, which runs an F-Droid repository of its own.",
+          "alternatives": [
+            {
+              "name": "Bitwarden",
+              "note": "Open source. Passwords and passkeys, end-to-end encrypted and synced between your devices, with a free plan. It is in its own F-Droid repository, which its download page explains how to add.",
+              "links": [{ "kind": "SITE", "url": "https://bitwarden.com/download/" }],
+              "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE", "WEB"],
+              "covers": "FULL"
+            },
+            {
+              "name": "Proton Pass",
+              "note": "From Proton. Passwords and passkeys, end-to-end encrypted and synced between your devices, with a free plan. F-Droid notes that it relies on Proton's servers.",
+              "links": [
+                { "kind": "FDROID", "url": "https://f-droid.org/packages/proton.android.pass.fdroid/" },
+                { "kind": "SITE", "url": "https://proton.me/pass" }
+              ],
+              "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE", "WEB"],
+              "covers": "FULL"
+            },
+            {
+              "name": "KeePassDX",
+              "note": "Open source. Keeps passwords and passkeys in a KeePass file on the phone, which KeePass apps on computers open too, and fills them in for other apps. Asks for no account.",
+              "links": [
+                { "kind": "FDROID", "url": "https://f-droid.org/packages/com.kunzisoft.keepass.libre/" },
+                { "kind": "SITE", "url": "https://www.keepassdx.com/" }
+              ],
+              "platforms": [],
+              "missing": "No syncing of its own: the file is yours to keep in step between devices, for example with Nextcloud.",
+              "covers": "MOST"
+            }
+          ]
         },
         {
           "name": "Quick Share",
           "what": "Sending files to phones nearby.",
-          "instead": "LocalSend, on F-Droid, over your own Wi-Fi."
+          "instead": "LocalSend, on F-Droid, over your own Wi-Fi.",
+          "alternatives": [
+            {
+              "name": "LocalSend",
+              "note": "Open source. Sends files and messages to devices nearby over your own Wi-Fi, encrypted, with no account and no internet.",
+              "links": [
+                { "kind": "FDROID", "url": "https://f-droid.org/packages/org.localsend.localsend_app/" },
+                { "kind": "SITE", "url": "https://localsend.org/" }
+              ],
+              "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE"],
+              "missing": "Both devices need LocalSend and the same Wi-Fi network.",
+              "covers": "MOST"
+            }
+          ]
         },
         {
           "name": "Find Hub",
           "what": "Finding, ringing or wiping a lost phone.",
-          "instead": "FMD, on F-Droid: it locates, rings, locks or wipes the phone by text message, or through a server you run."
+          "instead": "FMD, on F-Droid: it locates, rings, locks or wipes the phone by text message, or through a server you run.",
+          "alternatives": [
+            {
+              "name": "FMD",
+              "note": "Open source, and in beta. Locates, rings, locks or wipes the phone by a text message from another phone, or through an FMD server you run.",
+              "links": [{ "kind": "FDROID", "url": "https://f-droid.org/packages/de.nulide.findmydevice/" }],
+              "platforms": [],
+              "missing": "No network of other people's phones to find yours while it is offline, as Google's has.",
+              "covers": "MOST"
+            }
+          ]
         },
         {
           "name": "Backup",

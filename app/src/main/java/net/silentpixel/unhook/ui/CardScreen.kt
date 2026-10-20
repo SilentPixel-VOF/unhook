@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -107,6 +108,15 @@ internal fun CardScreen(
     val scrolled by remember { derivedStateOf { scroll.value > 0 } }
     var settingsFailed by rememberSaveable { mutableStateOf(false) }
     val app = card.item.app
+    // A feature of a core service opened from its card, by name: a page over the card, so Back
+    // returns to the card where it was, its scroll kept.
+    var openLoss by rememberSaveable { mutableStateOf<String?>(null) }
+    val loss = card.item.replacement?.loses?.firstOrNull { it.name == openLoss }
+    if (loss != null) {
+        BackHandler { openLoss = null }
+        LossScreen(loss, app.label, onBack = { openLoss = null }, modifier = modifier)
+        return
+    }
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -171,6 +181,7 @@ internal fun CardScreen(
                 onCannotDisable,
                 mustHave,
                 onMustHave,
+                onOpenLoss = { openLoss = it },
             )
         }
     }
@@ -187,6 +198,7 @@ private fun CardBody(
     onCannotDisable: (Boolean) -> Unit,
     mustHave: Boolean?,
     onMustHave: (Boolean) -> Unit,
+    onOpenLoss: (String) -> Unit,
 ) {
     val context = LocalContext.current
     val app = card.item.app
@@ -255,7 +267,7 @@ private fun CardBody(
             Verdict.LAST -> {
                 SectionHeading(stringResource(R.string.card_section_last))
                 replacement.why?.let { Body(it) }
-                if (replacement.loses.isNotEmpty()) LossList(replacement.loses)
+                if (replacement.loses.isNotEmpty()) LossList(replacement.loses, onOpenLoss)
                 WayOutText(card.wayOut, app.label, cannotDisable, onCannotDisable)
                 Rescan(disabled)
             }
@@ -535,7 +547,7 @@ private fun platformsText(platforms: List<Platform>): String =
  * words, not by the tint.
  */
 @Composable
-private fun LossList(loses: List<Loss>) {
+private fun LossList(loses: List<Loss>, onOpen: (String) -> Unit) {
     val (replaced, gone) = loses.partition { it.instead != null }
     SectionHeading(stringResource(R.string.card_section_lose))
     Body(pluralStringResource(R.plurals.card_loss_summary, loses.size, loses.size, replaced.size))
@@ -544,7 +556,9 @@ private fun LossList(loses: List<Loss>) {
         if (group.isEmpty()) continue
         LossGroupHeading(stringResource(heading, group.size))
         Column {
-            group.forEachIndexed { index, loss -> LossRow(loss, GroupPosition(index, group.size)) }
+            group.forEachIndexed { index, loss ->
+                LossRow(loss, GroupPosition(index, group.size), onOpen)
+            }
         }
     }
 }
@@ -560,10 +574,83 @@ private fun LossGroupHeading(text: String) {
     )
 }
 
-/** A feature's name and what it does; when something replaces it, that on a tile of its own. */
+/**
+ * The page a feature of a core service opens: its name and what it does, then the apps that take
+ * its place in the blocks a swap's alternatives use, links and all. A feature is no app on the
+ * phone, so it has no points, evidence or Settings button; Back returns to the card it came from.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun LossRow(loss: Loss, position: GroupPosition) {
-    GroupRow(position) {
+private fun LossScreen(loss: Loss, fromLabel: String, onBack: () -> Unit, modifier: Modifier) {
+    val context = LocalContext.current
+    val scroll = rememberScrollState()
+    val scrolled by remember { derivedStateOf { scroll.value > 0 } }
+    var failedLink by rememberSaveable { mutableStateOf<String?>(null) }
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            TopAppBar(
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            UnhookIcons.Back,
+                            contentDescription = stringResource(R.string.card_back_to, fromLabel),
+                        )
+                    }
+                },
+                title = { Text(fromLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                colors =
+                    TopAppBarDefaults.topAppBarColors(
+                        containerColor =
+                            if (scrolled) MaterialTheme.colorScheme.surfaceContainer
+                            else MaterialTheme.colorScheme.surface
+                    ),
+            )
+        },
+    ) { innerPadding ->
+        SelectionContainer {
+            Column(
+                modifier =
+                    Modifier.padding(innerPadding)
+                        .verticalScroll(scroll)
+                        .padding(horizontal = 16.dp)
+                        .padding(bottom = 24.dp)
+                        .navigationBarsPadding(),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(
+                    loss.name,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(top = 8.dp).semantics { heading() },
+                )
+                Text(
+                    stringResource(R.string.card_loss_page_intro, fromLabel),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Body(loss.what)
+                SectionHeading(stringResource(R.string.card_section_alternatives))
+                for (alternative in loss.ranked) {
+                    AlternativeBlock(alternative, phoneOnly = false, failedLink) { url ->
+                        failedLink = if (openLink(context, url)) null else url
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * A feature's name and what it does; when something replaces it, that on a tile of its own. With an
+ * app to install in its place, the row opens the page that names it, with its links.
+ */
+@Composable
+private fun LossRow(loss: Loss, position: GroupPosition, onOpen: (String) -> Unit) {
+    GroupRow(
+        position,
+        onClick = if (loss.alternatives.isEmpty()) null else ({ onOpen(loss.name) }),
+    ) {
         Text(
             loss.name,
             style = MaterialTheme.typography.titleMedium,
