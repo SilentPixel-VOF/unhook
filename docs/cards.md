@@ -22,7 +22,7 @@ When you are signed in to Chrome with sync on, your history, bookmarks and passw
 **Alternatives**
 
 - **Firefox**: Replaces it fully. From Mozilla. Takes extensions, including content blockers. On F-Droid it is published as Fennec F-Droid, a build of Firefox with the proprietary parts removed. Also on: Windows, Mac, Linux, iPhone. <https://f-droid.org/packages/org.mozilla.fennec_fdroid/>, <https://www.mozilla.org/firefox/browsers/mobile/android/>
-- **Brave**: Replaces it fully. Built on Chromium, the open source base of Chrome, and blocks ads and trackers without setup. Not on F-Droid. Also on: Windows, Mac, Linux, iPhone. <https://brave.com/>
+- **Brave**: Replaces it fully. Built on Chromium, the open source base of Chrome, and blocks ads and trackers without setup. Not in F-Droid's catalogue, but Brave runs an F-Droid repository of its own. Brave says its VPN, Leo and Rewards need a Google account on Android. Also on: Windows, Mac, Linux, iPhone. <https://brave.com/>
 - **DuckDuckGo**: Replaces most of it. From DuckDuckGo. Blocks trackers without setup, and its Fire Button clears your tabs and data in one tap. What it does not do: Search with anything but DuckDuckGo. Also on: Windows, Mac, iPhone. <https://f-droid.org/packages/com.duckduckgo.mobile.android/>, <https://duckduckgo.com/app>
 - **IronFox**: Replaces most of it. Built from Firefox, with stricter privacy settings, the proprietary parts removed and no data collection. Not in F-Droid's own catalogue: its site explains how to add its F-Droid repository, or to install it through Accrescent or Obtainium. What it does not do: Its stricter settings can stop some sites from working until you relax them for that site. Only on Android. <https://ironfoxoss.org/>
 - **Cromite**: Replaces most of it. Built on Chromium, like Brave, with an ad blocker built in. Its releases are published on GitHub, not on F-Droid. What it does not do: No syncing of bookmarks or passwords between devices. Also on: Windows, Linux. <https://github.com/uazo/cromite>
@@ -42,7 +42,7 @@ Links open in your new browser. On Android 8 and 9, Chrome also draws web pages 
 
 ### Gboard
 
-`com.google.android.inputmethod.latin`, reviewed 2026-10-01
+`com.google.android.inputmethod.latin`, reviewed 2026-10-20
 
 **Why switch**
 
@@ -52,7 +52,7 @@ A keyboard sees everything you type, in every app. Gboard asks for internet acce
 
 - **HeliBoard**: Replaces most of it. Asks for no internet permission. Suggestions and spell check come from dictionaries you add. Glide typing needs a closed-source library that is not included. What it does not do: No voice typing of its own. <https://f-droid.org/packages/helium314.keyboard/>, <https://github.com/Helium314/HeliBoard>
 - **FlorisBoard**: Replaces most of it. In beta. Current releases have no word suggestions or spell check. What it does not do: No voice typing of its own. <https://f-droid.org/packages/dev.patrickgold.florisboard/>, <https://florisboard.org/>
-- **FUTO Keyboard**: Replaces most of it. From FUTO. Swipe typing and voice typing, both on the phone, and it asks for no internet permission. Its code is published under FUTO's own licence, which is not an open-source one. Not on F-Droid; get it from its site or the Play Store. What it does not do: Some languages and features are still missing, as FUTO says itself. <https://keyboard.futo.tech/>
+- **FUTO Keyboard**: Replaces most of it. From FUTO. Swipe typing and voice typing, both on the phone, and it asks for no internet permission. Its code is published under FUTO's own licence, which is not an open-source one. Not in F-Droid's catalogue: FUTO runs an F-Droid repository of its own, and its site links to it and to GitHub. What it does not do: Some languages and features are still missing, as FUTO says itself. <https://keyboard.futo.tech/>
 
 **Moving over**
 
@@ -202,7 +202,7 @@ Google Authenticator can sync your codes to your Google account. The apps below 
 
 - **Aegis Authenticator**: Replaces most of it. Keeps your codes in a secure vault, with optional automatic backups. Imports from other authenticator apps. What it does not do: No copy of your codes in a cloud account: its backups go to a folder you choose. <https://f-droid.org/packages/com.beemdevelopment.aegis/>, <https://getaegis.app/>
 - **Ente Auth**: Replaces it fully. From Ente, the makers of Ente Photos. Optional backups and syncing between devices, end-to-end encrypted; without an account it works on the phone alone. Imports from Google Authenticator. Also on: Windows, Mac, Linux, iPhone, the web. <https://f-droid.org/packages/io.ente.auth/>, <https://ente.io/auth/>
-- **Proton Authenticator**: Replaces it fully. From Proton. Free and open source, and works without an account; with a Proton account it syncs your codes between devices, end-to-end encrypted. Imports from Google Authenticator. Not on F-Droid. Also on: Windows, Mac, Linux, iPhone. <https://proton.me/authenticator>
+- **Proton Authenticator**: Replaces it fully. From Proton. Free and open source, and works without an account; with a Proton account it syncs your codes between devices, end-to-end encrypted. Imports from Google Authenticator. F-Droid notes that it contacts Proton's servers even when you do not sync. Also on: Windows, Mac, Linux, iPhone. <https://f-droid.org/packages/proton.android.authenticator.fdroid/>, <https://proton.me/authenticator>
 
 **Moving over**
 
@@ -220,7 +220,7 @@ Any account you did not move is locked out. Check every account first.
 
 ### Gmail
 
-`com.google.android.gm`, reviewed 2026-10-02
+`com.google.android.gm`, reviewed 2026-10-20
 
 **Why switch**
 
@@ -228,7 +228,7 @@ Gmail is a Google account with your mail in it. Leaving it means a new address w
 
 **Alternatives**
 
-- **Proton Mail**: Replaces most of it. Encrypted mail from Switzerland, with a free plan. Its Easy Switch tool copies mail, contacts and calendars from Google. The Android app is not on F-Droid. What it does not do: Other mail apps reach it only through Proton Mail Bridge, on a paid plan. The computer app is free for 14 days, then needs a paid plan too. Also on: Windows, Mac, Linux, iPhone, the web. <https://proton.me/mail>
+- **Proton Mail**: Replaces most of it. Encrypted mail from Switzerland, with a free plan. Its Easy Switch tool copies mail, contacts and calendars from Google. The Android app is not on F-Droid. What it does not do: Other mail apps reach it only through Proton Mail Bridge, on a paid plan. The computer app is free for 14 days, then needs a paid plan too. Without Google Play services it shows no notifications of new mail: Proton uses Google's to deliver them. Also on: Windows, Mac, Linux, iPhone, the web. <https://proton.me/mail>
 - **Tuta**: Replaces most of it. Encrypted mail from Germany, with a free plan. Importing old mail is limited to some paid plans. What it does not do: No other mail app can reach it: only Tuta's own apps. Also on: Windows, Mac, Linux, iPhone, the web. <https://f-droid.org/packages/de.tutao.tutanota/>, <https://tuta.com/>
 - **Thunderbird**: Replaces part of it. An open source mail app that works with your existing Gmail account. It swaps the app, not where your mail lives: a first step if you are not ready for a new address. What it does not do: It replaces the app only: your mail stays with Gmail until you move to another provider. Also on: Windows, Mac, Linux. <https://f-droid.org/packages/net.thunderbird.android/>, <https://www.thunderbird.net/mobile/>
 
@@ -370,7 +370,7 @@ The Play Store installs and updates apps through your Google account.
 **Alternatives**
 
 - **F-Droid**: Replaces part of it. A catalogue of free and open source apps. You install it from its own site. What it does not do: Only free and open source apps: most companies' apps are not in it. <https://f-droid.org/>
-- **Aurora Store**: Replaces most of it. An open source client for Google Play that also works with an anonymous account instead of your own. What it does not do: Cannot buy apps. <https://f-droid.org/packages/com.aurora.store/>, <https://auroraoss.com/>
+- **Aurora Store**: Replaces most of it. An open source client for Google Play that also works with an anonymous account instead of your own. It still talks to Google's servers: by default it sends them the list of your apps and details of the phone, as F-Droid warns. What it does not do: Cannot buy apps. <https://f-droid.org/packages/com.aurora.store/>, <https://auroraoss.com/>
 - **Obtainium**: Replaces part of it. Installs and updates apps straight from where their makers publish them, such as GitHub, for apps that are not on F-Droid. What it does not do: You add each app yourself, by the address where its releases are published. <https://f-droid.org/packages/dev.imranr.obtainium.fdroid/>, <https://obtainium.imranr.dev/>
 
 **Moving over**
@@ -637,7 +637,7 @@ Google Meet makes your calls and video calls through your Google account.
 **Alternatives**
 
 - **Jitsi Meet**: Replaces most of it. Open source video meetings: share a meeting link, and others join from the app or a browser, without an account. What it does not do: No calling someone by phone number or from your contacts: you share a link. Also on: iPhone, the web. <https://f-droid.org/packages/org.jitsi.meet/>, <https://jitsi.org/jitsi-meet/>
-- **Signal**: Replaces most of it. Encrypted calls, video calls and messages with other Signal users, by phone number or username. Not on F-Droid. What it does not do: Only calls with people who use Signal too. Also on: Windows, Mac, Linux, iPhone. <https://signal.org/>
+- **Signal**: Replaces most of it. Encrypted calls, video calls and messages with other Signal users, by phone number or username. Not on F-Droid. The download from its site works without Google Play services: it keeps a connection of its own for notifications, which uses more battery. What it does not do: Only calls with people who use Signal too. Also on: Windows, Mac, Linux, iPhone. <https://signal.org/>
 
 **Moving over**
 

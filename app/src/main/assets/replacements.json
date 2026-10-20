@@ -5,6 +5,7 @@
   "_effort": "One of FIVE_MINUTES, FIFTEEN_MINUTES, ONE_HOUR, HALF_A_DAY: bands, not measurements. The effort is for moving what the Google app holds (bookmarks, mail, photos), not only for installing another app. 'effortNote', when set, says in a sentence what takes longer than the band; the card shows it after the band.",
   "_steps": "An empty 'steps' on a SWAP means the steps have not been walked through on a phone with that app yet. ReplacementsTest names those entries.",
   "_platforms": "Each alternative lists where else it runs (empty: Android only), and 'missing' says what the Google app does that it does not, when that stood out. Checked 2026-10-01 against each project's own pages and, for permissions, the app's manifest. 'phoneOnly' marks a job that belongs to the phone (a keyboard, an app store), where \"Only on Android\" tells nothing, so the card leaves that line out.",
+  "_google": "Checked 2026-10-20 for what each alternative still needs from Google: F-Droid's own builds carry none of Google's libraries by F-Droid's rules, and each one's anti-features were read; the apps from elsewhere were checked against their makers' pages. Where an alternative needs Google for something, its note or 'missing' says so. docs/cards-draft.md lists what no source settled.",
   "_links": "https only, kind FDROID (the app's page on f-droid.org), SITE (the project's own site) or GITHUB (its page on github.com, so a site and a GitHub page get different buttons). ReplacementsTest holds the list of hosts.",
   "_reviewed": "Each entry carries the date a person last checked it. Entries older than a year are due for another look.",
   "replacements": [
@@ -27,7 +28,7 @@
         },
         {
           "name": "Brave",
-          "note": "Built on Chromium, the open source base of Chrome, and blocks ads and trackers without setup. Not on F-Droid.",
+          "note": "Built on Chromium, the open source base of Chrome, and blocks ads and trackers without setup. Not in F-Droid's catalogue, but Brave runs an F-Droid repository of its own. Brave says its VPN, Leo and Rewards need a Google account on Android.",
           "links": [{ "kind": "SITE", "url": "https://brave.com/" }],
           "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE"],
           "covers": "FULL"
@@ -100,7 +101,7 @@
         },
         {
           "name": "FUTO Keyboard",
-          "note": "From FUTO. Swipe typing and voice typing, both on the phone, and it asks for no internet permission. Its code is published under FUTO's own licence, which is not an open-source one. Not on F-Droid; get it from its site or the Play Store.",
+          "note": "From FUTO. Swipe typing and voice typing, both on the phone, and it asks for no internet permission. Its code is published under FUTO's own licence, which is not an open-source one. Not in F-Droid's catalogue: FUTO runs an F-Droid repository of its own, and its site links to it and to GitHub.",
           "links": [{ "kind": "SITE", "url": "https://keyboard.futo.tech/" }],
           "platforms": [],
           "missing": "Some languages and features are still missing, as FUTO says itself.",
@@ -115,7 +116,7 @@
         "Only then disable Gboard. Never disable the only keyboard on the phone."
       ],
       "whenDisabled": "Voice typing through Gboard stops. FUTO Keyboard has voice typing of its own.",
-      "reviewed": "2026-10-01"
+      "reviewed": "2026-10-20"
     },
     {
       "packageName": "com.google.android.youtube",
@@ -320,8 +321,11 @@
         },
         {
           "name": "Proton Authenticator",
-          "note": "From Proton. Free and open source, and works without an account; with a Proton account it syncs your codes between devices, end-to-end encrypted. Imports from Google Authenticator. Not on F-Droid.",
-          "links": [{ "kind": "SITE", "url": "https://proton.me/authenticator" }],
+          "note": "From Proton. Free and open source, and works without an account; with a Proton account it syncs your codes between devices, end-to-end encrypted. Imports from Google Authenticator. F-Droid notes that it contacts Proton's servers even when you do not sync.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/proton.android.authenticator.fdroid/" },
+            { "kind": "SITE", "url": "https://proton.me/authenticator" }
+          ],
           "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE"],
           "covers": "FULL"
         }
@@ -349,7 +353,7 @@
           "note": "Encrypted mail from Switzerland, with a free plan. Its Easy Switch tool copies mail, contacts and calendars from Google. The Android app is not on F-Droid.",
           "links": [{ "kind": "SITE", "url": "https://proton.me/mail" }],
           "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE", "WEB"],
-          "missing": "Other mail apps reach it only through Proton Mail Bridge, on a paid plan. The computer app is free for 14 days, then needs a paid plan too.",
+          "missing": "Other mail apps reach it only through Proton Mail Bridge, on a paid plan. The computer app is free for 14 days, then needs a paid plan too. Without Google Play services it shows no notifications of new mail: Proton uses Google's to deliver them.",
           "covers": "MOST"
         },
         {
@@ -384,7 +388,7 @@
         "When mail to the old address has dried up, disable the Gmail app."
       ],
       "whenDisabled": "Mail still arrives in the Google account; you no longer see it on the phone. Keep the forwarding on.",
-      "reviewed": "2026-10-02"
+      "reviewed": "2026-10-20"
     },
     {
       "packageName": "com.google.android.calendar",
@@ -602,7 +606,7 @@
         },
         {
           "name": "Aurora Store",
-          "note": "An open source client for Google Play that also works with an anonymous account instead of your own.",
+          "note": "An open source client for Google Play that also works with an anonymous account instead of your own. It still talks to Google's servers: by default it sends them the list of your apps and details of the phone, as F-Droid warns.",
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/com.aurora.store/" },
             { "kind": "SITE", "url": "https://auroraoss.com/" }
@@ -1071,7 +1075,7 @@
         },
         {
           "name": "Signal",
-          "note": "Encrypted calls, video calls and messages with other Signal users, by phone number or username. Not on F-Droid.",
+          "note": "Encrypted calls, video calls and messages with other Signal users, by phone number or username. Not on F-Droid. The download from its site works without Google Play services: it keeps a connection of its own for notifications, which uses more battery.",
           "links": [{ "kind": "SITE", "url": "https://signal.org/" }],
           "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE"],
           "missing": "Only calls with people who use Signal too.",

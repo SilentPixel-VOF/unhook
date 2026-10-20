@@ -51,7 +51,20 @@ these steps has been done on a phone yet, and none of the apps was on the Oppo:
 - Google Home: Home Assistant's steps, and whether its F-Droid build finds devices on the network.
 - The coverage of every alternative is Claude's reading of the card's own claims.
 
-## 3. The 34 apps that were at "No advice yet"
+## 3. What each alternative needs from Google: not settled by any source
+
+Checked on 2026-10-20 (`_google` in the data file). F-Droid's builds are free of Google's
+libraries; its anti-features turned up one tie to Google, Aurora Store's, now on its card. The
+cards now also say what Brave, Proton Mail and Signal need, and that FUTO and Proton
+Authenticator come through F-Droid repositories. No source said, either way:
+
+- Cromite: whether anything in it needs Google Play services (its README says nothing).
+- Proton Calendar and Proton Drive: whether their notifications need Google Play services, as
+  Proton Mail's do. Proton's notification page names Mail only.
+- Brave: whether sync works without Google Play services (only old user reports say it does not).
+- FUTO Keyboard: whether the build from its repository needs Google Play services for anything.
+
+## 4. The 34 apps that were at "No advice yet"
 
 33 entries moved into the data file on 2026-09-30 (7 swaps, 18 to disable, 8 to leave), and the
 seven swaps' steps, RustDesk's tracking sentence and Docs and Sheets at about 15 minutes followed
