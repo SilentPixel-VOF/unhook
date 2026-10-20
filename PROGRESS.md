@@ -17,7 +17,7 @@ _Last updated: 2026-10-20. On GitHub as `SilentPixel-VOF/unhook`, private. MVP b
 
 ### Decisions for the user
 
-- [ ] **Open source from day one, or not.** `Planning.md` recommends it for trust; the user said "not yet" (2026-10-12), so the repository stays private and the F-Droid release waits.
+- [ ] **Open source from day one, or not.** `Planning.md` recommends it for trust; the user said "not yet" (2026-10-12), so the repository stays private and the F-Droid release waits. An NLnet Restack proposal is drafted on that condition (`docs/nlnet-restack-proposal.md`, not sent; the call closes 2026-11-03, 12:00 CET).
 - [ ] **Partner with Plexus or Exodus**, or build overlapping data. Exodus' tracker data is ODbL 1.0, code AGPL-3.0 (2026-09-30). Plexus states no licence for its ratings (code GPL-3.0, 2026-10-13): bundling them needs Techlore's permission, which only the user can ask for.
 
 ### MVP (`Planning.md`, "MVP scope")
