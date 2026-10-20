@@ -23,6 +23,23 @@ const OUT = 'docs/cards.md';
 // The name each app usually shows. The app itself reads the name from the phone; this file has no
 // phone, so the names live here. A new entry without one fails the build, so the list keeps up.
 const NAMES = {
+  'com.google.android.apps.docs.editors.slides': 'Slides',
+  'com.google.android.apps.tasks': 'Tasks',
+  'com.google.android.apps.youtube.music': 'YouTube Music',
+  'com.google.android.apps.tachyon': 'Meet',
+  'com.google.android.apps.magazines': 'Google News',
+  'com.google.android.apps.recorder': 'Recorder',
+  'com.google.android.apps.weather': 'Weather',
+  'com.google.android.apps.walletnfcrel': 'Google Wallet',
+  'com.google.android.apps.bard': 'Gemini',
+  'com.google.android.apps.googleassistant': 'Assistant',
+  'com.google.android.apps.chromecast.app': 'Google Home',
+  'com.google.android.apps.pixel.creativeassistant': 'Pixel Studio',
+  'com.google.android.apps.pixelmigrate': 'Data Restore Tool',
+  'com.google.android.safetycore': 'Android System SafetyCore',
+  'com.google.android.gms.supervision': 'Google Play services for supervision',
+  'com.google.earth': 'Google Earth',
+  'com.google.intelligence.sense': 'Pixel Ambient Services',
   'com.android.chrome': 'Chrome',
   'com.google.android.inputmethod.latin': 'Gboard',
   'com.google.android.youtube': 'YouTube',
@@ -146,7 +163,7 @@ function build() {
         section('card_section_why', e.why);
         lines.push('', `**${s('card_section_alternatives')}**`, '');
         for (const a of e.alternatives) {
-          const parts = [a.note];
+          const parts = [`${s(`card_covers_${a.covers.toLowerCase()}`)}.`, a.note];
           if (a.missing) parts.push(s('card_alternative_missing', a.missing));
           if (a.platforms.length) {
             const names = [...a.platforms].sort((x, y) => ORDER.indexOf(x) - ORDER.indexOf(y));

@@ -272,6 +272,10 @@
     <string name="row_last">Do this last.</string>
     <string name="swap_two">%1$s or %2$s</string>
     <string name="swap_three">%1$s, %2$s or %3$s</string>
+    <plurals name="swap_more">
+        <item quantity="one">%1$s, %2$s or %3$d more</item>
+        <item quantity="other">%1$s, %2$s or %3$d more</item>
+    </plurals>
     <string name="effort_five_minutes">about 5 minutes</string>
     <string name="effort_fifteen_minutes">about 15 minutes</string>
     <string name="effort_one_hour">about an hour</string>
@@ -285,6 +289,9 @@
     <string name="card_link_fdroid">%1$s on F-Droid</string>
     <string name="card_link_site">%1$s: project site</string>
     <string name="card_link_failed">No app on this phone can open this link. Type the address into a browser.</string>
+    <string name="card_covers_full">Replaces it fully</string>
+    <string name="card_covers_most">Replaces most of it</string>
+    <string name="card_covers_part">Replaces part of it</string>
     <string name="card_alternative_missing">What it does not do: %1$s</string>
     <string name="card_platforms_android_only">Only on Android.</string>
     <string name="card_platforms_also">Also on: %1$s.</string>
@@ -299,13 +306,13 @@
     <string name="card_steps_missing">No checked steps for moving your data out yet.</string>
     <string name="card_section_lose">What you lose</string>
     <string name="card_section_disable">How to disable it</string>
-    <string name="card_section_last">Do this last</string>
+    <string name="card_section_last">Why it comes last</string>
     <string name="card_section_leave">Leave it</string>
     <string name="card_leave_points">It still counts, but there is nothing to do.</string>
     <string name="card_section_after">When you have switched</string>
     <string name="card_uninstall">Uninstall %1$s from its page in Settings.</string>
     <string name="card_disable">It came with the phone, so it can only be disabled: tap Disable on its page in Settings. You can undo it there.</string>
-    <string name="card_disable_greyed">If Disable is greyed out, this phone does not allow it: tick the box below. The app keeps its points.</string>
+    <string name="card_disable_greyed">If Disable is greyed out, this phone does not allow it: tick the box below. It still counts in your score, since it keeps running, but moves out of the way to a section of its own.</string>
     <string name="card_rescan">Scan again afterwards to take it off the checklist.</string>
     <string name="card_disabled_points">Disabled, so it counts for nothing.</string>
     <string name="card_disabled_already">Already disabled, so there is nothing to do. Enabling it puts it back on the checklist.</string>

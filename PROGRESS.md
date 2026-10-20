@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-10-19. On GitHub as `SilentPixel-VOF/unhook`, private. MVP built, release build reproducible, listing approved, interface redone (bottom bar, grouped rows). Phase 2 is built and seen in both themes on the Oppo, every source searched (six rows stay unknown); a de-Googled phone check is still to do. Next: the release items._
+_Last updated: 2026-10-20. On GitHub as `SilentPixel-VOF/unhook`, private. MVP built, release build reproducible, listing approved, interface redone (bottom bar, grouped rows). Phase 2 is built and seen in both themes on the Oppo, every source searched (six rows stay unknown); a de-Googled phone check is still to do. Next: the release items._
 
 ---
 
@@ -46,6 +46,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Alternatives rated and widened**: five browsers, Morphe, Ente and Proton for codes, Tuta and Proton calendars, two notes apps, 17 new cards; "Do this last" once; the Oppo, both themes (2026-10-20).
 - **Interface redone**: bottom bar, score first, filters behind a button, grouped rows, card action fixed; the Oppo, both themes, 200% text not seen (2026-10-19).
 - **Switch OS clearer**: "Which system?" names each setup's systems; Play Integrity apps in their own section (microG: 19 blockers, 27 checks); the Oppo, both themes (2026-10-19).
 - **The support table from every source**: microG's code, GrapheneOS' changelog, /e/OS, Google's Wallet help; both setups on the Oppo, screen and export, light and dark (2026-10-19).
@@ -57,9 +58,10 @@ _Nothing yet._
 - **The tabs at 200% text**: the row scrolls when the names do not fit ("Checklis"); a card from the report says "Back to the report"; the Motorola, dark (2026-10-13).
 - **"Switch OS" tab**: three setups, counts, apps that may stop a switch first, each part explained once, sources with dates; the Motorola, dark (2026-10-13).
 - **Phase 2 support table**: `assets/setups.json`, 38 rows from microG's wiki and GrapheneOS' guide, unsourced ones unknown, `Setups.predict` with tests (2026-10-12).
-- **A long app name at large text**: the card opens on the whole name when its bar cuts it (200%); WhatsApp's card seen in light; the Motorola, both themes (2026-10-12).
 
 ## 📝 Notes & Decisions
+
+- **2026-10-20 · Each alternative says how much it replaces (fully, most, part), a swap names up to five, and 17 Google apps gain advice** (the user's list). Anything short of fully says what it lacks; rated by Claude for review. New steps not walked on a phone.
 
 - **2026-10-19 · The interface redone: three places in a bar at the bottom, the score before the search, lists as grouped rows, the card's Settings button fixed at the bottom** (the user). UI only; the eight problems it answers are in the archive.
 
@@ -82,8 +84,6 @@ _Nothing yet._
 - **2026-10-12 · Licence checks and purchases under microG are partly (microG issue 2495), FIDO on sandboxed Play works and Cast partly (user reports, named as such); Google Pay in apps stays unknown.**
 
 - **2026-10-12 · The phase 2 support table claims only what microG's wiki or GrapheneOS' guide says; every other row is unknown, and an app with an unknown use is "cannot tell" for that setup.**
-
-- **2026-10-12 · Phase 2, "Ready to switch OS?", is specified in `Planning.md`, and roadmap phases are no longer gated on the one before having real users** (the user). Three setups (no Play services, microG, sandboxed Play), predicted from the existing verdict and a sourced support table.
 
 ## 🧹 How to update this board
 

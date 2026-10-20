@@ -37,7 +37,20 @@ has watched happen, to check when a phone allows it:
   switch step 5 names could not be seen. It may sit in Google Contacts' own settings; turning
   that app on to look was not approved. Step 5 stays as it is until a phone shows the switch.
 
-## 2. The 34 apps that were at "No advice yet"
+## 2. Added on 2026-10-20, not walked on a phone
+
+Shipped at the user's request of 2026-10-20 and written from each project's own pages; none of
+these steps has been done on a phone yet, and none of the apps was on the Oppo:
+
+- Tasks: that Tasks.org's settings offer Google Tasks under Synchronization, and how tasks move
+  from a Google list to a local one (step 3 names no menu, for that reason).
+- YouTube Music: the name of NewPipe's search filter for YouTube Music.
+- Google News: what Feeder calls adding a feed.
+- Recorder: how Pixel Recorder shares a recording.
+- Calendar: that Tuta's and Proton's web apps import the .ics files from Google's export.
+- The coverage of every alternative is Claude's reading of the card's own claims.
+
+## 3. The 34 apps that were at "No advice yet"
 
 33 entries moved into the data file on 2026-09-30 (7 swaps, 18 to disable, 8 to leave), and the
 seven swaps' steps, RustDesk's tracking sentence and Docs and Sheets at about 15 minutes followed

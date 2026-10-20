@@ -60,7 +60,7 @@ data class Replacement(
      * [Weights.LISTED_GOOGLE_APP]; a swap that holds nothing weighs as any other Google app.
      */
     val holdsData: Boolean = false,
-    /** One to three for a [Verdict.SWAP], none otherwise. */
+    /** One to five for a [Verdict.SWAP], none otherwise. */
     val alternatives: List<Alternative> = emptyList(),
     /** Moving your data over, in order. Empty until the steps have been checked on a phone. */
     val steps: List<String> = emptyList(),
@@ -90,7 +90,24 @@ data class Alternative(
      * null when nothing stood out. A published claim like the rest, with its footing.
      */
     val missing: String? = null,
+    /**
+     * How much of the Google app's job it takes over, so a user sees at a glance which one fits.
+     * Required in the data file (ReplacementsTest), and anything short of [Coverage.FULL] says in
+     * [missing] what it leaves out.
+     */
+    val covers: Coverage? = null,
 )
+
+/** How much of a Google app's job an alternative takes over, read as text on the card. */
+@Serializable
+enum class Coverage {
+    /** Everything most people use the Google app for. */
+    FULL,
+    /** The main job, with something left out that [Alternative.missing] names. */
+    MOST,
+    /** One part of the job, or only with another app or service beside it. */
+    PART,
+}
 
 /** Somewhere an alternative runs besides Android, in the order the card lists them. */
 @Serializable

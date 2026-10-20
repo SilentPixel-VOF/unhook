@@ -40,10 +40,10 @@ class ReplacementsTest {
     }
 
     @Test
-    fun `a swap names one to three alternatives, an effort and why`() {
+    fun `a swap names one to five alternatives, an effort and why`() {
         assertNone("Swap without alternatives, effort or a why") {
             it.verdict == Verdict.SWAP &&
-                (it.alternatives.size !in 1..3 || it.effort == null || it.why.isNullOrBlank())
+                (it.alternatives.size !in 1..5 || it.effort == null || it.why.isNullOrBlank())
         }
     }
 
@@ -103,6 +103,19 @@ class ReplacementsTest {
                     it.platforms.size != it.platforms.toSet().size ||
                     it.missing?.isBlank() == true
             }
+        }
+    }
+
+    @Test
+    fun `every alternative says how much it replaces, and anything short of all of it what it lacks`() {
+        assertNone("Alternative without a coverage") { e ->
+            e.alternatives.any { it.covers == null }
+        }
+        assertNone("Covers part or most, but does not say what it lacks") { e ->
+            e.alternatives.any { it.covers != Coverage.FULL && it.missing == null }
+        }
+        assertNone("Covers all of it, yet names something it lacks") { e ->
+            e.alternatives.any { it.covers == Coverage.FULL && it.missing != null }
         }
     }
 
@@ -202,6 +215,14 @@ class ReplacementsTest {
                 "www.collaboraonline.com",
                 "rustdesk.com",
                 "keyboard.futo.tech",
+                "duckduckgo.com",
+                "ironfoxoss.org",
+                "morphe.software",
+                "notesnook.com",
+                "obtainium.imranr.dev",
+                "tasks.org",
+                "jitsi.org",
+                "signal.org",
             )
     }
 }

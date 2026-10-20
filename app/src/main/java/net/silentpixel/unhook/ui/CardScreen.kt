@@ -61,6 +61,7 @@ import net.silentpixel.unhook.R
 import net.silentpixel.unhook.checklist.Alternative
 import net.silentpixel.unhook.checklist.Card
 import net.silentpixel.unhook.checklist.ChecklistItem
+import net.silentpixel.unhook.checklist.Coverage
 import net.silentpixel.unhook.checklist.Effort
 import net.silentpixel.unhook.checklist.Link
 import net.silentpixel.unhook.checklist.LinkKind
@@ -411,6 +412,13 @@ private fun MarkBox(label: Int, checked: Boolean, onChange: (Boolean) -> Unit) {
     }
 }
 
+private fun coverageText(coverage: Coverage): Int =
+    when (coverage) {
+        Coverage.FULL -> R.string.card_covers_full
+        Coverage.MOST -> R.string.card_covers_most
+        Coverage.PART -> R.string.card_covers_part
+    }
+
 @Composable
 private fun AlternativeBlock(
     alternative: Alternative,
@@ -443,6 +451,14 @@ private fun AlternativeContent(
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
         )
+        // Right under the name, so the alternatives can be compared before their detail is read.
+        alternative.covers?.let {
+            Text(
+                stringResource(coverageText(it)),
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
         Body(alternative.note)
         alternative.missing?.let { Body(stringResource(R.string.card_alternative_missing, it)) }
         // "Only on Android" tells nothing for a job that belongs to the phone; "Also on" still

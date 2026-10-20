@@ -949,7 +949,16 @@ internal fun swapNames(replacement: Replacement): String {
     return when (names.size) {
         1 -> names[0]
         2 -> stringResource(R.string.swap_two, names[0], names[1])
-        else -> stringResource(R.string.swap_three, names[0], names[1], names[2])
+        3 -> stringResource(R.string.swap_three, names[0], names[1], names[2])
+        // The row stays one line; the card lists them all.
+        else ->
+            pluralStringResource(
+                R.plurals.swap_more,
+                names.size - 2,
+                names[0],
+                names[1],
+                names.size - 2,
+            )
     }
 }
 
