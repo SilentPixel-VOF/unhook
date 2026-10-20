@@ -22,10 +22,10 @@ When you are signed in to Chrome with sync on, your history, bookmarks and passw
 **Alternatives**
 
 - **Firefox**: Replaces it fully. From Mozilla. Takes extensions, including content blockers. On F-Droid it is published as Fennec F-Droid, a build of Firefox with the proprietary parts removed. Also on: Windows, Mac, Linux, iPhone. <https://f-droid.org/packages/org.mozilla.fennec_fdroid/>, <https://www.mozilla.org/firefox/browsers/mobile/android/>
-- **Brave**: Replaces it fully. Built on Chromium, the open source base of Chrome, and blocks ads and trackers without setup. Not in F-Droid's catalogue, but Brave runs an F-Droid repository of its own. Brave says its VPN, Leo and Rewards need a Google account on Android. Also on: Windows, Mac, Linux, iPhone. <https://brave.com/>
+- **Brave**: Replaces it fully. Built on Chromium, the open source base of Chrome, and blocks ads and trackers without setup. Not in F-Droid's catalogue, but Brave runs an F-Droid repository of its own. Brave says its VPN, Leo and Rewards need a Google account on Android. Its code uses Google Play services for notifications, location, purchases and casting, which may not work without them. Also on: Windows, Mac, Linux, iPhone. <https://brave.com/>
 - **DuckDuckGo**: Replaces most of it. From DuckDuckGo. Blocks trackers without setup, and its Fire Button clears your tabs and data in one tap. What it does not do: Search with anything but DuckDuckGo. Also on: Windows, Mac, iPhone. <https://f-droid.org/packages/com.duckduckgo.mobile.android/>, <https://duckduckgo.com/app>
 - **IronFox**: Replaces most of it. Built from Firefox, with stricter privacy settings, the proprietary parts removed and no data collection. Not in F-Droid's own catalogue: its site explains how to add its F-Droid repository, or to install it through Accrescent or Obtainium. What it does not do: Its stricter settings can stop some sites from working until you relax them for that site. Only on Android. <https://ironfoxoss.org/>
-- **Cromite**: Replaces most of it. Built on Chromium, like Brave, with an ad blocker built in. Its releases are published on GitHub, not on F-Droid. What it does not do: No syncing of bookmarks or passwords between devices. Also on: Windows, Linux. <https://github.com/uazo/cromite>
+- **Cromite**: Replaces most of it. Built on Chromium, like Brave, with an ad blocker built in. Its releases are published on GitHub, not on F-Droid. Its code holds no Google Play services and no Google trackers. What it does not do: No syncing of bookmarks or passwords between devices. Also on: Windows, Linux. <https://github.com/uazo/cromite>
 
 **Moving over**
 
@@ -52,7 +52,7 @@ A keyboard sees everything you type, in every app. Gboard asks for internet acce
 
 - **HeliBoard**: Replaces most of it. Asks for no internet permission. Suggestions and spell check come from dictionaries you add. Glide typing needs a closed-source library that is not included. What it does not do: No voice typing of its own. <https://f-droid.org/packages/helium314.keyboard/>, <https://github.com/Helium314/HeliBoard>
 - **FlorisBoard**: Replaces most of it. In beta. Current releases have no word suggestions or spell check. What it does not do: No voice typing of its own. <https://f-droid.org/packages/dev.patrickgold.florisboard/>, <https://florisboard.org/>
-- **FUTO Keyboard**: Replaces most of it. From FUTO. Swipe typing and voice typing, both on the phone, and it asks for no internet permission. Its code is published under FUTO's own licence, which is not an open-source one. Not in F-Droid's catalogue: FUTO runs an F-Droid repository of its own, and its site links to it and to GitHub. What it does not do: Some languages and features are still missing, as FUTO says itself. <https://keyboard.futo.tech/>
+- **FUTO Keyboard**: Replaces most of it. From FUTO. Swipe typing and voice typing, both on the phone, and it asks for no internet permission. Its code is published under FUTO's own licence, which is not an open-source one. Not in F-Droid's catalogue: FUTO runs an F-Droid repository of its own, and its site links to it and to GitHub. Its code holds no Google Play services. What it does not do: Some languages and features are still missing, as FUTO says itself. <https://keyboard.futo.tech/>
 
 **Moving over**
 
@@ -260,7 +260,7 @@ Google Calendar keeps your appointments in your Google account.
 - **Fossify Calendar**: Replaces most of it. An open source calendar from Fossify. What it does not do: No syncing of its own: to see the calendar on a computer too, you need a calendar service and an app such as DAVx5. Only on Android. <https://f-droid.org/packages/org.fossify.calendar/>, <https://www.fossify.org/>
 - **Etar**: Replaces most of it. Shows the calendars stored on the phone, works offline, and imports and exports .ics files. It does not sync by itself. What it does not do: No syncing of its own: to see the calendar on a computer too, you need a calendar service and an app such as DAVx5. Only on Android. <https://f-droid.org/packages/ws.xsoh.etar/>, <https://github.com/Etar-Group/Etar-Calendar>
 - **Tuta Calendar**: Replaces most of it. From Tuta, the encrypted mail service: a calendar and its syncing in one, end-to-end encrypted. On a computer it is part of Tuta's mail app, or in a browser. What it does not do: The free plan has one calendar, and no sharing or invitations. Also on: Windows, Mac, Linux, iPhone, the web. <https://f-droid.org/packages/de.tutao.calendar/>, <https://tuta.com/calendar>
-- **Proton Calendar**: Replaces most of it. From Proton: encrypted, with a free plan, and syncing between devices of its own. Not on F-Droid. What it does not do: Its computer apps are free for 14 days, then need a paid plan; in a browser it stays free. Also on: Windows, Mac, Linux, iPhone, the web. <https://proton.me/calendar>
+- **Proton Calendar**: Replaces most of it. From Proton: encrypted, with a free plan, and syncing between devices of its own. Not on F-Droid. Its code uses Google Play services only to sign in with a Google account or a passkey. What it does not do: Its computer apps are free for 14 days, then need a paid plan; in a browser it stays free. Also on: Windows, Mac, Linux, iPhone, the web. <https://proton.me/calendar>
 
 **Moving over**
 
@@ -334,7 +334,7 @@ New pictures are no longer uploaded to Google.
 
 ### Drive
 
-`com.google.android.apps.docs`, reviewed 2026-10-01
+`com.google.android.apps.docs`, reviewed 2026-10-20
 
 **Why switch**
 
@@ -343,7 +343,7 @@ Drive keeps your files in your Google account.
 **Alternatives**
 
 - **Nextcloud**: Replaces most of it. Open source file storage on a server you run yourself or rent from a provider. What it does not do: Needs a server: your own, or one rented from a provider. Also on: Windows, Mac, Linux, iPhone, the web. <https://f-droid.org/packages/com.nextcloud.client/>, <https://nextcloud.com/>
-- **Proton Drive**: Replaces most of it. Encrypted storage from Proton, with a free plan. Not on F-Droid. What it does not do: The free plan holds 5 GB, where a Google account has 15 GB. Also on: Windows, Mac, iPhone, the web. <https://proton.me/drive>
+- **Proton Drive**: Replaces most of it. Encrypted storage from Proton, with a free plan. Not on F-Droid. Its code uses Google Play services only for passkeys and for buying a plan through the Play Store. What it does not do: The free plan holds 5 GB, where a Google account has 15 GB. Also on: Windows, Mac, iPhone, the web. <https://proton.me/drive>
 
 **Moving over**
 

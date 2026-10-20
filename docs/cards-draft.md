@@ -56,13 +56,14 @@ these steps has been done on a phone yet, and none of the apps was on the Oppo:
 Checked on 2026-10-20 (`_google` in the data file). F-Droid's builds are free of Google's
 libraries; its anti-features turned up one tie to Google, Aurora Store's, now on its card. The
 cards now also say what Brave, Proton Mail and Signal need, and that FUTO and Proton
-Authenticator come through F-Droid repositories. No source said, either way:
+Authenticator come through F-Droid repositories. Then settled the same day by installing each
+app on the Oppo (owner) and reading Unhook's scan of its code: Cromite and FUTO Keyboard hold no
+Google Play services; Proton Calendar uses them only for Google sign-in and passkeys, Proton
+Drive only for passkeys and Play billing (neither for push); Brave for push, location, billing,
+Cast, Vision, Play Integrity and AICore. The four were uninstalled afterwards. Still open, as it
+takes a phone without Google Play services to watch it:
 
-- Cromite: whether anything in it needs Google Play services (its README says nothing).
-- Proton Calendar and Proton Drive: whether their notifications need Google Play services, as
-  Proton Mail's do. Proton's notification page names Mail only.
 - Brave: whether sync works without Google Play services (only old user reports say it does not).
-- FUTO Keyboard: whether the build from its repository needs Google Play services for anything.
 
 ## 4. The 34 apps that were at "No advice yet"
 

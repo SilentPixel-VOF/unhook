@@ -5,7 +5,7 @@
   "_effort": "One of FIVE_MINUTES, FIFTEEN_MINUTES, ONE_HOUR, HALF_A_DAY: bands, not measurements. The effort is for moving what the Google app holds (bookmarks, mail, photos), not only for installing another app. 'effortNote', when set, says in a sentence what takes longer than the band; the card shows it after the band.",
   "_steps": "An empty 'steps' on a SWAP means the steps have not been walked through on a phone with that app yet. ReplacementsTest names those entries.",
   "_platforms": "Each alternative lists where else it runs (empty: Android only), and 'missing' says what the Google app does that it does not, when that stood out. Checked 2026-10-01 against each project's own pages and, for permissions, the app's manifest. 'phoneOnly' marks a job that belongs to the phone (a keyboard, an app store), where \"Only on Android\" tells nothing, so the card leaves that line out.",
-  "_google": "Checked 2026-10-20 for what each alternative still needs from Google: F-Droid's own builds carry none of Google's libraries by F-Droid's rules, and each one's anti-features were read; the apps from elsewhere were checked against their makers' pages. Where an alternative needs Google for something, its note or 'missing' says so. docs/cards-draft.md lists what no source settled.",
+  "_google": "Checked 2026-10-20 for what each alternative still needs from Google: F-Droid's own builds carry none of Google's libraries by F-Droid's rules, and each one's anti-features were read; the apps from elsewhere were checked against their makers' pages. Where an alternative needs Google for something, its note or 'missing' says so. docs/cards-draft.md lists what no source settled. Settled on 2026-10-20 by installing the app on the Oppo and reading Unhook's own scan of its code: Brave (installed from Google Play, which Brave says is identical to its F-Droid build), Cromite v153, FUTO Keyboard 0.1.30, Proton Calendar and Proton Drive 3.2.0.",
   "_links": "https only, kind FDROID (the app's page on f-droid.org), SITE (the project's own site) or GITHUB (its page on github.com, so a site and a GitHub page get different buttons). ReplacementsTest holds the list of hosts.",
   "_reviewed": "Each entry carries the date a person last checked it. Entries older than a year are due for another look.",
   "replacements": [
@@ -28,7 +28,7 @@
         },
         {
           "name": "Brave",
-          "note": "Built on Chromium, the open source base of Chrome, and blocks ads and trackers without setup. Not in F-Droid's catalogue, but Brave runs an F-Droid repository of its own. Brave says its VPN, Leo and Rewards need a Google account on Android.",
+          "note": "Built on Chromium, the open source base of Chrome, and blocks ads and trackers without setup. Not in F-Droid's catalogue, but Brave runs an F-Droid repository of its own. Brave says its VPN, Leo and Rewards need a Google account on Android. Its code uses Google Play services for notifications, location, purchases and casting, which may not work without them.",
           "links": [{ "kind": "SITE", "url": "https://brave.com/" }],
           "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE"],
           "covers": "FULL"
@@ -54,7 +54,7 @@
         },
         {
           "name": "Cromite",
-          "note": "Built on Chromium, like Brave, with an ad blocker built in. Its releases are published on GitHub, not on F-Droid.",
+          "note": "Built on Chromium, like Brave, with an ad blocker built in. Its releases are published on GitHub, not on F-Droid. Its code holds no Google Play services and no Google trackers.",
           "links": [{ "kind": "GITHUB", "url": "https://github.com/uazo/cromite" }],
           "platforms": ["WINDOWS", "LINUX"],
           "missing": "No syncing of bookmarks or passwords between devices.",
@@ -101,7 +101,7 @@
         },
         {
           "name": "FUTO Keyboard",
-          "note": "From FUTO. Swipe typing and voice typing, both on the phone, and it asks for no internet permission. Its code is published under FUTO's own licence, which is not an open-source one. Not in F-Droid's catalogue: FUTO runs an F-Droid repository of its own, and its site links to it and to GitHub.",
+          "note": "From FUTO. Swipe typing and voice typing, both on the phone, and it asks for no internet permission. Its code is published under FUTO's own licence, which is not an open-source one. Not in F-Droid's catalogue: FUTO runs an F-Droid repository of its own, and its site links to it and to GitHub. Its code holds no Google Play services.",
           "links": [{ "kind": "SITE", "url": "https://keyboard.futo.tech/" }],
           "platforms": [],
           "missing": "Some languages and features are still missing, as FUTO says itself.",
@@ -432,7 +432,7 @@
         },
         {
           "name": "Proton Calendar",
-          "note": "From Proton: encrypted, with a free plan, and syncing between devices of its own. Not on F-Droid.",
+          "note": "From Proton: encrypted, with a free plan, and syncing between devices of its own. Not on F-Droid. Its code uses Google Play services only to sign in with a Google account or a passkey.",
           "links": [{ "kind": "SITE", "url": "https://proton.me/calendar" }],
           "platforms": ["WINDOWS", "MAC", "LINUX", "IPHONE", "WEB"],
           "missing": "Its computer apps are free for 14 days, then need a paid plan; in a browser it stays free.",
@@ -571,7 +571,7 @@
         },
         {
           "name": "Proton Drive",
-          "note": "Encrypted storage from Proton, with a free plan. Not on F-Droid.",
+          "note": "Encrypted storage from Proton, with a free plan. Not on F-Droid. Its code uses Google Play services only for passkeys and for buying a plan through the Play Store.",
           "links": [{ "kind": "SITE", "url": "https://proton.me/drive" }],
           "platforms": ["WINDOWS", "MAC", "IPHONE", "WEB"],
           "missing": "The free plan holds 5 GB, where a Google account has 15 GB.",
@@ -586,7 +586,7 @@
         "Delete from Drive only when the copy is complete."
       ],
       "whenDisabled": "Files stay in your Google account until you delete them there.",
-      "reviewed": "2026-10-01"
+      "reviewed": "2026-10-20"
     },
     {
       "packageName": "com.android.vending",
