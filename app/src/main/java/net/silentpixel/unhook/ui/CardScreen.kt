@@ -216,7 +216,7 @@ private fun CardBody(
                     Body(it)
                 }
                 SectionHeading(stringResource(R.string.card_section_alternatives))
-                for (alternative in replacement.alternatives) {
+                for (alternative in replacement.ranked) {
                     AlternativeBlock(alternative, replacement.phoneOnly, failedLink) { url ->
                         failedLink = if (openLink(context, url)) null else url
                     }

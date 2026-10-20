@@ -162,7 +162,14 @@ function build() {
       if (verdict === 'SWAP') {
         section('card_section_why', e.why);
         lines.push('', `**${s('card_section_alternatives')}**`, '');
-        for (const a of e.alternatives) {
+        // As the card lists them: the most it replaces first, the data's order within a rating
+        // (Replacement.ranked).
+        const RANK = ['FULL', 'MOST', 'PART'];
+        const ranked = e.alternatives
+          .map((a, i) => [a, i])
+          .sort(([a, i], [b, j]) => RANK.indexOf(a.covers) - RANK.indexOf(b.covers) || i - j)
+          .map(([a]) => a);
+        for (const a of ranked) {
           const parts = [`${s(`card_covers_${a.covers.toLowerCase()}`)}.`, a.note];
           if (a.missing) parts.push(s('card_alternative_missing', a.missing));
           if (a.platforms.length) {

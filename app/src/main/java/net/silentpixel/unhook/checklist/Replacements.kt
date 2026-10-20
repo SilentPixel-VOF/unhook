@@ -69,9 +69,16 @@ data class Replacement(
     /** The day a person last checked this entry, as an ISO date. */
     val reviewed: String,
 ) {
-    /** The alternatives by name, as the checklist row lists them. */
+    /**
+     * The alternatives as the card, the row and the export list them: the ones that replace the
+     * most first, in the data file's order within a rating, so the best fit is read first.
+     */
+    val ranked: List<Alternative>
+        get() = alternatives.sortedBy { it.covers?.ordinal ?: Coverage.entries.size }
+
+    /** The alternatives by name, in [ranked] order, as the checklist row lists them. */
     val swaps: List<String>
-        get() = alternatives.map { it.name }
+        get() = ranked.map { it.name }
 }
 
 @Serializable

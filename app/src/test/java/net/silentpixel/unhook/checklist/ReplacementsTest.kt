@@ -120,6 +120,27 @@ class ReplacementsTest {
     }
 
     @Test
+    fun `alternatives are listed by how much they replace, in the file's order within a rating`() {
+        fun alternative(name: String, covers: Coverage) =
+            Alternative(name, "x", emptyList(), covers = covers, missing = "x")
+        val swap =
+            Replacement(
+                packageName = "x",
+                verdict = Verdict.SWAP,
+                alternatives =
+                    listOf(
+                        alternative("part one", Coverage.PART),
+                        alternative("full", Coverage.FULL),
+                        alternative("most", Coverage.MOST),
+                        alternative("part two", Coverage.PART),
+                    ),
+                reviewed = "2026-10-20",
+            )
+
+        assertEquals(listOf("full", "most", "part one", "part two"), swap.swaps)
+    }
+
+    @Test
     fun `every link is https on a reviewed host, and an F-Droid link is an app's page`() {
         val links = entries.flatMap { e -> e.alternatives.flatMap { it.links } }
         val wrong = links.filterNot { link ->

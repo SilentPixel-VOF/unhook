@@ -78,9 +78,9 @@ The YouTube app works with your Google account, which keeps what you watch and s
 
 **Alternatives**
 
+- **Morphe**: Replaces it fully. Patches YouTube's own app on your phone: no ads, and it keeps playing in the background. You can still sign in, and then your Google account keeps your history as before. To sign in it uses MicroG-RE, Morphe's own version of microG. Not on F-Droid. Only on Android. <https://morphe.software/>, <https://github.com/MorpheApp>
 - **NewPipe**: Replaces most of it. Plays YouTube without a Google account. Your subscriptions and history stay on the phone. Nothing picks videos for you from what you watch: you see your subscriptions, your searches and the videos YouTube lists beside the one playing. What it does not do: No signing in, so no comments, likes or uploads of your own. Only on Android. <https://f-droid.org/packages/org.schabi.newpipe/>, <https://newpipe.net/>
 - **LibreTube**: Replaces most of it. Plays YouTube without a Google account. It can sync your subscriptions and playlists between devices through a Piped account. Nothing picks videos for you from what you watch: you see your subscriptions, your searches and the videos YouTube lists beside the one playing. What it does not do: No signing in to YouTube, so no comments, likes or uploads of your own. Only on Android. <https://f-droid.org/packages/com.github.libretube/>, <https://libretube.dev/>
-- **Morphe**: Replaces it fully. Patches YouTube's own app on your phone: no ads, and it keeps playing in the background. You can still sign in, and then your Google account keeps your history as before. To sign in it uses MicroG-RE, Morphe's own version of microG. Not on F-Droid. Only on Android. <https://morphe.software/>, <https://github.com/MorpheApp>
 
 **Moving over**
 
@@ -200,9 +200,9 @@ Google Authenticator can sync your codes to your Google account. The apps below 
 
 **Alternatives**
 
-- **Aegis Authenticator**: Replaces most of it. Keeps your codes in a secure vault, with optional automatic backups. Imports from other authenticator apps. What it does not do: No copy of your codes in a cloud account: its backups go to a folder you choose. <https://f-droid.org/packages/com.beemdevelopment.aegis/>, <https://getaegis.app/>
 - **Ente Auth**: Replaces it fully. From Ente, the makers of Ente Photos. Optional backups and syncing between devices, end-to-end encrypted; without an account it works on the phone alone. Imports from Google Authenticator. Also on: Windows, Mac, Linux, iPhone, the web. <https://f-droid.org/packages/io.ente.auth/>, <https://ente.io/auth/>
 - **Proton Authenticator**: Replaces it fully. From Proton. Free and open source, and works without an account; with a Proton account it syncs your codes between devices, end-to-end encrypted. Imports from Google Authenticator. F-Droid notes that it contacts Proton's servers even when you do not sync. Also on: Windows, Mac, Linux, iPhone. <https://f-droid.org/packages/proton.android.authenticator.fdroid/>, <https://proton.me/authenticator>
+- **Aegis Authenticator**: Replaces most of it. Keeps your codes in a secure vault, with optional automatic backups. Imports from other authenticator apps. What it does not do: No copy of your codes in a cloud account: its backups go to a folder you choose. <https://f-droid.org/packages/com.beemdevelopment.aegis/>, <https://getaegis.app/>
 
 **Moving over**
 
@@ -371,8 +371,8 @@ The Play Store installs and updates apps through your Google account.
 
 **Alternatives**
 
-- **F-Droid**: Replaces part of it. A catalogue of free and open source apps. You install it from its own site. What it does not do: Only free and open source apps: most companies' apps are not in it. <https://f-droid.org/>
 - **Aurora Store**: Replaces most of it. An open source client for Google Play that also works with an anonymous account instead of your own. It still talks to Google's servers: by default it sends them the list of your apps and details of the phone, as F-Droid warns. What it does not do: Cannot buy apps. <https://f-droid.org/packages/com.aurora.store/>, <https://auroraoss.com/>
+- **F-Droid**: Replaces part of it. A catalogue of free and open source apps. You install it from its own site. What it does not do: Only free and open source apps: most companies' apps are not in it. <https://f-droid.org/>
 - **Obtainium**: Replaces part of it. Installs and updates apps straight from where their makers publish them, such as GitHub, for apps that are not on F-Droid. What it does not do: You add each app yourself, by the address where its releases are published. <https://f-droid.org/packages/dev.imranr.obtainium.fdroid/>, <https://obtainium.imranr.dev/>
 
 **Moving over**
@@ -612,9 +612,9 @@ YouTube Music works with your Google account, which keeps what you play and sear
 
 **Alternatives**
 
+- **Morphe**: Replaces it fully. Patches YouTube Music's own app on your phone: no ads, and it keeps playing in the background. You can still sign in, and then your Google account keeps your history as before. To sign in it uses MicroG-RE, Morphe's own version of microG. Not on F-Droid. Only on Android. <https://morphe.software/>, <https://github.com/MorpheApp>
 - **NewPipe**: Replaces most of it. Plays YouTube Music without a Google account: its search can be set to songs, albums or playlists from YouTube Music. Can download songs to play offline. What it does not do: No signing in, so your YouTube Music library and playlists do not come along. Only on Android. <https://f-droid.org/packages/org.schabi.newpipe/>, <https://newpipe.net/>
 - **OuterTune**: Replaces most of it. A music app that plays YouTube Music without ads, also in the background, and can download songs to play offline. It plays music files on the phone too. What it does not do: Videos are not its job: it is made for music. Only on Android. <https://f-droid.org/packages/com.dd3boh.outertune/>, <https://github.com/OuterTune/OuterTune>
-- **Morphe**: Replaces it fully. Patches YouTube Music's own app on your phone: no ads, and it keeps playing in the background. You can still sign in, and then your Google account keeps your history as before. To sign in it uses MicroG-RE, Morphe's own version of microG. Not on F-Droid. Only on Android. <https://morphe.software/>, <https://github.com/MorpheApp>
 
 **Moving over**
 
