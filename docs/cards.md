@@ -318,6 +318,7 @@ Google Photos uploads your pictures to your Google account when backup is on.
 - **Ente Photos**: Replaces most of it. Encrypted cloud storage for photos. Imports a Google Takeout export and keeps its dates and albums. What it does not do: The free plan holds 10 GB, where a Google account has 15 GB. Also on: Windows, Mac, Linux, iPhone, the web. <https://f-droid.org/packages/io.ente.photos.fdroid/>, <https://ente.io/>
 - **Immich**: Replaces most of it. The same idea on a server you run yourself. Only a fit if you have one. What it does not do: Needs a server of your own: Immich is the software, not the storage. Also on: iPhone, the web. <https://f-droid.org/packages/app.alextran.immich/>, <https://immich.app/>
 - **Fossify Gallery**: Replaces part of it. A gallery for the pictures and videos on the phone, with simple editing. On a phone where Google Photos is the gallery, it takes that job. Asks for no internet access. What it does not do: No backup: it shows only what is on this phone. Only on Android. <https://f-droid.org/packages/org.fossify.gallery/>, <https://www.fossify.org/>
+- **Aves**: Replaces part of it. A gallery made for finding pictures: by album, tag, date or place on a map, and it recognises motion photos and panoramas. On a phone where Google Photos is the gallery, it takes that job. It asks for internet access for its map and for naming the places in your pictures. What it does not do: No backup: it shows only what is on this phone. Only on Android. <https://f-droid.org/packages/deckers.thibault.aves.libre/>, <https://github.com/deckerst/aves>
 
 **Moving over**
 
@@ -327,12 +328,12 @@ Takes about half a day.
 2. Unpack all parts into one folder.
 3. In the Ente desktop app, click Upload, choose Google takeout and pick the folder.
 4. Install Ente on the phone and check that albums and dates are right.
-5. On some phones, Pixels among them, Google Photos is also the gallery. Install Fossify Gallery there too, so the pictures on the phone still open in an app of their own.
+5. On some phones, Pixels among them, Google Photos is also the gallery. Install Fossify Gallery or Aves there too, so the pictures on the phone still open in an app of their own.
 6. In Google Photos, tap your profile picture, then Photos settings, then Backup, and turn it off. Your pictures stay in the Google account until you delete them there; do that only when you trust the copy.
 
 **When you have switched**
 
-New pictures are no longer uploaded to Google. Where Google Photos was the gallery, your pictures open in Fossify Gallery or Ente instead.
+New pictures are no longer uploaded to Google. Where Google Photos was the gallery, your pictures open in Fossify Gallery, Aves or Ente instead.
 
 ### Drive
 

@@ -550,6 +550,17 @@
           "platforms": [],
           "missing": "No backup: it shows only what is on this phone.",
           "covers": "PART"
+        },
+        {
+          "name": "Aves",
+          "note": "A gallery made for finding pictures: by album, tag, date or place on a map, and it recognises motion photos and panoramas. On a phone where Google Photos is the gallery, it takes that job. It asks for internet access for its map and for naming the places in your pictures.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/deckers.thibault.aves.libre/" },
+            { "kind": "GITHUB", "url": "https://github.com/deckerst/aves" }
+          ],
+          "platforms": [],
+          "missing": "No backup: it shows only what is on this phone.",
+          "covers": "PART"
         }
       ],
       "steps": [
@@ -557,10 +568,10 @@
         "Unpack all parts into one folder.",
         "In the Ente desktop app, click Upload, choose Google takeout and pick the folder.",
         "Install Ente on the phone and check that albums and dates are right.",
-        "On some phones, Pixels among them, Google Photos is also the gallery. Install Fossify Gallery there too, so the pictures on the phone still open in an app of their own.",
+        "On some phones, Pixels among them, Google Photos is also the gallery. Install Fossify Gallery or Aves there too, so the pictures on the phone still open in an app of their own.",
         "In Google Photos, tap your profile picture, then Photos settings, then Backup, and turn it off. Your pictures stay in the Google account until you delete them there; do that only when you trust the copy."
       ],
-      "whenDisabled": "New pictures are no longer uploaded to Google. Where Google Photos was the gallery, your pictures open in Fossify Gallery or Ente instead.",
+      "whenDisabled": "New pictures are no longer uploaded to Google. Where Google Photos was the gallery, your pictures open in Fossify Gallery, Aves or Ente instead.",
       "reviewed": "2026-10-20"
     },
     {
