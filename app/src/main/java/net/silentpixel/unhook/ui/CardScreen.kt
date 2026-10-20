@@ -50,9 +50,12 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -252,10 +255,7 @@ private fun CardBody(
             Verdict.LAST -> {
                 SectionHeading(stringResource(R.string.card_section_last))
                 replacement.why?.let { Body(it) }
-                if (replacement.loses.isNotEmpty()) {
-                    SectionHeading(stringResource(R.string.card_section_lose))
-                    replacement.loses.forEach { LossItem(it) }
-                }
+                if (replacement.loses.isNotEmpty()) LossList(replacement.loses)
                 WayOutText(card.wayOut, app.label, cannotDisable, onCannotDisable)
                 Rescan(disabled)
             }
@@ -527,19 +527,76 @@ private fun platformsText(platforms: List<Platform>): String =
  * One step of moving over, its number in a circle beside it. A screen reader hears the number and
  * the step as one sentence, as before the circle.
  */
-/** A feature that goes with the app, then what replaces it, or that nothing does. */
+/**
+ * What goes with a core service, as two groups of rows: the features something replaces, each
+ * ending in what does, then the ones nothing replaces. Ten features in one run of sentences read as
+ * a wall (2026-10-20), so the split, the count above it and a short name per row let a user find
+ * what they rely on at a glance; whether a feature is replaced is said by its group's heading in
+ * words, not by the tint.
+ */
 @Composable
-private fun LossItem(loss: Loss) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+private fun LossList(loses: List<Loss>) {
+    val (replaced, gone) = loses.partition { it.instead != null }
+    SectionHeading(stringResource(R.string.card_section_lose))
+    Body(pluralStringResource(R.plurals.card_loss_summary, loses.size, loses.size, replaced.size))
+    for ((heading, group) in
+        listOf(R.string.card_loss_replaced to replaced, R.string.card_loss_gone to gone)) {
+        if (group.isEmpty()) continue
+        LossGroupHeading(stringResource(heading, group.size))
+        Column {
+            group.forEachIndexed { index, loss -> LossRow(loss, GroupPosition(index, group.size)) }
+        }
+    }
+}
+
+@Composable
+private fun LossGroupHeading(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 8.dp, start = 4.dp).semantics { heading() },
+    )
+}
+
+/** A feature's name and what it does; when something replaces it, that on a tile of its own. */
+@Composable
+private fun LossRow(loss: Loss, position: GroupPosition) {
+    GroupRow(position) {
         Text(
-            loss.what,
-            style = MaterialTheme.typography.bodyLarge,
+            loss.name,
+            style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
         )
-        Body(
-            loss.instead?.let { stringResource(R.string.card_loss_instead, it) }
-                ?: stringResource(R.string.card_loss_nothing)
+        Text(
+            loss.what,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        loss.instead?.let {
+            val label = stringResource(R.string.card_loss_instead)
+            Surface(
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                shape = RoundedCornerShape(12.dp),
+                color = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            ) {
+                // The label inline rather than on a line of its own: seven of these in a row
+                // made the list twice as long for one word (seen on the Oppo, 2026-10-20).
+                Text(
+                    buildAnnotatedString {
+                        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                            append(label)
+                            append(' ')
+                        }
+                        append(it)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                )
+            }
+        }
     }
 }
 

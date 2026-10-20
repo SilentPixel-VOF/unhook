@@ -121,8 +121,11 @@ enum class Coverage {
     PART,
 }
 
-/** A feature built into a core Google service, and what takes its place; null when nothing does. */
-@Serializable data class Loss(val what: String, val instead: String? = null)
+/**
+ * A feature built into a core Google service: its [name] as a row's title, [what] it does in a
+ * sentence, and what takes its place; null when nothing does.
+ */
+@Serializable data class Loss(val name: String, val what: String, val instead: String? = null)
 
 /** Somewhere an alternative runs besides Android, in the order the card lists them. */
 @Serializable

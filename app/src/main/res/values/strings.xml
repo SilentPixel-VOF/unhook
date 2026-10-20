@@ -309,8 +309,13 @@
     <string name="card_section_disable">How to disable it</string>
     <string name="card_section_last">Why it comes last</string>
     <string name="card_section_leave">Leave it</string>
-    <string name="card_loss_instead">Instead: %1$s</string>
-    <string name="card_loss_nothing">Nothing replaces it.</string>
+    <plurals name="card_loss_summary">
+        <item quantity="one">%1$d feature is built into it and goes with it. %2$d of them has a replacement.</item>
+        <item quantity="other">%1$d features are built into it and go with it. %2$d of them have a replacement.</item>
+    </plurals>
+    <string name="card_loss_replaced">Something replaces these (%1$d)</string>
+    <string name="card_loss_gone">Nothing replaces these (%1$d)</string>
+    <string name="card_loss_instead">Instead:</string>
     <string name="card_leave_points">It still counts, but there is nothing to do.</string>
     <string name="card_section_after">When you have switched</string>
     <string name="card_uninstall">Uninstall %1$s from its page in Settings.</string>

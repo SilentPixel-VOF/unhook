@@ -195,10 +195,17 @@ function build() {
       } else if (verdict === 'LAST') {
         section('card_section_last', e.why);
         if (e.loses?.length) {
-          lines.push('', `**${s('card_section_lose')}**`, '');
-          for (const l of e.loses) {
-            const instead = l.instead ? s('card_loss_instead', l.instead) : s('card_loss_nothing');
-            lines.push(`- **${l.what}** ${instead}`);
+          // As the card groups them: the ones something replaces, then the rest.
+          lines.push('', `**${s('card_section_lose')}**`);
+          const replaced = e.loses.filter((l) => l.instead);
+          const gone = e.loses.filter((l) => !l.instead);
+          for (const [name, group] of [['card_loss_replaced', replaced], ['card_loss_gone', gone]]) {
+            if (!group.length) continue;
+            lines.push('', `*${s(name).replace('%1$d', group.length)}*`, '');
+            for (const l of group) {
+              const instead = l.instead ? ` ${s('card_loss_instead')} ${l.instead}` : '';
+              lines.push(`- **${l.name}**: ${l.what}${instead}`);
+            }
           }
         }
       } else {

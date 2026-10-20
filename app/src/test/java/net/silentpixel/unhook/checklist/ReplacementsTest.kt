@@ -85,7 +85,9 @@ class ReplacementsTest {
             it.verdict != Verdict.LAST && it.loses.isNotEmpty()
         }
         assertNone("A blank loss") { e ->
-            e.loses.any { it.what.isBlank() || it.instead?.isBlank() == true }
+            e.loses.any {
+                it.name.isBlank() || it.what.isBlank() || it.instead?.isBlank() == true
+            }
         }
         assertTrue(
             "Play services lists nothing",

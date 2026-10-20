@@ -1036,16 +1036,21 @@ Many apps from other companies lean on Google Play services, for example for not
 
 **What you lose**
 
-- **Notifications from other apps that send them through Google.** Instead: Apps that offer it keep a connection of their own, and some can use UnifiedPush through ntfy, on F-Droid. The list of apps that use Google Play services shows which of yours rely on Google for this.
-- **Finding your location quickly from Wi-Fi and phone masts (Google's location accuracy).** Instead: The phone's own GPS, which takes longer to find you, above all indoors.
-- **Saving passwords and passkeys to your Google account and filling them in (Autofill with Google).** Instead: A password manager such as KeePassDX or Proton Pass, both on F-Droid.
-- **Quick Share: sending files to phones nearby.** Instead: LocalSend, on F-Droid, over your own Wi-Fi.
-- **Finding, ringing or wiping a lost phone from Google's Find Hub.** Instead: FMD, on F-Droid: it locates, rings, locks or wipes the phone by text message, or through a server you run.
-- **Backing up apps' data, texts, call history and settings to your Google account.** Instead: Seedvault, on systems that include it, such as GrapheneOS, CalyxOS and LineageOS. On a stock phone, the phone maker's own backup, where it has one.
-- **Fast Pair: the pop-up that pairs earbuds and other accessories in one tap.** Instead: Pairing them in Settings, under Bluetooth.
-- **Play Protect: Google's regular check of your apps for harmful ones.** Nothing replaces it.
-- **Emergency Location Service: your position sent to emergency services when you call them, in countries that use it. The call itself still goes through.** Nothing replaces it.
-- **Android's earthquake alerts, which come from Google. Government warnings by cell broadcast still arrive where your country sends them: they are part of Android itself.** Nothing replaces it.
+*Something replaces these (7)*
+
+- **Notifications from other apps**: Many apps send their notifications through Google. Instead: Some apps keep a connection of their own, and some can use UnifiedPush through ntfy, on F-Droid. The list of apps that use Google Play services shows which of yours rely on Google for this.
+- **Quick location**: Finding where you are in seconds from Wi-Fi and phone masts (Google's location accuracy). Instead: The phone's own GPS, which takes longer to find you, above all indoors.
+- **Passwords and passkeys**: Saving them to your Google account and filling them in (Autofill with Google). Instead: A password manager such as KeePassDX or Proton Pass, both on F-Droid.
+- **Quick Share**: Sending files to phones nearby. Instead: LocalSend, on F-Droid, over your own Wi-Fi.
+- **Find Hub**: Finding, ringing or wiping a lost phone. Instead: FMD, on F-Droid: it locates, rings, locks or wipes the phone by text message, or through a server you run.
+- **Backup**: Your apps' data, texts, call history and settings, kept in your Google account. Instead: Seedvault, on systems that include it, such as GrapheneOS, CalyxOS and LineageOS. On a stock phone, the phone maker's own backup, where it has one.
+- **Fast Pair**: The pop-up that pairs earbuds and other accessories in one tap. Instead: Pairing them in Settings, under Bluetooth.
+
+*Nothing replaces these (3)*
+
+- **Play Protect**: Google's regular check of your apps for harmful ones.
+- **Emergency Location Service**: Your position sent to emergency services when you call them, in countries that use it. The call itself still goes through.
+- **Earthquake alerts**: Warnings from Google that shaking is on its way. Government warnings by cell broadcast still arrive where your country sends them: they are part of Android itself.
 
 ### Google Services Framework
 

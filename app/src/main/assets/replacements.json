@@ -837,39 +837,48 @@
       "reviewed": "2026-09-30",
       "loses": [
         {
-          "what": "Notifications from other apps that send them through Google.",
-          "instead": "Apps that offer it keep a connection of their own, and some can use UnifiedPush through ntfy, on F-Droid. The list of apps that use Google Play services shows which of yours rely on Google for this."
+          "name": "Notifications from other apps",
+          "what": "Many apps send their notifications through Google.",
+          "instead": "Some apps keep a connection of their own, and some can use UnifiedPush through ntfy, on F-Droid. The list of apps that use Google Play services shows which of yours rely on Google for this."
         },
         {
-          "what": "Finding your location quickly from Wi-Fi and phone masts (Google's location accuracy).",
+          "name": "Quick location",
+          "what": "Finding where you are in seconds from Wi-Fi and phone masts (Google's location accuracy).",
           "instead": "The phone's own GPS, which takes longer to find you, above all indoors."
         },
         {
-          "what": "Saving passwords and passkeys to your Google account and filling them in (Autofill with Google).",
+          "name": "Passwords and passkeys",
+          "what": "Saving them to your Google account and filling them in (Autofill with Google).",
           "instead": "A password manager such as KeePassDX or Proton Pass, both on F-Droid."
         },
         {
-          "what": "Quick Share: sending files to phones nearby.",
+          "name": "Quick Share",
+          "what": "Sending files to phones nearby.",
           "instead": "LocalSend, on F-Droid, over your own Wi-Fi."
         },
         {
-          "what": "Finding, ringing or wiping a lost phone from Google's Find Hub.",
+          "name": "Find Hub",
+          "what": "Finding, ringing or wiping a lost phone.",
           "instead": "FMD, on F-Droid: it locates, rings, locks or wipes the phone by text message, or through a server you run."
         },
         {
-          "what": "Backing up apps' data, texts, call history and settings to your Google account.",
+          "name": "Backup",
+          "what": "Your apps' data, texts, call history and settings, kept in your Google account.",
           "instead": "Seedvault, on systems that include it, such as GrapheneOS, CalyxOS and LineageOS. On a stock phone, the phone maker's own backup, where it has one."
         },
         {
-          "what": "Fast Pair: the pop-up that pairs earbuds and other accessories in one tap.",
+          "name": "Fast Pair",
+          "what": "The pop-up that pairs earbuds and other accessories in one tap.",
           "instead": "Pairing them in Settings, under Bluetooth."
         },
-        { "what": "Play Protect: Google's regular check of your apps for harmful ones." },
+        { "name": "Play Protect", "what": "Google's regular check of your apps for harmful ones." },
         {
-          "what": "Emergency Location Service: your position sent to emergency services when you call them, in countries that use it. The call itself still goes through."
+          "name": "Emergency Location Service",
+          "what": "Your position sent to emergency services when you call them, in countries that use it. The call itself still goes through."
         },
         {
-          "what": "Android's earthquake alerts, which come from Google. Government warnings by cell broadcast still arrive where your country sends them: they are part of Android itself."
+          "name": "Earthquake alerts",
+          "what": "Warnings from Google that shaking is on its way. Government warnings by cell broadcast still arrive where your country sends them: they are part of Android itself."
         }
       ]
     },
