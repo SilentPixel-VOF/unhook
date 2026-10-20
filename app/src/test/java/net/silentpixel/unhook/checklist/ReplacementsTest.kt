@@ -80,6 +80,20 @@ class ReplacementsTest {
     }
 
     @Test
+    fun `only a core service lists what goes with it, and Play services does`() {
+        assertNone("Lists what is lost, but is not a core service") {
+            it.verdict != Verdict.LAST && it.loses.isNotEmpty()
+        }
+        assertNone("A blank loss") { e ->
+            e.loses.any { it.what.isBlank() || it.instead?.isBlank() == true }
+        }
+        assertTrue(
+            "Play services lists nothing",
+            entries.single { it.packageName == "com.google.android.gms" }.loses.size >= 5,
+        )
+    }
+
+    @Test
     fun `an app to leave in place is not told what disabling it costs`() {
         // The card of such an app has no "disable it" section to put that under.
         assertNone("Leave with a whenDisabled") {

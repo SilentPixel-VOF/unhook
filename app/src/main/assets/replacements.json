@@ -6,6 +6,7 @@
   "_steps": "An empty 'steps' on a SWAP means the steps have not been walked through on a phone with that app yet. ReplacementsTest names those entries.",
   "_platforms": "Each alternative lists where else it runs (empty: Android only), and 'missing' says what the Google app does that it does not, when that stood out. Checked 2026-10-01 against each project's own pages and, for permissions, the app's manifest. 'phoneOnly' marks a job that belongs to the phone (a keyboard, an app store), where \"Only on Android\" tells nothing, so the card leaves that line out.",
   "_google": "Checked 2026-10-20 for what each alternative still needs from Google: F-Droid's own builds carry none of Google's libraries by F-Droid's rules, and each one's anti-features were read; the apps from elsewhere were checked against their makers' pages. Where an alternative needs Google for something, its note or 'missing' says so. docs/cards-draft.md lists what no source settled. Settled on 2026-10-20 by installing the app on the Oppo and reading Unhook's own scan of its code: Brave (installed from Google Play, which Brave says is identical to its F-Droid build), Cromite v153, FUTO Keyboard 0.1.30, Proton Calendar and Proton Drive 3.2.0.",
+  "_loses": "On a LAST entry, what is built into the service and goes with it, each with what replaces it (no 'instead': nothing does). Sources, read 2026-10-20: Quick Share needs Google Play services (Google's 2020 launch, as reported by Android Authority and 9to5Google); Fast Pair runs in Play services (Pocket-lint, Esper); Play Protect is Play services' former Verify Apps (Android Central, 9to5Google); Backup by Google One replaced Play services' backup (XDA); the Emergency Location Service is delivered through Play services (Google's blog, 2016, GSMArena); earthquake alerts are a Play services feature (9to5Google, XDA); Firebase push, Google's location accuracy and Autofill with Google run in Play services (Unhook's own scan reads them as Play services uses). The replacements are on F-Droid (LocalSend, KeePassDX, Proton Pass, ntfy, FMD) or part of the systems named (Seedvault).",
   "_links": "https only, kind FDROID (the app's page on f-droid.org), SITE (the project's own site) or GITHUB (its page on github.com, so a site and a GitHub page get different buttons). ReplacementsTest holds the list of hosts.",
   "_reviewed": "Each entry carries the date a person last checked it. Entries older than a year are due for another look.",
   "replacements": [
@@ -833,7 +834,44 @@
       "packageName": "com.google.android.gms",
       "verdict": "LAST",
       "why": "Many apps from other companies lean on Google Play services, for example for notifications, location, signing in with Google and maps inside the app. The list \"Apps that use Google Play services\" further down the results shows which of yours do, and for each what may stop working without it. Swap and disable everything else first. Many phones do not allow it to be disabled at all.",
-      "reviewed": "2026-09-30"
+      "reviewed": "2026-09-30",
+      "loses": [
+        {
+          "what": "Notifications from other apps that send them through Google.",
+          "instead": "Apps that offer it keep a connection of their own, and some can use UnifiedPush through ntfy, on F-Droid. The list of apps that use Google Play services shows which of yours rely on Google for this."
+        },
+        {
+          "what": "Finding your location quickly from Wi-Fi and phone masts (Google's location accuracy).",
+          "instead": "The phone's own GPS, which takes longer to find you, above all indoors."
+        },
+        {
+          "what": "Saving passwords and passkeys to your Google account and filling them in (Autofill with Google).",
+          "instead": "A password manager such as KeePassDX or Proton Pass, both on F-Droid."
+        },
+        {
+          "what": "Quick Share: sending files to phones nearby.",
+          "instead": "LocalSend, on F-Droid, over your own Wi-Fi."
+        },
+        {
+          "what": "Finding, ringing or wiping a lost phone from Google's Find Hub.",
+          "instead": "FMD, on F-Droid: it locates, rings, locks or wipes the phone by text message, or through a server you run."
+        },
+        {
+          "what": "Backing up apps' data, texts, call history and settings to your Google account.",
+          "instead": "Seedvault, on systems that include it, such as GrapheneOS, CalyxOS and LineageOS. On a stock phone, the phone maker's own backup, where it has one."
+        },
+        {
+          "what": "Fast Pair: the pop-up that pairs earbuds and other accessories in one tap.",
+          "instead": "Pairing them in Settings, under Bluetooth."
+        },
+        { "what": "Play Protect: Google's regular check of your apps for harmful ones." },
+        {
+          "what": "Emergency Location Service: your position sent to emergency services when you call them, in countries that use it. The call itself still goes through."
+        },
+        {
+          "what": "Android's earthquake alerts, which come from Google. Government warnings by cell broadcast still arrive where your country sends them: they are part of Android itself."
+        }
+      ]
     },
     {
       "packageName": "com.google.android.gsf",

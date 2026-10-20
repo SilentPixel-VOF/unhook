@@ -194,6 +194,13 @@ function build() {
         section('card_section_lose', e.whenDisabled);
       } else if (verdict === 'LAST') {
         section('card_section_last', e.why);
+        if (e.loses?.length) {
+          lines.push('', `**${s('card_section_lose')}**`, '');
+          for (const l of e.loses) {
+            const instead = l.instead ? s('card_loss_instead', l.instead) : s('card_loss_nothing');
+            lines.push(`- **${l.what}** ${instead}`);
+          }
+        }
       } else {
         section('card_section_leave', e.why);
       }

@@ -65,6 +65,7 @@ import net.silentpixel.unhook.checklist.Coverage
 import net.silentpixel.unhook.checklist.Effort
 import net.silentpixel.unhook.checklist.Link
 import net.silentpixel.unhook.checklist.LinkKind
+import net.silentpixel.unhook.checklist.Loss
 import net.silentpixel.unhook.checklist.Platform
 import net.silentpixel.unhook.checklist.Reason
 import net.silentpixel.unhook.checklist.Replacement
@@ -251,6 +252,10 @@ private fun CardBody(
             Verdict.LAST -> {
                 SectionHeading(stringResource(R.string.card_section_last))
                 replacement.why?.let { Body(it) }
+                if (replacement.loses.isNotEmpty()) {
+                    SectionHeading(stringResource(R.string.card_section_lose))
+                    replacement.loses.forEach { LossItem(it) }
+                }
                 WayOutText(card.wayOut, app.label, cannotDisable, onCannotDisable)
                 Rescan(disabled)
             }
@@ -522,6 +527,22 @@ private fun platformsText(platforms: List<Platform>): String =
  * One step of moving over, its number in a circle beside it. A screen reader hears the number and
  * the step as one sentence, as before the circle.
  */
+/** A feature that goes with the app, then what replaces it, or that nothing does. */
+@Composable
+private fun LossItem(loss: Loss) {
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(
+            loss.what,
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.SemiBold,
+        )
+        Body(
+            loss.instead?.let { stringResource(R.string.card_loss_instead, it) }
+                ?: stringResource(R.string.card_loss_nothing)
+        )
+    }
+}
+
 @Composable
 private fun Step(number: Int, text: String) {
     val spoken = stringResource(R.string.card_step, number, text)

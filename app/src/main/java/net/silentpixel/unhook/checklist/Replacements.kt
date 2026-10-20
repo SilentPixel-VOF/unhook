@@ -66,6 +66,11 @@ data class Replacement(
     val steps: List<String> = emptyList(),
     /** What stops working once the Google app is disabled. */
     val whenDisabled: String? = null,
+    /**
+     * For a [Verdict.LAST]: the features built into it that go with it, each with what replaces it,
+     * so disabling it does not cost something the user never knew it held.
+     */
+    val loses: List<Loss> = emptyList(),
     /** The day a person last checked this entry, as an ISO date. */
     val reviewed: String,
 ) {
@@ -115,6 +120,9 @@ enum class Coverage {
     /** One part of the job, or only with another app or service beside it. */
     PART,
 }
+
+/** A feature built into a core Google service, and what takes its place; null when nothing does. */
+@Serializable data class Loss(val what: String, val instead: String? = null)
 
 /** Somewhere an alternative runs besides Android, in the order the card lists them. */
 @Serializable

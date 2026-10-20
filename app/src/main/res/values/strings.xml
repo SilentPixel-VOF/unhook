@@ -309,6 +309,8 @@
     <string name="card_section_disable">How to disable it</string>
     <string name="card_section_last">Why it comes last</string>
     <string name="card_section_leave">Leave it</string>
+    <string name="card_loss_instead">Instead: %1$s</string>
+    <string name="card_loss_nothing">Nothing replaces it.</string>
     <string name="card_leave_points">It still counts, but there is nothing to do.</string>
     <string name="card_section_after">When you have switched</string>
     <string name="card_uninstall">Uninstall %1$s from its page in Settings.</string>
