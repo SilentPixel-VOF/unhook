@@ -127,6 +127,11 @@ enum class LinkKind {
     FDROID,
     /** The project's own site, for an app that is not on F-Droid or to read more. */
     SITE,
+    /**
+     * The project's page on GitHub, where its code and often its releases are. A kind of its own,
+     * so an app with a site and a GitHub page does not show two buttons with the same words.
+     */
+    GITHUB,
 }
 
 /**

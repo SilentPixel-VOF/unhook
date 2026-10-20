@@ -5,7 +5,7 @@
   "_effort": "One of FIVE_MINUTES, FIFTEEN_MINUTES, ONE_HOUR, HALF_A_DAY: bands, not measurements. The effort is for moving what the Google app holds (bookmarks, mail, photos), not only for installing another app. 'effortNote', when set, says in a sentence what takes longer than the band; the card shows it after the band.",
   "_steps": "An empty 'steps' on a SWAP means the steps have not been walked through on a phone with that app yet. ReplacementsTest names those entries.",
   "_platforms": "Each alternative lists where else it runs (empty: Android only), and 'missing' says what the Google app does that it does not, when that stood out. Checked 2026-10-01 against each project's own pages and, for permissions, the app's manifest. 'phoneOnly' marks a job that belongs to the phone (a keyboard, an app store), where \"Only on Android\" tells nothing, so the card leaves that line out.",
-  "_links": "https only, kind FDROID (the app's page on f-droid.org) or SITE (the project's own site). ReplacementsTest holds the list of hosts.",
+  "_links": "https only, kind FDROID (the app's page on f-droid.org), SITE (the project's own site) or GITHUB (its page on github.com, so a site and a GitHub page get different buttons). ReplacementsTest holds the list of hosts.",
   "_reviewed": "Each entry carries the date a person last checked it. Entries older than a year are due for another look.",
   "replacements": [
     {
@@ -54,7 +54,7 @@
         {
           "name": "Cromite",
           "note": "Built on Chromium, like Brave, with an ad blocker built in. Its releases are published on GitHub, not on F-Droid.",
-          "links": [{ "kind": "SITE", "url": "https://github.com/uazo/cromite" }],
+          "links": [{ "kind": "GITHUB", "url": "https://github.com/uazo/cromite" }],
           "platforms": ["WINDOWS", "LINUX"],
           "missing": "No syncing of bookmarks or passwords between devices.",
           "covers": "MOST"
@@ -81,7 +81,7 @@
           "note": "Asks for no internet permission. Suggestions and spell check come from dictionaries you add. Glide typing needs a closed-source library that is not included.",
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/helium314.keyboard/" },
-            { "kind": "SITE", "url": "https://github.com/Helium314/HeliBoard" }
+            { "kind": "GITHUB", "url": "https://github.com/Helium314/HeliBoard" }
           ],
           "platforms": [],
           "missing": "No voice typing of its own.",
@@ -151,7 +151,7 @@
           "note": "Patches YouTube's own app on your phone: no ads, and it keeps playing in the background. You can still sign in, and then your Google account keeps your history as before. To sign in it uses MicroG-RE, Morphe's own version of microG. Not on F-Droid.",
           "links": [
             { "kind": "SITE", "url": "https://morphe.software/" },
-            { "kind": "SITE", "url": "https://github.com/MorpheApp" }
+            { "kind": "GITHUB", "url": "https://github.com/MorpheApp" }
           ],
           "platforms": [],
           "covers": "FULL"
@@ -409,7 +409,7 @@
           "note": "Shows the calendars stored on the phone, works offline, and imports and exports .ics files. It does not sync by itself.",
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/ws.xsoh.etar/" },
-            { "kind": "SITE", "url": "https://github.com/Etar-Group/Etar-Calendar" }
+            { "kind": "GITHUB", "url": "https://github.com/Etar-Group/Etar-Calendar" }
           ],
           "platforms": [],
           "missing": "No syncing of its own: to see the calendar on a computer too, you need a calendar service and an app such as DAVx5.",
@@ -1027,7 +1027,7 @@
           "note": "A music app that plays YouTube Music without ads, also in the background, and can download songs to play offline. It plays music files on the phone too.",
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/com.dd3boh.outertune/" },
-            { "kind": "SITE", "url": "https://github.com/OuterTune/OuterTune" }
+            { "kind": "GITHUB", "url": "https://github.com/OuterTune/OuterTune" }
           ],
           "platforms": [],
           "missing": "Videos are not its job: it is made for music.",
@@ -1038,7 +1038,7 @@
           "note": "Patches YouTube Music's own app on your phone: no ads, and it keeps playing in the background. You can still sign in, and then your Google account keeps your history as before. To sign in it uses MicroG-RE, Morphe's own version of microG. Not on F-Droid.",
           "links": [
             { "kind": "SITE", "url": "https://morphe.software/" },
-            { "kind": "SITE", "url": "https://github.com/MorpheApp" }
+            { "kind": "GITHUB", "url": "https://github.com/MorpheApp" }
           ],
           "platforms": [],
           "covers": "FULL"
@@ -1093,7 +1093,7 @@
           "note": "An open source reader for the news feeds (RSS and Atom) that most news sites publish. No account needed.",
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/com.nononsenseapps.feeder/" },
-            { "kind": "SITE", "url": "https://github.com/spacecowboy/Feeder" }
+            { "kind": "GITHUB", "url": "https://github.com/spacecowboy/Feeder" }
           ],
           "platforms": [],
           "missing": "Nothing picks stories for you: you follow the sites you choose, by their feeds.",
@@ -1143,13 +1143,42 @@
           "note": "Open source, with forecasts up to 16 days, rain in the next hour, weather alerts and many widgets.",
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/org.breezyweather/" },
-            { "kind": "SITE", "url": "https://github.com/breezy-weather/breezy-weather" }
+            { "kind": "GITHUB", "url": "https://github.com/breezy-weather/breezy-weather" }
           ],
           "platforms": [],
           "covers": "FULL"
         }
       ],
       "steps": ["Install Breezy Weather and add the places you follow. There is nothing to move over."],
+      "reviewed": "2026-10-20"
+    },
+    {
+      "packageName": "com.google.android.apps.chromecast.app",
+      "verdict": "SWAP",
+      "holdsData": true,
+      "effort": "HALF_A_DAY",
+      "effortNote": "Home Assistant needs a small computer at home to run on, which takes the longest to set up.",
+      "why": "Google Home keeps your home, its devices and their routines in your Google account, and runs them through Google. Home Assistant runs them at home, on a computer of your own.",
+      "alternatives": [
+        {
+          "name": "Home Assistant",
+          "note": "Open source home automation that runs on a computer in your home, such as a Raspberry Pi, and controls devices from many makers. On F-Droid it is published as a minimal build of its phone app.",
+          "links": [
+            { "kind": "FDROID", "url": "https://f-droid.org/packages/io.homeassistant.companion.android.minimal/" },
+            { "kind": "SITE", "url": "https://www.home-assistant.io/" }
+          ],
+          "platforms": ["IPHONE", "WEB"],
+          "missing": "Cannot set up Google and Nest devices, such as speakers and Chromecast: that still takes Google Home, once.",
+          "covers": "PART"
+        }
+      ],
+      "steps": [
+        "Set up Home Assistant on a computer at home: its site's installation guide lists the ways, from a ready-made box to a Raspberry Pi.",
+        "Install the Home Assistant app on the phone and connect it to your Home Assistant.",
+        "Add your devices in Home Assistant. It finds many on your network by itself.",
+        "Rebuild the routines you rely on as automations in Home Assistant, and check each one before you disable Google Home."
+      ],
+      "whenDisabled": "You can no longer set up Google and Nest devices from this phone. Your home and its routines stay in your Google account until you delete them there.",
       "reviewed": "2026-10-20"
     },
     {
@@ -1222,12 +1251,6 @@
       "packageName": "com.google.android.apps.googleassistant",
       "verdict": "DISABLE",
       "whenDisabled": "You lose the Assistant shortcut. The assistant itself is part of the Google app, which has a card of its own.",
-      "reviewed": "2026-10-20"
-    },
-    {
-      "packageName": "com.google.android.apps.chromecast.app",
-      "verdict": "DISABLE",
-      "whenDisabled": "You can no longer set up or control Google and Nest devices, such as speakers, displays and Chromecast, from this phone. Keep it if you have any.",
       "reviewed": "2026-10-20"
     },
     {

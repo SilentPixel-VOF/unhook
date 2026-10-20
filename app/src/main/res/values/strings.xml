@@ -288,6 +288,7 @@
     <string name="card_section_alternatives">Alternatives</string>
     <string name="card_link_fdroid">%1$s on F-Droid</string>
     <string name="card_link_site">%1$s: project site</string>
+    <string name="card_link_github">%1$s on GitHub</string>
     <string name="card_link_failed">No app on this phone can open this link. Type the address into a browser.</string>
     <string name="card_covers_full">Replaces it fully</string>
     <string name="card_covers_most">Replaces most of it</string>

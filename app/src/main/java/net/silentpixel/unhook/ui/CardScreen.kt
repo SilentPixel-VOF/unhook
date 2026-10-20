@@ -473,6 +473,7 @@ private fun AlternativeContent(
                         when (link.kind) {
                             LinkKind.FDROID -> R.string.card_link_fdroid
                             LinkKind.SITE -> R.string.card_link_site
+                            LinkKind.GITHUB -> R.string.card_link_github
                         },
                         alternative.name,
                     )

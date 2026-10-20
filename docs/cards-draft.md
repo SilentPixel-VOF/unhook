@@ -48,6 +48,7 @@ these steps has been done on a phone yet, and none of the apps was on the Oppo:
 - Google News: what Feeder calls adding a feed.
 - Recorder: how Pixel Recorder shares a recording.
 - Calendar: that Tuta's and Proton's web apps import the .ics files from Google's export.
+- Google Home: Home Assistant's steps, and whether its F-Droid build finds devices on the network.
 - The coverage of every alternative is Claude's reading of the card's own claims.
 
 ## 3. The 34 apps that were at "No advice yet"

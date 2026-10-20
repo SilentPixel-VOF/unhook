@@ -132,7 +132,8 @@ class ReplacementsTest {
                     LinkKind.FDROID ->
                         uri.host == "f-droid.org" &&
                             Regex("/packages/[A-Za-z0-9_.]+/").matches(uri.path)
-                    LinkKind.SITE -> true
+                    LinkKind.SITE -> uri.host != "github.com"
+                    LinkKind.GITHUB -> uri.host == "github.com"
                 }
         }
 
@@ -223,6 +224,7 @@ class ReplacementsTest {
                 "tasks.org",
                 "jitsi.org",
                 "signal.org",
+                "www.home-assistant.io",
             )
     }
 }

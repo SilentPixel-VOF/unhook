@@ -61,7 +61,7 @@ _Nothing yet._
 
 ## 📝 Notes & Decisions
 
-- **2026-10-20 · Each alternative says how much it replaces (fully, most, part), a swap names up to five, and 17 Google apps gain advice** (the user's list). Anything short of fully says what it lacks; rated by Claude for review. New steps not walked on a phone.
+- **2026-10-20 · Each alternative says how much it replaces (fully, most, part), a swap names up to five, and 17 Google apps gain advice** (the user's list). Anything short of fully says what it lacks; rated by Claude for review. Later: GitHub links get their own button, Google Home is a swap to Home Assistant (6 points). New steps not walked on a phone.
 
 - **2026-10-19 · The interface redone: three places in a bar at the bottom, the score before the search, lists as grouped rows, the card's Settings button fixed at the bottom** (the user). UI only; the eight problems it answers are in the archive.
 
