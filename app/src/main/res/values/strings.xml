@@ -321,8 +321,8 @@
     <string name="card_leave_points">It still counts, but there is nothing to do.</string>
     <string name="card_section_after">When you have switched</string>
     <string name="card_uninstall">Uninstall %1$s from its page in Settings.</string>
-    <string name="card_disable">It came with the phone, so on most phones it can only be disabled: tap Disable on its page in Settings. You can undo it there. Some phones offer Uninstall there instead, which removes it altogether.</string>
-    <string name="card_disable_greyed">If Disable is greyed out, this phone does not allow it: tick the box below. It still counts in your score, since it keeps running, but moves out of the way to a section of its own.</string>
+    <string name="card_disable">Tap Disable on its page in Settings. Some phones offer Uninstall instead.</string>
+    <string name="card_cannot_disable_marked">It moves to \"Can\'t change on this phone\" and still counts.</string>
     <string name="card_rescan">Scan again afterwards to take it off the checklist.</string>
     <string name="card_disabled_points">Disabled, so it counts for nothing.</string>
     <string name="card_disabled_already">Already disabled, so there is nothing to do. Enabling it puts it back on the checklist.</string>

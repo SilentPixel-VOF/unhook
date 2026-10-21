@@ -401,9 +401,10 @@ private fun WayOutText(
             Body(stringResource(R.string.card_disable))
             // Right after the instruction: on some phones (the Oppo, 2026-10-01) Settings greys out
             // Disable for every app like this, and the scan cannot tell beforehand. So the user
-            // says so here, and the checklist moves the app out of the way.
-            Body(stringResource(R.string.card_disable_greyed))
+            // says so here, and the checklist moves the app out of the way. What that does is said
+            // only once the box is ticked, to keep the instruction short.
             MarkBox(R.string.card_cannot_disable, cannotDisable, onCannotDisable)
+            if (cannotDisable) Body(stringResource(R.string.card_cannot_disable_marked))
         }
         WayOut.UNINSTALL -> Body(stringResource(R.string.card_uninstall, label))
         null -> Unit
