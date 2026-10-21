@@ -116,7 +116,8 @@ other two:
   on again. Avoid `adb reboot`.
 - **MIUI refuses taps, swipes and key events from adb** ("Injecting to another application
   requires INJECT_EVENTS permission") unless "USB debugging (Security settings)" is on, which
-  needs a Xiaomi account and a SIM. Turning MIUI optimization off and restarting did not lift it.
+  needs a Xiaomi account and a SIM in the phone. Turning MIUI optimization off and restarting
+  did not lift it, and the user will not put their SIM in for it (2026-10-21): do not ask again.
   So wake, unlock, scan and scroll are the user's: ask them to tap. What
   still works: `am start`, `uiautomator dump`, `screencap`, `run-as` (the scan report),
   `cmd uimode night` and logcat. `uiautomator dump` prints a MIUI stack trace about
