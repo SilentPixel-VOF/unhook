@@ -6,7 +6,7 @@ description: Run Unhook on the connected Android phone to see a change working -
 # Run Unhook on the Android phone
 
 Learned on the OPPO CPH1951 (Android 11), 2026-09-30, the same phone as `../tailmeds`'
-run-android skill; a second phone has its own section below. Run the commands in the Bash tool (Git Bash). Put screenshots and copies in the
+run-android skill; two more phones have their own sections below. Run the commands in the Bash tool (Git Bash). Put screenshots and copies in the
 scratchpad directory, never in the repository: a screenshot of a scan shows which apps are on the
 phone.
 
@@ -97,6 +97,36 @@ matter:
   check that it opened with `dumpsys window`, press Back, and do not pick an app or dump it.
 - **The results list is about 105 screens long**, and walking it takes ten minutes: read the
   numbers from the scan report instead (below), and scroll only to the screens a change touches.
+
+## The third phone: Redmi Note 8T (MIUI 12.5, Android 11)
+
+Added 2026-10-21. It runs as the owner, user 0, with the user's own apps (394 packages), so the
+Motorola's rule holds: leave everything but Unhook alone. MIUI locks adb down further than the
+other two:
+
+- **The first connection shows as `unauthorized`** until the user accepts the "Allow USB
+  debugging?" prompt on the phone. No drivers are needed: adb works once it is accepted.
+- **MIUI refuses installs from adb** (`INSTALL_FAILED_USER_RESTRICTED`) unless "Install via USB"
+  is on in Developer options, and that needs a Xiaomi account. Without one, push the APK
+  (`adb push app/build/outputs/apk/debug/app-debug.apk /sdcard/Download/unhook-debug.apk`) and
+  ask the user to install it from the File Manager app; remove the copy afterwards.
+- **MIUI refuses taps, swipes and key events from adb** ("Injecting to another application
+  requires INJECT_EVENTS permission") unless "USB debugging (Security settings)" is on, which
+  needs the same account. So wake, unlock, scan and scroll are the user's: ask them to tap. What
+  still works: `am start`, `uiautomator dump`, `screencap`, `run-as` (the scan report),
+  `cmd uimode night` and logcat. `uiautomator dump` prints a MIUI stack trace about
+  `theme_compatibility.xml` and works anyway.
+- **To catch the report after the user taps**, delete the old one and run the `until ... ls
+  files/last-scan.txt` loop in the background before asking them to tap.
+- **It is normally in dark mode.** Look at light with `cmd uimode night no`, then `night yes`.
+- **A scan takes about 62 seconds**, a little over the "up to a minute" the running screen says.
+- **Numbers on 2026-10-21:** 394 apps (none left out), 337 points over 109 items: 44 Google apps
+  on the checklist (22 to deal with), 65 other apps, 9 Android modules. Google's Messages and
+  Phone are the default SMS and phone apps at 8 points each; the browser is Firefox and the
+  keyboard Xiaomi's Facemoji, so Chrome scores 6 and Gboard 3. Play services: 67 apps, 4 may not
+  work, 52 parts may not work, 11 no sign, none cannot tell. Three Google apps have no advice:
+  Play Music, Play Books and the Calendar sync adapter. Check the defaults with
+  `adb shell dumpsys role` (this Android has no `cmd role get-role-holders`).
 
 ## Start
 
