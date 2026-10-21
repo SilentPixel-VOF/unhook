@@ -106,13 +106,18 @@ other two:
 
 - **The first connection shows as `unauthorized`** until the user accepts the "Allow USB
   debugging?" prompt on the phone. No drivers are needed: adb works once it is accepted.
-- **MIUI refuses installs from adb** (`INSTALL_FAILED_USER_RESTRICTED`) unless "Install via USB"
-  is on in Developer options, and that needs a Xiaomi account. Without one, push the APK
-  (`adb push app/build/outputs/apk/debug/app-debug.apk /sdcard/Download/unhook-debug.apk`) and
-  ask the user to install it from the File Manager app; remove the copy afterwards.
+- **MIUI optimization is off** (the user turned it off in Developer options on 2026-10-21;
+  `getprop persist.sys.miui_optimization` says `false`). That lets
+  `adb install -r` work without the Xiaomi account "Install via USB" otherwise needs. If it is
+  ever back on, installs fail with `INSTALL_FAILED_USER_RESTRICTED`: push the APK to
+  `/sdcard/Download/` and ask the user to install it from the File Manager app.
+- **Restarting it turns USB debugging off** (seen once, after the optimization change): the phone
+  then shows in Windows as a file-transfer device only, and the user has to switch USB debugging
+  on again. Avoid `adb reboot`.
 - **MIUI refuses taps, swipes and key events from adb** ("Injecting to another application
   requires INJECT_EVENTS permission") unless "USB debugging (Security settings)" is on, which
-  needs the same account. So wake, unlock, scan and scroll are the user's: ask them to tap. What
+  needs a Xiaomi account and a SIM. Turning MIUI optimization off and restarting did not lift it.
+  So wake, unlock, scan and scroll are the user's: ask them to tap. What
   still works: `am start`, `uiautomator dump`, `screencap`, `run-as` (the scan report),
   `cmd uimode night` and logcat. `uiautomator dump` prints a MIUI stack trace about
   `theme_compatibility.xml` and works anyway.
