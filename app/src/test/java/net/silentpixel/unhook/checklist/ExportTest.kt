@@ -272,7 +272,10 @@ class ExportTest {
         assertTrue(text, "  Advice: swap for Firefox, about 5 minutes\n" in text)
         assertTrue(text, "  Evidence: signed with a Google certificate (SHA-256 $digest)\n" in text)
         assertTrue(text, "  Evidence: Android reports it as your default browser\n" in text)
-        assertTrue(text, "  Advice: disable it if this phone allows it, nothing to move\n" in text)
+        assertTrue(
+            text,
+            "  Advice: disable or uninstall it if this phone allows it, nothing to move\n" in text,
+        )
     }
 
     @Test
