@@ -1353,7 +1353,7 @@
       "alternatives": [
         {
           "name": "Breezy Weather",
-          "note": "Open source, with forecasts up to 16 days, rain in the next hour, weather alerts and many widgets.",
+          "note": "Open source, with forecasts up to 16 days, rain in the next hour, weather alerts and many widgets. F-Droid's build leaves out the weather services that are not free, such as AccuWeather and the US National Weather Service; the full build is in IzzyOnDroid and in Breezy Weather's own F-Droid repository.",
           "links": [
             { "kind": "FDROID", "url": "https://f-droid.org/packages/org.breezyweather/" },
             { "kind": "GITHUB", "url": "https://github.com/breezy-weather/breezy-weather" }

@@ -760,7 +760,7 @@ Pixel Weather is Google's own app and gets its forecasts from Google. Breezy Wea
 
 **Alternatives**
 
-- **Breezy Weather**: Replaces it fully. Open source, with forecasts up to 16 days, rain in the next hour, weather alerts and many widgets. Only on Android. <https://f-droid.org/packages/org.breezyweather/>, <https://github.com/breezy-weather/breezy-weather>
+- **Breezy Weather**: Replaces it fully. Open source, with forecasts up to 16 days, rain in the next hour, weather alerts and many widgets. F-Droid's build leaves out the weather services that are not free, such as AccuWeather and the US National Weather Service; the full build is in IzzyOnDroid and in Breezy Weather's own F-Droid repository. Only on Android. <https://f-droid.org/packages/org.breezyweather/>, <https://github.com/breezy-weather/breezy-weather>
 
 **Moving over**
 
