@@ -20,8 +20,8 @@ Run this yourself, so you choose the password. The file goes on X:, outside the 
 keytool -genkeypair -v -keystore X:/Android/keys/unhook-release.jks -alias unhook -keyalg RSA -keysize 4096 -validity 36500
 ```
 
-`keytool` asks for a password and a name. Leave the organisation blank or use "SilentPixel": the
-company is not registered, so no "B.V." or "VOF" (`../handbook/registration-checklist.md`).
+`keytool` asks for a password and a name. Leave the organisation blank or use "SilentPixel V.O.F.",
+written exactly so (`../handbook/company.md`).
 The certificate's fields are visible to anyone who inspects the APK.
 
 ## Telling Gradle where it is

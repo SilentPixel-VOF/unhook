@@ -65,10 +65,9 @@ can run out mid-task, so every stopping point stays green and resumable. The rem
 - **Nothing published that is not true.** The store listing, the F-Droid metadata, any privacy
   policy and the app's own copy must each match what the app does. A new data flow updates all of
   them before it ships.
-- **It ships under SilentPixel** (decided 2026-09-30), so the sibling rule holds: the company
-  is not registered (as of 2026-09-10), so never write "B.V.", "VOF", a KVK number or an address,
-  and the GitHub organization's name is not evidence of one
-  (`../handbook/registration-checklist.md`).
+- **It ships under SilentPixel** (decided 2026-09-30), so the sibling rule holds: write the
+  company's name exactly as registered, **SilentPixel V.O.F.**, never another legal form
+  (`../handbook/company.md`).
 - **No real personal email** in tests, fixtures, screenshots or demo data. Use `@example.com`.
 - **Third-party data keeps its licence.** The Exodus signatures and anything taken from Plexus are
   bundled only under terms that allow it; record the licence beside the data file.
