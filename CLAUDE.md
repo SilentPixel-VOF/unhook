@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guidance for Claude Code in this repository. Written 2026-09-29, before any app code existed, by
+Guidance for Claude Code in this repository. Written 2026-09-29 by
 carrying over what `../battery-passport`, `../tailmeds` and `../silentpixel-site` learned the hard
 way, filtered for a small native Android app. `docs/quality-baseline.md` is the audit behind it and
 the order in which the rest gets built.
@@ -105,7 +105,7 @@ get past an error.
 
 ## Checking a change
 
-1. The hook's checks are clean (and, once the app exists, the Gradle gates).
+1. The hook's checks and the Gradle gates are clean.
 2. **Run it on a device** (the `run-android` skill has the steps and the traps). A scan result
    depends on what is installed, so an emulator with a clean image proves little: check on a stock
    phone with Google apps, and on a de-Googled one if at hand.
