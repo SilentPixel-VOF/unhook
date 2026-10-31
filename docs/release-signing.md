@@ -21,7 +21,7 @@ keytool -genkeypair -v -keystore X:/Android/keys/unhook-release.jks -alias unhoo
 ```
 
 `keytool` asks for a password and a name. Leave the organisation blank or use "SilentPixel": the
-company is not registered, so no "B.V." or "VOF" (`../battery-passport/docs/registration-checklist.md`).
+company is not registered, so no "B.V." or "VOF" (`../handbook/registration-checklist.md`).
 The certificate's fields are visible to anyone who inspects the APK.
 
 ## Telling Gradle where it is

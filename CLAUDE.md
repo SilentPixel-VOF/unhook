@@ -68,7 +68,7 @@ can run out mid-task, so every stopping point stays green and resumable. The rem
 - **It ships under SilentPixel** (decided 2026-09-30), so the sibling rule holds: the company
   is not registered (as of 2026-09-10), so never write "B.V.", "VOF", a KVK number or an address,
   and the GitHub organization's name is not evidence of one
-  (`../battery-passport/docs/registration-checklist.md`).
+  (`../handbook/registration-checklist.md`).
 - **No real personal email** in tests, fixtures, screenshots or demo data. Use `@example.com`.
 - **Third-party data keeps its licence.** The Exodus signatures and anything taken from Plexus are
   bundled only under terms that allow it; record the licence beside the data file.
