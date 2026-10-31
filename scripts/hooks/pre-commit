@@ -19,6 +19,13 @@ node scripts/check-no-em-dash.mjs --staged || {
   exit 1
 }
 
+# A key in a commit stays in the history, so it is refused before the commit exists.
+echo "pre-commit: secrets"
+node scripts/check-no-secrets.mjs --staged || {
+  echo "pre-commit: possible secret found, commit refused." >&2
+  exit 1
+}
+
 # The board stays a summary; the archive is the record (PROGRESS.md, "How to update this board").
 echo "pre-commit: board"
 node scripts/check-board.mjs || {

@@ -87,6 +87,22 @@ Carried over from the siblings.
 - Copy is English first; Dutch users exist, so numbers and dates follow the device locale.
 - LF line endings (`.gitattributes` enforces them).
 
+## Dependencies
+
+- **Check a package before adding it.** Confirm on its registry that it exists and is the one
+  meant, with a real maintainer and recent releases. Never install a name from memory: an invented
+  name can be registered by anyone.
+- **A new dependency is a decision**: recorded with why it earns its place.
+- **Commit the lockfile** where the stack has one, and install from it.
+
+## Secrets
+
+Keys and passwords live in the environment or the password manager, never in a tracked file.
+`node scripts/check-no-secrets.mjs` (hook and CI) is a net, not a proof. A secret that reaches a
+commit is revoked: deleting the line does not take it out of the history. `.claude/settings.json`
+denies Claude reading `.env` and key files, force-pushing and `--no-verify`; do not loosen it to
+get past an error.
+
 ## Checking a change
 
 1. The hook's checks are clean (and, once the app exists, the Gradle gates).

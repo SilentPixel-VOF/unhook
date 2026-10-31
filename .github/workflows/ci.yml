@@ -35,6 +35,7 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/check-no-em-dash.mjs
+      - run: node scripts/check-no-secrets.mjs
       - run: node scripts/check-board.mjs
       - run: node scripts/build-cards.mjs --check
       - uses: actions/setup-java@v5
