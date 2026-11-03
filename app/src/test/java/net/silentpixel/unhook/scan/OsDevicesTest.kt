@@ -23,6 +23,15 @@ class OsDevicesTest {
     }
 
     @Test
+    fun `a Pixel 10a is on both lists, the Pixel 10 only on GrapheneOS's`() {
+        // CalyxOS added the 10a between the reads of 2026-10-13 and 2026-11-03.
+        assertTrue(fit("Google", "stallion", "calyxos") is PhoneFit.Listed)
+        assertTrue(fit("Google", "stallion", "grapheneos") is PhoneFit.Listed)
+        assertTrue(fit("Google", "frankel", "grapheneos") is PhoneFit.Listed)
+        assertTrue(fit("Google", "frankel", "calyxos") is PhoneFit.NotListed)
+    }
+
+    @Test
     fun `the user's Motorola is not a Pixel, and not on CalyxOS's Motorola list`() {
         // Build.MANUFACTURER and Build.DEVICE as the Motorola edge 60 fusion reports them.
         assertTrue(fit("motorola", "scout", "grapheneos") is PhoneFit.OtherBrand)

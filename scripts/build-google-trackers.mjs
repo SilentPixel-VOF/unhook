@@ -5,7 +5,9 @@
 // under the Open Database License (ODbL 1.0; entries under the DbCL 1.0). Filtering it makes a
 // derivative database, so the bundled file carries the licence and attribution, says where its data
 // came from, and can be rebuilt by anyone from the same input. It is a tool, not a check: run it
-// when refreshing the data (before each release) and commit its output.
+// when refreshing the data (before each release) and commit its output. It also writes
+// tracker-data/README.md, the notice that goes beside the JSON wherever it is published (the ODbL
+// asks that the filtered copy be offered in machine-readable form; see PROGRESS.md).
 //
 // Usage:
 //   node scripts/build-google-trackers.mjs <saved /api/trackers JSON> "<where and when it was taken>"
@@ -20,12 +22,14 @@
 //
 // Dependency-free (node:* only).
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(REPO_ROOT, 'app/src/main/assets/google-trackers.json');
+const NOTICE = join(REPO_ROOT, 'tracker-data/README.md');
 
 // Every domain is here with its reason. A host counts when it is the domain or a subdomain of it.
 const GOOGLE_DOMAINS = new Map([
@@ -96,8 +100,55 @@ const doc = {
     'have a code signature. Fields renamed to camelCase; ownerEvidence added.',
   trackers,
 };
-writeFileSync(OUT, `${JSON.stringify(doc, null, 2)}\n`);
+const json = `${JSON.stringify(doc, null, 2)}\n`;
+writeFileSync(OUT, json);
+
+// The ODbL (4.6) asks that whoever receives a work made with a derivative database be offered that
+// database in machine-readable form. The JSON above is that copy; this notice goes beside it
+// wherever it is published, so the copy says what it is, where it came from and how it was made,
+// and its checksum ties it to the file inside the app.
+const notice = `# Google trackers from the Exodus Privacy database
+
+\`google-trackers.json\` is the tracker data inside the Unhook app (made by SilentPixel V.O.F.): a
+filtered copy of the Exodus Privacy tracker database, offered here in machine-readable form as its
+licence asks.
+
+## Licence
+
+The Exodus Privacy tracker database (https://exodus-privacy.eu.org) is made available under the
+Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1.0/); its individual entries
+under the Database Contents License 1.0 (https://opendatacommons.org/licenses/dbcl/1.0/). This
+filtered copy is itself offered under the ODbL 1.0.
+
+Attribution: tracker signatures from Exodus Privacy (https://exodus-privacy.eu.org).
+
+## Source
+
+${source}
+
+## How it was made
+
+From every tracker in the source, kept: those whose website, as Exodus records it, is on one of
+these domains (the domain itself or a subdomain), and that have a code signature.
+
+${[...GOOGLE_DOMAINS].map(([domain, reason]) => `- ${domain}: ${reason}`).join('\n')}
+
+A name or a signature that mentions Google decides nothing. Trackers without a code signature are
+left out: Exodus knows them only by network traffic, which an app without network access cannot
+see.${leftOut.length ? ` Left out for that reason: ${leftOut.map((l) => l.replace(' (no code signature)', '')).join(', ')}.` : ''}
+
+Fields are renamed to camelCase (\`code_signature\` becomes \`codeSignature\`) and each entry gains
+\`ownerEvidence\`, the reason it counts as Google's. Nothing else is changed.
+
+## The file
+
+- ${trackers.length} trackers: ${trackers.map((t) => `${t.id} ${t.name}`).join(', ')}.
+- SHA-256 of \`google-trackers.json\`: \`${createHash('sha256').update(json).digest('hex')}\`
+`;
+mkdirSync(dirname(NOTICE), { recursive: true });
+writeFileSync(NOTICE, notice);
 
 console.log(`${trackers.length} Google trackers written to app/src/main/assets/google-trackers.json`);
+console.log('Notice written to tracker-data/README.md');
 for (const t of trackers) console.log(`  ${t.id} ${t.name}`);
 if (leftOut.length) console.log(`Left out:\n  ${leftOut.join('\n  ')}`);
