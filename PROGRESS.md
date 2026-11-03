@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-10-20. On GitHub as `SilentPixel-VOF/unhook`, private. MVP built, release build reproducible, listing approved, interface redone (bottom bar, grouped rows). Phase 2 is built and seen in both themes on the Oppo, every source searched (six rows stay unknown); a de-Googled phone check is still to do. Next: the release items._
+_Last updated: 2026-11-03. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed (trackers unchanged, CalyxOS adds the Pixel 10a) and the tracker file ready to publish. Open: where to publish it, and the checks under "Needs a phone"._
 
 ---
 
@@ -18,22 +18,25 @@ _Last updated: 2026-10-20. On GitHub as `SilentPixel-VOF/unhook`, private. MVP b
 ### Decisions for the user
 
 - [ ] **Open source from day one, or not.** `Planning.md` recommends it for trust; the user said "not yet" (2026-10-12), so the repository stays private and the F-Droid release waits. An NLnet Restack proposal is drafted on that condition (`docs/nlnet-restack-proposal.md`, not sent; the call closes 2026-11-03, 12:00 CET).
+- [ ] **Where the tracker file is published**: `app/src/main/assets/google-trackers.json` with `tracker-data/README.md` (licence, source, filter, checksum) is the copy the ODbL asks to be offered; the SilentPixel site or a public release, before the first public build. The app then names where.
 - [ ] **Partner with Plexus or Exodus**, or build overlapping data. Exodus' tracker data is ODbL 1.0, code AGPL-3.0 (2026-09-30). Plexus states no licence for its ratings (code GPL-3.0, 2026-10-13): bundling them needs Techlore's permission, which only the user can ask for.
+
+### Needs a phone
+
+- [ ] **A Pixel and a Samsung** for the certificate list: confirm the six Pixel-only apps read from APKMirror (2026-10-12) and Pixel Launcher, and read a Samsung's Google apps.
+- [ ] **Card steps not walked** (`docs/cards-draft.md`): Messages, Phone, Contacts, Files, Translate, Docs, Sheets and Remote Desktop, and the alternatives and swaps added 2026-10-20.
+- [ ] **A microG phone and a sandboxed Play phone** (none at hand): a few apps the report predicts each way; Google Pay in apps and Cast on sandboxed Play (users' reports only); Photos backup, AICore and Firebase-hosted models in both, Speech Services under microG (no source anywhere).
+- [ ] **The redone interface at 200% text** (2026-10-19): ColorOS refuses the font scale from adb, so the user sets it on the Oppo.
+- [ ] **F-Droid screenshots**: a phone whose apps may be shown, both themes.
 
 ### MVP (`Planning.md`, "MVP scope")
 
-- [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs`, check on the phone.
-- [ ] **Publish the tracker file before release**: the ODbL asks that a filtered copy be offered in machine-readable form; the repository is private.
-- [ ] **Certificate list coverage**: read on an Oppo (Android 11) and a Motorola (Android 16), six Pixel-only apps from APKMirror marked as such (2026-10-12); a Pixel (to confirm those, and Pixel Launcher) and a Samsung are still to do.
-- [ ] **Cards still open** (`docs/cards-draft.md`): a few steps on the Messages, Phone, Contacts, Files, Translate, Docs, Sheets and Remote Desktop cards shipped on acceptance but were not seen on a phone.
-- [ ] **F-Droid release**: the listing text in `fastlane/metadata/android/en-US/` is approved (2026-10-12); no screenshots yet (they show a phone's apps). A Linux build matches ours (2026-10-11); F-Droid's own build waits on the open-source decision.
+- [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs` (it also writes the notice), check on the phone. Last 2026-11-03: unchanged.
+- [ ] **F-Droid release**: the listing text in `fastlane/metadata/android/en-US/` is approved (2026-10-12); screenshots under "Needs a phone". A Linux build matches ours (2026-10-11); F-Droid's own build waits on the open-source decision.
 
 ### Phase 2: "Ready to switch OS?" (`Planning.md`)
 
-- [ ] **Two sandboxed Play rows rest on users' reports**: Google Pay in apps (GrapheneOS forum, 2026-04) and Cast (OpenSongApp); GrapheneOS' pages are silent on both. A project source or a phone would settle them.
-- [ ] **Unknown after every source was searched (2026-10-19)**: Photos backup, AICore and Firebase-hosted models in both setups, Speech Services under microG. Only a phone answers these.
-- [ ] **Refresh `assets/devices.json` before each release**: GrapheneOS' and CalyxOS' lists change every few months (read 2026-10-13).
-- [ ] **A check on a real microG or sandboxed Play phone** where at hand: a few apps the report predicts each way.
+- [ ] **Refresh `assets/devices.json` before each release**: GrapheneOS' and CalyxOS' lists change every few months (read 2026-11-03: CalyxOS added the Pixel 10a).
 - [ ] **More of Google's own apps per setup**: 15 apps have a source (2026-10-19); Gmail, Drive and the rest have none in any project's pages, issues or code, nor in Google's help.
 
 ## 🔨 In Progress
@@ -46,6 +49,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Release data refreshed**: Exodus list unchanged (7 trackers), CalyxOS adds the Pixel 10a, the ODbL notice built beside the asset; the Oppo, light (2026-11-03).
 - **Alternatives rated and widened**: five browsers, Morphe, Ente and Proton for codes, Tuta and Proton calendars, two notes apps, 17 new cards; "Do this last" once; the Oppo, both themes (2026-10-20).
 - **Interface redone**: bottom bar, score first, filters behind a button, grouped rows, card action fixed; the Oppo, both themes, 200% text not seen (2026-10-19).
 - **Switch OS clearer**: "Which system?" names each setup's systems; Play Integrity apps in their own section (microG: 19 blockers, 27 checks); the Oppo, both themes (2026-10-19).
@@ -57,9 +61,10 @@ _Nothing yet._
 - **Must-have apps**: a box on the card, kept on the phone; each setup leads with "1 of your 2 must-have apps may stop you switching"; the Motorola, dark (2026-10-13).
 - **The tabs at 200% text**: the row scrolls when the names do not fit ("Checklis"); a card from the report says "Back to the report"; the Motorola, dark (2026-10-13).
 - **"Switch OS" tab**: three setups, counts, apps that may stop a switch first, each part explained once, sources with dates; the Motorola, dark (2026-10-13).
-- **Phase 2 support table**: `assets/setups.json`, 38 rows from microG's wiki and GrapheneOS' guide, unsourced ones unknown, `Setups.predict` with tests (2026-10-12).
 
 ## 📝 Notes & Decisions
+
+- **2026-11-03 · The tracker file the ODbL asks to offer is the bundled asset with `tracker-data/README.md`, which the build script writes (licence, source, filter, SHA-256); where it is published is the user's call.** Exodus' list and GrapheneOS' unchanged; CalyxOS added the Pixel 10a.
 
 - **2026-10-20 · Recorder gains Diktafon; Digital Wellbeing (Curbox, Screen Time), Speech Services (SherpaTTS, RHVoice) and supervision (TimeLimit) become swaps** (the user, after a wider search). From F-Droid pages only; OpenHearing, RTranslator and others left out with reasons in the archive. Steps not walked on a phone.
 
@@ -82,8 +87,6 @@ _Nothing yet._
 - **2026-10-13 · Must-have apps lead each setup, counted by "may stop you switching" (not only "may not work", so a bank app that may refuse counts), and are listed once.**
 
 - **2026-10-13 · The switch report is a third tab; a row names its parts and each part is explained once per setup; an app whose known parts all work but whose code is not fully read is "cannot tell", with that reason on the row.**
-
-- **2026-10-12 · Licence checks and purchases under microG are partly (microG issue 2495), FIDO on sandboxed Play works and Cast partly (user reports, named as such); Google Pay in apps stays unknown.**
 
 ## 🧹 How to update this board
 
