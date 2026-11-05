@@ -94,6 +94,12 @@ Carried over from the siblings.
   name can be registered by anyone.
 - **A new dependency is a decision**: recorded with why it earns its place.
 - **Commit the lockfile** where the stack has one, and install from it.
+- **Read a service's privacy terms before recommending it.** Before proposing any third-party
+  service, SDK or tool that may see personal data, read its privacy policy, terms and processing
+  agreement on the provider's own pages: processor or controller, where data is stored, transfers
+  outside the EU and on what basis, subprocessors, and whether a processing agreement exists and
+  how it is accepted. Say what they say and mark what was not checked; never recommend from
+  memory. `../handbook/client-sites.md` is an example of the check.
 
 ## Secrets
 
