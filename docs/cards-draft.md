@@ -156,3 +156,148 @@ file's history (commit 2d70b56). UAD-NG (GPL-3.0) stays a reference only: none o
 copied. Lens's steps were walked on the Oppo on 2026-10-02 with Binary Eye 1.75.4 and MakeACopy
 4.6.2, accepted and shipped the same day; the walk is in this file's history (commit d5c1041).
 Binary Eye's internet access only forwards scans to an address the user sets, off by default.
+
+## 5. Drafted 2026-11-06: Google apps with no entry yet
+
+Not shipped. Two things hold each draft back: the user's acceptance of the text, and the app's
+certificate in `google-certificates.json`. ReplacementsTest refuses an entry whose package no
+phone (or, as decided on 2026-10-12, APKMirror marked as such) has shown signed with Google's
+key, and none of these apps is on the Oppo (all three profiles checked on 2026-11-06). Steps are
+written from the sources named and walked on no phone.
+
+Left out on purpose: **Pixel Launcher** (its releases carry two certificates that look like
+per-device platform keys, so it cannot go on the certificate list: 2026-10-12) and **Snapseed**
+(no source says what it sends to Google or keeps in the account, so a card would be a guess).
+
+### Fit (`com.google.android.apps.fitness`): SWAP, holds data, ONE_HOUR
+
+- why: "Google Fit keeps your steps, workouts and other activity in your Google account."
+- OpenTracks (F-Droid `de.dennisguse.opentracks`), covers MOST: "Open source tracker for
+  running, walking and cycling, with heart rate and other Bluetooth sensors. Asks for no internet
+  access." missing: "Counts no steps through the day: it records the workouts you start."
+  Platforms: none.
+- Gadgetbridge (F-Droid `nodomain.freeyourgadget.gadgetbridge`), covers PART: "For a watch or
+  fitness band: uses it without its maker's app or account, and keeps its data on the phone."
+  missing: "Only for the devices on its list."
+- Steps: 1. Open takeout.google.com, deselect everything, select Fit and create the export. 2.
+  Keep the export: your history is in it, as files other fitness apps read (TCX) and as tables
+  (CSV). 3. Install OpenTracks, or Gadgetbridge for a watch or band. 4. Delete the data in Fit
+  only when you trust the copy.
+- whenDisabled: "Activity already in your Google account stays there until you delete it there."
+- Footing: OpenTracks 4.29.0's and Gadgetbridge 0.95.1's F-Droid pages (read 2026-11-06; neither
+  lists an anti-feature; OpenTracks says "No Internet access"; Gadgetbridge holds no standard
+  internet permission, only its own internet helper's). Google's Takeout help page names Fit in
+  its example URL. The TCX and CSV formats come from a How-To Geek guide and a 2021 script, not
+  from Google: **check on an export before shipping**. Google's developer pages say Fit's APIs
+  are deprecated in 2026, and 9to5Google (2026-05-07) that Fit users "will be able to migrate
+  data to the Google Health app" later in 2026. The card says neither: Google has not said in its
+  own words what happens to the Fit app. If Fit's data moves into Google Health (Fitbit's app,
+  renamed 2026-05-19), Google Health needs a card of its own.
+
+### Play Books (`com.google.android.apps.books`): SWAP, holds data, ONE_HOUR
+
+- why: "Play Books keeps your library, reading position, notes and highlights in your Google
+  account."
+- KOReader (F-Droid `org.koreader.launcher.fdroid`, GITHUB github.com/koreader/koreader), covers
+  PART: "Open source reader for EPUB, PDF, comics and more, with its own sync of your reading
+  position between devices." missing: "Cannot open books exported with Adobe's copy
+  protection." Platforms: Linux and e-readers, to check on its site before shipping.
+- Steps: 1. On a computer, open play.google.com, then your profile, Library and devices, Books.
+  2. For each book, More, Export, then Download EPUB or Download PDF. Rented books, very large
+  books and books whose publisher does not allow it cannot be exported. 3. A book that downloads
+  as an ASCM file has Adobe's copy protection: it opens in Adobe Digital Editions, not in
+  KOReader. 4. Copy the EPUB and PDF files to the phone and open them in KOReader. 5. For notes
+  and highlights, turn on saving notes to Google Drive in Play Books' settings: each book's notes
+  become a document you can download.
+- whenDisabled: "Books you bought stay in your Google library, readable at play.google.com."
+- Footing: Google Play help 179863 (export steps, ASCM and Adobe Digital Editions, the three
+  limits; read 2026-11-06) and 3165868 (notes to Drive). KOReader v2026.07.1's F-Droid page
+  (formats, no anti-feature; it holds internet access for sync and its content providers). The
+  page says nothing on Adobe DRM: "cannot open" rests on Google's page sending ASCM files to
+  Adobe's software. Reading on the web after disabling the app is Claude's reading: the library
+  belongs to the account, not the app.
+
+### Pixel Camera (`com.google.android.GoogleCamera`): LEAVE
+
+- why: "On a Pixel it has features no other camera app has there. CalyxOS sets it up with its
+  network access turned off."
+- Footing: setups.json's two rows (GrapheneOS' usage guide: features its own camera lacks;
+  CalyxOS' getting-started guide: network off in its Firewall app). Open Camera (F-Droid
+  `net.sourceforge.opencamera`, 1.56.2, no internet permission) was weighed as a swap and left
+  out: no source says what Pixel Camera sends to Google, so a swap would claim a gain nobody has
+  shown.
+
+### Find Hub (`com.google.android.apps.adm`): DISABLE
+
+- whenDisabled: "You lose the app for finding your other devices and the people who share their
+  location with you. This phone stays findable from your Google account: that part is in Google
+  Play services. To stop it, open Settings, Security & privacy, Device finders."
+- Footing: the rename from Find My Device in May 2025 and the settings path (Android Authority,
+  2025: Find Hub under Security & privacy, Device finders, rolled out through Play services
+  25.20.37). FMD is already on the Play services card for finding this phone. The path differs
+  between phone makers: **check on the Oppo**, where it exists without the app.
+
+### Google Chat (`com.google.android.apps.dynamite`): SWAP, holds data, ONE_HOUR
+
+- why: "Google Chat keeps your conversations in your Google account."
+- effortNote: "The people you chat with have to move too."
+- Signal, with the Meet card's note and missing word for word, covers MOST.
+- Steps: 1. If Chat comes with a work or school account, your organisation decides: ask them
+  first. 2. Install Signal and ask the people you talk to most to install it. 3. To keep your
+  history, open takeout.google.com, deselect everything, select Google Chat and create the
+  export.
+- whenDisabled: "Conversations stay in your Google account until you delete them there."
+- Footing: Chat in Takeout comes from university IT guides (Toronto Metropolitan University), not
+  Google: its help page did not load (404 on 2026-11-06), so **find Google's page before
+  shipping**. The work-account step rests on no source.
+
+### Google Go (`com.google.android.apps.searchlite`): DISABLE
+
+- whenDisabled: "You lose the Google search bar this app puts on the home screen. For a search
+  bar back, add another app's widget: Firefox has one, for example. Touch and hold an empty spot
+  on the home screen, tap Widgets, and pick the app."
+- Footing: the Google app's reviewed entry, with Assistant left out: whether Google Go brings it
+  was not checked.
+
+### Gmail Go (`com.google.android.gm.lite`): SWAP, as Gmail
+
+The Gmail entry word for word (why, alternatives, steps, effort, effortNote): the account and
+the mail are the same, only the app is lighter.
+
+### Gallery (`com.google.android.apps.photosgo`): SWAP, holds no data, FIVE_MINUTES
+
+- why: "Google's gallery for the pictures on the phone. It keeps nothing in your Google account:
+  swapping it only moves the gallery to an app from someone else."
+- Fossify Gallery and Aves, with the Photos card's notes, both covers FULL (Gallery has no backup
+  either, so the Photos card's "missing" does not apply).
+- Steps: 1. Install Fossify Gallery or Aves. 2. Open a picture from Files and pick the new app,
+  with Always.
+- Footing: 9to5Google and GSMArena (May 2022): Gallery Go renamed Gallery, built to be used
+  offline, under 10 MB. Whether it still ships and under this package name **needs a phone or
+  APKMirror**.
+
+### YouTube Kids (`com.google.android.apps.youtube.kids`): DISABLE
+
+- whenDisabled: "You lose YouTube Kids on this phone. If a parent signed in, the children's
+  profiles, settings and history stay in that Google account until you delete them there."
+- Footing: YouTube Kids help 7555328 ("Profiles are available only when the parent is signed in
+  ... with their Google Account") and 6130561 (it can be used without signing in). No swap:
+  nothing open source does its job, and NewPipe has no profiles for children.
+
+### Google Voice (`com.google.android.apps.googlevoice`): LEAVE
+
+- why: "Google Voice is a phone number held by Google. Leaving it means taking the number to
+  another provider, which Unhook cannot choose for you: unlock it in Voice's settings first
+  (Google charges $3), then ask the new provider to move it. Only in the US."
+- Footing: Google Voice help 1065667 (unlock first, $3, free when the number was ported in). A
+  LEAVE weighs 1 point, which undersells a number whose texts and voicemail sit in the account:
+  **the user decides** between LEAVE and a SWAP, for which no alternative has been sourced
+  (JMP.chat is the common suggestion).
+
+### Google Fi (`com.google.android.apps.tycho`): LEAVE
+
+- why: "Google Fi is your mobile service, and this app manages it. Leaving Fi means moving to
+  another carrier: in the app, Manage plan, then Leave Google Fi gives you the number and PIN the
+  new carrier needs."
+- Footing: Google Fi help 6079398 and 7157379 (the leave flow, port-out number and PIN, 60 days
+  before the number is released). The same open question as Voice.
