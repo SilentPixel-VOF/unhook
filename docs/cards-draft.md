@@ -290,9 +290,8 @@ the mail are the same, only the app is lighter.
   another provider, which Unhook cannot choose for you: unlock it in Voice's settings first
   (Google charges $3), then ask the new provider to move it. Only in the US."
 - Footing: Google Voice help 1065667 (unlock first, $3, free when the number was ported in). A
-  LEAVE weighs 1 point, which undersells a number whose texts and voicemail sit in the account:
-  **the user decides** between LEAVE and a SWAP, for which no alternative has been sourced
-  (JMP.chat is the common suggestion).
+  LEAVE weighs 1 point, though texts and voicemail sit in the account; the user chose LEAVE on
+  2026-11-06 over a SWAP, for which no alternative has been sourced.
 
 ### Google Fi (`com.google.android.apps.tycho`): LEAVE
 
@@ -300,4 +299,4 @@ the mail are the same, only the app is lighter.
   another carrier: in the app, Manage plan, then Leave Google Fi gives you the number and PIN the
   new carrier needs."
 - Footing: Google Fi help 6079398 and 7157379 (the leave flow, port-out number and PIN, 60 days
-  before the number is released). The same open question as Voice.
+  before the number is released). LEAVE chosen by the user on 2026-11-06, as for Voice.
