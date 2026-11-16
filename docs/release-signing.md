@@ -46,6 +46,8 @@ Without them the release build still works but is unsigned, which is what CI bui
 2. `./gradlew assembleRelease`
 3. The APK is `app/build/outputs/apk/release/app-release.apk`. Check its signer with
    `apksigner verify --print-certs` (in `$ANDROID_HOME/build-tools/<version>/`).
+4. Before it goes to anyone, scan that APK with MobSF as `../handbook/mobile-security-scan.md`
+   says (since 2026-11-16), and record the outcome in `PROGRESS.md`.
 
 A release build has no `ScanDump`: it writes nothing about the phone's apps to a file. Send testers
 only a release build, never a debug one.
