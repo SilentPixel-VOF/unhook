@@ -17,6 +17,7 @@ import net.silentpixel.unhook.checklist.History
 import net.silentpixel.unhook.checklist.PackageMarks
 import net.silentpixel.unhook.checklist.ProgressTracker
 import net.silentpixel.unhook.checklist.Replacements
+import net.silentpixel.unhook.checklist.groups
 
 sealed interface ScanState {
     /** Reading the last scan back when the screen opens: a moment, with nothing to tap. */
@@ -24,7 +25,17 @@ sealed interface ScanState {
 
     data object Idle : ScanState
 
-    data class Running(val done: Int, val total: Int) : ScanState
+    data class Running(
+        val done: Int,
+        val total: Int,
+        /**
+         * The Google apps to deal with among those checked so far: the checklist's own count,
+         * worked out the way the results do, so it ends on the number the results show. Something
+         * to see while the slow part runs; no score until the scan is done, since trackers still
+         * count.
+         */
+        val toDo: Int = 0,
+    ) : ScanState
 
     data class Done(
         val result: ScanResult,
@@ -211,13 +222,38 @@ class ScanViewModel(
                             } catch (e: Exception) {
                                 CodeReuse.NONE
                             }
+                        val scorer = FootprintScorer(loadReplacements())
+                        // Apps finish on several threads at once, so the count is worked out under
+                        // a lock, and a late call never sets the bar back. It changes only when a
+                        // Google app comes in, so it is worked out then (and once at the end).
+                        val finished = mutableListOf<InstalledApp>()
+                        var calls = 0
+                        var toDo = 0
+                        val lock = Any()
                         val apps =
-                            source.load(classifier::shouldReadCode, earlier) { done, total ->
-                                _state.value = ScanState.Running(done, total)
+                            source.load(classifier::shouldReadCode, earlier) { done, total, app ->
+                                synchronized(lock) {
+                                    calls++
+                                    if (app != null) finished += app
+                                    val google = app != null && classifier.isGoogleApp(app)
+                                    if (google || calls == total) {
+                                        toDo =
+                                            scorer
+                                                .score(classifier.classify(finished))
+                                                .groups(_cannotDisable.value)
+                                                .toDo
+                                                .size
+                                    }
+                                    val shown = _state.value
+                                    val bar =
+                                        if (shown is ScanState.Running) maxOf(shown.done, done)
+                                        else done
+                                    _state.value = ScanState.Running(bar, total, toDo)
+                                }
                             }
                         val takenAt = now()
                         val result = classifier.classify(apps)
-                        val footprint = FootprintScorer(loadReplacements()).score(result)
+                        val footprint = scorer.score(result)
                         // The findings stand whether or not they could be saved: a full disk
                         // must not cost the user the scan.
                         val history =

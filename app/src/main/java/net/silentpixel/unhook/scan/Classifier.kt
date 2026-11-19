@@ -89,6 +89,7 @@ class Classifier(
             val certificate = googleCertificate(app)
             when {
                 certificate != null && isAndroidModule(app) -> androidModules += app
+                // The rule [isGoogleApp] states, so the count during a scan is this list's size.
                 certificate != null -> googleApps += GoogleAppFinding(app, certificate)
                 app.packageName in GOOGLE_CORE_PACKAGES -> replacements += app
                 // Under a name of its own, such as ReVanced's GmsCore. Its code is Play services'
@@ -152,6 +153,14 @@ class Classifier(
      * packages without code.
      */
     fun shouldReadCode(app: InstalledApp): Boolean = app.hasCode && googleCertificate(app) == null
+
+    /**
+     * Whether [classify] lists this app among [ScanResult.googleApps]: signed by Google and not a
+     * part of Android. Known from the certificate alone, so it can be counted while the scan is
+     * still reading other apps' code.
+     */
+    fun isGoogleApp(app: InstalledApp): Boolean =
+        googleCertificate(app) != null && !isAndroidModule(app)
 
     private fun googleCertificate(app: InstalledApp): GoogleCertificate? =
         app.signers.firstNotNullOfOrNull { certificates.find(it.sha256) }

@@ -507,6 +507,16 @@ private fun Progress(state: ScanState.Running) {
                 pluralStringResource(R.plurals.scan_progress, state.total, state.done, state.total),
                 style = MaterialTheme.typography.bodyLarge,
             )
+            // Google's apps are known from their certificates, which are quick; the score waits
+            // for the code of the others, which is slow, since trackers count toward it.
+            Text(
+                pluralStringResource(
+                    R.plurals.scan_to_do_so_far,
+                    state.toDo,
+                    state.toDo,
+                ),
+                style = MaterialTheme.typography.bodyLarge,
+            )
         }
         Text(
             stringResource(R.string.scan_duration),

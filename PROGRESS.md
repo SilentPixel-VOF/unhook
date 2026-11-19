@@ -49,6 +49,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Count while scanning**: "Google apps to deal with so far: N", ending on the results' number (31 on the Oppo); light and dark (2026-11-19).
 - **Fast rescans**: unchanged apps' code results taken over from the last scan (`CodeStamp`, `CodeReuse`); the Oppo, 454 apps, 42.8 s to 3.1 s, same counts; an updated app read again (2026-11-19).
 - **Release data refreshed**: Exodus list unchanged (7 trackers), CalyxOS adds the Pixel 10a, the ODbL notice built beside the asset; the Oppo, light (2026-11-03).
 - **Alternatives rated and widened**: five browsers, Morphe, Ente and Proton for codes, Tuta and Proton calendars, two notes apps, 17 new cards; "Do this last" once; the Oppo, both themes (2026-10-20).
@@ -60,9 +61,10 @@ _Nothing yet._
 - **The switch report in the export**: "Ready to switch OS?" after the other apps: this phone, then per setup counts, must-haves, every app with its parts, sources; the Motorola (2026-10-13).
 - **This phone and each system**: GrapheneOS and CalyxOS lists bundled with page and date, matched on maker and codename; LineageOS by link; the Motorola, dark (2026-10-13).
 - **Must-have apps**: a box on the card, kept on the phone; each setup leads with "1 of your 2 must-have apps may stop you switching"; the Motorola, dark (2026-10-13).
-- **The tabs at 200% text**: the row scrolls when the names do not fit ("Checklis"); a card from the report says "Back to the report"; the Motorola, dark (2026-10-13).
 
 ## 📝 Notes & Decisions
+
+- **2026-11-19 · During a scan the screen counts the Google apps to deal with so far, worked out by the results' own rules and marks, so it ends on the checklist's number; no score until the end.**
 
 - **2026-11-19 · A rescan reuses the code result of every app whose version, update time, APK paths and reading Unhook build are unchanged; unreadable results are read again.** The Oppo: 42.8 s first, 3.1 s after.
 
@@ -85,8 +87,6 @@ _Nothing yet._
 - **2026-10-19 · Google's own apps are listed per setup only where a source names them; Play services, the Services Framework and drawer-less parts are not counted, and Calyx's "Google Pay" is read as Google Wallet.**
 
 - **2026-10-13 · Plexus' ratings carry no stated licence (its code is GPL-3.0), so the report ships without them unless Techlore allows it.**
-
-- **2026-10-13 · Must-have apps lead each setup, counted by "may stop you switching" (not only "may not work", so a bank app that may refuse counts), and are listed once.**
 
 ## 🧹 How to update this board
 

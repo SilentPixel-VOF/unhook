@@ -132,6 +132,26 @@ class ClassifierTest {
     }
 
     @Test
+    fun `the count shown during a scan is the Google apps the result lists`() {
+        val apps =
+            listOf(
+                app("com.google.android.gm", googleOriginal),
+                app("com.google.android.gms", someDeveloper, googleRotated),
+                app("com.google.android.networkstack", googleModule),
+                app("com.google.android.adservices.api", googleModule, isAndroidModule = true),
+                app("com.google.android.gms", microG),
+                app("com.google.android.overlay.gms", oem),
+                app("org.example.notes", someDeveloper),
+            )
+
+        assertEquals(
+            classifier.classify(apps).googleApps.map { it.app },
+            apps.filter(classifier::isGoogleApp),
+        )
+        assertEquals(2, apps.count(classifier::isGoogleApp))
+    }
+
+    @Test
     fun `an app declaring a Play services version depends on Play services`() {
         val result =
             classifier.classify(

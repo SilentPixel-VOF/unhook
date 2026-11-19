@@ -121,7 +121,7 @@ class ScanViewModelTest {
     fun `starts idle and ends with the classified result`() =
         runTest(dispatcher) {
             val vm = viewModel { _, _, onProgress ->
-                onProgress(1, 1)
+                onProgress(1, 1, gmail)
                 listOf(gmail)
             }
             assertEquals(ScanState.Restoring, vm.state.value)
@@ -202,18 +202,76 @@ class ScanViewModelTest {
         runTest(dispatcher) {
             val seen = mutableListOf<ScanState>()
             lateinit var vm: ScanViewModel
+            val notes = gmail.copy(packageName = "org.example.notes", signers = emptyList())
             vm = viewModel { _, _, onProgress ->
-                onProgress(1, 2)
+                onProgress(1, 3, gmail)
                 seen += vm.state.value
-                onProgress(2, 2)
+                onProgress(2, 3, notes)
                 seen += vm.state.value
-                listOf(gmail, gmail.copy(packageName = "org.example.notes", signers = emptyList()))
+                // An app that could not be read counts as checked, not as Google's.
+                onProgress(3, 3, null)
+                seen += vm.state.value
+                listOf(gmail, notes)
             }
 
             vm.scan()
             advanceUntilIdle()
 
-            assertEquals(listOf(ScanState.Running(1, 2), ScanState.Running(2, 2)), seen)
+            assertEquals(
+                listOf(
+                    ScanState.Running(1, 3, toDo = 1),
+                    ScanState.Running(2, 3, toDo = 1),
+                    ScanState.Running(3, 3, toDo = 1),
+                ),
+                seen,
+            )
+        }
+
+    @Test
+    fun `the count while scanning ends on the number of Google apps to deal with`() =
+        runTest(dispatcher) {
+            val chrome = gmail.copy(packageName = "com.android.chrome", label = "Chrome")
+            // No icon in the app drawer: a background part, not one to deal with.
+            val part =
+                gmail.copy(packageName = "com.google.android.feedback", hasLauncherIcon = false)
+            val installed = listOf(gmail, chrome, part)
+            marks.saved += "com.android.chrome"
+            lateinit var vm: ScanViewModel
+            var last: ScanState? = null
+            vm = viewModel { _, _, onProgress ->
+                installed.forEachIndexed { i, app -> onProgress(i + 1, installed.size, app) }
+                last = vm.state.value
+                installed
+            }
+            advanceUntilIdle()
+
+            vm.scan()
+            advanceUntilIdle()
+
+            // Gmail only: Chrome is marked as one this phone will not let the user disable.
+            assertEquals(ScanState.Running(3, 3, toDo = 1), last)
+        }
+
+    @Test
+    fun `an app finishing late on another thread still counts, without setting the bar back`() =
+        runTest(dispatcher) {
+            lateinit var vm: ScanViewModel
+            var seen: ScanState? = null
+            vm = viewModel { _, _, onProgress ->
+                onProgress(
+                    2,
+                    2,
+                    gmail.copy(packageName = "org.example.notes", signers = emptyList()),
+                )
+                onProgress(1, 2, gmail)
+                seen = vm.state.value
+                listOf(gmail)
+            }
+
+            vm.scan()
+            advanceUntilIdle()
+
+            assertEquals(ScanState.Running(2, 2, toDo = 1), seen)
         }
 
     @Test

@@ -17,14 +17,15 @@ import java.util.concurrent.atomic.AtomicInteger
 /** Where the scan gets its list of installed apps. An interface so the rules can be tested. */
 fun interface PackageSource {
     /**
-     * Reads every installed app, calling [onProgress] with (done, total) as it goes. An app's code
-     * is read only where [readCode] says so: reading code is the slow part. An app whose code
-     * [earlier] still holds a result for is not read again.
+     * Reads every installed app, calling [onProgress] with (done, total, the app just finished) as
+     * it goes; the app is null when it could not be read. Calls may come from several threads. An
+     * app's code is read only where [readCode] says so: reading code is the slow part. An app whose
+     * code [earlier] still holds a result for is not read again.
      */
     fun load(
         readCode: (InstalledApp) -> Boolean,
         earlier: CodeReuse,
-        onProgress: (done: Int, total: Int) -> Unit,
+        onProgress: (done: Int, total: Int, app: InstalledApp?) -> Unit,
     ): List<InstalledApp>
 }
 
@@ -49,7 +50,7 @@ class AndroidPackageSource(
     override fun load(
         readCode: (InstalledApp) -> Boolean,
         earlier: CodeReuse,
-        onProgress: (done: Int, total: Int) -> Unit,
+        onProgress: (done: Int, total: Int, app: InstalledApp?) -> Unit,
     ): List<InstalledApp> {
         // Every package installed for this user, system apps included. Apps a user removed with
         // `pm uninstall --user` are left out: to this user they are gone.
@@ -70,6 +71,7 @@ class AndroidPackageSource(
             val total = packages.size
             val results = packages.map { packageName ->
                 pool.submit<InstalledApp?> {
+                    var finished: InstalledApp? = null
                     try {
                         runCatching { describe(packageName, modules, roles, launchable) }
                             .map { it?.copy(leftOutOfAppList = packageName in leftOut) }
@@ -85,8 +87,9 @@ class AndroidPackageSource(
                                     app
                                 }
                             }
+                            .also { finished = it }
                     } finally {
-                        onProgress(done.incrementAndGet(), total)
+                        onProgress(done.incrementAndGet(), total, finished)
                     }
                 }
             }

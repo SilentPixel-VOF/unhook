@@ -15,6 +15,10 @@
         <item quantity="one">Checked %1$d of %2$d app</item>
         <item quantity="other">Checked %1$d of %2$d apps</item>
     </plurals>
+    <plurals name="scan_to_do_so_far">
+        <item quantity="one">Google apps to deal with so far: %1$d</item>
+        <item quantity="other">Google apps to deal with so far: %1$d</item>
+    </plurals>
     <string name="scan_failed">The scan stopped: %1$s</string>
     <string name="scan_retry">Try again</string>
     <string name="scan_again">Scan again</string>
