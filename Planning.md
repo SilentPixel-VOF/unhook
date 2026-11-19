@@ -42,6 +42,7 @@ Each existing tool answers one question; none turns the answers into a personal 
 | [ClassyShark3xodus](https://f-droid.org/en/packages/com.oF2pks.classyshark3xodus/) | Android app (F-Droid) | Scans installed apps for known tracker code signatures, offline | Power-user tool; no guidance |
 | [Exodus Privacy](https://exodus-privacy.eu.org/en/post/tracking-trackers) | App + website | Reports trackers per app from a community-maintained database | Per-app reports, not a phone-wide plan |
 | Universal Android Debloater (from memory) | Desktop tool over ADB | Removes or disables system packages, with risk ratings | Needs a computer; removal only |
+| [Canta](https://github.com/samolego/Canta) | Android app (LGPL-3.0; F-Droid, IzzyOnDroid, Play) | Uninstalls any app, system apps included, through Shizuku; badges and descriptions from UAD's list, downloaded at run time (holds `INTERNET`) | Removal only: no replacements, trackers or Play Services check. A complement: where Settings cannot disable an app (ColorOS), Canta can remove it |
 | [De-Google lists](https://www.alternativeto.net/lists/39627/de-google-your-life-top-alternatives/) | Static web lists | Alternatives per Google service | Not tied to your phone; no progress tracking |
 
 Unhook's angle: one scan across apps, services and trackers, then a ranked checklist with the replacement and how to migrate your data.
