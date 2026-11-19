@@ -201,8 +201,18 @@ class ScanViewModel(
                 try {
                     withContext(dispatcher) {
                         val classifier = Classifier(loadCertificates(), trackersBundled)
+                        // What the last scan read of apps that have not changed since is taken
+                        // over. Unreadable is no loss: every app is then read.
+                        val earlier =
+                            try {
+                                CodeReuse(lastScan.load()?.apps.orEmpty())
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (e: Exception) {
+                                CodeReuse.NONE
+                            }
                         val apps =
-                            source.load(readCode = classifier::shouldReadCode) { done, total ->
+                            source.load(classifier::shouldReadCode, earlier) { done, total ->
                                 _state.value = ScanState.Running(done, total)
                             }
                         val takenAt = now()

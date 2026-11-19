@@ -18,10 +18,12 @@ import java.util.concurrent.atomic.AtomicInteger
 fun interface PackageSource {
     /**
      * Reads every installed app, calling [onProgress] with (done, total) as it goes. An app's code
-     * is read only where [readCode] says so: reading code is the slow part.
+     * is read only where [readCode] says so: reading code is the slow part. An app whose code
+     * [earlier] still holds a result for is not read again.
      */
     fun load(
         readCode: (InstalledApp) -> Boolean,
+        earlier: CodeReuse,
         onProgress: (done: Int, total: Int) -> Unit,
     ): List<InstalledApp>
 }
@@ -46,6 +48,7 @@ class AndroidPackageSource(
 
     override fun load(
         readCode: (InstalledApp) -> Boolean,
+        earlier: CodeReuse,
         onProgress: (done: Int, total: Int) -> Unit,
     ): List<InstalledApp> {
         // Every package installed for this user, system apps included. Apps a user removed with
@@ -73,7 +76,11 @@ class AndroidPackageSource(
                             .getOrNull()
                             ?.let { app ->
                                 if (app.packageName != ownPackage && readCode(app)) {
-                                    app.copy(code = inspector.inspect(apkPaths(app)))
+                                    val stamp = codeStamp(app.packageName)
+                                    val code =
+                                        earlier.evidenceFor(app.packageName, stamp)
+                                            ?: inspector.inspect(stamp.apkPaths)
+                                    app.copy(code = code, codeStamp = stamp)
                                 } else {
                                     app
                                 }
@@ -124,10 +131,23 @@ class AndroidPackageSource(
     }
         .getOrNull()
 
-    // The base APK and any split APKs: an app's code can be spread over them.
-    private fun apkPaths(app: InstalledApp): List<String> {
-        val info = packageManager.getApplicationInfo(app.packageName, 0)
-        return listOfNotNull(info.sourceDir) + info.splitSourceDirs.orEmpty()
+    // The build of the app whose code is about to be read. Its APKs are the base one and any
+    // splits: an app's code can be spread over them.
+    private fun codeStamp(packageName: String): CodeStamp {
+        val info = packageManager.getPackageInfo(packageName, 0)
+        val appInfo = info.applicationInfo
+        return CodeStamp(
+            versionCode = PackageInfoCompat.getLongVersionCode(info),
+            lastUpdateTime = info.lastUpdateTime,
+            apkPaths = listOfNotNull(appInfo?.sourceDir) + appInfo?.splitSourceDirs.orEmpty(),
+            reader = reader,
+        )
+    }
+
+    // This build of Unhook: a reinstall of the same version (a debug build) counts as a new one.
+    private val reader by lazy {
+        val own = packageManager.getPackageInfo(ownPackage, 0)
+        "${PackageInfoCompat.getLongVersionCode(own)}@${own.lastUpdateTime}"
     }
 
     private fun describe(

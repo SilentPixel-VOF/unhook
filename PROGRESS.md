@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-11-03. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed (trackers unchanged, CalyxOS adds the Pixel 10a) and the tracker file ready to publish. Open: where to publish it, and the checks under "Needs a phone"._
+_Last updated: 2026-11-19. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed (trackers unchanged, CalyxOS adds the Pixel 10a) and the tracker file ready to publish; rescans take over unchanged apps' code results (3 s instead of 43 s on the Oppo). Open: where to publish it, and the checks under "Needs a phone"._
 
 ---
 
@@ -49,6 +49,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Fast rescans**: code results of unchanged apps taken over from the last scan (`CodeStamp`, `CodeReuse`); the Oppo, 454 apps, 42.8 s to 3.1 s, same counts (2026-11-19).
 - **Release data refreshed**: Exodus list unchanged (7 trackers), CalyxOS adds the Pixel 10a, the ODbL notice built beside the asset; the Oppo, light (2026-11-03).
 - **Alternatives rated and widened**: five browsers, Morphe, Ente and Proton for codes, Tuta and Proton calendars, two notes apps, 17 new cards; "Do this last" once; the Oppo, both themes (2026-10-20).
 - **Interface redone**: bottom bar, score first, filters behind a button, grouped rows, card action fixed; the Oppo, both themes, 200% text not seen (2026-10-19).
@@ -60,9 +61,10 @@ _Nothing yet._
 - **This phone and each system**: GrapheneOS and CalyxOS lists bundled with page and date, matched on maker and codename; LineageOS by link; the Motorola, dark (2026-10-13).
 - **Must-have apps**: a box on the card, kept on the phone; each setup leads with "1 of your 2 must-have apps may stop you switching"; the Motorola, dark (2026-10-13).
 - **The tabs at 200% text**: the row scrolls when the names do not fit ("Checklis"); a card from the report says "Back to the report"; the Motorola, dark (2026-10-13).
-- **"Switch OS" tab**: three setups, counts, apps that may stop a switch first, each part explained once, sources with dates; the Motorola, dark (2026-10-13).
 
 ## 📝 Notes & Decisions
+
+- **2026-11-19 · A rescan reuses the code result of every app whose version, update time, APK paths and reading Unhook build are unchanged; unreadable results are read again.** The Oppo: 42.8 s first, 3.1 s after.
 
 - **2026-11-03 · The tracker file the ODbL asks to offer is the bundled asset with `tracker-data/README.md`, which the build script writes (licence, source, filter, SHA-256); where it is published is the user's call.** Exodus' list and GrapheneOS' unchanged; CalyxOS added the Pixel 10a.
 
@@ -85,8 +87,6 @@ _Nothing yet._
 - **2026-10-13 · Plexus' ratings carry no stated licence (its code is GPL-3.0), so the report ships without them unless Techlore allows it.**
 
 - **2026-10-13 · Must-have apps lead each setup, counted by "may stop you switching" (not only "may not work", so a bank app that may refuse counts), and are listed once.**
-
-- **2026-10-13 · The switch report is a third tab; a row names its parts and each part is explained once per setup; an app whose known parts all work but whose code is not fully read is "cannot tell", with that reason on the row.**
 
 ## 🧹 How to update this board
 

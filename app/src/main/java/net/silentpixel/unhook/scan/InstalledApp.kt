@@ -27,6 +27,8 @@ data class InstalledApp(
     val playServicesVersion: String?,
     /** What reading the app's code found; null when the scan did not read it. */
     val code: CodeEvidence? = null,
+    /** Which build of the app [code] was read from; null when the code was not read. */
+    val codeStamp: CodeStamp? = null,
     /** The default roles Android reports this app as holding (keyboard, browser and so on). */
     val defaultRoles: Set<DefaultRole> = emptySet(),
     /** Whether the app asks for internet access; null when its manifest alone cannot say. */

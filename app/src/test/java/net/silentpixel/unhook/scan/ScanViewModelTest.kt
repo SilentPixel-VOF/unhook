@@ -120,7 +120,7 @@ class ScanViewModelTest {
     @Test
     fun `starts idle and ends with the classified result`() =
         runTest(dispatcher) {
-            val vm = viewModel { _, onProgress ->
+            val vm = viewModel { _, _, onProgress ->
                 onProgress(1, 1)
                 listOf(gmail)
             }
@@ -142,7 +142,7 @@ class ScanViewModelTest {
     @Test
     fun `the result carries the score, and the scan is remembered`() =
         runTest(dispatcher) {
-            val vm = viewModel { _, _ -> listOf(gmail) }
+            val vm = viewModel { _, _, _ -> listOf(gmail) }
 
             vm.scan()
             advanceUntilIdle()
@@ -166,7 +166,7 @@ class ScanViewModelTest {
     fun `a second scan without the app marks it done and shows the scan before`() =
         runTest(dispatcher) {
             var installed = listOf(gmail)
-            val vm = viewModel { _, _ -> installed }
+            val vm = viewModel { _, _, _ -> installed }
             vm.scan()
             advanceUntilIdle()
 
@@ -187,7 +187,7 @@ class ScanViewModelTest {
     fun `when progress cannot be saved the findings are still shown, without a history`() =
         runTest(dispatcher) {
             store.failing = true
-            val vm = viewModel { _, _ -> listOf(gmail) }
+            val vm = viewModel { _, _, _ -> listOf(gmail) }
 
             vm.scan()
             advanceUntilIdle()
@@ -202,7 +202,7 @@ class ScanViewModelTest {
         runTest(dispatcher) {
             val seen = mutableListOf<ScanState>()
             lateinit var vm: ScanViewModel
-            vm = viewModel { _, onProgress ->
+            vm = viewModel { _, _, onProgress ->
                 onProgress(1, 2)
                 seen += vm.state.value
                 onProgress(2, 2)
@@ -220,7 +220,7 @@ class ScanViewModelTest {
     fun `a failing scan ends in Failed with the reason, and can be retried`() =
         runTest(dispatcher) {
             var fail = true
-            val vm = viewModel { _, _ ->
+            val vm = viewModel { _, _, _ ->
                 if (fail) throw SecurityException("refused by PackageManager")
                 listOf(gmail)
             }
@@ -239,7 +239,7 @@ class ScanViewModelTest {
     fun `the account step starts as the phone remembers it`() =
         runTest(dispatcher) {
             reviews.saved = 90
-            val vm = viewModel { _, _ -> emptyList() }
+            val vm = viewModel { _, _, _ -> emptyList() }
             advanceUntilIdle()
 
             assertEquals(90L, vm.accountsReviewedAt.value)
@@ -248,7 +248,7 @@ class ScanViewModelTest {
     @Test
     fun `ticking the account step saves the moment, and unticking clears it`() =
         runTest(dispatcher) {
-            val vm = viewModel { _, _ -> emptyList() }
+            val vm = viewModel { _, _, _ -> emptyList() }
             advanceUntilIdle()
             assertEquals(null, vm.accountsReviewedAt.value)
 
@@ -266,7 +266,7 @@ class ScanViewModelTest {
     @Test
     fun `a tick that could not be saved is not shown as ticked`() =
         runTest(dispatcher) {
-            val vm = viewModel { _, _ -> emptyList() }
+            val vm = viewModel { _, _, _ -> emptyList() }
             advanceUntilIdle()
             reviews.failing = true
 
@@ -281,7 +281,7 @@ class ScanViewModelTest {
         runTest(dispatcher) {
             reviews.saved = 90
             reviews.failing = true
-            val vm = viewModel { _, _ -> emptyList() }
+            val vm = viewModel { _, _, _ -> emptyList() }
             advanceUntilIdle()
 
             assertEquals(null, vm.accountsReviewedAt.value)
@@ -290,7 +290,7 @@ class ScanViewModelTest {
     @Test
     fun `the account step adds nothing to the score`() =
         runTest(dispatcher) {
-            val vm = viewModel { _, _ -> listOf(gmail) }
+            val vm = viewModel { _, _, _ -> listOf(gmail) }
             vm.scan()
             advanceUntilIdle()
             val before = (vm.state.value as ScanState.Done).footprint.score
@@ -306,7 +306,7 @@ class ScanViewModelTest {
     fun `a second tap while running does not start a second scan`() =
         runTest(dispatcher) {
             var loads = 0
-            val vm = viewModel { _, _ ->
+            val vm = viewModel { _, _, _ ->
                 loads++
                 listOf(gmail)
             }
@@ -321,7 +321,7 @@ class ScanViewModelTest {
     @Test
     fun `marking an app saves it, and clearing the mark removes it`() =
         runTest(dispatcher) {
-            val vm = viewModel { _, _ -> listOf(gmail) }
+            val vm = viewModel { _, _, _ -> listOf(gmail) }
             advanceUntilIdle()
 
             vm.setCannotDisable("com.google.android.gm", true)
@@ -339,7 +339,7 @@ class ScanViewModelTest {
     fun `marks saved earlier are read back when the screen opens`() =
         runTest(dispatcher) {
             marks.saved += "com.google.android.gm"
-            val vm = viewModel { _, _ -> listOf(gmail) }
+            val vm = viewModel { _, _, _ -> listOf(gmail) }
             advanceUntilIdle()
 
             assertEquals(setOf("com.google.android.gm"), vm.cannotDisable.value)
@@ -348,7 +348,7 @@ class ScanViewModelTest {
     @Test
     fun `a mark that could not be saved is not shown`() =
         runTest(dispatcher) {
-            val vm = viewModel { _, _ -> listOf(gmail) }
+            val vm = viewModel { _, _, _ -> listOf(gmail) }
             advanceUntilIdle()
             marks.failing = true
 
@@ -362,7 +362,7 @@ class ScanViewModelTest {
     fun `marks that cannot be read leave every app on the list`() =
         runTest(dispatcher) {
             marks.failing = true
-            val vm = viewModel { _, _ -> listOf(gmail) }
+            val vm = viewModel { _, _, _ -> listOf(gmail) }
             advanceUntilIdle()
 
             assertEquals(emptySet<String>(), vm.cannotDisable.value)
@@ -371,7 +371,7 @@ class ScanViewModelTest {
     @Test
     fun `a must-have mark is kept apart from the cannot-disable mark, and read back`() =
         runTest(dispatcher) {
-            val vm = viewModel { _, _ -> listOf(gmail) }
+            val vm = viewModel { _, _, _ -> listOf(gmail) }
             advanceUntilIdle()
 
             vm.setMustHave("com.example.bank", true)
@@ -381,7 +381,7 @@ class ScanViewModelTest {
             assertEquals(emptySet<String>(), vm.cannotDisable.value)
             assertEquals(emptySet<String>(), marks.saved)
 
-            val reopened = viewModel { _, _ -> listOf(gmail) }
+            val reopened = viewModel { _, _, _ -> listOf(gmail) }
             advanceUntilIdle()
             assertEquals(setOf("com.example.bank"), reopened.mustHave.value)
 
@@ -394,7 +394,7 @@ class ScanViewModelTest {
     @Test
     fun `a finished scan is saved, and the screen opens on it again`() =
         runTest(dispatcher) {
-            val first = viewModel { _, _ -> listOf(gmail) }
+            val first = viewModel { _, _, _ -> listOf(gmail) }
             first.scan()
             advanceUntilIdle()
             val scanned = first.state.value as ScanState.Done
@@ -402,7 +402,7 @@ class ScanViewModelTest {
             assertEquals(false, scanned.restored)
 
             // Android stopped the app; the scan is not run again.
-            val reopened = viewModel { _, _ -> error("not scanned again") }
+            val reopened = viewModel { _, _, _ -> error("not scanned again") }
             advanceUntilIdle()
 
             val restored = reopened.state.value as ScanState.Done
@@ -417,10 +417,46 @@ class ScanViewModelTest {
         }
 
     @Test
+    fun `a rescan is given what the last scan read, as it was saved`() =
+        runTest(dispatcher) {
+            val stamp = CodeStamp(3, 1_700_000_000_000, listOf("/data/app/gm/base.apk"), "1@1")
+            val code = CodeEvidence(CodeStatus.READ, emptyList(), null)
+            val given = mutableListOf<CodeEvidence?>()
+            val vm = viewModel { _, earlier, _ ->
+                given += earlier.evidenceFor(gmail.packageName, stamp)
+                listOf(gmail.copy(code = code, codeStamp = stamp))
+            }
+
+            vm.scan()
+            advanceUntilIdle()
+            vm.scan()
+            advanceUntilIdle()
+
+            // Nothing saved before the first scan; the second gets the first's result back from
+            // the saved text.
+            assertEquals(listOf(null, code), given)
+        }
+
+    @Test
+    fun `a saved scan that cannot be read costs a rescan nothing but time`() =
+        runTest(dispatcher) {
+            lastScan.saved = "{ not a scan"
+            val vm = viewModel { _, earlier, _ ->
+                assertEquals(CodeReuse.NONE, earlier)
+                listOf(gmail)
+            }
+            advanceUntilIdle()
+            vm.scan()
+            advanceUntilIdle()
+
+            assertEquals(6, (vm.state.value as ScanState.Done).footprint.score)
+        }
+
+    @Test
     fun `a saved scan that cannot be read opens on the start screen`() =
         runTest(dispatcher) {
             lastScan.saved = "{ not a scan"
-            val vm = viewModel { _, _ -> listOf(gmail) }
+            val vm = viewModel { _, _, _ -> listOf(gmail) }
             advanceUntilIdle()
 
             assertEquals(ScanState.Idle, vm.state.value)
@@ -430,7 +466,7 @@ class ScanViewModelTest {
     fun `a scan that cannot be saved is still shown`() =
         runTest(dispatcher) {
             lastScan.failing = true
-            val vm = viewModel { _, _ -> listOf(gmail) }
+            val vm = viewModel { _, _, _ -> listOf(gmail) }
             vm.scan()
             advanceUntilIdle()
 
@@ -440,10 +476,10 @@ class ScanViewModelTest {
     @Test
     fun `a scan started while the last one is read back is not replaced by it`() =
         runTest(dispatcher) {
-            viewModel { _, _ -> listOf(gmail) }.apply { scan() }
+            viewModel { _, _, _ -> listOf(gmail) }.apply { scan() }
             advanceUntilIdle()
 
-            val vm = viewModel { _, _ -> emptyList() }
+            val vm = viewModel { _, _, _ -> emptyList() }
             vm.scan()
             advanceUntilIdle()
 
