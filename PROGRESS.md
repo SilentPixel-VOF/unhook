@@ -64,6 +64,8 @@ _Nothing yet._
 
 ## 📝 Notes & Decisions
 
+- **2026-11-20 · leesbaar v0.1.0 checks the strings in CI, failing only on a finding not in `leesbaar.baseline.json` (15 on 2026-11-20); hints never fail.** CI only, pinned by commit; nothing ships.
+
 - **2026-11-19 · During a scan the screen counts the Google apps to deal with so far, worked out by the results' own rules and marks, so it ends on the checklist's number; no score until the end.**
 
 - **2026-11-19 · A rescan reuses the code result of every app whose version, update time, APK paths and reading Unhook build are unchanged; unreadable results are read again.** The Oppo: 42.8 s first, 3.1 s after.
@@ -85,8 +87,6 @@ _Nothing yet._
 - **2026-10-19 · GrapheneOS' changelog counts as a source: FIDO on sandboxed Play now rests on it rather than a forum post, and it names the Google app, Chrome and Wear OS.**
 
 - **2026-10-19 · Google's own apps are listed per setup only where a source names them; Play services, the Services Framework and drawer-less parts are not counted, and Calyx's "Google Pay" is read as Google Wallet.**
-
-- **2026-10-13 · Plexus' ratings carry no stated licence (its code is GPL-3.0), so the report ships without them unless Techlore allows it.**
 
 ## 🧹 How to update this board
 

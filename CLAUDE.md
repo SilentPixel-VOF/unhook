@@ -32,6 +32,7 @@ Distribution: F-Droid and IzzyOnDroid first, Play optional. The stack and its re
 ```bash
 node scripts/check-no-em-dash.mjs   # no em dash in a tracked file (--staged: the hook's form)
 node scripts/check-board.mjs        # PROGRESS.md within its limits, every decision archived
+node ../leesbaar/bin/leesbaar.js --strict   # strings readable, nothing new beyond leesbaar.baseline.json (CI, not the hook)
 node scripts/build-cards.mjs        # docs/cards.md: every card's text, for review (--check: hook and CI)
 ./gradlew spotlessCheck lint testDebugUnitTest   # format, Lint (warnings are errors), unit tests
 ./gradlew spotlessApply             # fixes formatting

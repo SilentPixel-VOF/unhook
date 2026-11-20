@@ -1,0 +1,97 @@
+{
+  "leesbaar": 1,
+  "findings": [
+    {
+      "file": "app/src/main/res/values/strings.xml",
+      "key": "evidence_google_certificate_mirror",
+      "rule": "long-sentence",
+      "text": "Signed with a certificate Google signs its apps with, as {x} lists it for this app; Unhook has not yet read it on a phone"
+    },
+    {
+      "file": "app/src/main/res/values/strings.xml",
+      "key": "report_checks_phone_intro",
+      "rule": "long-sentence",
+      "text": "These apps ask Google whether the phone has been changed (Play Integrity), and here the answer may be no."
+    },
+    {
+      "file": "app/src/main/res/values/strings.xml",
+      "key": "report_intro",
+      "rule": "long-sentence",
+      "text": "Read from what each app contains, never from running it, so this is a prediction: \"likely works\" is the most Unhook will say."
+    },
+    {
+      "file": "app/src/main/res/values/strings.xml",
+      "key": "report_must_have_none",
+      "rule": "long-sentence",
+      "text": "Open an app below and tick \"I can't do without this app\" on its card: the report then leads with the apps you mark."
+    },
+    {
+      "file": "app/src/main/res/values/strings.xml",
+      "key": "report_phone_listed_caveat",
+      "rule": "long-sentence",
+      "text": "A phone on a list can still be one a carrier sold locked; each system's install guide says how to check before you start."
+    },
+    {
+      "file": "app/src/main/res/values/strings.xml",
+      "key": "report_row_code_unclear",
+      "rule": "long-sentence",
+      "text": "Every part Unhook recognised works here, but some of the app's Google code is renamed or could not be read"
+    },
+    {
+      "file": "app/src/main/res/values/strings.xml",
+      "key": "scan_intro",
+      "rule": "long-sentence",
+      "text": "Finds the Google apps on this phone and the apps that need Google Play services, and turns them into a checklist of what to swap or disable."
+    },
+    {
+      "file": "app/src/main/res/values/strings.xml",
+      "key": "tab_switch",
+      "rule": "abbreviation",
+      "message": "\"OS\" is not spelled out at its first use: explain it, or list it under \"abbreviations\" in the config",
+      "text": "Switch OS"
+    },
+    {
+      "file": "app/src/main/res/values/strings.xml",
+      "key": "use_app_set_id",
+      "rule": "long-sentence",
+      "text": "Can read the app set ID, a number Google uses to link one company's apps on a phone; not something the app needs to work"
+    },
+    {
+      "file": "app/src/main/res/values/strings.xml",
+      "key": "use_firebase_model",
+      "rule": "long-sentence",
+      "text": "Can download a model from Google's Firebase with Google's ML Kit, which needs Google Play services for that; the download may not work"
+    },
+    {
+      "file": "app/src/main/res/values/strings.xml",
+      "key": "use_integrity",
+      "rule": "long-sentence",
+      "text": "Checks with Google that the phone and the app have not been changed (Play Integrity); features that rely on this check may not work"
+    },
+    {
+      "file": "app/src/main/res/values/strings.xml",
+      "key": "use_licence_check",
+      "rule": "long-sentence",
+      "text": "Can check with the Play Store that it was installed or bought there, and may refuse to start without an answer"
+    },
+    {
+      "file": "app/src/main/res/values/strings.xml",
+      "key": "use_ml_kit",
+      "rule": "list",
+      "message": "5 items in one sentence: a bulleted list may read easier",
+      "text": "Reads text, faces, image labels or languages, suggests replies or scans documents with Google's ML Kit, which it gets through Google Play services; that may not work"
+    },
+    {
+      "file": "app/src/main/res/values/strings.xml",
+      "key": "use_ml_kit",
+      "rule": "long-sentence",
+      "text": "Reads text, faces, image labels or languages, suggests replies or scans documents with Google's ML Kit, which it gets through Google Play services; that may not work"
+    },
+    {
+      "file": "app/src/main/res/values/strings.xml",
+      "key": "use_ml_kit_downloads",
+      "rule": "long-sentence",
+      "text": "Translates, finds addresses and dates in text, or reads handwriting with Google's ML Kit, which downloads its models from Google's servers itself; works without Google Play services"
+    }
+  ]
+}
