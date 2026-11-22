@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-11-19. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed (trackers unchanged, CalyxOS adds the Pixel 10a) and the tracker file ready to publish; rescans take over unchanged apps' code results (3 s instead of 43 s on the Oppo). Open: where to publish it, and the checks under "Needs a phone"._
+_Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed (trackers unchanged, CalyxOS adds the Pixel 10a) and the tracker file ready to publish; rescans take over unchanged apps' code results (3 s instead of 43 s on the Oppo). Open: where to publish it, and the checks under "Needs a phone"._
 
 ---
 
@@ -17,7 +17,7 @@ _Last updated: 2026-11-19. On GitHub as `SilentPixel-VOF/unhook`, private. MVP a
 
 ### Decisions for the user
 
-- [ ] **Open source from day one, or not.** `Planning.md` recommends it for trust; the user said "not yet" (2026-10-12), so the repository stays private and the F-Droid release waits. An NLnet Restack proposal is drafted on that condition (`docs/nlnet-restack-proposal.md`, not sent; the call closes 2026-11-03, 12:00 CET).
+- [ ] **Open source from day one, or not.** `Planning.md` recommends it for trust; the user said "not yet" (2026-10-12), so the repository stays private and the F-Droid release waits. The NLnet Restack proposal drafted on that condition (`docs/nlnet-restack-proposal.md`) was not sent before that call closed on 2026-11-03; it stays for a later call.
 - [ ] **Where the tracker file is published**: `app/src/main/assets/google-trackers.json` with `tracker-data/README.md` (licence, source, filter, checksum) is the copy the ODbL asks to be offered; the SilentPixel site or a public release, before the first public build. The app then names where.
 - [ ] **Partner with Plexus or Exodus**, or build overlapping data. Exodus' tracker data is ODbL 1.0, code AGPL-3.0 (2026-09-30). Plexus states no licence for its ratings (code GPL-3.0, 2026-10-13): bundling them needs Techlore's permission, which only the user can ask for.
 
