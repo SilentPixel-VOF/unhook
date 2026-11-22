@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed (trackers unchanged, CalyxOS adds the Pixel 10a); rescans 3 s instead of 43 s on the Oppo. Decided 2026-11-22: open source now, the tracker file in a public release. Open: the history check before going public, and the checks under "Needs a phone"._
+_Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed (trackers unchanged, CalyxOS adds the Pixel 10a); rescans 3 s instead of 43 s on the Oppo. Decided 2026-11-22: open source now, the tracker file in a public release. Open: the NLnet draft's place before going public, and the checks under "Needs a phone"._
 
 ---
 
@@ -17,7 +17,7 @@ _Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP a
 
 ### Decisions for the user
 
-- [ ] **Check the history before the repository goes public**: anything that should not be public, such as keys, personal data or phone dumps. Licence chosen 2026-11-22: GPL-3.0-or-later (`LICENSE`).
+- [ ] **Before the repository goes public** (history checked 2026-11-22: no keys, passwords, device IDs or personal data; licence GPL-3.0-or-later): the old personal identity is rewritten out of every commit, author and committer now Simon's GitHub no-reply address (2026-11-22, as `../handbook/new-project.md` says), and the quoted SHAs follow; the owners decide whether `docs/nlnet-restack-proposal.md`, with its placeholder rate, goes public with it.
 - [ ] **Partner with Plexus or Exodus**, or build overlapping data. Exodus' tracker data is ODbL 1.0, code AGPL-3.0 (2026-09-30). Plexus states no licence for its ratings (code GPL-3.0, 2026-10-13): bundling them needs Techlore's permission, which only the user can ask for.
 
 ### Needs a phone

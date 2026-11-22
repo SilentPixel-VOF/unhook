@@ -79,7 +79,7 @@ takes a phone without Google Play services to watch it:
 33 entries moved into the data file on 2026-09-30 (7 swaps, 18 to disable, 8 to leave), and the
 seven swaps' steps, RustDesk's tracking sentence and Docs and Sheets at about 15 minutes followed
 the same day on the user's acceptance. The drafts with every claim's footing are in this file's
-history (commits 4625515 and d60ad4a).
+history (commits 5538ef1 and 8dbe721).
 
 Walked on 2026-10-01:
 
@@ -152,9 +152,9 @@ What the first draft said from memory, and what shipped instead:
 The drafts of 2026-10-01 (FUTO Keyboard on the Gboard card, Lens as a swap, the Clock, Messages
 and Digital Wellbeing warnings checked against UAD-NG, Android Developer Verifier as "leave it")
 were accepted by the user and moved into the data file the same day; their footing is in this
-file's history (commit 2d70b56). UAD-NG (GPL-3.0) stays a reference only: none of its text is
+file's history (commit 236bfc9). UAD-NG (GPL-3.0) stays a reference only: none of its text is
 copied. Lens's steps were walked on the Oppo on 2026-10-02 with Binary Eye 1.75.4 and MakeACopy
-4.6.2, accepted and shipped the same day; the walk is in this file's history (commit d5c1041).
+4.6.2, accepted and shipped the same day; the walk is in this file's history (commit 56df74a).
 Binary Eye's internet access only forwards scans to an address the user sets, off by default.
 
 ## 5. Drafted 2026-11-06: Google apps with no entry yet

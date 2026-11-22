@@ -24,7 +24,7 @@ came out the same, and file paths do not leak into the APK.
 
 ## On Linux, as F-Droid builds
 
-Checked 2026-10-11 at commit `32f8617`: the release built in Docker (`eclipse-temurin:21-jdk`,
+Checked 2026-10-11 at commit `1fe2352`: the release built in Docker (`eclipse-temurin:21-jdk`,
 Temurin 21.0.12.1, a fresh Android SDK with platform 37.0 and build-tools 36.0.0, no signing
 properties, so unsigned) against a signed Windows build of the same commit. With the signing block
 cut out of the Windows APK (and the central directory's offset moved back by its size), the two
