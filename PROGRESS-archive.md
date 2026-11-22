@@ -8,7 +8,7 @@ on the board has no write-up here.
 
 - **2026-11-22 · Unhook goes open source now, and the tracker file is published in a public release.**
   The owners reversed the "not yet" of 2026-10-12. For this audience trust is the product, and a
-  public repository is what F-Droid's own build and an NLnet proposal (`docs/nlnet-restack-proposal.md`,
+  public repository is what F-Droid's own build and an NLnet proposal (`../handbook/funding/nlnet-unhook-restack.md`,
   kept for a later call) need. The ODbL copy of `google-trackers.json` with `tracker-data/README.md`
   is attached to the public GitHub release, and the app names that release as where it is offered.
   The same day the owners chose GPL-3.0-or-later (`LICENSE`, the FSF text): a distributed fork has
