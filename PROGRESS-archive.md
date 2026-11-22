@@ -6,6 +6,14 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-11-22 · Unhook goes open source now, and the tracker file is published in a public release.**
+  The owners reversed the "not yet" of 2026-10-12. For this audience trust is the product, and a
+  public repository is what F-Droid's own build and an NLnet proposal (`docs/nlnet-restack-proposal.md`,
+  kept for a later call) need. The ODbL copy of `google-trackers.json` with `tracker-data/README.md`
+  is attached to the public GitHub release, and the app names that release as where it is offered.
+  Before the repository goes public: a licence (the neighbours use LGPL-3.0, GPL-3.0 and AGPL-3.0),
+  and a look through the history for anything that should not be public.
+
 - **2026-11-20 · leesbaar checks the strings in CI, v0.1.0, with a baseline.** SilentPixel's own readability checker (`SilentPixel-VOF/leesbaar`, MIT, no network when it checks) runs as a CI step on `app/src/main/res`, pinned to the full commit of its v0.1.0 tag (`leesbaar.config.json`). It fails on a finding `leesbaar.baseline.json` does not list: a sentence over 18 words, a hard word, an error message that does not say what to do next; hints never fail. The baseline holds what the strings had on 2026-11-20 (13 long sentences, most of them the uses and evidence lines, and 2 hints), so only new copy is held to it. In CI only, not the hook: one more step in the same job, about five seconds. A dependency of CI, not of the app: nothing of it ships, and the app keeps no INTERNET permission.
 
 - **2026-11-19 · While a scan runs, the screen counts the Google apps to deal with among the apps checked so far; the score still waits for the end.** The user chose this middle step over showing the whole list first, which would move the score and the order while they are read, since trackers count. Each time a Google app finishes (`Classifier.isGoogleApp`, the certificate and module rule the results use), and once at the end, the apps finished so far go through the same classifier, scorer and grouping as the results, with the user's "cannot disable" marks, so the count ends on the checklist's "Google apps to deal with" number. Updates happen under one lock and the bar never goes back. Copy: "Google apps to deal with so far: N". A first try counted every Google-signed app ("Signed by Google so far"), which would have ended near 53 against the headline's 31 on the Oppo (21 background parts, 1 disabled), and was changed before commit. Seen on the Oppo on 2026-11-19 (release build, 454 apps): 8 at 93 checked in light, 9 at 118 in dark, 31 at 452, and the results said 31; rescans still about 3 s. Tests in `ClassifierTest` and `ScanViewModelTest`, each seen failing with its rule broken.

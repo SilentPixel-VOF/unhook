@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed (trackers unchanged, CalyxOS adds the Pixel 10a) and the tracker file ready to publish; rescans take over unchanged apps' code results (3 s instead of 43 s on the Oppo). Open: where to publish it, and the checks under "Needs a phone"._
+_Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed (trackers unchanged, CalyxOS adds the Pixel 10a); rescans 3 s instead of 43 s on the Oppo. Decided 2026-11-22: open source now, the tracker file in a public release. Open: the licence, and the checks under "Needs a phone"._
 
 ---
 
@@ -17,8 +17,7 @@ _Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP a
 
 ### Decisions for the user
 
-- [ ] **Open source from day one, or not.** `Planning.md` recommends it for trust; the user said "not yet" (2026-10-12), so the repository stays private and the F-Droid release waits. The NLnet Restack proposal drafted on that condition (`docs/nlnet-restack-proposal.md`) was not sent before that call closed on 2026-11-03; it stays for a later call.
-- [ ] **Where the tracker file is published**: `app/src/main/assets/google-trackers.json` with `tracker-data/README.md` (licence, source, filter, checksum) is the copy the ODbL asks to be offered; the SilentPixel site or a public release, before the first public build. The app then names where.
+- [ ] **The licence for the public repository**, needed before it goes public (open source decided 2026-11-22). Neighbours: Canta LGPL-3.0, Plexus GPL-3.0, Exodus AGPL-3.0; the tracker file stays ODbL.
 - [ ] **Partner with Plexus or Exodus**, or build overlapping data. Exodus' tracker data is ODbL 1.0, code AGPL-3.0 (2026-09-30). Plexus states no licence for its ratings (code GPL-3.0, 2026-10-13): bundling them needs Techlore's permission, which only the user can ask for.
 
 ### Needs a phone
@@ -32,7 +31,7 @@ _Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP a
 ### MVP (`Planning.md`, "MVP scope")
 
 - [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs` (it also writes the notice), check on the phone. Last 2026-11-03: unchanged.
-- [ ] **F-Droid release**: the listing text in `fastlane/metadata/android/en-US/` is approved (2026-10-12); screenshots under "Needs a phone". A Linux build matches ours (2026-10-11); F-Droid's own build waits on the open-source decision.
+- [ ] **F-Droid release**: the listing text in `fastlane/metadata/android/en-US/` is approved (2026-10-12); screenshots under "Needs a phone". A Linux build matches ours (2026-10-11); F-Droid's own build waits on the repository going public (decided 2026-11-22).
 
 ### Phase 2: "Ready to switch OS?" (`Planning.md`)
 
@@ -64,6 +63,8 @@ _Nothing yet._
 
 ## 📝 Notes & Decisions
 
+- **2026-11-22 · Unhook goes open source now, and the tracker file is published in a public release**: trust is the product, and it opens F-Droid and later NLnet calls. The licence is still to choose.
+
 - **2026-11-20 · leesbaar v0.1.0 checks the strings in CI, failing only on a finding not in `leesbaar.baseline.json` (15 on 2026-11-20); hints never fail.** CI only, pinned by commit; nothing ships.
 
 - **2026-11-19 · During a scan the screen counts the Google apps to deal with so far, worked out by the results' own rules and marks, so it ends on the checklist's number; no score until the end.**
@@ -85,8 +86,6 @@ _Nothing yet._
 - **2026-10-19 · /e/OS' documentation and microG's maintainers and code count as sources: under microG, Google Pay in apps does not work, Android Auto and YouTube work in part, Messages lacks RCS, Wear OS does not work.**
 
 - **2026-10-19 · GrapheneOS' changelog counts as a source: FIDO on sandboxed Play now rests on it rather than a forum post, and it names the Google app, Chrome and Wear OS.**
-
-- **2026-10-19 · Google's own apps are listed per setup only where a source names them; Play services, the Services Framework and drawer-less parts are not counted, and Calyx's "Google Pay" is read as Google Wallet.**
 
 ## 🧹 How to update this board
 
