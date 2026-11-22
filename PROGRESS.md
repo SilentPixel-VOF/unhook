@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed (trackers unchanged, CalyxOS adds the Pixel 10a); rescans 3 s instead of 43 s on the Oppo. Decided 2026-11-22: open source now, the tracker file in a public release. Open: the licence, and the checks under "Needs a phone"._
+_Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed (trackers unchanged, CalyxOS adds the Pixel 10a); rescans 3 s instead of 43 s on the Oppo. Decided 2026-11-22: open source now, the tracker file in a public release. Open: the history check before going public, and the checks under "Needs a phone"._
 
 ---
 
@@ -17,7 +17,7 @@ _Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP a
 
 ### Decisions for the user
 
-- [ ] **The licence for the public repository**, needed before it goes public (open source decided 2026-11-22). Neighbours: Canta LGPL-3.0, Plexus GPL-3.0, Exodus AGPL-3.0; the tracker file stays ODbL.
+- [ ] **Check the history before the repository goes public**: anything that should not be public, such as keys, personal data or phone dumps. Licence chosen 2026-11-22: GPL-3.0-or-later (`LICENSE`).
 - [ ] **Partner with Plexus or Exodus**, or build overlapping data. Exodus' tracker data is ODbL 1.0, code AGPL-3.0 (2026-09-30). Plexus states no licence for its ratings (code GPL-3.0, 2026-10-13): bundling them needs Techlore's permission, which only the user can ask for.
 
 ### Needs a phone
@@ -63,7 +63,7 @@ _Nothing yet._
 
 ## 📝 Notes & Decisions
 
-- **2026-11-22 · Unhook goes open source now, and the tracker file is published in a public release**: trust is the product, and it opens F-Droid and later NLnet calls. The licence is still to choose.
+- **2026-11-22 · Unhook goes open source now, and the tracker file is published in a public release**: trust is the product, and it opens F-Droid and later NLnet calls. Licence GPL-3.0-or-later, so forks stay open.
 
 - **2026-11-20 · leesbaar v0.1.0 checks the strings in CI, failing only on a finding not in `leesbaar.baseline.json` (15 on 2026-11-20); hints never fail.** CI only, pinned by commit; nothing ships.
 

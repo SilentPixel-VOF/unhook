@@ -11,8 +11,13 @@ on the board has no write-up here.
   public repository is what F-Droid's own build and an NLnet proposal (`docs/nlnet-restack-proposal.md`,
   kept for a later call) need. The ODbL copy of `google-trackers.json` with `tracker-data/README.md`
   is attached to the public GitHub release, and the app names that release as where it is offered.
-  Before the repository goes public: a licence (the neighbours use LGPL-3.0, GPL-3.0 and AGPL-3.0),
-  and a look through the history for anything that should not be public.
+  The same day the owners chose GPL-3.0-or-later (`LICENSE`, the FSF text): a distributed fork has
+  to stay open, so nobody can repackage Unhook with ads or trackers; it matches its neighbours
+  (Plexus GPL-3.0, Canta LGPL-3.0, Exodus AGPL-3.0); every dependency is Apache-2.0, which GPL-3.0
+  takes in; and AGPL's network clause adds nothing to an app without the INTERNET permission. The
+  tracker file keeps ODbL 1.0. SilentPixel holds the copyright, so another licence stays possible
+  while outside contributions come with a contributor agreement. Before the repository goes
+  public: a look through the history for anything that should not be public.
 
 - **2026-11-20 · leesbaar checks the strings in CI, v0.1.0, with a baseline.** SilentPixel's own readability checker (`SilentPixel-VOF/leesbaar`, MIT, no network when it checks) runs as a CI step on `app/src/main/res`, pinned to the full commit of its v0.1.0 tag (`leesbaar.config.json`). It fails on a finding `leesbaar.baseline.json` does not list: a sentence over 18 words, a hard word, an error message that does not say what to do next; hints never fail. The baseline holds what the strings had on 2026-11-20 (13 long sentences, most of them the uses and evidence lines, and 2 hints), so only new copy is held to it. In CI only, not the hook: one more step in the same job, about five seconds. A dependency of CI, not of the app: nothing of it ships, and the app keeps no INTERNET permission.
 
