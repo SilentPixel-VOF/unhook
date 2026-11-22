@@ -17,7 +17,7 @@ _Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP a
 
 ### Decisions for the user
 
-- [ ] **Before the repository goes public**: GitHub Support removes pull request 1, which still points to the old commits (request drafted 2026-11-22). The history is clean since 2026-11-22: no keys, passwords, device IDs or personal data, the old identity rewritten out, the NLnet draft moved to `../handbook/funding/`; licence GPL-3.0-or-later.
+- [ ] **Before the repository goes public**: GitHub Support removes pull request 1, which still points to the old commits (ticket sent 2026-11-22 from the SilentPixel organization; the reply goes to the account address). The history is clean since 2026-11-22: no keys, passwords, device IDs or personal data, the old identity rewritten out, the NLnet draft moved to `../handbook/funding/`; licence GPL-3.0-or-later.
 - [ ] **Partner with Plexus or Exodus**, or build overlapping data. Exodus' tracker data is ODbL 1.0, code AGPL-3.0 (2026-09-30). Plexus states no licence for its ratings (code GPL-3.0, 2026-10-13): bundling them needs Techlore's permission, which only the user can ask for.
 
 ### Needs a phone
