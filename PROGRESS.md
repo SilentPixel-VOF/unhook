@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed. Decided 2026-11-22: open source under GPL-3.0-or-later, the tracker file in a public release. Open before going public: the NLnet draft out of the history, pull request 1; and the checks under "Needs a phone"._
+_Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed. Decided 2026-11-22: open source under GPL-3.0-or-later, the tracker file in a public release. Open before going public: pull request 1 removed by GitHub Support; and the checks under "Needs a phone"._
 
 ---
 
@@ -17,7 +17,7 @@ _Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP a
 
 ### Decisions for the user
 
-- [ ] **Before the repository goes public** (history checked 2026-11-22: no keys, passwords, device IDs or personal data; licence GPL-3.0-or-later; the old identity rewritten out): the NLnet draft, with its rate and budget, leaves the history too (it now lives in `../handbook/funding/`), and GitHub Support removes pull request 1's old commits.
+- [ ] **Before the repository goes public**: GitHub Support removes pull request 1, which still points to the old commits (request drafted 2026-11-22). The history is clean since 2026-11-22: no keys, passwords, device IDs or personal data, the old identity rewritten out, the NLnet draft moved to `../handbook/funding/`; licence GPL-3.0-or-later.
 - [ ] **Partner with Plexus or Exodus**, or build overlapping data. Exodus' tracker data is ODbL 1.0, code AGPL-3.0 (2026-09-30). Plexus states no licence for its ratings (code GPL-3.0, 2026-10-13): bundling them needs Techlore's permission, which only the user can ask for.
 
 ### Needs a phone
