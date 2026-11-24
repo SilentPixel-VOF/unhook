@@ -37,14 +37,14 @@ jobs:
       - run: node scripts/check-no-em-dash.mjs
       - run: node scripts/check-no-secrets.mjs
       - run: node scripts/check-board.mjs
-      # leesbaar (SilentPixel-VOF/leesbaar v0.3.0, pinned by the tag's commit, as a tag can move)
+      # leesbaar (SilentPixel-VOF/leesbaar v0.4.0, pinned by the tag's commit, as a tag can move)
       # reads the strings in app/src/main/res (leesbaar.config.json) and fails on a finding that
       # leesbaar.baseline.json does not already list: a sentence over 18 words, a hard word, an
       # error message that does not say what to do. Hints are shown and never fail. The baseline
       # holds what the strings had on 2026-11-20; rewrite it with
       # `node ../leesbaar/bin/leesbaar.js --write-baseline` when a string an owner keeps is listed,
       # and read its diff before committing.
-      - uses: SilentPixel-VOF/leesbaar@28652fd2de912d03ee09cdfe7309d413c6b8b1a2 # v0.3.0
+      - uses: SilentPixel-VOF/leesbaar@82cc314cacde36cc49c71e78a9b1d8562e8a7235 # v0.4.0
         with:
           args: --strict
       - run: node scripts/build-cards.mjs --check
