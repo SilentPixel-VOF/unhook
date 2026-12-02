@@ -46,10 +46,16 @@ build files.
 
 ## Branches
 
-Work on `dev`; `main` moves to what is released (a tagged F-Droid or Play build), as in TailMeds.
-Commit verified work in small logical commits and never end a session with uncommitted work: usage
-can run out mid-task, so every stopping point stays green and resumable. The remote is
-`SilentPixel-VOF/unhook` (private, created 2026-09-30), like its siblings.
+Work on `dev`; `main` is what is released (an F-Droid or Play build). A release tags the commit its
+build came from, and `main` is fast-forwarded to that tag; never merge `dev` into `main`. Each
+release is tagged `v<version>`, or `release-YYYY-MM-DD` where there is no version number. GitHub
+does not protect `main` on a private repository on this plan, so this rule is the only thing that
+holds it. Commit verified work in small logical commits and push `dev` freely: CI runs only on
+`main` and pull requests, so a push to `dev` costs nothing. Never end a session with uncommitted
+work: usage can run out mid-task, so every stopping point stays green and resumable. Anything that
+moves `main`, makes a tag or releases waits until the user asks for that release; Claude then runs
+it only after CI has passed on that exact commit, and checks the result where it went live. The
+remote is `SilentPixel-VOF/unhook` (private, created 2026-09-30), like its siblings.
 
 ## Hard constraints
 
@@ -101,6 +107,12 @@ Carried over from the siblings.
   outside the EU and on what basis, subprocessors, and whether a processing agreement exists and
   how it is accepted. Say what they say and mark what was not checked; never recommend from
   memory. `../handbook/client-sites.md` is an example of the check.
+- **A privacy notice change updates the handbook's register in the same sitting**, once this
+  project has one. When its privacy text changes what is processed, by whom, where or for how long,
+  update this product's row in `../handbook/processing-register.md`, close any gap there it
+  settles, and push the handbook. The register copies the notice and nothing checks it: on
+  2026-11-22 two of its gaps had been fixed in the products for two weeks without the register
+  knowing.
 
 ## Secrets
 
