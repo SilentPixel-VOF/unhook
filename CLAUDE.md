@@ -141,3 +141,15 @@ session. The house shape is a dependency-free `scripts/check-*.mjs` with a heade
 exists, an `ALLOW` list where every entry carries its reason, `--staged` support, a line in
 `scripts/hooks/pre-commit` and a step in CI. Sabotage-verify a check before trusting it. **Keep the
 tooling proportionate**: take the cheap high-value checks first, in the order in the baseline.
+
+## When a check or CI fails
+
+- **A local check that fails on code the change did not touch** (a test timing out on a cold
+  start, a flaky run): run it once more. If it fails again, do not get past it: the hook is never
+  skipped. Leave the work uncommitted on `dev`, the one exception to "never end a session with
+  uncommitted work", say which check failed and why it looks unrelated, and stop.
+- **CI is followed to the end.** After a push or pull request that starts a CI run, watch it until
+  it finishes. If it fails, read the log, fix the cause on `dev`, run the same check locally, and
+  push the fix; repeat until CI passes. A rerun without a change happens once at most, for a
+  failure the change did not cause; if it fails again, stop and say so, as above. A fix that would
+  loosen a check, skip a job or bypass a gate is not a fix.
