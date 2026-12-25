@@ -203,6 +203,10 @@ class CodeInspector(
                 }
             } catch (e: java.io.IOException) {
                 unreadable = true
+            } catch (e: SecurityException) {
+                unreadable = true
+            } catch (e: RuntimeException) {
+                unreadable = true
             }
         }
         if (dexCount == 0 && !unreadable) return CodeEvidence(CodeStatus.NO_DEX, emptyList(), null)

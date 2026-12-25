@@ -78,11 +78,17 @@ class AndroidPackageSource(
                             .getOrNull()
                             ?.let { app ->
                                 if (app.packageName != ownPackage && readCode(app)) {
-                                    val stamp = codeStamp(app.packageName)
-                                    val code =
-                                        earlier.evidenceFor(app.packageName, stamp)
-                                            ?: inspector.inspect(stamp.apkPaths)
-                                    app.copy(code = code, codeStamp = stamp)
+                                    runCatching {
+                                        val stamp = codeStamp(app.packageName)
+                                        val code =
+                                            earlier.evidenceFor(app.packageName, stamp)
+                                                ?: inspector.inspect(stamp.apkPaths)
+                                        app.copy(code = code, codeStamp = stamp)
+                                    }
+                                        .getOrElse { e ->
+                                            if (e is InterruptedException) throw e
+                                            app
+                                        }
                                 } else {
                                     app
                                 }

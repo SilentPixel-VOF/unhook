@@ -18,15 +18,17 @@ class PreferencesPackageMarks(context: Context, file: String) : PackageMarks {
     override suspend fun all(): Set<String> =
         preferences.getStringSet(PACKAGES, null)?.toSet().orEmpty()
 
-    override suspend fun set(packageName: String, marked: Boolean) {
-        // A copy: the set preferences hand out must not be changed in place.
-        val packages = all().toMutableSet()
-        if (marked) packages += packageName else packages -= packageName
-        // commit, not apply: the screen shows the mark only once it is on disk.
-        val editor = preferences.edit()
-        editor.putStringSet(PACKAGES, packages)
-        if (!editor.commit()) throw IOException("The mark could not be saved")
-    }
+    override suspend fun set(packageName: String, marked: Boolean) =
+        synchronized(this) {
+            // A copy: the set preferences hand out must not be changed in place.
+            val packages =
+                preferences.getStringSet(PACKAGES, null)?.toMutableSet() ?: mutableSetOf()
+            if (marked) packages += packageName else packages -= packageName
+            // commit, not apply: the screen shows the mark only once it is on disk.
+            val editor = preferences.edit()
+            editor.putStringSet(PACKAGES, packages)
+            if (!editor.commit()) throw IOException("The mark could not be saved")
+        }
 
     companion object {
         private const val PACKAGES = "packages"

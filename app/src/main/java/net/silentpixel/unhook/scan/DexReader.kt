@@ -17,8 +17,8 @@ import java.nio.ByteOrder
  */
 object DexReader {
 
-    /** DEX versions whose layout is read here: 035 to 039, all that d8 writes as of 2026. */
-    private val SUPPORTED_VERSIONS = setOf("035", "036", "037", "038", "039")
+    /** DEX versions whose layout is read here: 035 to 040, all that d8 writes as of 2026. */
+    private val SUPPORTED_VERSIONS = setOf("035", "036", "037", "038", "039", "040")
 
     class UnreadableDexException(message: String) : Exception(message)
 

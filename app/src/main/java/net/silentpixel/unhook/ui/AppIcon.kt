@@ -62,7 +62,12 @@ private object AppIcons {
      * heap that is some 550 icons at 40 dp on a 3x screen (58 KB each), a phone's worth of rows.
      */
     private val cache =
-        object : LruCache<String, ImageBitmap>((Runtime.getRuntime().maxMemory() / 8).toInt()) {
+        object :
+            LruCache<String, ImageBitmap>(
+                (Runtime.getRuntime().maxMemory() / 8)
+                    .coerceIn(4L * 1024 * 1024, 32L * 1024 * 1024)
+                    .toInt()
+            ) {
             override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4
         }
 
@@ -73,7 +78,7 @@ private object AppIcons {
             packageManager.getApplicationIcon(packageName).toBitmap(px, px).asImageBitmap().also {
                 cache.put("$packageName@$px", it)
             }
-        } catch (e: PackageManager.NameNotFoundException) {
+        } catch (e: Exception) {
             null
         }
 }

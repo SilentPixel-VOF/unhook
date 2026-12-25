@@ -15,6 +15,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -77,7 +78,7 @@ internal fun SearchControls(
             } else {
                 stringResource(R.string.filter_button)
             }
-        val open = filtersOpen || chosen
+        val open = filtersOpen
         val toggleFilters = { onFiltersOpen(!filtersOpen) }
         val content: @Composable () -> Unit = {
             Icon(UnhookIcons.Filter, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -119,6 +120,12 @@ internal fun SearchControls(
                             )
                         },
                         label = { Text(stringResource(filterText(filter))) },
+                        border =
+                            FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = selected,
+                                borderColor = MaterialTheme.colorScheme.outline,
+                            ),
                         leadingIcon =
                             if (selected) {
                                 {
