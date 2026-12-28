@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed. Decided 2026-11-22: open source under GPL-3.0-or-later, the tracker file in a public release. Open before going public: pull request 1 removed by GitHub Support; and the checks under "Needs a phone"._
+_Last updated: 2026-12-28. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed. Decided 2026-11-22: open source under GPL-3.0-or-later; 2026-12-28: own data only (no Plexus/Exodus partnership). Open before going public: pull request 1 removed by GitHub Support; and the checks under "Needs a phone"._
 
 ---
 
@@ -18,7 +18,6 @@ _Last updated: 2026-11-22. On GitHub as `SilentPixel-VOF/unhook`, private. MVP a
 ### Decisions for the user
 
 - [ ] **Before the repository goes public**: GitHub Support removes pull request 1, which still points to the old commits (ticket sent 2026-11-22 from the SilentPixel organization; the reply goes to the account address). The history is clean since 2026-11-22: no keys, passwords, device IDs or personal data, the old identity rewritten out, the NLnet draft moved to `../handbook/funding/`; licence GPL-3.0-or-later.
-- [ ] **Partner with Plexus or Exodus**, or build overlapping data. Exodus' tracker data is ODbL 1.0, code AGPL-3.0 (2026-09-30). Plexus states no licence for its ratings (code GPL-3.0, 2026-10-13): bundling them needs Techlore's permission, which only the user can ask for.
 
 ### Needs a phone
 
@@ -63,6 +62,8 @@ _Nothing yet._
 
 ## 📝 Notes & Decisions
 
+- **2026-12-28 · Unhook uses its own curated data only (no Plexus or Exodus partnership)**: closes the partnership question; Unhook keeps bundling the ODbL 1.0 filtered Exodus tracker file with its notice and its own curated app/alternative data.
+
 - **2026-11-22 · Unhook goes open source now, and the tracker file is published in a public release**: trust is the product, and it opens F-Droid and later NLnet calls. Licence GPL-3.0-or-later, so forks stay open.
 
 - **2026-11-20 · leesbaar v0.1.0 checks the strings in CI, failing only on a finding not in `leesbaar.baseline.json` (15 on 2026-11-20); hints never fail.** CI only, pinned by commit; nothing ships.
@@ -84,8 +85,6 @@ _Nothing yet._
 - **2026-10-19 · Every source exhausted: microG's code settles barcodes, ML Kit (faces only), Vision and Cronet; GrapheneOS' changelog Speech Services; Google's help Wallet; a forum report Google Pay in apps on sandboxed Play.**
 
 - **2026-10-19 · /e/OS' documentation and microG's maintainers and code count as sources: under microG, Google Pay in apps does not work, Android Auto and YouTube work in part, Messages lacks RCS, Wear OS does not work.**
-
-- **2026-10-19 · GrapheneOS' changelog counts as a source: FIDO on sandboxed Play now rests on it rather than a forum post, and it names the Google app, Chrome and Wear OS.**
 
 ## 🧹 How to update this board
 

@@ -6,6 +6,11 @@ on the board has no write-up here.
 
 ## 📝 Decisions
 
+- **2026-12-28 · Unhook uses its own curated data only (no Plexus or Exodus partnership).** Owners
+  closed the Plexus/Exodus partnership question. Unhook continues using its own curated app/swap
+  cards and the ODbL 1.0 filtered Exodus tracker list (with attribution and notice), without
+  bundling Plexus ratings or seeking a formal partnership.
+
 - **2026-11-22 · Unhook goes open source now, and the tracker file is published in a public release.**
   The owners reversed the "not yet" of 2026-10-12. For this audience trust is the product, and a
   public repository is what F-Droid's own build and an NLnet proposal (`../handbook/funding/nlnet-unhook-restack.md`,
