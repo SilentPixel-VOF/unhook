@@ -15,7 +15,7 @@ Attribution: tracker signatures from Exodus Privacy (https://exodus-privacy.eu.o
 
 ## Source
 
-https://reports.exodus-privacy.eu.org/api/trackers, fetched directly on 2026-11-03 13:59 GMT (HTTP Date header).
+Fetched from https://reports.exodus-privacy.eu.org/api/trackers on 2026-12-28 (Mon, 28 Dec 2026 01:49:48 GMT)
 
 ## How it was made
 
@@ -37,4 +37,4 @@ Fields are renamed to camelCase (`code_signature` becomes `codeSignature`) and e
 ## The file
 
 - 7 trackers: 27 Google CrashLytics, 48 Google Analytics, 49 Google Firebase Analytics, 105 Google Tag Manager, 240 Google Analytics Plugin (Cordova), 312 Google AdMob, 387 Anvato (A Google Company).
-- SHA-256 of `google-trackers.json`: `e24f7965f51a6e4a9aba4ff44de4e47fce6d868beda2ab203adbe38383c6a985`
+- SHA-256 of `google-trackers.json`: `8420962abb7c16d83e36919859ca74a255cf08685e138213cb98b6a9be8dac2e`

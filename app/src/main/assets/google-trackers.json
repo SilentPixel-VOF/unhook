@@ -1,7 +1,7 @@
 {
   "_licence": "This file is a filtered copy of the Exodus Privacy tracker database (https://exodus-privacy.eu.org), made available under the Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1.0/); individual entries under the Database Contents License 1.0 (https://opendatacommons.org/licenses/dbcl/1.0/). This filtered copy is itself offered under the ODbL 1.0.",
   "_attribution": "Tracker signatures: Exodus Privacy (https://exodus-privacy.eu.org).",
-  "_source": "https://reports.exodus-privacy.eu.org/api/trackers, fetched directly on 2026-11-03 13:59 GMT (HTTP Date header).",
+  "_source": "Fetched from https://reports.exodus-privacy.eu.org/api/trackers on 2026-12-28 (Mon, 28 Dec 2026 01:49:48 GMT)",
   "_filter": "Kept: trackers whose website is on a domain Google owns (see scripts/build-google-trackers.mjs) and that have a code signature. Fields renamed to camelCase; ownerEvidence added.",
   "trackers": [
     {

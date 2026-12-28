@@ -5,7 +5,7 @@
       "id": "grapheneos",
       "name": "GrapheneOS",
       "url": "https://grapheneos.org/faq#supported-devices",
-      "read": "2026-11-03",
+      "read": "2026-12-28",
       "brands": [{ "manufacturer": "Google", "name": "Pixel" }],
       "devices": [
         { "name": "Pixel 10a", "codename": "stallion", "manufacturer": "Google" },
@@ -35,7 +35,7 @@
       "id": "calyxos",
       "name": "CalyxOS",
       "url": "https://calyxos.org/install/",
-      "read": "2026-11-03",
+      "read": "2026-12-28",
       "brands": [
         { "manufacturer": "Google", "name": "Pixel" },
         { "manufacturer": "Fairphone", "name": "Fairphone" },
@@ -44,15 +44,15 @@
       ],
       "_extended": "\"until\" is the end of security updates for a phone under \"Extended support\" on https://calyxos.org/docs/guide/device-support/, read the same day.",
       "devices": [
-        { "name": "The Fairphone (Gen. 6)", "codename": "FP6", "manufacturer": "Fairphone" },
+        { "name": "The Fairphone (Gen. 6 and Gen. 6+)", "codename": "FP6", "manufacturer": "Fairphone" },
         { "name": "Fairphone 5", "codename": "FP5", "manufacturer": "Fairphone" },
-        { "name": "Fairphone 4", "codename": "FP4", "manufacturer": "Fairphone", "until": "December 2026" },
+        { "name": "Fairphone 4", "codename": "FP4", "manufacturer": "Fairphone", "until": "February 2027" },
         { "name": "moto g 5G - 2024", "codename": "fogo", "manufacturer": "motorola" },
         { "name": "moto g84 5G", "codename": "bangkk", "manufacturer": "motorola" },
         { "name": "moto g34 5G and g45 5G", "codename": "fogos", "manufacturer": "motorola" },
-        { "name": "moto g52", "codename": "rhode", "manufacturer": "motorola", "until": "December 2026" },
-        { "name": "moto g42", "codename": "hawao", "manufacturer": "motorola", "until": "December 2026" },
-        { "name": "moto g32", "codename": "devon", "manufacturer": "motorola", "until": "December 2026" },
+        { "name": "moto g52", "codename": "rhode", "manufacturer": "motorola", "until": "February 2027" },
+        { "name": "moto g42", "codename": "hawao", "manufacturer": "motorola", "until": "February 2027" },
+        { "name": "moto g32", "codename": "devon", "manufacturer": "motorola", "until": "February 2027" },
         { "name": "Pixel 10a", "codename": "stallion", "manufacturer": "Google" },
         { "name": "Pixel 9a", "codename": "tegu", "manufacturer": "Google" },
         { "name": "Pixel 9 Pro Fold", "codename": "comet", "manufacturer": "Google" },
@@ -68,12 +68,12 @@
         { "name": "Pixel 7 Pro", "codename": "cheetah", "manufacturer": "Google" },
         { "name": "Pixel 7", "codename": "panther", "manufacturer": "Google" },
         { "name": "Pixel 6a", "codename": "bluejay", "manufacturer": "Google" },
-        { "name": "Pixel 6 Pro", "codename": "raven", "manufacturer": "Google" },
-        { "name": "Pixel 6", "codename": "oriole", "manufacturer": "Google" },
+        { "name": "Pixel 6 Pro", "codename": "raven", "manufacturer": "Google", "until": "February 2027" },
+        { "name": "Pixel 6", "codename": "oriole", "manufacturer": "Google", "until": "February 2027" },
         { "name": "SHIFTphone 8", "codename": "otter", "manufacturer": "SHIFT" },
-        { "name": "Pixel 5a (5G)", "codename": "barbet", "manufacturer": "Google", "until": "December 2026" },
-        { "name": "Pixel 4a (5G)", "codename": "bramble", "manufacturer": "Google", "until": "December 2026" },
-        { "name": "Pixel 5", "codename": "redfin", "manufacturer": "Google", "until": "December 2026" }
+        { "name": "Pixel 5a (5G)", "codename": "barbet", "manufacturer": "Google", "until": "February 2027" },
+        { "name": "Pixel 4a (5G)", "codename": "bramble", "manufacturer": "Google", "until": "February 2027" },
+        { "name": "Pixel 5", "codename": "redfin", "manufacturer": "Google", "until": "February 2027" }
       ]
     }
   ],

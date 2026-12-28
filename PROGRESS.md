@@ -29,12 +29,12 @@ _Last updated: 2026-12-28. On GitHub as `SilentPixel-VOF/unhook`, private. MVP a
 
 ### MVP (`Planning.md`, "MVP scope")
 
-- [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs` (it also writes the notice), check on the phone. Last 2026-11-03: unchanged.
+- [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs` (it also writes the notice), check on the phone. Last 2026-12-28: unchanged (7 trackers).
 - [ ] **F-Droid release**: the listing text in `fastlane/metadata/android/en-US/` is approved (2026-10-12); screenshots under "Needs a phone". A Linux build matches ours (2026-10-11); F-Droid's own build waits on the repository going public (decided 2026-11-22).
 
 ### Phase 2: "Ready to switch OS?" (`Planning.md`)
 
-- [ ] **Refresh `assets/devices.json` before each release**: GrapheneOS' and CalyxOS' lists change every few months (read 2026-11-03: CalyxOS added the Pixel 10a).
+- [ ] **Refresh `assets/devices.json` before each release**: GrapheneOS' and CalyxOS' lists change every few months (read 2026-12-28: CalyxOS extended support moved to February 2027 with Pixel 6/6 Pro added, Fairphone Gen. 6 renamed to Gen. 6 and Gen. 6+; GrapheneOS production/extended unchanged).
 - [ ] **More of Google's own apps per setup**: 15 apps have a source (2026-10-19); Gmail, Drive and the rest have none in any project's pages, issues or code, nor in Google's help.
 
 ## 🔨 In Progress

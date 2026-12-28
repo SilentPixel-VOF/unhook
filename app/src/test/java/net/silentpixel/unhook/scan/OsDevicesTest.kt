@@ -48,7 +48,7 @@ class OsDevicesTest {
     @Test
     fun `a phone on extended support says until when, and case does not matter`() {
         val pixel5 = fit("Google", "REDFIN", "calyxos") as PhoneFit.Listed
-        assertEquals("December 2026", pixel5.device.until)
+        assertEquals("February 2027", pixel5.device.until)
         assertTrue(fit("Fairphone", "FP5", "calyxos") is PhoneFit.Listed)
         assertTrue(fit("SHIFT GmbH", "otter", "calyxos") is PhoneFit.Listed)
     }
