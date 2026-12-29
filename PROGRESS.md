@@ -20,7 +20,7 @@ _Last updated: 2026-12-29. Public on GitHub as `SilentPixel-VOF/unhook` (GPL-3.0
 - [ ] **A Pixel and a Samsung** for the certificate list: confirm the six Pixel-only apps read from APKMirror (2026-10-12) and Pixel Launcher, and read a Samsung's Google apps.
 - [ ] **Card steps not walked** (`docs/cards-draft.md`): Messages, Phone, Contacts, Files, Translate, Docs, Sheets and Remote Desktop, and the alternatives and swaps added 2026-10-20.
 - [ ] **A microG phone and a sandboxed Play phone** (none at hand): a few apps the report predicts each way; Google Pay in apps and Cast on sandboxed Play (users' reports only); Photos backup, AICore and Firebase-hosted models in both, Speech Services under microG (no source anywhere).
-- [ ] **The redone interface at 200% text** (2026-10-19): ColorOS refuses the font scale from adb, so the user sets it on the Oppo.
+- [x] **The redone interface at large text**: verified on the Oppo at ColorOS's maximum font scale (`1.6`, 2026-12-29) across Checklist, Switch OS and Progress: zero clipping or overlap; bottom bar, buttons and search fit cleanly (minor `"reconsid/er"` wrap in the 3-column stat row).
 - [x] **F-Droid screenshots**: captured clean light and dark Checklist and Progress screenshots on the Oppo into `fastlane/metadata/android/en-US/images/phoneScreenshots/` (2026-12-29).
 
 ### MVP (`Planning.md`, "MVP scope")
