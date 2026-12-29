@@ -218,7 +218,7 @@ class ExportTest {
             "  Google's own apps (1), as the sources say; the checklist's swaps stay the " +
                 "advice:\n    No source says how any of them do here.\n" in microg,
         )
-        assertTrue(microg, "Calyx help: banking or payment app compatibility" in microg)
+        assertTrue(microg, "CalyxOS user guide: Google Camera, CalyxOS Limitations" in microg)
         assertFalse(export(), "READY TO SWITCH OS?" in export())
     }
 

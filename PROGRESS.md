@@ -9,7 +9,7 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-12-28. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data refreshed. Decided 2026-11-22: open source under GPL-3.0-or-later; 2026-12-28: own data only (no Plexus/Exodus partnership). Open before going public: pull request 1 removed by GitHub Support; and the checks under "Needs a phone"._
+_Last updated: 2026-12-29. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data and setup sources refreshed. Decided 2026-11-22: open source under GPL-3.0-or-later; 2026-12-28: own data only (no Plexus/Exodus partnership). Open before going public: pull request 1 removed by GitHub Support; and the checks under "Needs a phone"._
 
 ---
 
@@ -35,7 +35,7 @@ _Last updated: 2026-12-28. On GitHub as `SilentPixel-VOF/unhook`, private. MVP a
 ### Phase 2: "Ready to switch OS?" (`Planning.md`)
 
 - [ ] **Refresh `assets/devices.json` before each release**: GrapheneOS' and CalyxOS' lists change every few months (read 2026-12-28: CalyxOS extended support moved to February 2027 with Pixel 6/6 Pro added, Fairphone Gen. 6 renamed to Gen. 6 and Gen. 6+; GrapheneOS production/extended unchanged).
-- [ ] **More of Google's own apps per setup**: 15 apps have a source (2026-10-19); Gmail, Drive and the rest have none in any project's pages, issues or code, nor in Google's help.
+- [ ] **More of Google's own apps per setup**: 16 apps (24 setup rows) have a source (2026-12-29); Gmail, Drive, Calendar, Keep and the rest still have none in any project's pages, issues or code, nor in Google's help.
 
 ## 🔨 In Progress
 

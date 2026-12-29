@@ -21,9 +21,9 @@
     },
     {
       "id": "grapheneos-releases",
-      "title": "GrapheneOS changelog, sandboxed Google Play compatibility layer: FIDO2 service (2022041900), Google's credential service for passkeys (2025020200), the Google Search app as a regular sandboxed app (2022052500), Google Chrome from the Play Store (2022080900), Nearby devices for Wear OS (2023071100), Google's Speech Services app asked for when an app needs it (2022101200), made usable by other apps (2024070201, 2024112700)",
+      "title": "GrapheneOS changelog, sandboxed Google Play compatibility layer: FIDO2 service (2022041900), Google's credential service for passkeys (2025020200), the Google Search app as a regular sandboxed app (2022052500), Google Chrome from the Play Store (2022080900), Nearby devices for Wear OS (2023071100), Google Fi eSIM activation (2024042000, 2024050300), Google's Speech Services app asked for when an app needs it (2022101200), made usable by other apps (2024070201, 2024112700)",
       "url": "https://grapheneos.org/releases",
-      "read": "2026-10-19"
+      "read": "2026-12-29"
     },
     {
       "id": "opensong-cast",
@@ -33,27 +33,21 @@
     },
     {
       "id": "grapheneos-usage-apps",
-      "title": "GrapheneOS usage guide: Sandboxed Google Play, Android Auto, Carrier functionality (RCS, Visual Voicemail), Camera",
+      "title": "GrapheneOS usage guide: Sandboxed Google Play, Android Auto, App link verification, Carrier functionality (RCS, Visual Voicemail), Camera",
       "url": "https://grapheneos.org/usage",
-      "read": "2026-10-19"
+      "read": "2026-12-29"
     },
     {
       "id": "calyxos-microg",
       "title": "CalyxOS guide: microG",
       "url": "https://calyxos.org/docs/guide/microg/",
-      "read": "2026-10-19"
-    },
-    {
-      "id": "calyx-banking",
-      "title": "Calyx help: banking or payment app compatibility on CalyxOS",
-      "url": "https://calyx.org/help/phones/calyxos-banking-app-compatibility",
-      "read": "2026-10-19"
+      "read": "2026-12-29"
     },
     {
       "id": "calyxos-getting-started",
       "title": "CalyxOS user guide: Google Camera, CalyxOS Limitations",
       "url": "https://calyxos.org/docs/guide/getting-started/",
-      "read": "2026-10-19"
+      "read": "2026-12-29"
     },
     {
       "id": "microg-pay",
@@ -63,9 +57,9 @@
     },
     {
       "id": "microg-code",
-      "title": "microG source code on master (2026-09-29, the commit of v0.3.17): built into microG's app are ML Kit barcode scanning (added 2023-12-24) and face detection (2025-04-16), Mobile Vision's barcode and face detectors, and Cronet (2023-01-05); there is no ML Kit text, image label, language, smart reply, document scanner or subject segmentation module",
-      "url": "https://github.com/microg/GmsCore/tree/master/play-services-vision/core",
-      "read": "2026-10-19"
+      "title": "microG source code on master (2026-12-21, v0.3.19): built into microG's app are ML Kit barcode scanning (added 2023-12-24), face detection (2025-04-16) and document scanning (2026-11-03, v0.3.18), Mobile Vision's barcode and face detectors, and Cronet (2023-01-05); there is no ML Kit text, image label, language, smart reply or subject segmentation module",
+      "url": "https://github.com/microg/GmsCore/tree/master/play-services-mlkit",
+      "read": "2026-12-29"
     },
     {
       "id": "google-wallet-help",
@@ -81,9 +75,9 @@
     },
     {
       "id": "microg-rcs",
-      "title": "microG issue 2994, RCS support: microG's maintainer plans to test and merge a contribution (2026-08-01); still open, and no release up to v0.3.17 (2026-09-29) mentions RCS",
+      "title": "microG issue 2994, RCS support: microG's maintainer plans to test and merge a contribution (2026-08-01); still open, and no release up to v0.3.19 (2026-12-21) mentions RCS",
       "url": "https://github.com/microg/GmsCore/issues/2994",
-      "read": "2026-10-19"
+      "read": "2026-12-29"
     },
     {
       "id": "eos-android-auto",
@@ -156,7 +150,7 @@
     { "use": "VISION", "setup": "MICROG", "level": "PARTLY", "note": "microG scans barcodes and finds faces, but does not read text", "source": "microg-code" },
     { "use": "VISION", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
 
-    { "use": "ML_KIT", "setup": "MICROG", "level": "PARTLY", "note": "microG finds faces, but has no text recognition, image labels, language identification, smart replies, document scanner or subject segmentation", "source": "microg-code" },
+    { "use": "ML_KIT", "setup": "MICROG", "level": "PARTLY", "note": "microG finds faces and scans documents, but has no text recognition, image labels, language identification, smart replies or subject segmentation", "source": "microg-code" },
     { "use": "ML_KIT", "setup": "SANDBOXED_PLAY", "level": "WORKS", "source": "grapheneos-usage" },
 
     { "use": "NETWORK", "setup": "MICROG", "level": "WORKS", "source": "microg-code" },
@@ -173,7 +167,7 @@
     { "app": "com.google.android.GoogleCamera", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "On Pixel phones it has features GrapheneOS' own camera app lacks", "source": "grapheneos-usage-apps" },
 
     { "app": "com.google.android.projection.gearhead", "setup": "MICROG", "level": "PARTLY", "note": "It runs on /e/OS 2.0 or later with Android 13, after installing Google, Maps and Speech Recognition & Synthesis; elsewhere it needs rights a microG system does not give it", "source": "eos-android-auto" },
-    { "app": "com.google.android.apps.walletnfcrel", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "Calyx names Google Pay, Google Wallet's earlier name, among the apps that need Google's full Play services", "source": "calyx-banking" },
+    { "app": "com.google.android.apps.walletnfcrel", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "CalyxOS lists Google Wallet among the apps that do not work without Google's Play services", "source": "calyxos-getting-started" },
     { "app": "com.google.android.apps.tycho", "setup": "MICROG", "level": "WORKS", "note": "It needs a Google account set up in microG", "source": "calyxos-microg" },
     { "app": "com.google.android.apps.maps", "setup": "MICROG", "level": "WORKS", "source": "calyxos-getting-started" },
     { "app": "com.google.android.apps.googlevoice", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "CalyxOS lists Google Voice among the apps that stop working without Google's Play services", "source": "calyxos-getting-started" },
@@ -185,6 +179,9 @@
     { "app": "com.google.android.wearable.app", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "Connecting a watch needs the Nearby devices permission for Play services", "source": "grapheneos-releases" },
     { "app": "com.google.android.apps.messaging", "setup": "MICROG", "level": "PARTLY", "note": "RCS chat does not work yet: microG has not released the support its maintainer plans to merge", "source": "microg-rcs" },
     { "app": "com.google.android.apps.walletnfcrel", "setup": "SANDBOXED_PLAY", "level": "DOES_NOT_WORK", "note": "Google says Wallet does not run on a phone with a system other than its original one, and paying by tapping the phone needs the original system", "source": "google-wallet-help" },
-    { "app": "com.google.android.wearable.app", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "microG lists the Wearable connection between phone and watch as not built", "source": "microg-status" }
+    { "app": "com.google.android.wearable.app", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "microG lists the Wearable connection between phone and watch as not built", "source": "microg-status" },
+    { "app": "com.google.android.apps.tycho", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "GrapheneOS lets its eSIM activation app interact with Google Fi for activation", "source": "grapheneos-releases" },
+    { "app": "com.google.android.tts", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "GrapheneOS makes it usable by other apps in the same profile and notifies when an app needs it", "source": "grapheneos-releases" },
+    { "app": "com.google.android.youtube", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "GrapheneOS' guide notes the app's links verify automatically", "source": "grapheneos-usage-apps" }
   ]
 }

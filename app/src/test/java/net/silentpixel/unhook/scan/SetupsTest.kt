@@ -79,7 +79,7 @@ class SetupsTest {
     @Test
     fun `a setup's sources include the ones its app rows rest on`() {
         val ids = setups.sourcesFor(Setup.MICROG).map { it.id }
-        assertTrue(ids.toString(), "calyx-banking" in ids && "microg-status" in ids)
+        assertTrue(ids.toString(), "calyxos-getting-started" in ids && "microg-status" in ids)
         assertTrue(ids.toString(), "grapheneos-usage-apps" !in ids && "none" !in ids)
     }
 
