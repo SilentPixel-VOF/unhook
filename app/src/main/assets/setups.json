@@ -21,7 +21,7 @@
     },
     {
       "id": "grapheneos-releases",
-      "title": "GrapheneOS changelog, sandboxed Google Play compatibility layer: FIDO2 service (2022041900), Google's credential service for passkeys (2025020200), the Google Search app as a regular sandboxed app (2022052500), Google Chrome from the Play Store (2022080900), Nearby devices for Wear OS (2023071100), Google Fi eSIM activation (2024042000, 2024050300), Google's Speech Services app asked for when an app needs it (2022101200), made usable by other apps (2024070201, 2024112700)",
+      "title": "GrapheneOS changelog, sandboxed Google Play compatibility layer: FIDO2 service (2022041900), Google's credential service for passkeys (2025020200), the Google Search app as a regular sandboxed app (2022052500), Google Chrome from the Play Store (2022080900), Nearby devices for Wear OS (2023071100), Google's Speech Services app asked for when an app needs it (2022101200), made usable by other apps (2024070201, 2024112700)",
       "url": "https://grapheneos.org/releases",
       "read": "2026-12-29"
     },
@@ -33,7 +33,7 @@
     },
     {
       "id": "grapheneos-usage-apps",
-      "title": "GrapheneOS usage guide: Sandboxed Google Play, Android Auto, App link verification, Carrier functionality (RCS, Visual Voicemail), Camera",
+      "title": "GrapheneOS usage guide: Sandboxed Google Play, Android Auto, Carrier functionality (RCS, Visual Voicemail), Camera",
       "url": "https://grapheneos.org/usage",
       "read": "2026-12-29"
     },
@@ -180,8 +180,6 @@
     { "app": "com.google.android.apps.messaging", "setup": "MICROG", "level": "PARTLY", "note": "RCS chat does not work yet: microG has not released the support its maintainer plans to merge", "source": "microg-rcs" },
     { "app": "com.google.android.apps.walletnfcrel", "setup": "SANDBOXED_PLAY", "level": "DOES_NOT_WORK", "note": "Google says Wallet does not run on a phone with a system other than its original one, and paying by tapping the phone needs the original system", "source": "google-wallet-help" },
     { "app": "com.google.android.wearable.app", "setup": "MICROG", "level": "DOES_NOT_WORK", "note": "microG lists the Wearable connection between phone and watch as not built", "source": "microg-status" },
-    { "app": "com.google.android.apps.tycho", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "GrapheneOS lets its eSIM activation app interact with Google Fi for activation", "source": "grapheneos-releases" },
-    { "app": "com.google.android.tts", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "GrapheneOS makes it usable by other apps in the same profile and notifies when an app needs it", "source": "grapheneos-releases" },
-    { "app": "com.google.android.youtube", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "GrapheneOS' guide notes the app's links verify automatically", "source": "grapheneos-usage-apps" }
+    { "app": "com.google.android.tts", "setup": "SANDBOXED_PLAY", "level": "WORKS", "note": "GrapheneOS makes it usable by other apps in the same profile and notifies when an app needs it", "source": "grapheneos-releases" }
   ]
 }
