@@ -9,15 +9,11 @@
 > in [`PROGRESS-archive.md`](PROGRESS-archive.md). `node scripts/check-board.mjs` enforces the
 > shape (hook and CI). See "How to update this board" at the bottom.
 
-_Last updated: 2026-12-29. On GitHub as `SilentPixel-VOF/unhook`, private. MVP and phase 2 built; release data and setup sources refreshed. Decided 2026-11-22: open source under GPL-3.0-or-later; 2026-12-28: own data only (no Plexus/Exodus partnership). Open before going public: pull request 1 removed by GitHub Support; and the checks under "Needs a phone"._
+_Last updated: 2026-12-29. Public on GitHub as `SilentPixel-VOF/unhook` (GPL-3.0-or-later, 2026-12-29; old private repo with PR 1 moved to `SilentPixel-VOF/unhook-private`). MVP and phase 2 built; release data and setup sources refreshed. Decided 2026-12-28: own data only (no Plexus/Exodus partnership). Open: the checks under "Needs a phone" and F-Droid release._
 
 ---
 
 ## 📋 Backlog
-
-### Decisions for the user
-
-- [ ] **Before the repository goes public**: GitHub Support removes pull request 1, which still points to the old commits (ticket sent 2026-11-22 from the SilentPixel organization; the reply goes to the account address). The history is clean since 2026-11-22: no keys, passwords, device IDs or personal data, the old identity rewritten out, the NLnet draft moved to `../handbook/funding/`; licence GPL-3.0-or-later.
 
 ### Needs a phone
 
@@ -47,6 +43,7 @@ _Nothing yet._
 
 ## ✅ Done
 
+- **Public repository on GitHub**: old private repo with PR 1 renamed to `SilentPixel-VOF/unhook-private` and clean rewritten history pushed to a fresh public `SilentPixel-VOF/unhook` with 0 PRs (2026-12-29).
 - **Count while scanning**: "Google apps to deal with so far: N", ending on the results' number (31 on the Oppo); light and dark (2026-11-19).
 - **Fast rescans**: unchanged apps' code results taken over from the last scan (`CodeStamp`, `CodeReuse`); the Oppo, 454 apps, 42.8 s to 3.1 s, same counts; an updated app read again (2026-11-19).
 - **Release data refreshed**: Exodus list unchanged (7 trackers), CalyxOS adds the Pixel 10a, the ODbL notice built beside the asset; the Oppo, light (2026-11-03).
@@ -58,7 +55,6 @@ _Nothing yet._
 - **"Switch OS" in light**: every section, a must-have and two setups on the Oppo; "this is a OPPO" now reads "this phone is made by OPPO" (2026-10-19).
 - **The switch report in the export**: "Ready to switch OS?" after the other apps: this phone, then per setup counts, must-haves, every app with its parts, sources; the Motorola (2026-10-13).
 - **This phone and each system**: GrapheneOS and CalyxOS lists bundled with page and date, matched on maker and codename; LineageOS by link; the Motorola, dark (2026-10-13).
-- **Must-have apps**: a box on the card, kept on the phone; each setup leads with "1 of your 2 must-have apps may stop you switching"; the Motorola, dark (2026-10-13).
 
 ## 📝 Notes & Decisions
 
