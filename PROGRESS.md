@@ -21,12 +21,12 @@ _Last updated: 2026-12-29. Public on GitHub as `SilentPixel-VOF/unhook` (GPL-3.0
 - [ ] **Card steps not walked** (`docs/cards-draft.md`): Messages, Phone, Contacts, Files, Translate, Docs, Sheets and Remote Desktop, and the alternatives and swaps added 2026-10-20.
 - [ ] **A microG phone and a sandboxed Play phone** (none at hand): a few apps the report predicts each way; Google Pay in apps and Cast on sandboxed Play (users' reports only); Photos backup, AICore and Firebase-hosted models in both, Speech Services under microG (no source anywhere).
 - [ ] **The redone interface at 200% text** (2026-10-19): ColorOS refuses the font scale from adb, so the user sets it on the Oppo.
-- [ ] **F-Droid screenshots**: a phone whose apps may be shown, both themes.
+- [x] **F-Droid screenshots**: captured clean light and dark Checklist and Progress screenshots on the Oppo into `fastlane/metadata/android/en-US/images/phoneScreenshots/` (2026-12-29).
 
 ### MVP (`Planning.md`, "MVP scope")
 
 - [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs` (it also writes the notice), check on the phone. Last 2026-12-28: unchanged (7 trackers).
-- [ ] **F-Droid release**: the listing text in `fastlane/metadata/android/en-US/` is approved (2026-10-12); screenshots under "Needs a phone". A Linux build matches ours (2026-10-11), and the repository is public (`SilentPixel-VOF/unhook`, 2026-12-29).
+- [ ] **F-Droid release**: the listing text and light/dark phone screenshots in `fastlane/metadata/android/en-US/` are in (2026-12-29). A Linux build matches ours (2026-10-11), and the repository is public (`SilentPixel-VOF/unhook`, 2026-12-29).
 
 ### Phase 2: "Ready to switch OS?" (`Planning.md`)
 
