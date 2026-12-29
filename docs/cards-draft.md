@@ -42,10 +42,13 @@ has watched happen, to check when a phone allows it:
 Shipped at the user's request of 2026-10-20 and written from each project's own pages; none of
 these steps has been done on a phone yet, and none of the apps was on the Oppo:
 
-- Tasks: that Tasks.org's settings offer Google Tasks under Synchronization, and how tasks move
-  from a Google list to a local one (step 3 names no menu, for that reason).
-- YouTube Music: the name of NewPipe's search filter for YouTube Music.
-- Google News: what Feeder calls adding a feed.
+- Tasks: verified in F-Droid APK (`org.tasks` 151504, 2026-12-29) that Synchronization lists
+  `"Google Tasks"` (with a pay-what-you-want unlock prompt); still open: walking moving tasks
+  from a Google list to a local one with a live Google account.
+- YouTube Music: verified in F-Droid APK (`org.schabi.newpipe` 1017, 2026-12-29) that NewPipe's
+  search filter for YouTube Music songs is `"Songs"`.
+- Google News: verified in F-Droid APK (`com.nononsenseapps.feeder` 4243, 2026-12-29) that Feeder
+  calls adding a feed `"Add feed"` (`"Feed URL"`).
 - Recorder: how Pixel Recorder shares a recording.
 - Calendar: that Tuta's and Proton's web apps import the .ics files from Google's export.
 - Photos: the gallery step, on a phone where Google Photos is the gallery (none at hand).
