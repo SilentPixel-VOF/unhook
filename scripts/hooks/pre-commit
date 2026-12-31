@@ -10,6 +10,7 @@
 # the manifest check itself, so a docs commit stays fast. CI runs the same (.github/workflows/ci.yml).
 
 set -e
+cd "$(git rev-parse --show-toplevel)"
 
 # House style bans the em dash; only the staged files are judged, so an unrelated file in progress
 # never blocks a commit.
@@ -28,7 +29,7 @@ node scripts/check-no-secrets.mjs --staged || {
 
 # The board stays a summary; the archive is the record (PROGRESS.md, "How to update this board").
 echo "pre-commit: board"
-node scripts/check-board.mjs || {
+node scripts/check-board.mjs --staged || {
   echo "pre-commit: PROGRESS.md out of shape, commit refused." >&2
   exit 1
 }

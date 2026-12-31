@@ -63,7 +63,13 @@ class AndroidDefaultApps(private val context: Context) : DefaultApps {
     // Best effort per role: one refusal (a phone without telephony, a locked-down profile) must not
     // cost the scan the other answers.
     private fun MutableMap<DefaultRole, String>.put(role: DefaultRole, read: () -> String?) {
-        runCatching(read).getOrNull()?.takeIf { it.isNotBlank() }?.let { put(role, it) }
+        val value =
+            try {
+                read()
+            } catch (e: Exception) {
+                null
+            }
+        value?.takeIf { it.isNotBlank() }?.let { put(role, it) }
     }
 
     /**

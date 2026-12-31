@@ -620,10 +620,12 @@ private fun Sources(setup: ReportSetup, setups: Setups) {
 }
 
 /** The day a source was read, as the phone writes dates. */
-private fun readDate(isoDate: String): String = runCatching {
-    DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).format(LocalDate.parse(isoDate))
-}
-    .getOrDefault(isoDate)
+private fun readDate(isoDate: String): String =
+    try {
+        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).format(LocalDate.parse(isoDate))
+    } catch (e: Exception) {
+        isoDate
+    }
 
 /** The closed sections hold the apps not already listed in the two open sections above them. */
 private fun foldTitle(verdict: WithoutGoogle): Int =

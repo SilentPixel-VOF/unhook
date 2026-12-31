@@ -19,8 +19,10 @@ object ScanDump {
 
     fun write(context: Context, done: ScanState.Done) {
         // A dump that cannot be written must not cost the user the scan.
-        runCatching {
+        try {
             File(context.filesDir, FILE).writeText(scanReport(done.result, done.footprint))
+        } catch (e: Exception) {
+            // Best-effort debug dump; ignore write failures.
         }
     }
 }

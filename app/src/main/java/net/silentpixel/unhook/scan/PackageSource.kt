@@ -73,9 +73,16 @@ class AndroidPackageSource(
                 pool.submit<InstalledApp?> {
                     var finished: InstalledApp? = null
                     try {
-                        runCatching { describe(packageName, modules, roles, launchable) }
-                            .map { it?.copy(leftOutOfAppList = packageName in leftOut) }
-                            .getOrNull()
+                        val described =
+                            try {
+                                describe(packageName, modules, roles, launchable)
+                                    ?.copy(leftOutOfAppList = packageName in leftOut)
+                            } catch (e: InterruptedException) {
+                                throw e
+                            } catch (e: Exception) {
+                                null
+                            }
+                        described
                             ?.let { app ->
                                 if (app.packageName != ownPackage && readCode(app)) {
                                     try {
@@ -123,29 +130,42 @@ class AndroidPackageSource(
             .map { ids ->
                 pool.submit<List<String>> {
                     packagesLeftOut(listed, ownUid, ids.first()..ids.last()) { uid ->
-                        runCatching { packageManager.getPackagesForUid(uid) }.getOrNull()
+                        try {
+                            packageManager.getPackagesForUid(uid)
+                        } catch (e: InterruptedException) {
+                            throw e
+                        } catch (e: Exception) {
+                            null
+                        }
                     }
                 }
             }
             .flatMap { it.get() }
             .filter { name ->
-                runCatching { packageManager.getApplicationInfo(name, 0) }.isSuccess
+                try {
+                    packageManager.getApplicationInfo(name, 0)
+                    true
+                } catch (e: Exception) {
+                    false
+                }
             }
             .toSet()
     }
 
     // The packages with an icon in the app drawer, asked once for all of them. Null when the phone
     // refuses: then no app is called a background part.
-    private fun launchable(): Set<String>? = runCatching {
-        packageManager
-            .queryIntentActivities(
-                Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),
-                PackageManager.MATCH_ALL,
-            )
-            .map { it.activityInfo.packageName }
-            .toSet()
-    }
-        .getOrNull()
+    private fun launchable(): Set<String>? =
+        try {
+            packageManager
+                .queryIntentActivities(
+                    Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),
+                    PackageManager.MATCH_ALL,
+                )
+                .map { it.activityInfo.packageName }
+                .toSet()
+        } catch (e: Exception) {
+            null
+        }
 
     // The build of the app whose code is about to be read. Its APKs are the base one and any
     // splits: an app's code can be spread over them.
@@ -220,12 +240,14 @@ class AndroidPackageSource(
         return signatures
             .map { signature ->
                 val der = signature.toByteArray()
-                val subject = runCatching {
-                    (factory.generateCertificate(ByteArrayInputStream(der)) as X509Certificate)
-                        .subjectX500Principal
-                        .name
-                }
-                    .getOrDefault("")
+                val subject =
+                    try {
+                        (factory.generateCertificate(ByteArrayInputStream(der)) as X509Certificate)
+                            .subjectX500Principal
+                            .name
+                    } catch (e: Exception) {
+                        ""
+                    }
                 Signer(sha256 = sha256Hex(der), subject = subject)
             }
             .distinctBy { it.sha256 }
@@ -235,9 +257,11 @@ class AndroidPackageSource(
     // (SecurityException, seen on the test phone), so it is best effort.
     private fun androidModules(): Set<String> =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            runCatching { packageManager.getInstalledModules(0).mapNotNull { it.packageName } }
-                .getOrDefault(emptyList())
-                .toSet()
+            try {
+                packageManager.getInstalledModules(0).mapNotNull { it.packageName }.toSet()
+            } catch (e: Exception) {
+                emptySet()
+            }
         } else {
             emptySet()
         }

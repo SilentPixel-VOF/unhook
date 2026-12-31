@@ -25,9 +25,10 @@ const ALLOW = new Map([]);
 const SHAPES = [
   ['private key', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
   ['Anthropic key', /\bsk-ant-[A-Za-z0-9_-]{20,}/],
-  ['OpenAI key', /\bsk-(?:proj-)?[A-Za-z0-9_-]{32,}/],
+  ['OpenAI key', /\bsk-(?!ant-)(?:proj-)?[A-Za-z0-9_-]{32,}/],
   ['GitHub token', /\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})/],
   ['AWS access key', /\b(?:AKIA|ASIA)[A-Z0-9]{16}\b/],
+  ['Scaleway access key', /\bSCW[A-Z0-9]{17}\b/],
   ['Google API key', /\bAIza[A-Za-z0-9_-]{35}\b/],
   ['Slack token', /\bxox[abeoprs]-[A-Za-z0-9-]{20,}/],
   ['Stripe live key', /\b[sr]k_live_[A-Za-z0-9]{20,}/],
@@ -35,15 +36,19 @@ const SHAPES = [
   ['Resend key', /\bre_[A-Za-z0-9]{8,}_[A-Za-z0-9]{16,}/],
 ];
 
+// Database URL with a literal password (checked against PLACEHOLDER below so docs and .env.example
+// with postgres://user:password@localhost or ${DB_PASS} do not trigger false positives).
+const DB_URL = /\bpostgres(?:ql)?:\/\/[^:/@\s"']+:([^@\s"']+)@/gi;
+
 // A long quoted value assigned to a name that says what it is.
 const ASSIGNMENT =
-  /(?:api[_-]?key|secret|token|password|passwd)[a-z0-9_-]*["']?\s*[:=]\s*["']([^"'\s]{16,})["']/i;
+  /(?:api[_-]?key|secret|token|password|passwd)[a-z0-9_-]*["']?\s*[:=]\s*["']([^"'\s]{16,})["']/gi;
 const PLACEHOLDER =
   /example|placeholder|changeme|dummy|your|test|fake|xxxx|<|\$\{|\{\{|process\.env|^env\(|^https?:|^\//i;
 // A real credential is rarely letters alone, and a test holds made-up ones on purpose. The known
 // shapes above still apply in tests: only this looser guess stands down there.
 const looksGenerated = (value) => /\d/.test(value) && /[a-z]/i.test(value);
-const TEST_PATH = /(\.test\.|\.spec\.|\.e2e\.|_test\.|(^|\/)(e2e|tests?)\/)/;
+const TEST_PATH = /(\.test\.|\.spec\.|\.e2e\.|_test\.|(^|\/)(e2e|tests?|__tests__)\/)/i;
 
 const forbiddenFile = (file) => {
   const name = basename(file).toLowerCase();
@@ -86,14 +91,18 @@ for (const file of files) {
     for (const [kind, shape] of SHAPES) {
       if (shape.test(line)) hits.push({ file, line: n + 1, kind });
     }
-    const assigned = ASSIGNMENT.exec(line);
-    if (
-      assigned &&
-      !TEST_PATH.test(file) &&
-      looksGenerated(assigned[1]) &&
-      !PLACEHOLDER.test(assigned[1])
-    ) {
-      hits.push({ file, line: n + 1, kind: 'a value assigned to a secret name' });
+    if (!TEST_PATH.test(file)) {
+      for (const dbUrl of line.matchAll(DB_URL)) {
+        const pw = dbUrl[1];
+        if (!PLACEHOLDER.test(pw) && !/^(?:password|pass|secret|postgres|root|\*+|\.\.\.)$/i.test(pw)) {
+          hits.push({ file, line: n + 1, kind: 'database URL with password' });
+        }
+      }
+      for (const assigned of line.matchAll(ASSIGNMENT)) {
+        if (looksGenerated(assigned[1]) && !PLACEHOLDER.test(assigned[1])) {
+          hits.push({ file, line: n + 1, kind: 'a value assigned to a secret name' });
+        }
+      }
     }
   });
 }

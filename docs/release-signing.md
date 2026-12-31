@@ -37,7 +37,9 @@ unhook.signing.keyAlias=unhook
 unhook.signing.keyPassword=...
 ```
 
-Without them the release build still works but is unsigned, which is what CI builds.
+Without them, `assembleRelease` still works and produces an unsigned APK (which CI and F-Droid's
+reproducible build use), while `bundleRelease` fails before it packages, so an unsigned Play bundle cannot
+be built by mistake.
 
 ## Building a release
 

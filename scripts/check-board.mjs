@@ -19,6 +19,7 @@
 // Limits are stated once, here. Raising one is a decision: make it deliberately,
 // and prefer rolling old entries into the archive instead.
 
+import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -55,8 +56,10 @@ function sections(markdown) {
   const found = new Map();
   let current = null;
   let buffer = [];
+  let inFence = false;
   for (const line of markdown.split(/\r?\n/)) {
-    const heading = /^##\s+(.*?)\s*$/.exec(line);
+    if (/^\s*```/.test(line)) inFence = !inFence;
+    const heading = !inFence ? /^##\s+(.*?)\s*$/.exec(line) : null;
     if (heading) {
       if (current !== null) found.set(current, buffer.join('\n'));
       current = heading[1];
@@ -75,12 +78,15 @@ function sections(markdown) {
  */
 function bullets(body) {
   const entries = [];
+  let inBullet = false;
   for (const line of body.split('\n')) {
     if (/^[-*]\s+/.test(line)) {
       entries.push([line.replace(/^[-*]\s+/, '')]);
-    } else if (entries.length > 0 && line.trim() !== '') {
-      if (/^\s+/.test(line)) entries.at(-1).push(line.trim());
-      else entries.at(-1).push(line.trim()); // lazy continuation
+      inBullet = true;
+    } else if (/^(---|###\s)/.test(line.trim())) {
+      inBullet = false;
+    } else if (inBullet && line.trim() !== '') {
+      entries.at(-1).push(line.trim());
     }
   }
   return entries.map((parts) => parts.join(' '));
@@ -92,14 +98,43 @@ const label = (entry) => {
   return plain.length > 72 ? `${plain.slice(0, 72)}…` : plain;
 };
 
-const board = await readFile(join(REPO_ROOT, BOARD), 'utf8');
-const archive = await readFile(join(REPO_ROOT, ARCHIVE), 'utf8');
+const staged = process.argv.includes('--staged');
+const readBoardFile = async (name) => {
+  if (!staged) return readFile(join(REPO_ROOT, name), 'utf8');
+  try {
+    return execFileSync('git', ['show', `:${name}`], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      maxBuffer: 1 << 28,
+    });
+  } catch {
+    fail(`${name} is not in the git index; stage it before committing`);
+    return '';
+  }
+};
+
+if (staged) {
+  const stagedFiles = execFileSync(
+    'git',
+    ['diff', '--cached', '--name-only', '--diff-filter=ACMRD', '-z'],
+    { cwd: REPO_ROOT, encoding: 'utf8' },
+  )
+    .split('\0')
+    .filter(Boolean);
+  if (!stagedFiles.includes(BOARD) && !stagedFiles.includes(ARCHIVE)) {
+    console.log(`${BOARD}: neither ${BOARD} nor ${ARCHIVE} staged; skipped.`);
+    process.exit(0);
+  }
+}
+
+const board = await readBoardFile(BOARD);
+const archive = await readBoardFile(ARCHIVE);
 
 const stats = process.argv.includes('--stats');
 
 // ── Whole-file size ────────────────────────────────────────────────────────────
 const bytes = Buffer.byteLength(board, 'utf8');
-const lines = board.split(/\r?\n/).length;
+const lines = board.replace(/\r?\n$/, '').split(/\r?\n/).length;
 if (bytes > LIMITS.totalBytes) {
   fail(
     `${BOARD} is ${bytes} bytes (limit ${LIMITS.totalBytes}). Roll finished work and old decision summaries into ${ARCHIVE}.`,
@@ -151,7 +186,7 @@ for (const [name, rule] of Object.entries(LIMITS.sections)) {
 const notes = boardSections.get('📝 Notes & Decisions') ?? '';
 const summarizedDates = new Set();
 for (const entry of bullets(notes)) {
-  const date = /(\d{4}-\d{2}-\d{2})/.exec(entry);
+  const date = /^(?:\*\*)?(\d{4}-\d{2}-\d{2})\b/.exec(entry);
   if (!date) {
     fail(`A Notes & Decisions entry does not start with a date: "${label(entry)}"`);
     continue;
