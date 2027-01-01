@@ -1,9 +1,9 @@
 # Security and Cyber Resilience Act (CRA) readiness
 
 Unhook is published by **SilentPixel V.O.F.** under the GNU General Public License v3.0 or later
-(`LICENSE`), distributed via F-Droid and IzzyOnDroid (with Google Play optional). Once published by
-the company, the EU Cyber Resilience Act (CRA) applies (`../handbook/ai-act-cra.md`, reporting
-active since 2026-09-11, full compliance by 2027-12-11).
+(`LICENSE`), distributed via F-Droid and IzzyOnDroid (with Google Play optional). It is free and
+open source and not monetised, so the EU Cyber Resilience Act (CRA) does not apply to it; a paid
+version would bring that version in (`../handbook/ai-act-cra.md`, assessed 2027-01-01).
 
 ## Attack surface
 
@@ -25,8 +25,7 @@ active since 2026-09-11, full compliance by 2027-12-11).
 - Contact: `security@silentpixel.net` (published in `https://silentpixel.net/.well-known/security.txt`).
 - Please report undisclosed vulnerabilities privately to `security@silentpixel.net` rather than
   opening a public GitHub issue.
-- Actively exploited vulnerabilities or severe security incidents follow the CRA 24-hour early
-  warning and 72-hour notification schedule (`../handbook/breach-procedure.md`).
+- We warn users of an actively exploited vulnerability or a severe security incident without delay.
 
 ## Security updates
 
