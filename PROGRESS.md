@@ -26,6 +26,7 @@ _Last updated: 2026-12-29. Public on GitHub as `SilentPixel-VOF/unhook` (GPL-3.0
 ### MVP (`Planning.md`, "MVP scope")
 
 - [ ] **Refresh the tracker list before each release**: save `/api/trackers`, run `scripts/build-google-trackers.mjs` (it also writes the notice), check on the phone. Last 2026-12-28: unchanged (7 trackers).
+- [ ] **Trademark check of the app icon** in TMview, before a release with a new one: the present hook is a placeholder.
 - [ ] **F-Droid release**: the listing text and light/dark phone screenshots in `fastlane/metadata/android/en-US/` are in (2026-12-29). A Linux build matches ours (2026-10-11), and the repository is public (`SilentPixel-VOF/unhook`, 2026-12-29).
 
 ### Phase 2: "Ready to switch OS?" (`Planning.md`)
